@@ -87,12 +87,12 @@ export default function TaskDetailsModal({
       assigned_employees,
       estimation_hour,
     };
-    console.log(postData);
     const requestOptions = {
       method: "POST",
       headers: PostHeader,
       body: JSON.stringify(postData),
     };
+    console.log(postData);
     fetch(
       `https://tellpe.com/api/v1/update-task/${taskDetails.id}`,
       requestOptions

@@ -9,7 +9,6 @@ export default function CreatePayslipItems() {
   const [isGeneral, setIsGeneral] = useState(true);
   const [categories, setCategories] = useState([]);
   const [departments, setDepartments] = useState([]);
-  console.log(departments);
   //   const [loading, setLoading] = useState(false);
   //   const [itemsData, setItemsData] = useState(null);
   const [salaryItems, setSalaryItems] = useState([]);

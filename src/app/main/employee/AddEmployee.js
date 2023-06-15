@@ -16,7 +16,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 export default function AddEmployee() {
   const [userImage, setUserImage] = useState(null);
-  console.log(userImage);
   const [gender, setGender] = useState("");
   const [department, setDepartment] = useState("");
   const [designation, setDesignation] = useState("");
@@ -25,7 +24,6 @@ export default function AddEmployee() {
 
   //add employee
   const handleAddEmployee = (e) => {
-    console.log(userImage);
     e.preventDefault();
     const form = e.target;
     // personal information
@@ -74,14 +72,6 @@ export default function AddEmployee() {
     formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
     formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
 
-    // let reader = new FileReader();
-    // reader.readAsDataURL(userImage);
-
-    // reader.onload = () => {
-    //     queryImage: reader.result;
-    //     return queryImage;
-    // };
-
     // const postData = {
     //   name,
     //   date_of_birth,
@@ -106,7 +96,6 @@ export default function AddEmployee() {
     //   bank_bic_or_swift_code,
     //   bank_iban_or_account_no
     // };
-    // console.log(postData);
     
     const requestOptions = {
       method: "POST",

@@ -93,9 +93,8 @@ export default function UpdateCompany() {
     const contact_person_phone = form.contact_person_phone.value;
 
     //company_logo update
-    const image = new FormData();
-    image.append("company_logo", updatedCompanyLogo);
-
+    const formdata = new FormData();
+        
     const updateData = {
       company_name,
       company_email,

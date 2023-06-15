@@ -96,7 +96,6 @@ export default function CategoreyList() {
     const salary_items_category_id = e.target.service_name.value;
     const name = e.target.item_name.value;
     const itemData = { salary_items_category_id, name };
-    console.log(itemData);
     fetch(`https://tellpe.com/api/v1/salary-items`, {
       method: "POST",
       headers: PostHeader,
@@ -104,7 +103,6 @@ export default function CategoreyList() {
     })
       .then((res) => res.json())
       .then((jsonResponse) => {
-        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           setOpen(!open);
