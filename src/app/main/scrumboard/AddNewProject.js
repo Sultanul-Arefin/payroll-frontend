@@ -1,0 +1,87 @@
+import React from "react";
+import { Button, Divider, TextField, Typography } from "@mui/material";
+// import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
+import CloseIcon from "@mui/icons-material/Close";
+import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
+import { useState } from "react";
+import PostHeader from "src/helpers/PostHeader";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+
+export default function AddNewProject() {
+  const [addProjectTitle, setAddProjectTitle] = useState(false);
+  const navigate = useNavigate();
+  const handleAddProject = (e) => {
+    e.preventDefault();
+    const project_title = e.target.project_title.value;
+    const project_description = e.target.project_description.value;
+    const postData = { project_title, project_description };
+    const requestOptions = {
+      method: "POST",
+      headers: PostHeader,
+      body: JSON.stringify(postData),
+    };
+
+    fetch(`https://tellpe.com/api/v1/projects`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          e.target.reset();
+          toast.success(jsonResponse.message);
+          navigate('/projects')
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  return (
+    <div className="p-24">
+      {addProjectTitle ? (
+        <form onSubmit={handleAddProject} className="flex flex-col gap-16">
+          <TextField
+            label="Project Title"
+            name="project_title"
+            className="w-1/3"
+            required
+          />
+          <TextField
+            label="Project Description"
+            name="project_description"
+            className="w-1/3"
+            required
+          />
+          <div className="flex gap-2">
+            <Button
+              color="secondary"
+              variant="contained"
+              type="submit"
+              size="small"
+            >
+              Add
+            </Button>
+            <Button
+              color="error"
+              variant="contained"
+              onClick={() => setAddProjectTitle(false)}
+              size="small"
+            >
+              <CloseIcon />
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <div
+          className="flex gap-4 items-center cursor-pointer"
+          onClick={() => setAddProjectTitle(true)}
+        >
+          <Typography variant="h5" className="font-bold">
+            Untitled Project
+          </Typography>
+          <RemoveRedEyeIcon />
+        </div>
+      )}
+      <Divider className="my-16" />
+    </div>
+  );
+}

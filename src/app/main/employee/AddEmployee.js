@@ -1,0 +1,281 @@
+import {
+  Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import PostHeader from "src/helpers/PostHeader";
+import CameraAltIcon from "@mui/icons-material/CameraAlt";
+import DeleteIcon from "@mui/icons-material/Delete";
+
+export default function AddEmployee() {
+  const [userImage, setUserImage] = useState(null);
+  console.log(userImage);
+  const [gender, setGender] = useState("");
+  const [department, setDepartment] = useState("");
+  const [designation, setDesignation] = useState("");
+  const [assign, setAssign] = useState("");
+  const navigate = useNavigate();
+
+  //add employee
+  const handleAddEmployee = (e) => {
+    console.log(userImage);
+    e.preventDefault();
+    const form = e.target;
+    // personal information
+    const name = form.name.value;
+    const date_of_birth = form.date_of_birth.value;
+    const user_phone = form.user_phone.value;
+    const user_area = form.user_area.value;
+    const user_city = form.user_city.value;
+    const zip_code = form.zip_code.value;
+    const country_id = form.country_id.value;
+    const passport = form.passport.value;
+    const nid = form.nid.value;
+    const tin = form.tin.value;
+    // company information
+    const company_id = form.company_id.value;
+    const joining_date = form.joining_date.value;
+    // account information
+    const email = form.email.value;
+    const password = form.password.value;
+    // bank information
+    const bank_name = form.bank_name.value;
+    const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
+    const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
+
+    const formData = new FormData();
+    formData.append("user_image", userImage);
+    formData.append("name", name);
+    formData.append("date_of_birth", date_of_birth);
+    formData.append("gender", gender);
+    formData.append("user_phone", user_phone);
+    formData.append("user_area", user_area);
+    formData.append("user_city", user_city);
+    formData.append("zip_code", zip_code);
+    formData.append("country_id", country_id);
+    formData.append("passport", passport);
+    formData.append("nid", nid);
+    formData.append("tin", tin);
+    formData.append("company_id", company_id);
+    formData.append("joining_date", joining_date);
+    formData.append("department_id", department);
+    formData.append("designation_id", designation);
+    formData.append("assign_to", assign);
+    formData.append("email", email);
+    formData.append("password", password);
+    formData.append("bank_name", bank_name);
+    formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
+    formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
+
+    // let reader = new FileReader();
+    // reader.readAsDataURL(userImage);
+
+    // reader.onload = () => {
+    //     queryImage: reader.result;
+    //     return queryImage;
+    // };
+
+    // const postData = {
+    //   name,
+    //   date_of_birth,
+    //   gender: gender,
+    //   user_phone,
+    //   user_area,
+    //   user_city,
+    //   zip_code,
+    //   country_id,
+    //   passport,
+    //   nid,
+    //   tin,
+    //   company_id,
+    //   joining_date,
+    //   user_image: userImage,
+    //   department_id: department,
+    //   designation_id: designation,
+    //   assign_to: assign,
+    //   email,
+    //   password,
+    //   bank_name,
+    //   bank_bic_or_swift_code,
+    //   bank_iban_or_account_no
+    // };
+    // console.log(postData);
+    
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+      },
+      body: formData,
+    };
+    fetch(`https://tellpe.com/api/v1/user`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        console.log(jsonResponse);
+        if (jsonResponse.status === "success") {
+          e.target.reset();
+          toast.success(jsonResponse.message);
+          navigate("/company/employee");
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  return (
+    <div className="p-24 min-h-screen">
+      <form
+        onSubmit={handleAddEmployee}
+        className="flex flex-col p-24 gap-16 w-full bg-white h-fit rounded-lg"
+      >
+        <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
+          {userImage && (
+            <img src={URL.createObjectURL(userImage)} alt="preview_image" />
+          )}
+          <div className="absolute top-0 h-full w-full flex justify-center items-center">
+            <div className="flex gap-2">
+              <label htmlFor="user_image">
+                <CameraAltIcon className="text-white cursor-pointer" />
+              </label>
+              <DeleteIcon
+                className="text-white cursor-pointer"
+                onClick={() => setUserImage(null)}
+              />
+            </div>
+          </div>
+          <TextField
+            type="file"
+            id="user_image"
+            accept="image/jpeg, image/jpg, image/png"
+            onChange={(e) => setUserImage(e.target.files[0])}
+            name="user_image"
+            className="hidden"
+          />
+        </div>
+        <div>
+          <Typography variant="h6" className="font-semibold mb-16">
+            Personal Information
+          </Typography>
+          <div className="grid sm:grid-cols-2 gap-16">
+            <TextField label="Enter Name" name="name" />
+            <TextField name="date_of_birth" type="date" />
+            <FormControl fullWidth>
+              <InputLabel id="gender-label">Select Gender</InputLabel>
+              <Select
+                defaultValue=""
+                onChange={(e) => setGender(e.target.value)}
+                labelId="gender-label"
+                name="gender"
+                id="gender"
+                label="Select Gender"
+              >
+                <MenuItem value={0}>Female</MenuItem>
+                <MenuItem value={1}>Male</MenuItem>
+                <MenuItem value={2}>Other</MenuItem>
+              </Select>
+            </FormControl>
+            <TextField label="Enter Phone Number" name="user_phone" />
+            <TextField label="Enter Area" name="user_area" />
+            <TextField label="Enter City" name="user_city" />
+            <TextField label="Enter Zip Code" name="zip_code" />
+            <TextField label="Enter Country" name="country_id" />
+            <TextField label="Enter Passport Number" name="passport" />
+            <TextField label="Enter NID Number" name="nid" />
+            <TextField label="Enter Tin Number" name="tin" />
+          </div>
+        </div>
+
+        <div>
+          <Typography variant="h6" className="font-semibold mb-16">
+            Company Information
+          </Typography>
+          <div className="grid sm:grid-cols-2 gap-16">
+            <TextField label="Enter Company Id" name="company_id" />
+            <FormControl fullWidth>
+              <InputLabel id="department-label">Enter Department</InputLabel>
+              <Select
+                defaultValue=""
+                labelId="department-label"
+                id="department_id"
+                label="Enter Department"
+                onChange={(e) => setDepartment(e.target.value)}
+              >
+                <MenuItem value={1}>Software</MenuItem>
+                <MenuItem value={2}>Marketting</MenuItem>
+                <MenuItem value={3}>QA Testing</MenuItem>
+              </Select>
+            </FormControl>
+            <FormControl fullWidth>
+              <InputLabel id="designation-label">Enter Designation</InputLabel>
+              <Select
+                defaultValue=""
+                labelId="designation-label"
+                id="designation_id"
+                label="Enter Designation"
+                onChange={(e) => setDesignation(e.target.value)}
+              >
+                <MenuItem value={1}>Frontend</MenuItem>
+                <MenuItem value={2}>Backend</MenuItem>
+                <MenuItem value={3}>Fullstack</MenuItem>
+              </Select>
+            </FormControl>
+            <FormControl fullWidth>
+              <InputLabel id="assign-label">Assign To</InputLabel>
+              <Select
+                defaultValue=""
+                onChange={(e) => setAssign(e.target.value)}
+                labelId="assign-label"
+                id="assign_to"
+                label="Assign To"
+              >
+                <MenuItem value={1}>Syedur Rahman</MenuItem>
+                <MenuItem value={2}>Sultanul Arefin</MenuItem>
+                <MenuItem value={3}>AL Faysal</MenuItem>
+              </Select>
+            </FormControl>
+            <TextField name="joining_date" type="date" />
+          </div>
+        </div>
+
+        <div>
+          <Typography variant="h6" className="font-semibold mb-16">
+            Account Information
+          </Typography>
+          <div className="grid sm:grid-cols-2 gap-16">
+            <TextField label="Enter Email" name="email" />
+            <TextField label="Enter Password" name="password" type="password" />
+          </div>
+        </div>
+        <div>
+          <Typography variant="h6" className="font-semibold mb-16">
+            Bank Information
+          </Typography>
+          <div className="grid sm:grid-cols-2 gap-16">
+            <TextField label="Enter Bank Name" name="bank_name" />
+            <TextField label="Enter Swift Code" name="bank_bic_or_swift_code" />
+            <TextField
+              label="Enter Account Number"
+              name="bank_iban_or_account_no"
+            />
+          </div>
+        </div>
+
+        <Button
+          variant="contained"
+          color="secondary"
+          type="submit"
+          className="w-fit"
+        >
+          Add Employee
+        </Button>
+      </form>
+    </div>
+  );
+}

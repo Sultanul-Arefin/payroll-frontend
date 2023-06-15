@@ -1,0 +1,15 @@
+import React from 'react'
+import BeatLoader from "react-spinners/BeatLoader";
+
+export default function Loader() {
+  return (
+    <div className='min-h-screen w-full flex justify-center items-center'>
+    <BeatLoader
+        color="#000080"
+        size={30}
+        aria-label="Loading Spinner"
+        data-testid="loader"
+      />
+    </div>
+  )
+}

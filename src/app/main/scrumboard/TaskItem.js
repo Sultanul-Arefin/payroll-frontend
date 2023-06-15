@@ -1,0 +1,168 @@
+import React, { useState } from "react";
+import MoreVertIcon from "@mui/icons-material/MoreVert";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import AttachmentIcon from "@mui/icons-material/Attachment";
+import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
+import CloseIcon from "@mui/icons-material/Close";
+import DriveFileRenameOutlineIcon from "@mui/icons-material/DriveFileRenameOutline";
+import {
+  Card,
+  TextField,
+  Button,
+  Popover,
+  MenuItem,
+} from "@mui/material";
+import PostHeader from "src/helpers/PostHeader";
+import { toast } from "react-toastify";
+import TaskDetailsModal from "./TaskDetailsModal";
+
+export default function TaskItem({ d, i, id, refetch }) {
+  //task details modal
+  const [taskDetails, setTaskDetails] = useState({});
+  //task area controllar
+  const [addTaskTitle, setAddTaskTitle] = useState({
+    target_id: null,
+    status: false,
+  });
+  const handleAddTaskArea = (target_id) => {
+    setAddTaskTitle({
+      ...addTaskTitle,
+      target_id: target_id,
+      status: true,
+    });
+  };
+  //basic popover
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+  const open = Boolean(anchorEl);
+  const popid = open ? "simple-popover" : undefined;
+  //open dialogue
+  const [openDialogue, setDialogueOpen] = React.useState(false);
+  const handleDialogueOpen = (t) => {
+    setDialogueOpen(true);
+    setTaskDetails(t);
+  };
+  const handleDialogueClose = () => {
+    setDialogueOpen(false);
+    setTaskDetails("");
+  };
+  //add task
+  const handleAddTask = (e, column_id) => {
+    e.preventDefault();
+    const project_id = id;
+    const project_associated_column_id = column_id;
+    const task_title = e.target.task_title.value;
+
+    const postData = { project_id, project_associated_column_id, task_title };
+
+    const requestOptions = {
+      method: "POST",
+      headers: PostHeader,
+      body: JSON.stringify(postData),
+    };
+
+    fetch(`https://tellpe.com/api/v1/task`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          e.target.reset();
+          toast.success(jsonResponse.message);
+          refetch();
+          setAddTaskTitle({
+            status: false,
+          });
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  return (
+    <Card key={i} className="p-16 h-fit bg-gray-50 min-w-[250px]">
+      <div className="flex justify-between items-center">
+        <p>{d.column}</p>
+        <MoreVertIcon
+          aria-describedby={popid}
+          onClick={handleClick}
+          className="cursor-pointer"
+        />
+        <Popover
+          id={popid}
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "left",
+          }}
+        >
+          <MenuItem className="p-8 font-light">
+            <DriveFileRenameOutlineIcon className="mr-5 text-gray-500" />
+            Rename List
+          </MenuItem>
+        </Popover>
+      </div>
+      {d.tasks.length > 0 && (
+        <div>
+          {d.tasks.map((t, i) => (
+            <Card className="p-12 mt-8 hover:shadow-none" key={i}>
+              <p>{t.task_title}</p>
+              <div className="flex gap-2 mt-8">
+                <VisibilityIcon
+                  className="text-gray-400 cursor-pointer"
+                  onClick={()=> handleDialogueOpen(t)}
+                />
+                <AttachmentIcon className="text-gray-400 cursor-pointer" />
+              </div>
+              <TaskDetailsModal taskDetails={taskDetails} openDialogue={openDialogue} handleDialogueClose={handleDialogueClose} refetch={refetch}/>
+            </Card>
+          ))}
+        </div>
+      )}
+      {addTaskTitle.status && addTaskTitle.target_id == d.id ? (
+        <form className="mt-16" onSubmit={(e) => handleAddTask(e, d.id)}>
+          <TextField
+            label="Task Title"
+            name="task_title"
+            required
+            className="relative"
+          />
+          <div className="flex gap-2">
+            <Button
+              color="secondary"
+              variant="contained"
+              className="mt-8"
+              size="small"
+              type="submit"
+            >
+              Add
+            </Button>
+            <Button
+              color="error"
+              variant="contained"
+              className="mt-8"
+              onClick={() => setAddTaskTitle(false)}
+              size="small"
+            >
+              <CloseIcon />
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <Button
+          onClick={() => handleAddTaskArea(d.id)}
+          className="mt-8 w-full flex text-gray-400"
+        >
+          <AddCircleOutlineIcon className="mr-8" />
+          <span>Add another task</span>
+        </Button>
+      )}
+    </Card>
+  );
+}
