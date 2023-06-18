@@ -10,7 +10,6 @@ import {
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import PostHeader from "src/helpers/PostHeader";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 
@@ -71,31 +70,6 @@ export default function AddEmployee() {
     formData.append("bank_name", bank_name);
     formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
     formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
-
-    // const postData = {
-    //   name,
-    //   date_of_birth,
-    //   gender: gender,
-    //   user_phone,
-    //   user_area,
-    //   user_city,
-    //   zip_code,
-    //   country_id,
-    //   passport,
-    //   nid,
-    //   tin,
-    //   company_id,
-    //   joining_date,
-    //   user_image: userImage,
-    //   department_id: department,
-    //   designation_id: designation,
-    //   assign_to: assign,
-    //   email,
-    //   password,
-    //   bank_name,
-    //   bank_bic_or_swift_code,
-    //   bank_iban_or_account_no
-    // };
     
     const requestOptions = {
       method: "POST",

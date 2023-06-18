@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Divider, TextField, Typography } from "@mui/material";
+import { Button, Card, Divider, TextField, Typography } from "@mui/material";
 // import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -28,7 +28,7 @@ export default function AddNewProject() {
         if (jsonResponse.status === "success") {
           e.target.reset();
           toast.success(jsonResponse.message);
-          navigate('/projects')
+          navigate("/projects");
         } else if (jsonResponse.status === "error") {
           toast.error(jsonResponse.message);
         }
@@ -38,38 +38,40 @@ export default function AddNewProject() {
   return (
     <div className="p-24">
       {addProjectTitle ? (
-        <form onSubmit={handleAddProject} className="flex flex-col gap-16">
-          <TextField
-            label="Project Title"
-            name="project_title"
-            className="w-1/3"
-            required
-          />
-          <TextField
-            label="Project Description"
-            name="project_description"
-            className="w-1/3"
-            required
-          />
-          <div className="flex gap-2">
-            <Button
-              color="secondary"
-              variant="contained"
-              type="submit"
-              size="small"
-            >
-              Add
-            </Button>
-            <Button
-              color="error"
-              variant="contained"
-              onClick={() => setAddProjectTitle(false)}
-              size="small"
-            >
-              <CloseIcon />
-            </Button>
-          </div>
-        </form>
+        <Card className="p-24 w-1/2">
+          <form onSubmit={handleAddProject} className="flex flex-col gap-16">
+            <TextField
+              label="Project Title"
+              name="project_title"
+              className="w-full"
+              required
+            />
+            <TextField
+              label="Project Description"
+              name="project_description"
+              className="w-full"
+              required
+            />
+            <div className="flex gap-2">
+              <Button
+                color="secondary"
+                variant="contained"
+                type="submit"
+                size="small"
+              >
+                Add
+              </Button>
+              <Button
+                color="error"
+                variant="contained"
+                onClick={() => setAddProjectTitle(false)}
+                size="small"
+              >
+                <CloseIcon />
+              </Button>
+            </div>
+          </form>
+        </Card>
       ) : (
         <div
           className="flex gap-4 items-center cursor-pointer"

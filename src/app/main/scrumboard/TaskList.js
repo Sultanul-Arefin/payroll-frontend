@@ -8,6 +8,7 @@ import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import TaskItem from "./TaskItem";
+import { DragDropContext } from "react-beautiful-dnd";
 
 export default function TaskList() {
   const { id } = useParams();
@@ -62,54 +63,106 @@ export default function TaskList() {
       })
       .catch((error) => console.error(error));
   };
+  //drag and drop function
+  const onDragEnd = (result) => {
+    const { destination, source } = result;
+
+    // If user tries to drop in unknown destination or same position, return
+    if (
+      !destination ||
+      (destination.droppableId === source.droppableId &&
+        destination.index === source.index)
+    ) {
+      return;
+    }
+    // ID of the source column
+    const sourceColumnId = source.droppableId;
+    // ID of the destination column
+    const destinationColumnId = destination.droppableId;
+    // ID of the dragged task item
+    const draggedTaskId = result.draggableId;
+
+    // Create a payload object with the task item ID and destination column ID
+    const payload = {
+      task_id: draggedTaskId,
+      updated_column_id: destinationColumnId,
+    };
+
+    // Send a POST request to your API with the payload
+    fetch("https://tellpe.com/api/v1/change-task-column", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: JSON.stringify(payload),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        // Handle the API response if needed
+        if (data.status === "success") {
+          toast.success(data.message);
+          refetch();
+        } else if (data.status === "error") {
+          toast.error(data.message);
+        }
+        console.log(data);
+      })
+      .catch((error) => {
+        // Handle any errors that occurred during the request
+        console.error(error);
+      });
+  };
 
   return (
-    <div className="p-24 h-full">
-      {isLoading ? (
-        <Loader />
-      ) : (
-        <div className="relative h-full flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
-          {data.data.map((d, i) => (
-            <TaskItem d={d} i={i} key={i} id={id} refetch={refetch} />
-          ))}
-          {addColumn ? (
-            <Card className="p-16 h-fit">
-              <form onSubmit={handleAddColumn}>
-                <TextField label="Column Name" name="project_column_name" />
-                <div className="flex gap-2">
-                  <Button
-                    color="secondary"
-                    variant="contained"
-                    className="mt-8"
-                    size="small"
-                    type="submit"
-                  >
-                    Add
-                  </Button>
-                  <Button
-                    color="error"
-                    variant="contained"
-                    className="mt-8"
-                    onClick={() => setAddColumn(false)}
-                    size="small"
-                  >
-                    <CloseIcon />
-                  </Button>
-                </div>
-              </form>
-            </Card>
-          ) : (
-            <Button
-              variant="contained"
-              onClick={() => setAddColumn(true)}
-              className="min-w-[250px]"
-            >
-              <AddCircleOutlineIcon className="mr-8" />
-              <span>Add another column</span>
-            </Button>
-          )}
-        </div>
-      )}
-    </div>
+    <DragDropContext onDragEnd={onDragEnd}>
+      <div className="p-24 h-full">
+        {isLoading ? (
+          <Loader />
+        ) : (
+          <div className="relative h-full flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
+            {data.data.map((d, i) => (
+              <TaskItem d={d} i={i} key={i} id={id} refetch={refetch} />
+            ))}
+            {addColumn ? (
+              <Card className="p-16 h-fit">
+                <form onSubmit={handleAddColumn}>
+                  <TextField label="Column Name" name="project_column_name" />
+                  <div className="flex gap-2">
+                    <Button
+                      color="secondary"
+                      variant="contained"
+                      className="mt-8"
+                      size="small"
+                      type="submit"
+                    >
+                      Add
+                    </Button>
+                    <Button
+                      color="error"
+                      variant="contained"
+                      className="mt-8"
+                      onClick={() => setAddColumn(false)}
+                      size="small"
+                    >
+                      <CloseIcon />
+                    </Button>
+                  </div>
+                </form>
+              </Card>
+            ) : (
+              <Button
+                variant="contained"
+                onClick={() => setAddColumn(true)}
+                className="min-w-[250px]"
+              >
+                <AddCircleOutlineIcon className="mr-8" />
+                <span>Add another column</span>
+              </Button>
+            )}
+          </div>
+        )}
+      </div>
+    </DragDropContext>
   );
 }

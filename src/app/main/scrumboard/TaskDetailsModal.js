@@ -26,18 +26,17 @@ export default function TaskDetailsModal({
   handleDialogueClose,
   refetch,
 }) {
-  console.log(taskDetails);
   const [selectedIDs, setSelectedIDs] = useState([]);
+  const [selectedUsers, setSelectedUsers] = useState(taskDetails.users);
   const handleSelect = (event, values) => {
     const selectedIDs = values.map((value) => value.id);
     setSelectedIDs(selectedIDs);
+    setSelectedUsers(values);
   };
   const [members, setMembers] = useState([]);
-  const [loading, setLoading] = useState(false);
   //get employee data
   useEffect(() => {
     const fetchData = async () => {
-      setLoading(true);
       try {
         const accessToken = localStorage.getItem("accessToken");
         const response = await fetch("https://tellpe.com/api/v1/user", {
@@ -50,7 +49,6 @@ export default function TaskDetailsModal({
       } catch (error) {
         console.error(error);
       }
-      setLoading(false);
     };
 
     fetchData();
@@ -92,7 +90,6 @@ export default function TaskDetailsModal({
       headers: PostHeader,
       body: JSON.stringify(postData),
     };
-    console.log(postData);
     fetch(
       `https://tellpe.com/api/v1/update-task/${taskDetails.id}`,
       requestOptions
@@ -123,7 +120,7 @@ export default function TaskDetailsModal({
             onSubmit={handleUpdateTask}
           >
             <Typography className="font-bold text-16 mx-8">
-              {taskDetails.task_title} To do
+              {taskDetails.task_title} Details
             </Typography>
             <TextField
               name="task_title"
@@ -168,6 +165,7 @@ export default function TaskDetailsModal({
               multiple
               onChange={handleSelect}
               options={members}
+              value={selectedUsers}
               getOptionLabel={(member) => member.name}
               filterSelectedOptions
               renderInput={(params) => (
