@@ -109,6 +109,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                   Rename List
                 </MenuItem>
               </Popover>
+              {droppableProvided.placeholder}
             </div>
             {d.tasks.length > 0 && (
               <div>
