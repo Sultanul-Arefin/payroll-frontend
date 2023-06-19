@@ -38,7 +38,7 @@ export default function AddNewProject() {
   return (
     <div className="p-24">
       {addProjectTitle ? (
-        <Card className="p-24 w-1/2">
+        <Card className="p-24 sm:w-1/2">
           <form onSubmit={handleAddProject} className="flex flex-col gap-16">
             <TextField
               label="Project Title"

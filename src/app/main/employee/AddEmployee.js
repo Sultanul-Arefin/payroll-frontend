@@ -7,7 +7,7 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
@@ -20,7 +20,10 @@ export default function AddEmployee() {
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
   const navigate = useNavigate();
-
+  const accessToken = localStorage.getItem("accessToken");
+  const [employees, setEmployess] = useState([]);
+  const [designations, setDesignations] = useState([]);
+  const [departments, setDepartments] = useState([]);
   //add employee
   const handleAddEmployee = (e) => {
     e.preventDefault();
@@ -70,11 +73,11 @@ export default function AddEmployee() {
     formData.append("bank_name", bank_name);
     formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
     formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
-    
+
     const requestOptions = {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
       },
       body: formData,
     };
@@ -92,6 +95,60 @@ export default function AddEmployee() {
       })
       .catch((error) => console.error(error));
   };
+  //get employee data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/user", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        const jsonData = await response.json();
+        setEmployess(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  //get designation
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/designation", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        const jsonData = await response.json();
+        setDesignations(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  //get department
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/departments", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        const jsonData = await response.json();
+        setDepartments(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
     <div className="p-24 min-h-screen">
       <form
@@ -170,9 +227,11 @@ export default function AddEmployee() {
                 label="Enter Department"
                 onChange={(e) => setDepartment(e.target.value)}
               >
-                <MenuItem value={1}>Software</MenuItem>
-                <MenuItem value={2}>Marketting</MenuItem>
-                <MenuItem value={3}>QA Testing</MenuItem>
+                {departments.map((e, i) => (
+                  <MenuItem key={i} value={e.id}>
+                    {e.department_name}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
             <FormControl fullWidth>
@@ -184,9 +243,11 @@ export default function AddEmployee() {
                 label="Enter Designation"
                 onChange={(e) => setDesignation(e.target.value)}
               >
-                <MenuItem value={1}>Frontend</MenuItem>
-                <MenuItem value={2}>Backend</MenuItem>
-                <MenuItem value={3}>Fullstack</MenuItem>
+                {designations.map((e, i) => (
+                  <MenuItem key={i} value={e.id}>
+                    {e.name}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
             <FormControl fullWidth>
@@ -198,9 +259,11 @@ export default function AddEmployee() {
                 id="assign_to"
                 label="Assign To"
               >
-                <MenuItem value={1}>Syedur Rahman</MenuItem>
-                <MenuItem value={2}>Sultanul Arefin</MenuItem>
-                <MenuItem value={3}>AL Faysal</MenuItem>
+                {employees.map((e, i) => (
+                  <MenuItem key={i} value={e.id}>
+                    {e.name}
+                  </MenuItem>
+                ))}
               </Select>
             </FormControl>
             <TextField name="joining_date" type="date" />

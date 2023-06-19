@@ -4,7 +4,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
-import DriveFileRenameOutlineIcon from "@mui/icons-material/DriveFileRenameOutline";
+import EditIcon from '@mui/icons-material/Edit';
 import { Card, TextField, Button, Popover, MenuItem } from "@mui/material";
 import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
@@ -79,15 +79,14 @@ export default function TaskItem({ d, i, id, refetch }) {
       .catch((error) => console.error(error));
   };
   return (
-    <Card key={i} className="p-16 h-fit bg-gray-50 min-w-[250px]">
+    <Card key={i} className="h-fit bg-gray-50 min-w-[250px]">
       <Droppable droppableId={`${d.id}`}>
         {(droppableProvided, droppableSnapshot) => (
-          <>
-            <div
-              className="flex justify-between items-center"
-              ref={droppableProvided.innerRef}
-              {...droppableProvided.droppableProps}
-            >
+          <section
+            ref={droppableProvided.innerRef}
+            {...droppableProvided.droppableProps}
+          >
+            <div className="flex justify-between items-center p-8">
               <p>{d.column}</p>
               <MoreVertIcon
                 aria-describedby={popid}
@@ -104,20 +103,19 @@ export default function TaskItem({ d, i, id, refetch }) {
                   horizontal: "left",
                 }}
               >
-                <MenuItem className="p-8 text-sm font-light">
-                  <DriveFileRenameOutlineIcon className="mr-5 text-gray-500" />
+                <MenuItem className="p-8">
+                  <EditIcon className="mr-5 text-gray-500" />
                   Rename List
                 </MenuItem>
               </Popover>
-              {droppableProvided.placeholder}
             </div>
             {d.tasks.length > 0 && (
-              <div>
+              <div className="p-8">
                 {d.tasks.map((t, i) => (
                   <Draggable key={t.id} draggableId={`${t.id}`} index={i}>
                     {(draggableProvided, draggableSnapshot) => (
                       <Card
-                        className="p-12 mt-8 hover:shadow-none"
+                        className="p-8 mt-8"
                         ref={draggableProvided.innerRef}
                         {...draggableProvided.draggableProps}
                         {...draggableProvided.dragHandleProps}
@@ -142,45 +140,51 @@ export default function TaskItem({ d, i, id, refetch }) {
                 ))}
               </div>
             )}
-            {addTaskTitle.status && addTaskTitle.target_id == d.id ? (
-              <form className="mt-16" onSubmit={(e) => handleAddTask(e, d.id)}>
-                <TextField
-                  label="Task Title"
-                  name="task_title"
-                  required
-                  className="relative"
-                />
-                <div className="flex gap-2">
-                  <Button
-                    color="secondary"
-                    variant="contained"
-                    className="mt-8"
-                    size="small"
-                    type="submit"
-                  >
-                    Add
-                  </Button>
-                  <Button
-                    color="error"
-                    variant="contained"
-                    className="mt-8"
-                    onClick={() => setAddTaskTitle(false)}
-                    size="small"
-                  >
-                    <CloseIcon />
-                  </Button>
-                </div>
-              </form>
-            ) : (
-              <Button
-                onClick={() => handleAddTaskArea(d.id)}
-                className="mt-8 w-full flex text-gray-400"
-              >
-                <AddCircleOutlineIcon className="mr-8" />
-                <span>Add another task</span>
-              </Button>
-            )}
-          </>
+            {droppableProvided.placeholder}
+            <div className="p-8">
+              {addTaskTitle.status && addTaskTitle.target_id == d.id ? (
+                <form
+                  className="mt-16"
+                  onSubmit={(e) => handleAddTask(e, d.id)}
+                >
+                  <TextField
+                    label="Task Title"
+                    name="task_title"
+                    required
+                    className="relative"
+                  />
+                  <div className="flex gap-2">
+                    <Button
+                      color="secondary"
+                      variant="contained"
+                      className="mt-8"
+                      size="small"
+                      type="submit"
+                    >
+                      Add
+                    </Button>
+                    <Button
+                      color="error"
+                      variant="contained"
+                      className="mt-8"
+                      onClick={() => setAddTaskTitle(false)}
+                      size="small"
+                    >
+                      <CloseIcon />
+                    </Button>
+                  </div>
+                </form>
+              ) : (
+                <Button
+                  onClick={() => handleAddTaskArea(d.id)}
+                  className="mt-8 w-full flex text-gray-400"
+                >
+                  <AddCircleOutlineIcon className="mr-8" />
+                  <span>Add another task</span>
+                </Button>
+              )}
+            </div>
+          </section>
         )}
       </Droppable>
     </Card>

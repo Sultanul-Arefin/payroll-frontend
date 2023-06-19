@@ -12,7 +12,7 @@ function ProjectItem({ board }) {
       component={Link}
       to={`/tasklist/${board.id}`}
       role="button"
-      className="flex flex-col items-start w-full h-full p-24"
+      className="flex flex-col items-start w-full h-full p-24 hover:shadow-lg"
     >
       <div className="flex flex-col flex-auto justify-start items-start w-full">
         <Box

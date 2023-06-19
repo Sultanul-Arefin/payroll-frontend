@@ -10,7 +10,7 @@ function NewBoardItem() {
       sx={{
         borderColor: 'divider',
       }}
-      className="flex flex-col items-center justify-center w-full h-full rounded-lg cursor-pointer border-2 border-gray-300 border-dashed hover:bg-hover transition-colors duration-150 ease-in-out"
+      className="bg-white flex flex-col items-center justify-center w-full h-full rounded-lg cursor-pointer border-2 border-gray-300 border-dashed hover:bg-hover transition-colors duration-150 ease-in-out"
       role="button"
       tabIndex={0}
     >

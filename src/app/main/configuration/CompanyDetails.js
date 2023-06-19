@@ -7,6 +7,7 @@ import TextField from "@mui/material/TextField";
 
 export default function CompanyDetails() {
   const [data, setData] = useState([]);
+  console.log(data);
   const [loading, setLoading] = useState(false);
   const {
     company_logo,
@@ -76,7 +77,7 @@ export default function CompanyDetails() {
               </Button>
             </Link>
           </div>
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required
               className="w-full"
@@ -148,7 +149,7 @@ export default function CompanyDetails() {
               }}
             />
           </div>
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required
               className="w-full"
@@ -191,7 +192,7 @@ export default function CompanyDetails() {
             />
           </div>
 
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required
               className="w-full"
@@ -214,7 +215,7 @@ export default function CompanyDetails() {
             />
           </div>
 
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required
               className="w-full"

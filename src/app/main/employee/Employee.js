@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
 import { Link } from "react-router-dom";
 import { Button } from "@mui/material";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -81,7 +81,7 @@ export default function Employee() {
                       {d.user_details.user_phone}
                     </TableCell>
                     <TableCell component="th" scope="row">
-                      <EditOutlinedIcon className="h-[24px] text-blue-800" />
+                      <MoreVertIcon className="h-[24px] text-blue-800" />
                     </TableCell>
                   </TableRow>
                 ))}

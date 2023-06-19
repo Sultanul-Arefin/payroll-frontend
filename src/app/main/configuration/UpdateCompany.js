@@ -2,25 +2,17 @@ import Loader from "../../../components/Loader";
 import { Button } from "@mui/material";
 import { TextField } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import PostHeader from "../../../helpers/PostHeader";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 
 export default function UpdateCompany() {
   const [updatedCompanyLogo, setUpdatedCompanyLogo] = useState(null);
-  const [selectedFromDate, setSelectedFromDate] = useState(new Date());
-  const [selectedToDate, setSelectedToDate] = useState(new Date());
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-
-  const handleUpdatedLogo = (e) => {
-    setUpdatedCompanyLogo(e.target.files[0]);
-  };
 
   const {
     id,
@@ -38,6 +30,8 @@ export default function UpdateCompany() {
     bank_iban_or_account_no,
     bank_bic_or_swift_code,
     government_employee_no,
+    fiscal_year_from,
+    fiscal_year_to,
   } = data;
 
   //get company details information
@@ -53,8 +47,6 @@ export default function UpdateCompany() {
         });
         const jsonData = await response.json();
         setData(jsonData.data);
-        setSelectedFromDate(new Date(jsonData.data.fiscal_year_from));
-        setSelectedToDate(new Date(jsonData.data.fiscal_year_to));
       } catch (error) {
         console.error(error);
       }
@@ -63,16 +55,6 @@ export default function UpdateCompany() {
 
     fetchData();
   }, []);
-
-  //fiscal_year_from
-  const handleFromDateChange = (date) => {
-    setSelectedFromDate(date);
-  };
-
-  //fiscal_year_to
-  const handleFromToChange = (date) => {
-    setSelectedToDate(date);
-  };
 
   //update company function
   const handleUpdateCompany = (e) => {
@@ -91,33 +73,34 @@ export default function UpdateCompany() {
     const contact_person_name = form.contact_person_name.value;
     const contact_person_email = form.contact_person_email.value;
     const contact_person_phone = form.contact_person_phone.value;
+    const fiscal_year_from = form.fiscal_year_from.value;
+    const fiscal_year_to = form.fiscal_year_to.value;
 
     //company_logo update
     const formdata = new FormData();
-        
-    const updateData = {
-      company_name,
-      company_email,
-      company_logo: image,
-      company_phone,
-      company_address,
-      company_registration_no,
-      company_website,
-      government_employee_no,
-      bank_name,
-      bank_iban_or_account_no,
-      bank_bic_or_swift_code,
-      contact_person_name,
-      contact_person_email,
-      contact_person_phone,
-      fiscal_year_from: selectedFromDate.toISOString().slice(0, 10),
-      fiscal_year_to: selectedToDate.toISOString().slice(0, 10),
-    };
-    // const accessToken = localStorage.getItem("accessToken");
+    formdata.append("company_logo", updatedCompanyLogo) 
+    formdata.append("company_name", company_name) 
+    formdata.append("company_email", company_email) 
+    formdata.append("company_phone", company_phone) 
+    formdata.append("company_address", company_address) 
+    formdata.append("company_registration_no", company_registration_no) 
+    formdata.append("company_website", company_website) 
+    formdata.append("government_employee_no", government_employee_no) 
+    formdata.append("bank_name", bank_name) 
+    formdata.append("bank_iban_or_account_no", bank_iban_or_account_no) 
+    formdata.append("bank_bic_or_swift_code", bank_bic_or_swift_code) 
+    formdata.append("contact_person_name", contact_person_name) 
+    formdata.append("contact_person_email", contact_person_email) 
+    formdata.append("contact_person_phone", contact_person_phone) 
+    formdata.append("fiscal_year_from", fiscal_year_from) 
+    formdata.append("fiscal_year_to", fiscal_year_to) 
+    
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
-      body: JSON.stringify(updateData),
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formdata,
     };
     fetch(`https://tellpe.com/api/v1/company/${id}`, requestOptions)
       .then((response) => response.json())
@@ -141,12 +124,17 @@ export default function UpdateCompany() {
           className="rounded-lg bg-white p-24 dark:!bg-navy-700"
         >
           <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-            {updatedCompanyLogo && (
+            {updatedCompanyLogo ?
               <img
                 src={URL.createObjectURL(updatedCompanyLogo)}
-                alt="preview_image"
+                alt="company_logo"
               />
-            )}
+              :
+              <img
+                src={company_logo}
+                alt="company_logo"
+              />
+            }
             <div className="absolute top-0 h-full w-full flex justify-center items-center">
               <div className="flex gap-2">
                 <label htmlFor="user_image">
@@ -167,7 +155,7 @@ export default function UpdateCompany() {
               className="hidden"
             />
           </div>
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="company_name"
               defaultValue={company_name}
@@ -204,7 +192,7 @@ export default function UpdateCompany() {
               label="Government Employee no"
             />
           </div>
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="bank_name"
               defaultValue={bank_name}
@@ -223,36 +211,18 @@ export default function UpdateCompany() {
           </div>
 
           {/* Calender and clock here */}
-          <div className="mt-16 grid gap-16 md:grid-cols-2">
+          <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <div>
               <p className="dark:text-white">Fiscal Year (From)</p>
-              <DatePicker
-                id="date"
-                selected={selectedFromDate}
-                onChange={handleFromDateChange}
-                dateFormat="yyyy-MM-dd"
-                showMonthDropdown
-                showYearDropdown
-                dropdownMode="select"
-                className="mt-5 w-full rounded-md border border-gray-300 px-4 py-10 focus:border-navy-500 focus:outline-none"
-              />
+              <TextField defaultValue={fiscal_year_from} type="date" name="fiscal_year_from" fullWidth/>
             </div>
             <div>
               <p className="dark:text-white">Fiscal Year (To)</p>
-              <DatePicker
-                id="date"
-                selected={selectedToDate}
-                onChange={handleFromToChange}
-                dateFormat="yyyy-MM-dd"
-                showMonthDropdown
-                showYearDropdown
-                dropdownMode="select"
-                className="mt-5 w-full rounded-md border border-gray-300 px-4 py-10 focus:border-navy-500 focus:outline-none"
-              />
+              <TextField defaultValue={fiscal_year_to} type="date" name="fiscal_year_to" fullWidth/>
             </div>
           </div>
 
-          <div className="my-16 grid gap-16 md:grid-cols-2">
+          <div className="my-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="contact_person_name"
               defaultValue={contact_person_name}
