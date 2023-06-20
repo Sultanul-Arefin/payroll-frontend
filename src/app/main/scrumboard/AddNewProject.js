@@ -11,6 +11,7 @@ import { useNavigate } from "react-router-dom";
 export default function AddNewProject() {
   const [addProjectTitle, setAddProjectTitle] = useState(false);
   const navigate = useNavigate();
+  //handle add projects
   const handleAddProject = (e) => {
     e.preventDefault();
     const project_title = e.target.project_title.value;
@@ -25,6 +26,7 @@ export default function AddNewProject() {
     fetch(`https://tellpe.com/api/v1/projects`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
+        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           e.target.reset();
           toast.success(jsonResponse.message);

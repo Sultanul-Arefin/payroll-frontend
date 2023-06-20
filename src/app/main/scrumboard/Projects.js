@@ -50,12 +50,12 @@ export default function Projects() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-16 mt-32 md:mt-64"
           >
             {data.map((board, i) => (
-              <motion.div className="min-w-248 min-h-360" key={i}>
+              <motion.div className="min-w-288 min-h-360" key={i}>
                 <ProjectItem board={board} key={i} />
               </motion.div>
             ))}
 
-            <motion.div className="min-w-248 min-h-360">
+            <motion.div className="min-w-288 min-h-360">
               <NewBoardItem />
             </motion.div>
           </motion.div>

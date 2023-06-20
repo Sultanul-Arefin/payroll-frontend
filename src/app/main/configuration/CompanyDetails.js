@@ -2,7 +2,7 @@ import Loader from "../../../components/Loader";
 import React, { useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
 import { Link } from "react-router-dom";
-import { Button } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import TextField from "@mui/material/TextField";
 
 export default function CompanyDetails() {
@@ -53,7 +53,7 @@ export default function CompanyDetails() {
   return (
     <div className="p-24">
       {loading ? (
-        <Loader/>
+        <Loader />
       ) : (
         <div className="p-24 rounded-lg bg-white">
           <div className="flex items-center justify-between">
@@ -77,6 +77,9 @@ export default function CompanyDetails() {
               </Button>
             </Link>
           </div>
+          <Typography variant="h6" className="font-semibold my-24">
+            Company Information
+          </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required
@@ -149,6 +152,9 @@ export default function CompanyDetails() {
               }}
             />
           </div>
+          <Typography variant="h6" className="font-semibold my-24">
+            Bank Information
+          </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required
@@ -191,7 +197,9 @@ export default function CompanyDetails() {
               }}
             />
           </div>
-
+          <Typography variant="h6" className="font-semibold my-24">
+            User Information
+          </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               required

@@ -1,5 +1,6 @@
 import SignUpPage from './SignUpPage';
 import authRoles from '../../auth/authRoles';
+import SignUp from './SignUp';
 
 const SignUpConfig = {
   settings: {
@@ -27,7 +28,7 @@ const SignUpConfig = {
   routes: [
     {
       path: 'sign-up',
-      element: <SignUpPage />,
+      element: <SignUp />,
     },
   ],
 };

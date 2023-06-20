@@ -1,5 +1,5 @@
 import Loader from "../../../components/Loader";
-import { Button } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import { TextField } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import "react-datepicker/dist/react-datepicker.css";
@@ -78,23 +78,23 @@ export default function UpdateCompany() {
 
     //company_logo update
     const formdata = new FormData();
-    formdata.append("company_logo", updatedCompanyLogo) 
-    formdata.append("company_name", company_name) 
-    formdata.append("company_email", company_email) 
-    formdata.append("company_phone", company_phone) 
-    formdata.append("company_address", company_address) 
-    formdata.append("company_registration_no", company_registration_no) 
-    formdata.append("company_website", company_website) 
-    formdata.append("government_employee_no", government_employee_no) 
-    formdata.append("bank_name", bank_name) 
-    formdata.append("bank_iban_or_account_no", bank_iban_or_account_no) 
-    formdata.append("bank_bic_or_swift_code", bank_bic_or_swift_code) 
-    formdata.append("contact_person_name", contact_person_name) 
-    formdata.append("contact_person_email", contact_person_email) 
-    formdata.append("contact_person_phone", contact_person_phone) 
-    formdata.append("fiscal_year_from", fiscal_year_from) 
-    formdata.append("fiscal_year_to", fiscal_year_to) 
-    
+    formdata.append("company_logo", updatedCompanyLogo);
+    formdata.append("company_name", company_name);
+    formdata.append("company_email", company_email);
+    formdata.append("company_phone", company_phone);
+    formdata.append("company_address", company_address);
+    formdata.append("company_registration_no", company_registration_no);
+    formdata.append("company_website", company_website);
+    formdata.append("government_employee_no", government_employee_no);
+    formdata.append("bank_name", bank_name);
+    formdata.append("bank_iban_or_account_no", bank_iban_or_account_no);
+    formdata.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
+    formdata.append("contact_person_name", contact_person_name);
+    formdata.append("contact_person_email", contact_person_email);
+    formdata.append("contact_person_phone", contact_person_phone);
+    formdata.append("fiscal_year_from", fiscal_year_from);
+    formdata.append("fiscal_year_to", fiscal_year_to);
+
     const requestOptions = {
       method: "POST",
       headers: {
@@ -124,17 +124,14 @@ export default function UpdateCompany() {
           className="rounded-lg bg-white p-24 dark:!bg-navy-700"
         >
           <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-            {updatedCompanyLogo ?
+            {updatedCompanyLogo ? (
               <img
                 src={URL.createObjectURL(updatedCompanyLogo)}
                 alt="company_logo"
               />
-              :
-              <img
-                src={company_logo}
-                alt="company_logo"
-              />
-            }
+            ) : (
+              <img src={company_logo} alt="company_logo" />
+            )}
             <div className="absolute top-0 h-full w-full flex justify-center items-center">
               <div className="flex gap-2">
                 <label htmlFor="user_image">
@@ -155,6 +152,9 @@ export default function UpdateCompany() {
               className="hidden"
             />
           </div>
+          <Typography variant="h6" className="font-semibold my-24">
+            Company Information
+          </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="company_name"
@@ -192,6 +192,9 @@ export default function UpdateCompany() {
               label="Government Employee no"
             />
           </div>
+          <Typography variant="h6" className="font-semibold my-24">
+            Bank Information
+          </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="bank_name"
@@ -209,16 +212,28 @@ export default function UpdateCompany() {
               label="Bank Swift Code"
             />
           </div>
-
+          <Typography variant="h6" className="font-semibold my-24">
+            User Information
+          </Typography>
           {/* Calender and clock here */}
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <div>
               <p className="dark:text-white">Fiscal Year (From)</p>
-              <TextField defaultValue={fiscal_year_from} type="date" name="fiscal_year_from" fullWidth/>
+              <TextField
+                defaultValue={fiscal_year_from}
+                type="date"
+                name="fiscal_year_from"
+                fullWidth
+              />
             </div>
             <div>
               <p className="dark:text-white">Fiscal Year (To)</p>
-              <TextField defaultValue={fiscal_year_to} type="date" name="fiscal_year_to" fullWidth/>
+              <TextField
+                defaultValue={fiscal_year_to}
+                type="date"
+                name="fiscal_year_to"
+                fullWidth
+              />
             </div>
           </div>
 
