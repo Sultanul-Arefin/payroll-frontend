@@ -7,9 +7,12 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
+import { useContext } from "react";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 function SignInPage() {
   const navigate = useNavigate();
+  //handle sign in
   const handleSubmit = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -25,10 +28,15 @@ function SignInPage() {
     })
       .then((res) => res.json())
       .then((data) => {
-        if (data) {
+        if (data.status === "success") {
           localStorage.setItem("accessToken", data.data.token);
+          localStorage.setItem("userInfo", JSON.stringify(data.data.user_info));
+          localStorage.setItem("companyInfo", JSON.stringify(data.data.company_info));
+          localStorage.setItem("packageInfo", JSON.stringify(data.data.package_info));
           navigate("/home");
-          toast.success("User signed in successfully!");
+          toast.success(data.message);
+        }else if(data.status === "error"){
+          toast.error(data.message)
         }
       })
       .catch((e) => console.error(e));
@@ -74,7 +82,7 @@ function SignInPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between">
               <Link
                 className="text-md font-medium"
-                to="/pages/auth/forgot-password"
+                to="/forget-password"
               >
                 Forgot password?
               </Link>

@@ -1,6 +1,7 @@
-import SignInPage from './SignInPage';
 import SignIn from './SignIn';
 import authRoles from '../../auth/authRoles';
+import ForgetPassword from '../forgetpassword/ForgetPassword';
+import ResetPassword from '../resetpassword/ResetPassword';
 
 const SignInConfig = {
   settings: {
@@ -29,6 +30,14 @@ const SignInConfig = {
     {
       path: 'sign-in',
       element: <SignIn />,
+    },
+    {
+      path: 'forget-password',
+      element: <ForgetPassword />,
+    },
+    {
+      path: 'reset-password',
+      element: <ResetPassword />,
     },
   ],
 };

@@ -1,19 +1,20 @@
-import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import MenuItem from '@mui/material/MenuItem';
-import Popover from '@mui/material/Popover';
-import Typography from '@mui/material/Typography';
-import { useState } from 'react';
-import { useSelector } from 'react-redux';
-import { Link, NavLink } from 'react-router-dom';
-import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
-import { selectUser } from 'app/store/userSlice';
+import Avatar from "@mui/material/Avatar";
+import Button from "@mui/material/Button";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import MenuItem from "@mui/material/MenuItem";
+import Popover from "@mui/material/Popover";
+import Typography from "@mui/material/Typography";
+import { useContext, useState } from "react";
+import { useSelector } from "react-redux";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
+import { selectUser } from "app/store/userSlice";
+import { toast } from "react-toastify";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
-
   const [userMenu, setUserMenu] = useState(null);
 
   const userMenuClick = (event) => {
@@ -22,6 +23,32 @@ function UserMenu(props) {
 
   const userMenuClose = () => {
     setUserMenu(null);
+  };
+
+  const navigate = useNavigate();
+  
+  const { signedUser } = useContext(AuthContext);
+  //logout user
+  const handleLogOut = () => {
+    const token = localStorage.getItem("accessToken");
+    fetch("https://tellpe.com/api/v1/logout", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ Token: token }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.status === "success") {
+          localStorage.clear()
+          navigate("/sign-in");
+          toast.error(data.message);
+        } else if (data.status === "error") {
+          toast.error(data.message);
+        }
+      })
+      .catch((e) => console.error(e));
   };
 
   return (
@@ -33,16 +60,22 @@ function UserMenu(props) {
       >
         <div className="hidden md:flex flex-col mx-4 items-end">
           <Typography component="span" className="font-semibold flex">
-            {user.data.displayName}
+            {signedUser.user_name}
           </Typography>
-          <Typography className="text-11 font-medium capitalize" color="text.secondary">
-            {user.role.toString()}
-            {(!user.role || (Array.isArray(user.role) && user.role.length === 0)) && 'Guest'}
+          <Typography
+            className="text-11 font-medium capitalize"
+            color="text.secondary"
+          >
+            {signedUser.user_role}
           </Typography>
         </div>
 
         {user.data.photoURL ? (
-          <Avatar className="md:mx-4" alt="user photo" src={user.data.photoURL} />
+          <Avatar
+            className="md:mx-4"
+            alt="user photo"
+            src={user.data.photoURL}
+          />
         ) : (
           <Avatar className="md:mx-4">{user.data.displayName[0]}</Avatar>
         )}
@@ -53,41 +86,57 @@ function UserMenu(props) {
         anchorEl={userMenu}
         onClose={userMenuClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'center',
+          vertical: "bottom",
+          horizontal: "center",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'center',
+          vertical: "top",
+          horizontal: "center",
         }}
         classes={{
-          paper: 'py-8',
+          paper: "py-8",
         }}
       >
         {!user.role || user.role.length === 0 ? (
           <>
-            <MenuItem component={Link} to="/sign-in" role="button">
+            {/* <MenuItem component={Link} to="/sign-in" role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:lock-closed</FuseSvgIcon>
               </ListItemIcon>
               <ListItemText primary="Sign In" />
+            </MenuItem> */}
+            <MenuItem onClick={handleLogOut} role="button">
+              <ListItemIcon className="min-w-40">
+                <FuseSvgIcon>heroicons-outline:lock-open</FuseSvgIcon>
+              </ListItemIcon>
+              <ListItemText primary="Sign Out" />
             </MenuItem>
-            <MenuItem component={Link} to="/sign-up" role="button">
+            {/* <MenuItem component={Link} to="/sign-up" role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:user-add </FuseSvgIcon>
               </ListItemIcon>
               <ListItemText primary="Sign up" />
-            </MenuItem>
+            </MenuItem> */}
           </>
         ) : (
           <>
-            <MenuItem component={Link} to="/apps/profile" onClick={userMenuClose} role="button">
+            <MenuItem
+              component={Link}
+              to="/apps/profile"
+              onClick={userMenuClose}
+              role="button"
+            >
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:user-circle</FuseSvgIcon>
               </ListItemIcon>
               <ListItemText primary="My Profile" />
             </MenuItem>
-            <MenuItem component={Link} to="/apps/mailbox" onClick={userMenuClose} role="button">
+            <MenuItem
+              component={Link}
+              to="/apps/mailbox"
+              onClick={userMenuClose}
+              role="button"
+            >
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:mail-open</FuseSvgIcon>
               </ListItemIcon>

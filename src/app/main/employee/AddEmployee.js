@@ -84,7 +84,6 @@ export default function AddEmployee() {
     fetch(`https://tellpe.com/api/v1/user`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
-        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           e.target.reset();
           toast.success(jsonResponse.message);

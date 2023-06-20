@@ -16,30 +16,6 @@ const navigationConfig = [
     icon: "heroicons-outline:home",
     url: "/home",
   },
-  // {
-  //   id: "projects",
-  //   title: "Projects",
-  //   translate: "PROJECTS",
-  //   type: "item",
-  //   icon: "heroicons-outline:presentation-chart-bar",
-  //   url: "/projects",
-  // },
-  // {
-  //   id: "authentication",
-  //   title: "Authentication",
-  //   type: "collapse",
-  //   icon: "heroicons-outline:login",
-  //   translate: "AUTHENTICATION",
-  //   children: [
-  //     {
-  //       id: "Sign In",
-  //       title: "Sign In",
-  //       type: "item",
-  //       url: "/",
-  //       end: true,
-  //     },
-  //   ],
-  // },
   {
     id: "configuration",
     title: "Configuration",

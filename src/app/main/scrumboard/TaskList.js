@@ -125,7 +125,7 @@ export default function TaskList() {
               <TaskItem d={d} i={i} key={i} id={id} refetch={refetch} />
             ))}
             {addColumn ? (
-              <Card className="p-16 h-fit">
+              <Card className="p-16 h-fit min-w-[250px]">
                 <form onSubmit={handleAddColumn}>
                   <TextField label="Column Name" name="project_column_name" />
                   <div className="flex gap-2">

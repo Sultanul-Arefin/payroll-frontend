@@ -9,14 +9,10 @@ export default function CreatePayslipItems() {
   const [isGeneral, setIsGeneral] = useState(true);
   const [categories, setCategories] = useState([]);
   const [departments, setDepartments] = useState([]);
-  //   const [loading, setLoading] = useState(false);
-  //   const [itemsData, setItemsData] = useState(null);
+  const [departmentId, setDepartmentId] = useState(null);
+  const [employees, setEmployees] = useState([]);
   const [salaryItems, setSalaryItems] = useState([]);
   const accessToken = localStorage.getItem("accessToken");
-  //handle service id
-  const handleServiceId = (e) => {
-    setServiceId(e.target.value);
-  };
 
   //get salary items
   useEffect(() => {
@@ -34,9 +30,7 @@ export default function CreatePayslipItems() {
   //get serviceNames data
   useEffect(() => {
     const fetchData = async () => {
-      //   setLoading(true);
       try {
-        const accessToken = localStorage.getItem("accessToken");
         const response = await fetch(
           "https://tellpe.com/api/v1/salary-items-categories",
           {
@@ -50,7 +44,6 @@ export default function CreatePayslipItems() {
       } catch (error) {
         console.error(error);
       }
-      //   setLoading(false);
     };
 
     fetchData();
@@ -59,27 +52,33 @@ export default function CreatePayslipItems() {
   //get departments data
   useEffect(() => {
     const fetchData = async () => {
-      //   setLoading(true);
       try {
-        const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch(
-          "https://tellpe.com/api/v1/departments",
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-            },
-          }
-        );
+        const response = await fetch("https://tellpe.com/api/v1/departments", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
         const jsonData = await response.json();
         setDepartments(jsonData.data);
       } catch (error) {
         console.error(error);
       }
-      //   setLoading(false);
     };
 
     fetchData();
   }, []);
+  //get employees data
+  useEffect(() => {
+    if (departmentId) {
+      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => setEmployees(data.data));
+    }
+  }, [departmentId]);
   return (
     <div className="p-24 min-h-screen">
       <p className="text-xl font-bold dark:text-white">Create PaySlip Items</p>
@@ -105,10 +104,12 @@ export default function CreatePayslipItems() {
                       Select Department Name
                     </InputLabel>
                     <Select
+                      defaultValue=""
                       labelId="department-name-label"
                       id="department_name"
                       name="department_name"
                       label="Select Department Name"
+                      onChange={(e) => setDepartmentId(e.target.value)}
                     >
                       {departments.map((d, i) => (
                         <MenuItem key={i} value={d.id}>
@@ -122,14 +123,16 @@ export default function CreatePayslipItems() {
                       Select Employee Name
                     </InputLabel>
                     <Select
+                      defaultValue=""
                       labelId="employee-label"
                       id="employee_name"
                       name="employee_name"
                       label="Select Employee Name"
+                      disabled={employees.length === 0}
                     >
-                      {categories.map((si, i) => (
-                        <MenuItem key={i} value={si.id}>
-                          {si.name}
+                      {employees.map((e, i) => (
+                        <MenuItem key={i} value={e.id}>
+                          {e.name}
                         </MenuItem>
                       ))}
                     </Select>
@@ -140,15 +143,16 @@ export default function CreatePayslipItems() {
           </div>
 
           <div>
-            <p className="mb-8 text-[14px]">NAME OF THE SERVICE</p>
+          <p className="text-[14px] mb-8">Select Service & Salary Item</p>
             <FormControl fullWidth>
               <InputLabel id="select-service-label">Select Service</InputLabel>
               <Select
+                defaultValue=""
                 labelId="select-service-label"
                 id="select-service"
                 name="service_name"
                 label="Select Service"
-                onChange={(e) => handleServiceId(e)}
+                onChange={(e) => setServiceId(e.target.value)}
               >
                 {categories.map((c, i) => (
                   <MenuItem key={i} value={c.id}>
@@ -158,12 +162,12 @@ export default function CreatePayslipItems() {
               </Select>
             </FormControl>
             <div>
-              <p className="my-8 text-[14px]">SALARY ITEM</p>
-              <FormControl fullWidth className="mb-8">
+              <FormControl fullWidth className="my-8">
                 <InputLabel id="salary-item-label">
                   Select Salary Item
                 </InputLabel>
                 <Select
+                  defaultValue=""
                   labelId="salary-item-label"
                   id="salary-item"
                   name="salary_item"

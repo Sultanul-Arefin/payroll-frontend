@@ -1,20 +1,20 @@
-import '@mock-api';
-import BrowserRouter from '@fuse/core/BrowserRouter';
-import FuseLayout from '@fuse/core/FuseLayout';
-import FuseTheme from '@fuse/core/FuseTheme';
-import { SnackbarProvider } from 'notistack';
-import { useSelector } from 'react-redux';
-import rtlPlugin from 'stylis-plugin-rtl';
-import createCache from '@emotion/cache';
-import { CacheProvider } from '@emotion/react';
-import { selectCurrentLanguageDirection } from 'app/store/i18nSlice';
-import { selectUser } from 'app/store/userSlice';
-import themeLayouts from 'app/theme-layouts/themeLayouts';
-import { selectMainTheme } from 'app/store/fuse/settingsSlice';
-import FuseAuthorization from '@fuse/core/FuseAuthorization';
-import settingsConfig from 'app/configs/settingsConfig';
-import withAppProviders from './withAppProviders';
-// import { AuthProvider } from './auth/AuthContext';
+import "@mock-api";
+import BrowserRouter from "@fuse/core/BrowserRouter";
+import FuseLayout from "@fuse/core/FuseLayout";
+import FuseTheme from "@fuse/core/FuseTheme";
+import { SnackbarProvider } from "notistack";
+import { useSelector } from "react-redux";
+import rtlPlugin from "stylis-plugin-rtl";
+import createCache from "@emotion/cache";
+import { CacheProvider } from "@emotion/react";
+import { selectCurrentLanguageDirection } from "app/store/i18nSlice";
+import { selectUser } from "app/store/userSlice";
+import themeLayouts from "app/theme-layouts/themeLayouts";
+import { selectMainTheme } from "app/store/fuse/settingsSlice";
+import FuseAuthorization from "@fuse/core/FuseAuthorization";
+import settingsConfig from "app/configs/settingsConfig";
+import withAppProviders from "./withAppProviders";
+import AuthProvider from "./context/AuthProvider";
 
 // import axios from 'axios';
 /**
@@ -26,14 +26,14 @@ import withAppProviders from './withAppProviders';
 
 const emotionCacheOptions = {
   rtl: {
-    key: 'muirtl',
+    key: "muirtl",
     stylisPlugins: [rtlPlugin],
-    insertionPoint: document.getElementById('emotion-insertion-point'),
+    insertionPoint: document.getElementById("emotion-insertion-point"),
   },
   ltr: {
-    key: 'muiltr',
+    key: "muiltr",
     stylisPlugins: [],
-    insertionPoint: document.getElementById('emotion-insertion-point'),
+    insertionPoint: document.getElementById("emotion-insertion-point"),
   },
 };
 
@@ -45,7 +45,7 @@ function App() {
   return (
     <CacheProvider value={createCache(emotionCacheOptions[langDirection])}>
       <FuseTheme theme={mainTheme} direction={langDirection}>
-        {/* <AuthProvider> */}
+        <AuthProvider>
           <BrowserRouter>
             <FuseAuthorization
               userRole={user.role}
@@ -54,18 +54,19 @@ function App() {
               <SnackbarProvider
                 maxSnack={5}
                 anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'right',
+                  vertical: "bottom",
+                  horizontal: "right",
                 }}
                 classes={{
-                  containerRoot: 'bottom-0 right-0 mb-52 md:mb-68 mr-8 lg:mr-80 z-99',
+                  containerRoot:
+                    "bottom-0 right-0 mb-52 md:mb-68 mr-8 lg:mr-80 z-99",
                 }}
               >
                 <FuseLayout layouts={themeLayouts} />
               </SnackbarProvider>
             </FuseAuthorization>
           </BrowserRouter>
-        {/* </AuthProvider> */}
+        </AuthProvider>
       </FuseTheme>
     </CacheProvider>
   );

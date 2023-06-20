@@ -65,12 +65,11 @@ export default function CategoreyList() {
   //     return toast.error(error.message);
   //   }
 
-  //get employee data
+  //get categories data
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const accessToken = localStorage.getItem("accessToken");
         const response = await fetch(
           "https://tellpe.com/api/v1/salary-items-categories",
           {
@@ -93,7 +92,7 @@ export default function CategoreyList() {
   //add salary items
   const addSalaryItem = (e) => {
     e.preventDefault();
-    const salary_items_category_id = e.target.service_name.value;
+    const salary_items_category_id = e.target.categorey_name.value;
     const name = e.target.item_name.value;
     const itemData = { salary_items_category_id, name };
     fetch(`https://tellpe.com/api/v1/salary-items`, {
@@ -130,17 +129,17 @@ export default function CategoreyList() {
           </Button>
           <Dialog open={open} onClose={handleClose}>
             <form onSubmit={addSalaryItem}>
-              <DialogTitle>Add Items</DialogTitle>
               <DialogContent>
+              <p className="text-[18px] mb-16 font-bold">Add Items</p>
                 <FormControl fullWidth>
-                  <InputLabel id="select-service-label">
-                    Select Service
+                  <InputLabel id="select-categorey-label">
+                    Select Categorey
                   </InputLabel>
                   <Select
-                    labelId="select-service-label"
-                    id="select-service"
-                    name="service_name"
-                    label="Select Service"
+                    labelId="select-categorey-label"
+                    id="select-categorey"
+                    name="categorey_name"
+                    label="Select Categorey"
                   >
                     {categories.map((c, i) => (
                       <MenuItem key={i} value={c.id}>
@@ -158,6 +157,7 @@ export default function CategoreyList() {
                   type="text"
                   fullWidth
                   variant="outlined"
+                  className="mt-16"
                 />
               </DialogContent>
               <DialogActions>
