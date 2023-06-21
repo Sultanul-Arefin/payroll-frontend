@@ -1,21 +1,90 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
-  Avatar,
-  AvatarGroup,
   Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
   Paper,
+  Select,
   TextField,
   Typography,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import { Controller } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function SignUp() {
+  const [packages, setPackages] = useState([]);
+  const [err, setErr] = useState("");
+  // get package list
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/package-list");
+        const jsonData = await response.json();
+        setPackages(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  //handle registration
+  const handleRegistration = (e) => {
+    e.preventDefault();
+    setErr("");
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const password = form.password.value;
+    const password_confirmation = form.password_confirmation.value;
+    const company_name = form.company_name.value;
+    const company_email = form.company_email.value;
+    const company_phone = form.company_phone.value;
+    const package_id = form.package_id.value;
+    const user_phone = form.user_phone.value;
+    const user_area = form.user_area.value;
+    const user_city = form.user_city.value;
+    if (password !== password_confirmation)
+      return setErr("Password doesn't match!");
+    else {
+      const registerationData = {
+        name,
+        email,
+        password,
+        password_confirmation,
+        company_name,
+        company_email,
+        company_phone,
+        package_id,
+        user_phone,
+        user_area,
+        user_city,
+      };
+      fetch("https://tellpe.com/api/v1/register", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(registerationData),
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.status === "success") {
+            toast.success(data.message);
+            form.reset();
+          }
+          if (data.status === "error") {
+            toast.error(data.message);
+          }
+        })
+        .catch((e) => console.error(e));
+    }
+  };
   return (
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
       <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
-        <div className="w-full mx-auto sm:mx-0">
+        <div className="w-full max-w-360 sm:w-360 mx-auto sm:mx-0">
           <img className="w-48" src="assets/images/logo/logo.svg" alt="logo" />
 
           <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
@@ -23,11 +92,12 @@ export default function SignUp() {
           </Typography>
 
           <form
+            onSubmit={handleRegistration}
             name="registerForm"
             noValidate
             className="flex flex-col justify-center w-full mt-16"
           >
-            <Typography variant="h6" className="font-semibold my-12">
+            <Typography variant="h6" className="font-semibold my-16">
               Account Information
             </Typography>
             <div className="grid gap-16 sm:grid-cols-2">
@@ -67,7 +137,8 @@ export default function SignUp() {
                 fullWidth
               />
             </div>
-            <Typography variant="h6" className="font-semibold my-12">
+            <p className="text-red-500 mt-16">{err && err}</p>
+            <Typography variant="h6" className="font-semibold my-16">
               Company Information
             </Typography>
             <div className="grid gap-16 sm:grid-cols-2">
@@ -95,19 +166,30 @@ export default function SignUp() {
                 required
                 fullWidth
               />
+              <FormControl fullWidth>
+                <InputLabel id="Select-Package-Id">
+                  Select Package Id
+                </InputLabel>
+                <Select
+                  labelId="Select-Package-Id"
+                  id="Select-Package-Id"
+                  label="Select Package Id"
+                  name="package_id"
+                  defaultValue=""
+                  required
+                >
+                  {packages.map((p) => (
+                    <MenuItem value={p.id} key={p.id}>
+                      {p.package_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
             </div>
-            <Typography variant="h6" className="font-semibold my-12">
+            <Typography variant="h6" className="font-semibold my-16">
               User Information
             </Typography>
             <div className="grid gap-16 sm:grid-cols-2">
-              <TextField
-                label="Package Id"
-                type="text"
-                name="package_id"
-                variant="outlined"
-                required
-                fullWidth
-              />
               <TextField
                 label="Enter User Phone"
                 type="text"
@@ -133,7 +215,6 @@ export default function SignUp() {
                 fullWidth
               />
             </div>
-
             <Button
               variant="contained"
               color="secondary"
@@ -141,7 +222,7 @@ export default function SignUp() {
               type="submit"
               size="large"
             >
-              Create your free account
+              Create account
             </Button>
           </form>
         </div>
@@ -200,7 +281,7 @@ export default function SignUp() {
         </Box>
 
         <div className="z-10 relative w-full max-w-2xl">
-        <div className="text-7xl font-bold leading-none text-gray-100">
+          <div className="text-7xl font-bold leading-none text-gray-100">
             <div>Dedicated Payroll,</div>
             <div>HR & Project Manager Login</div>
           </div>

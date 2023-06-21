@@ -11,33 +11,11 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { useQuery } from "@tanstack/react-query";
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 
 export default function AddDepartment() {
   const [departments, setDepartments] = useState([]);
-  // const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(false);
-  // get departments data
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     try {
-  //       const accessToken = localStorage.getItem("accessToken");
-  //       const response = await fetch(
-  //         "https://tellpe.com/api/v1/all-departments",
-  //         {
-  //           headers: {
-  //             Authorization: `Bearer ${accessToken}`,
-  //           },
-  //         }
-  //       );
-  //       const jsonData = await response.json();
-  //       setDepartments(jsonData.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //   };
-
-  //   fetchData();
-  // }, []);
+  //get company parent departments
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["departments"],
     fetchGetData
@@ -88,7 +66,7 @@ export default function AddDepartment() {
       .catch((error) => console.error(error));
   };
   return (
-    <div className="p-24 grid gap-6 md:grid-cols-2">
+    <div className="p-24 grid gap-16 md:grid-cols-2">
       <Card className="h-fit">
         <form
           onSubmit={handleAddDepartment}
@@ -128,7 +106,9 @@ export default function AddDepartment() {
                 <TableCell component="th" scope="row">
                   {d.department_name}
                 </TableCell>
-                <TableCell>Button</TableCell>
+                <TableCell>
+                  <MoreVertIcon/>
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>
