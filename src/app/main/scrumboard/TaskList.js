@@ -99,7 +99,6 @@ export default function TaskList() {
     })
       .then((response) => response.json())
       .then((data) => {
-        // Handle the API response if needed
         if (data.status === "success") {
           toast.success(data.message);
           refetch();
@@ -109,7 +108,6 @@ export default function TaskList() {
         console.log(data);
       })
       .catch((error) => {
-        // Handle any errors that occurred during the request
         console.error(error);
       });
   };

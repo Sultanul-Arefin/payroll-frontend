@@ -26,15 +26,20 @@ export default function TaskDetailsModal({
   handleDialogueClose,
   refetch,
 }) {
+  console.log(taskDetails);
   const [selectedIDs, setSelectedIDs] = useState([]);
-  const [selectedUsers, setSelectedUsers] = useState(taskDetails.users);
+  const [selectedUsers, setSelectedUsers] = useState(taskDetails.users || []);
+  //handle assigned members to projects
   const handleSelect = (event, values) => {
     const selectedIDs = values.map((value) => value.id);
     setSelectedIDs(selectedIDs);
     setSelectedUsers(values);
   };
-  const [members, setMembers] = useState([]);
+  useEffect(() => {
+    setSelectedUsers(taskDetails.users || []);
+  }, [taskDetails.users]);
   //get employee data
+  const [members, setMembers] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
       try {

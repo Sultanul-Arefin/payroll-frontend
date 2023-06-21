@@ -55,7 +55,7 @@ export default function TaskItem({ d, i, id, refetch }) {
     const task_title = e.target.task_title.value;
 
     const postData = { project_id, project_associated_column_id, task_title };
-
+    
     const requestOptions = {
       method: "POST",
       headers: PostHeader,
@@ -78,6 +78,7 @@ export default function TaskItem({ d, i, id, refetch }) {
       })
       .catch((error) => console.error(error));
   };
+  const columnColors = ["violet", "blue", "green", "red", "orange"];
   return (
     <Card key={i} className="h-fit bg-gray-50 min-w-[250px]">
       <Droppable droppableId={`${d.id}`}>
@@ -86,7 +87,7 @@ export default function TaskItem({ d, i, id, refetch }) {
             ref={droppableProvided.innerRef}
             {...droppableProvided.droppableProps}
           >
-            <div className="flex justify-between items-center p-8">
+            <div className="flex justify-between items-center p-8 font-semibold text-white" style={{ backgroundColor: columnColors[i % columnColors.length] }}>
               <p>{d.column}</p>
               <MoreVertIcon
                 aria-describedby={popid}
