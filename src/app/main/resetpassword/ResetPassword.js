@@ -8,7 +8,6 @@ export default function ResetPassword() {
         const password = e.target.password.value;
         const password_confirmation = e.target.password_confirmation.value;
         if (password !== password_confirmation) return setErr("Password didn't match!") 
-        console.log(password, password_confirmation);
     }
   return (
     <div className="flex flex-col sm:flex-row items-center sm:justify-center flex-1 min-w-0">

@@ -26,7 +26,6 @@ export default function TaskDetailsModal({
   handleDialogueClose,
   refetch,
 }) {
-  console.log(taskDetails);
   const [selectedIDs, setSelectedIDs] = useState([]);
   const [selectedUsers, setSelectedUsers] = useState(taskDetails.users || []);
   //handle assigned members to projects

@@ -26,7 +26,6 @@ export default function AddNewProject() {
     fetch(`https://tellpe.com/api/v1/projects`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
-        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           e.target.reset();
           toast.success(jsonResponse.message);

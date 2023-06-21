@@ -105,7 +105,6 @@ export default function TaskList() {
         } else if (data.status === "error") {
           toast.error(data.message);
         }
-        console.log(data);
       })
       .catch((error) => {
         console.error(error);
