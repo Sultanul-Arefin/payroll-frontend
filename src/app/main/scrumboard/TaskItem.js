@@ -4,7 +4,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
-import EditIcon from '@mui/icons-material/Edit';
+import EditIcon from "@mui/icons-material/Edit";
 import { Card, TextField, Button, Popover, MenuItem } from "@mui/material";
 import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
@@ -22,6 +22,18 @@ export default function TaskItem({ d, i, id, refetch }) {
   const handleAddTaskArea = (target_id) => {
     setAddTaskTitle({
       ...addTaskTitle,
+      target_id: target_id,
+      status: true,
+    });
+  };
+  //task area controllar
+  const [addColumnTitle, setAddColumnTitle] = useState({
+    target_id: null,
+    status: false,
+  });
+  const handleColumnArea = (target_id) => {
+    setAddColumnTitle({
+      ...addColumnTitle,
       target_id: target_id,
       status: true,
     });
@@ -55,7 +67,7 @@ export default function TaskItem({ d, i, id, refetch }) {
     const task_title = e.target.task_title.value;
 
     const postData = { project_id, project_associated_column_id, task_title };
-    
+
     const requestOptions = {
       method: "POST",
       headers: PostHeader,
@@ -87,8 +99,28 @@ export default function TaskItem({ d, i, id, refetch }) {
             ref={droppableProvided.innerRef}
             {...droppableProvided.droppableProps}
           >
-            <div className="flex justify-between items-center p-8 font-semibold text-white" style={{ backgroundColor: columnColors[i % columnColors.length] }}>
-              <p>{d.column}</p>
+            <div
+              className="flex justify-between items-center p-8 font-semibold text-white"
+              style={{ backgroundColor: columnColors[i % columnColors.length] }}
+            >
+              <div>
+                {addColumnTitle.status && addColumnTitle.target_id == d.id ? (
+                  <div className="relative">
+                    <input
+                      defaultValue={d.column}
+                      className="border border-gray-300 p-4 rounded-lg focus:outline-none text-black"
+                    />
+                      <button
+                        className="absolute right-5 h-full"
+                        onClick={() => setAddColumnTitle(false)}
+                      >
+                        <CloseIcon className="text-red-500"/>
+                      </button>
+                  </div>
+                ) : (
+                  <p className="p-4">{d.column}</p>
+                )}
+              </div>
               <MoreVertIcon
                 aria-describedby={popid}
                 onClick={handleClick}
@@ -105,8 +137,10 @@ export default function TaskItem({ d, i, id, refetch }) {
                 }}
               >
                 <MenuItem className="p-8">
-                  <EditIcon className="mr-5 text-gray-500" />
-                  Rename List
+                  <Button onClick={() => handleColumnArea(d.id)}>
+                    <EditIcon className="mr-5 text-gray-500" />
+                    Rename List
+                  </Button>
                 </MenuItem>
               </Popover>
             </div>
