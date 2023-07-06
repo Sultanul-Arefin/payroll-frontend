@@ -15,6 +15,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 
 export default function AddDepartment() {
   const [departments, setDepartments] = useState([]);
+  
   //get company parent departments
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["departments"],

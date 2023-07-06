@@ -19,6 +19,7 @@ import AddDepartment from '../main/configuration/AddDepartment';
 import TaskList from '../main/scrumboard/TaskList';
 import AddNewProject from '../main/scrumboard/AddNewProject';
 import Projects from '../main/scrumboard/Projects';
+import UpdateEmployee from '../main/employee/UpdateEmployee';
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -63,6 +64,10 @@ const routes = [
   {
     path: '/company/add-employee',
     element: <AddEmployee/>,
+  },
+  {
+    path: '/company/update-employee/:id',
+    element: <UpdateEmployee/>,
   },
   {
     path: '/payroll/categorey-list',

@@ -7,7 +7,6 @@ import TextField from "@mui/material/TextField";
 
 export default function CompanyDetails() {
   const [data, setData] = useState([]);
-  console.log(data);
   const [loading, setLoading] = useState(false);
   const {
     company_logo,
@@ -28,7 +27,6 @@ export default function CompanyDetails() {
     fiscal_year_to,
     government_employee_no,
   } = data;
-
   //get company data
   useEffect(() => {
     const fetchData = async () => {
@@ -59,14 +57,14 @@ export default function CompanyDetails() {
           <div className="flex items-center justify-between">
             {company_logo ? (
               <img
-                src={company_logo}
+                src={`https://tellpe.com/${company_logo}`}
                 alt="company_logo"
                 className="h-[100px] w-[100px] rounded-full"
               />
             ) : (
               <img
                 src={logo}
-                alt="company_logo"
+                alt="company_logo_default"
                 className="h-[100px] w-[100px] rounded-full"
               />
             )}

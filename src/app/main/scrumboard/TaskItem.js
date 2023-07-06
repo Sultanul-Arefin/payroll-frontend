@@ -4,6 +4,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
+import CheckIcon from "@mui/icons-material/Check";
 import EditIcon from "@mui/icons-material/Edit";
 import { Card, TextField, Button, Popover, MenuItem } from "@mui/material";
 import PostHeader from "src/helpers/PostHeader";
@@ -105,17 +106,25 @@ export default function TaskItem({ d, i, id, refetch }) {
             >
               <div>
                 {addColumnTitle.status && addColumnTitle.target_id == d.id ? (
-                  <div className="relative">
+                  <div className="flex items-center bg-white rounded-l-lg">
                     <input
                       defaultValue={d.column}
-                      className="border border-gray-300 p-4 rounded-lg focus:outline-none text-black"
+                      className="w-3/4 p-4 rounded-lg focus:outline-none text-black"
                     />
+                    <div className="w-1/4 flex gap-2 mr-2">
                       <button
-                        className="absolute right-5 h-full"
+                        className="bg-red-500 rounded"
                         onClick={() => setAddColumnTitle(false)}
                       >
-                        <CloseIcon className="text-red-500"/>
+                        <CloseIcon />
                       </button>
+                      <button
+                        className="bg-green-500 rounded"
+                        onClick={() => setAddColumnTitle(false)}
+                      >
+                        <CheckIcon />
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <p className="p-4">{d.column}</p>
