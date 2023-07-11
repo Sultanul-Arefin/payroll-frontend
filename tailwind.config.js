@@ -177,6 +177,7 @@ module.exports = {
       transparent: 'transparent',
       black: '#22292F',
       white: '#fff',
+      navy: '#1565C0',
       grey: {
         50: '#FAFAFA',
         100: '#F5F5F5',

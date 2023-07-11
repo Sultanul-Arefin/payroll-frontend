@@ -37,6 +37,13 @@ const navigationConfig = [
         url: "/company/add-department",
         end: true,
       },
+      {
+        id: "add_designation",
+        title: "Add Designation",
+        type: "item",
+        url: "/company/add-designation",
+        end: true,
+      },
     ],
   },
   {
@@ -54,6 +61,14 @@ const navigationConfig = [
         end: true,
       },
     ],
+  },
+  {
+    id: 'attandance',
+    title: 'Attandance',
+    type: 'item',
+    icon: 'heroicons-outline:login',
+    url: '/attandance',
+    translate: 'Attandance',
   },
   {
     id: "payroll",

@@ -1,8 +1,16 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
 import PostHeader from "src/helpers/PostHeader";
-import { Button, Card, MenuItem, Select, TextField } from "@mui/material";
+import {
+  Button,
+  Card,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
+  TextField,
+} from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -11,11 +19,47 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { useQuery } from "@tanstack/react-query";
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+import CloseIcon from "@mui/icons-material/Close";
+import CheckIcon from "@mui/icons-material/Check";
 
 export default function AddDepartment() {
-  const [departments, setDepartments] = useState([]);
-  
+  const [updatedDepartment, setUpdatedDepartment] = useState("");
+  //update name area
+  const [updateArea, setUpdateArea] = useState({
+    target: null,
+    status: false,
+  });
+  const handleUpdateArea = (id) => {
+    setUpdateArea({
+      target: id,
+      status: true,
+    });
+  };
+  //handle Update Designation
+  const handleUpdateDepartment=(id)=>{
+    const postData = { department_id:id, department_name:updatedDepartment };
+    const requestOptions = {
+      method: "POST",
+      headers: PostHeader,
+      body: JSON.stringify(postData),
+    };
+
+    fetch(`https://tellpe.com/api/v1/department/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          setUpdateArea({
+            status: false,
+          });
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+
+  }
   //get company parent departments
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["departments"],
@@ -67,30 +111,39 @@ export default function AddDepartment() {
       .catch((error) => console.error(error));
   };
   return (
-    <div className="p-24 grid gap-16 md:grid-cols-2">
-      <Card className="h-fit">
+    <div className="p-24 md:flex gap-16">
+      <Card className="h-fit md:w-1/3">
         <form
           onSubmit={handleAddDepartment}
           className="p-24 flex flex-col gap-6"
         >
           <TextField
+            label="Enter Department Name"
             placeholder="Enter Department Name"
             name="department_name"
             required
           />
-          <Select name="parent_id">
-            {data.data.map((option) => (
-              <MenuItem key={option.id} value={option.id}>
-                {option.department_name}
-              </MenuItem>
-            ))}
-          </Select>
+          <FormControl fullWidth className="mt-8">
+            <InputLabel id="department-label">Enter Department Name</InputLabel>
+            <Select
+              name="parent_id"
+              labelId="department-label"
+              id="department_id"
+              label="Enter Department Name"
+            >
+              {data.data.map((option) => (
+                <MenuItem key={option.id} value={option.id}>
+                  {option.department_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
           <Button type="submit" color="secondary" variant="contained">
             Add
           </Button>
         </form>
       </Card>
-      <TableContainer component={Paper}>
+      <TableContainer component={Paper} className="md:w-2/3 mt-16 md:mt-0">
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow>
@@ -105,10 +158,38 @@ export default function AddDepartment() {
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
                 <TableCell component="th" scope="row">
-                  {d.department_name}
+                  {updateArea.target === d.id && updateArea.status === true ? (
+                    <div className="relative w-3/4">
+                      <TextField
+                        defaultValue={d.department_name}
+                        fullWidth
+                        onChange={(e) => setUpdatedDepartment(e.target.value)}
+                      />
+                      <div className="absolute top-0 right-5 h-full">
+                        <div className="w-fit flex items-center h-full gap-2">
+                          <button
+                            className="bg-navy rounded-full"
+                            onClick={()=> handleUpdateDepartment(d.id)}
+                          >
+                            <CheckIcon className="text-white"/>
+                          </button>
+                          <button
+                            className="bg-red-600 rounded-full"
+                            onClick={() => setUpdateArea(false)}
+                          >
+                            <CloseIcon className="text-white"/>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <p>{d.department_name}</p>
+                  )}
                 </TableCell>
                 <TableCell>
-                  <MoreVertIcon/>
+                  <Button onClick={() => handleUpdateArea(d.id)} type="submit" color="secondary" variant="contained">
+                    Update
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}

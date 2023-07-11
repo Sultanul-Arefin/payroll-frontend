@@ -20,6 +20,8 @@ import TaskList from '../main/scrumboard/TaskList';
 import AddNewProject from '../main/scrumboard/AddNewProject';
 import Projects from '../main/scrumboard/Projects';
 import UpdateEmployee from '../main/employee/UpdateEmployee';
+import AddDesignation from '../main/configuration/AddDesignation';
+import Attendance from '../attendance/Attendance';
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -66,6 +68,10 @@ const routes = [
     element: <AddEmployee/>,
   },
   {
+    path: '/company/add-designation',
+    element: <AddDesignation/>,
+  },
+  {
     path: '/company/update-employee/:id',
     element: <UpdateEmployee/>,
   },
@@ -88,6 +94,10 @@ const routes = [
   {
     path: '/add_project',
     element: <AddNewProject/>,
+  },
+  {
+    path: '/attandance',
+    element: <Attendance/>,
   },
 ];
 

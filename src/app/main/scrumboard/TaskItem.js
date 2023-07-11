@@ -93,7 +93,7 @@ export default function TaskItem({ d, i, id, refetch }) {
   };
   const columnColors = ["violet", "blue", "green", "red", "orange"];
   return (
-    <Card key={i} className="h-fit bg-gray-50 min-w-[250px]">
+    <Card key={i} className="h-fit bg-gray-50 min-w-[300px]">
       <Droppable droppableId={`${d.id}`}>
         {(droppableProvided, droppableSnapshot) => (
           <section
@@ -106,20 +106,21 @@ export default function TaskItem({ d, i, id, refetch }) {
             >
               <div>
                 {addColumnTitle.status && addColumnTitle.target_id == d.id ? (
-                  <div className="flex items-center bg-white rounded-l-lg">
+                  <div className="mix-w-[300px] flex items-center justify-between bg-white rounded-lg">
                     <input
                       defaultValue={d.column}
                       className="w-3/4 p-4 rounded-lg focus:outline-none text-black"
                     />
-                    <div className="w-1/4 flex gap-2 mr-2">
+                    <div className="w-1/4 flex gap-2 justify-end mr-2">
                       <button
-                        className="bg-red-500 rounded"
+                        className="bg-red-600 rounded-full"
+                        color="error"
                         onClick={() => setAddColumnTitle(false)}
                       >
                         <CloseIcon />
                       </button>
                       <button
-                        className="bg-green-500 rounded"
+                        className="bg-navy rounded-full"
                         onClick={() => setAddColumnTitle(false)}
                       >
                         <CheckIcon />
@@ -146,10 +147,10 @@ export default function TaskItem({ d, i, id, refetch }) {
                 }}
               >
                 <MenuItem className="p-8">
-                  <Button onClick={() => handleColumnArea(d.id)}>
+                  <p onClick={() => handleColumnArea(d.id)}>
                     <EditIcon className="mr-5 text-gray-500" />
                     Rename List
-                  </Button>
+                  </p>
                 </MenuItem>
               </Popover>
             </div>
