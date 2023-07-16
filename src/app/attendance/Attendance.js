@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -6,31 +6,137 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { Button, TextField } from "@mui/material";
+import PostHeader from "src/helpers/PostHeader";
+import { toast } from "react-toastify";
 
 export default function Attendance() {
-  const renderElement = () => {
+  const renderElement = (workingPeriods) => {
     const times = 24; // Number of times to render the element
     const elements = [];
 
     for (let i = 0; i < times; i++) {
-      elements.push(<div key={i} className="w-2 h-16 bg-gray-600"></div>);
+      let backgroundColor = "bg-gray-400"; // Default background color
+
+      // Check if the current iteration falls within any working period
+      for (let j = 0; j < workingPeriods.length; j++) {
+        const [startTime, endTime] = workingPeriods[j];
+        const startHour = Number(startTime.split(":")[0]);
+        const endHour = Number(endTime.split(":")[0]);
+
+        if (i >= startHour && i < endHour) {
+          backgroundColor = "bg-navy"; // Apply a different background color
+          break; // Exit the loop if a match is found
+        }
+      }
+
+      elements.push(
+        <div
+          key={i}
+          className={`w-12 h-12 rounded-full ${backgroundColor}`}
+        ></div>
+      );
     }
 
     return elements;
   };
+
+  const [currentDate, setCurrentDate] = useState("");
+  const [currentTime, setCurrentTime] = useState("");
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date();
+
+      // Update the current date
+      const formattedDate = now.toISOString().substring(0, 10);
+      setCurrentDate(formattedDate);
+
+      // Update the current time
+      const formattedTime = now.toLocaleTimeString();
+      setCurrentTime(formattedTime);
+    }, 1000);
+
+    return () => {
+      clearInterval(timer);
+    };
+  }, []);
+
+  //add attendance
+  const handleAddAttendance =(e)=>{
+    e.preventDefault();
+    const dates = currentDate;
+    const in_time = e.target.in_time.value;
+    const out_time = e.target.out_time.value;
+    const postData = {dates:dates, in_time:in_time, out_time:out_time};
+    const requestOptions = {
+      method: "POST",
+      headers: PostHeader,
+      body: JSON.stringify(postData),
+    };
+
+    fetch(`https://tellpe.com/api/v1/attendance`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+  }
+
   return (
     <div className="p-24">
-      <p className="font-semibold">Attendance Status</p>
-      <div className="mt-16 p-16 rounded-xl flex justify-between items-center w-1/3 bg-white shadow">
-        <AccountCircleIcon className="text-[36px] text-navy"/>
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
         <div>
-            <p className="text-gray-600">AVG HRS/DAY</p>
-            <p className="mt-8 text-xl font-semibold">05:46 hrs</p>
+          <p className="font-semibold">Attendance Status</p>
+          <div className="min-h-[180px] mt-16 p-16 rounded-xl flex justify-between items-center bg-white shadow">
+            <AccountCircleIcon className="text-[36px] text-navy" />
+            <div>
+              <p className="text-gray-600">AVG HRS/DAY</p>
+              <p className="mt-8 text-xl font-semibold">05:46 PM</p>
+            </div>
+            <div>
+              <p className="text-gray-600">ON TIME</p>
+              <p className="mt-8 text-xl font-semibold">98%</p>
+            </div>
+          </div>
         </div>
         <div>
-            <p className="text-gray-600">ON TIME</p>
-            <p className="mt-8 text-xl font-semibold">98%</p>
+          <p className="font-semibold">Timings</p>
+          <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 bg-white shadow">
+            <div className="flex justify-between">
+              <div className="p-8 bg-gray-400 font-semibold">S</div>
+              <div className="p-8 bg-gray-400 font-semibold">M</div>
+              <div className="p-8 bg-gray-400 font-semibold">T</div>
+              <div className="p-8 bg-gray-400 font-semibold">W</div>
+              <div className="p-8 bg-gray-400 font-semibold">T</div>
+              <div className="p-8 bg-gray-400 font-semibold">F</div>
+              <div className="p-8 bg-gray-400 font-semibold">S</div>
+            </div>
+            <p className="text-gray-600">Today (10 AM - 8 PM)</p>
+            <div className="h-8 w-full bg-navy"></div>
+            <p className="text-gray-600">Shift change on Monday, 11 July</p>
+          </div>
+        </div>
+        <div>
+          <p className="font-semibold">Action</p>
+          <form onSubmit={handleAddAttendance} className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow">
+            <div className="flex justify-between">
+              <p className="text-xl font-semibold">{currentTime}</p>
+              <p className="text-xl font-semibold">{currentDate}</p>
+            </div>
+            <div className="mt-8">
+              <div className="flex gap-8 mb-8">
+              <TextField type="time" fullWidth name="in_time"/>
+              <TextField type="time" fullWidth name="out_time"/>
+              </div>
+              <Button type="submit" variant="contained" color="secondary">Add Attendance</Button>
+            </div>
+          </form>
         </div>
       </div>
       <p className="mt-16 font-semibold">Logs</p>
@@ -61,12 +167,18 @@ export default function Attendance() {
             >
               <TableCell>11 july</TableCell>
               <TableCell>
-                <div className="flex gap-6">{renderElement()}</div>
+                <div className="flex gap-2">
+                  {renderElement([
+                    ["08:30", "13:00"],
+                    ["16:30", "18:30"],
+                  ])}
+                  {/* Pass the working periods */}
+                </div>
               </TableCell>
-              <TableCell>6 Hours</TableCell>
               <TableCell>8 Hours</TableCell>
-              <TableCell>9:30 am</TableCell>
-              <TableCell>6:30 pm</TableCell>
+              <TableCell>8 Hours</TableCell>
+              <TableCell>9:00 am</TableCell>
+              <TableCell>6:00 pm</TableCell>
             </TableRow>
           </TableBody>
         </Table>

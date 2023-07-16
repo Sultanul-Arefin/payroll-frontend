@@ -124,13 +124,26 @@ export default function UpdateCompany() {
           className="rounded-lg bg-white p-24 dark:!bg-navy-700"
         >
           <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-            {updatedCompanyLogo ? (
+            {/* {updatedCompanyLogo ? (
               <img
                 src={URL.createObjectURL(updatedCompanyLogo)}
                 alt="company_logo"
               />
             ) : (
               <img src={company_logo} alt="company_logo" />
+            )} */}
+            {updatedCompanyLogo ? (
+              <img
+                src={URL.createObjectURL(updatedCompanyLogo)}
+                alt="company_logo"
+                className="rounded-full h-full w-full"
+              />
+            ) : (
+              <img
+                src={company_logo}
+                alt="company_logo_default"
+                className="rounded-full h-full w-full"
+              />
             )}
             <div className="absolute top-0 h-full w-full flex justify-center items-center">
               <div className="flex gap-2">

@@ -57,7 +57,7 @@ export default function CompanyDetails() {
           <div className="flex items-center justify-between">
             {company_logo ? (
               <img
-                src={`https://tellpe.com/${company_logo}`}
+                src={company_logo}
                 alt="company_logo"
                 className="h-[100px] w-[100px] rounded-full"
               />
