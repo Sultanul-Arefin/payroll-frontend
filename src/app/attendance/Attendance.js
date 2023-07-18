@@ -81,7 +81,7 @@ export default function Attendance() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-        } else if (jsonResponse.status === "error") {
+        } else if (jsonResponse.status === "warning") {
           toast.error(jsonResponse.message);
         }
       })

@@ -7,7 +7,6 @@ import SignUpConfig from '../main/sign-up/SignUpConfig';
 import SignOutConfig from '../main/sign-out/SignOutConfig';
 import Error404Page from '../main/404/Error404Page';
 import ExampleConfig from '../main/example/ExampleConfig';
-// import SignIn from '../main/sign-in/SignIn';
 import Home from '../main/home/Home';
 import CompanyDetails from '../main/configuration/CompanyDetails';
 import UpdateCompany from '../main/configuration/UpdateCompany';
@@ -22,6 +21,7 @@ import Projects from '../main/scrumboard/Projects';
 import UpdateEmployee from '../main/employee/UpdateEmployee';
 import AddDesignation from '../main/configuration/AddDesignation';
 import Attendance from '../attendance/Attendance';
+import Payslip from '../main/payroll/Payslip';
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -82,6 +82,10 @@ const routes = [
   {
     path: '/payroll/create-payslip-item',
     element: <CreatePayslipItem/>,
+  },
+  {
+    path: '/payroll/payslip',
+    element: <Payslip/>,
   },
   {
     path: '/projects',

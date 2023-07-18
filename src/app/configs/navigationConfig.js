@@ -84,6 +84,13 @@ const navigationConfig = [
         url: "/payroll/categorey-list",
         end: true,
       },
+      {
+        id: "payslip",
+        title: "Create Payslip",
+        type: "item",
+        url: "/payroll/payslip",
+        end: true,
+      },
     ],
   },
   {
