@@ -22,6 +22,7 @@ import UpdateEmployee from '../main/employee/UpdateEmployee';
 import AddDesignation from '../main/configuration/AddDesignation';
 import Attendance from '../attendance/Attendance';
 import Payslip from '../main/payroll/Payslip';
+import PayslipSetup from '../main/payroll/PayslipSetup';
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -86,6 +87,10 @@ const routes = [
   {
     path: '/payroll/payslip',
     element: <Payslip/>,
+  },
+  {
+    path: '/payroll/payslip-setup',
+    element: <PayslipSetup/>,
   },
   {
     path: '/projects',

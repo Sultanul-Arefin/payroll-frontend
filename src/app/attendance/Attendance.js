@@ -41,7 +41,7 @@ export default function Attendance() {
 
     return elements;
   };
-
+  //update current date and time
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
 
@@ -63,13 +63,19 @@ export default function Attendance() {
     };
   }, []);
 
+  // Get the current day (0 - Sunday, 1 - Monday, ..., 6 - Saturday)
+  const currentDay = new Date().getDay();
+
+  // Array of day names
+  const days = ["S", "M", "T", "W", "T", "F", "S"];
+
   //add attendance
-  const handleAddAttendance =(e)=>{
+  const handleAddAttendance = (e) => {
     e.preventDefault();
     const dates = currentDate;
     const in_time = e.target.in_time.value;
     const out_time = e.target.out_time.value;
-    const postData = {dates:dates, in_time:in_time, out_time:out_time};
+    const postData = { dates: dates, in_time: in_time, out_time: out_time };
     const requestOptions = {
       method: "POST",
       headers: PostHeader,
@@ -80,13 +86,14 @@ export default function Attendance() {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
+          e.target.reset();
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "warning") {
           toast.error(jsonResponse.message);
         }
       })
       .catch((error) => console.error(error));
-  }
+  };
 
   return (
     <div className="p-24">
@@ -107,34 +114,42 @@ export default function Attendance() {
         </div>
         <div>
           <p className="font-semibold">Timings</p>
-          <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 bg-white shadow">
-            <div className="flex justify-between">
-              <div className="p-8 bg-gray-400 font-semibold">S</div>
-              <div className="p-8 bg-gray-400 font-semibold">M</div>
-              <div className="p-8 bg-gray-400 font-semibold">T</div>
-              <div className="p-8 bg-gray-400 font-semibold">W</div>
-              <div className="p-8 bg-gray-400 font-semibold">T</div>
-              <div className="p-8 bg-gray-400 font-semibold">F</div>
-              <div className="p-8 bg-gray-400 font-semibold">S</div>
+          <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">
+            <div className="flex justify-between items-center space-x-4">
+              {days.map((day, index) => (
+                <div
+                  key={index}
+                  className={`w-[40px] h-[40px] font-semibold rounded-full flex justify-center items-center text-white ${
+                    currentDay === index ? "bg-navy" : "bg-gray-400"
+                  }`}
+                >
+                  {day}
+                </div>
+              ))}
             </div>
-            <p className="text-gray-600">Today (10 AM - 8 PM)</p>
-            <div className="h-8 w-full bg-navy"></div>
+            <p>Today (10 AM - 8 PM)</p>
+            <div className="h-8 w-full bg-navy rounded-full"></div>
             <p className="text-gray-600">Shift change on Monday, 11 July</p>
           </div>
         </div>
         <div>
           <p className="font-semibold">Action</p>
-          <form onSubmit={handleAddAttendance} className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow">
+          <form
+            onSubmit={handleAddAttendance}
+            className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
+          >
             <div className="flex justify-between">
-              <p className="text-xl font-semibold">{currentTime}</p>
-              <p className="text-xl font-semibold">{currentDate}</p>
+              <p className="text-xl">{currentTime}</p>
+              <p className="text-xl">{currentDate}</p>
             </div>
             <div className="mt-8">
               <div className="flex gap-8 mb-8">
-              <TextField type="time" fullWidth name="in_time"/>
-              <TextField type="time" fullWidth name="out_time"/>
+                <TextField type="time" fullWidth name="in_time" />
+                <TextField type="time" fullWidth name="out_time" />
               </div>
-              <Button type="submit" variant="contained" color="secondary">Add Attendance</Button>
+              <Button type="submit" variant="contained" color="secondary">
+                Add Attendance
+              </Button>
             </div>
           </form>
         </div>

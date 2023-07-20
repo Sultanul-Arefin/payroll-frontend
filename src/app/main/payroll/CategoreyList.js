@@ -16,7 +16,6 @@ import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
 import PostHeader from "src/helpers/PostHeader";
 import { Button, FormControl } from "@mui/material";
 
@@ -33,38 +32,7 @@ export default function CategoreyList() {
 
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
-
   const accessToken = localStorage.getItem("accessToken");
-  //   const {
-  //     isLoading,
-  //     isError,
-  //     data: categories,
-  //     error,
-  //     refetch,
-  //   } = useQuery(["categories"], fetchGetData);
-  //   async function fetchGetData() {
-  //     const response = await fetch(
-  //       "https://tellpe.com/api/v1/salary-items-categories",
-  //       {
-  //         headers: {
-  //           Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-  //         },
-  //       }
-  //     );
-  //     if (!response.ok) {
-  //       throw new Error("Network response was not ok");
-  //     }
-  //     return response.json();
-  //   }
-
-  //   if (isLoading) {
-  //     return <Loader/>;
-  //   }
-
-  //   if (isError) {
-  //     return toast.error(error.message);
-  //   }
-
   //get categories data
   useEffect(() => {
     const fetchData = async () => {
