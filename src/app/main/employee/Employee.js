@@ -15,7 +15,6 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import UnpublishedIcon from "@mui/icons-material/Unpublished";
 import SearchIcon from "@mui/icons-material/Search";
 import { Popover, MenuItem } from "@mui/material";
-import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 export default function Employee() {
@@ -23,7 +22,6 @@ export default function Employee() {
   const [selectedId, setSelectedId] = useState("");
   const [employees, setEmployees] = useState([]);
   const [isActive, setIsActive] = useState(1);
-  console.log(isActive);
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event, id) => {
@@ -39,10 +37,10 @@ export default function Employee() {
   //get employee data
   useEffect(() => {
     let url = "";
-    if (isActive === 1) {
-      url = `https://tellpe.com/api/v1/user?is_activated=1`;
+    if (isActive === 0) {
+      url = `https://tellpe.com/api/v1/user?is_activated=0`;
     } else {
-      url = "https://tellpe.com/api/v1/user?is_activated=0";
+      url = "https://tellpe.com/api/v1/user?is_activated=1";
     }
     const fetchData = async () => {
       setLoading(true);
@@ -63,9 +61,13 @@ export default function Employee() {
     fetchData();
   }, [isActive]);
   //handle Deactive User
-  const handleDeactiveUser = () => {
+  const handleUserStatus = (status) => {
     const formData = new FormData();
-    formData.append("status", 0);
+    if (status === 0) {
+      formData.append("status", 0);
+    } else {
+      formData.append("status", 1);
+    }
     const requestOptions = {
       method: "POST",
       headers: {
@@ -78,7 +80,8 @@ export default function Employee() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          setIsActive(0);
+          setIsActive(status);
+          setAnchorEl(null);
         } else if (jsonResponse.status === "error") {
           toast.error(jsonResponse.message);
         }
@@ -91,14 +94,16 @@ export default function Employee() {
         <div className="flex gap-4">
           <Button
             variant="contained"
-            color="secondary"
+            // color={ isActive === 0 ? 'secondary' : " "}
+            className={ isActive === 1 ? 'bg-navy text-white hover:bg-navy' : "bg-transparent text-navy"}
             onClick={() => setIsActive(1)}
           >
             Actives
           </Button>
           <Button
             variant="contained"
-            color="error"
+            // color={ isActive === 0 ? 'secondary' : " "}
+            className={ isActive === 0 ? 'bg-navy text-white hover:bg-navy' : "bg-transparent text-navy"}
             onClick={() => setIsActive(0)}
           >
             Deactives
@@ -122,7 +127,7 @@ export default function Employee() {
       {loading ? (
         <Loader />
       ) : (
-        <>
+        <div>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
@@ -180,14 +185,17 @@ export default function Employee() {
                             </MenuItem>
                             <MenuItem
                               className="p-8"
-                              onClick={handleDeactiveUser}
+                              onClick={() => handleUserStatus(0)}
                             >
                               <UnpublishedIcon className="mr-5 text-red-500" />
                               Deactive
                             </MenuItem>
                           </>
                         ) : (
-                          <MenuItem className="p-8">
+                          <MenuItem
+                            className="p-8"
+                            onClick={() => handleUserStatus(1)}
+                          >
                             <CheckCircleIcon className="mr-5 text-green-500" />
                             Active
                           </MenuItem>
@@ -199,7 +207,7 @@ export default function Employee() {
               </TableBody>
             </Table>
           </TableContainer>
-        </>
+        </div>
       )}
     </div>
   );
