@@ -19,12 +19,13 @@ import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 export default function Employee() {
-  // const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [selectedId, setSelectedId] = useState("");
+  const [employees, setEmployees] = useState([]);
+  const [isActive, setIsActive] = useState(1);
+  console.log(isActive);
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
-
   const handleClick = (event, id) => {
     setAnchorEl(event.currentTarget);
     setSelectedId(id);
@@ -36,63 +37,70 @@ export default function Employee() {
   const popid = open ? "simple-popover" : undefined;
 
   //get employee data
-  const { isLoading, isError, data, error, refetch } = useQuery(
-    ["departments"],
-    fetchGetData
-  );
-  async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/user`, {
-      headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-      },
-    });
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
+  useEffect(() => {
+    let url = "";
+    if (isActive === 1) {
+      url = `https://tellpe.com/api/v1/user?is_activated=1`;
+    } else {
+      url = "https://tellpe.com/api/v1/user?is_activated=0";
     }
-    return response.json();
-  }
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+          },
+        });
+        const jsonData = await response.json();
+        setEmployees(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+      setLoading(false);
+    };
 
-  if (isLoading) {
-    return <Loader />;
-  }
-
-  if (isError) {
-    return toast.error(error.message);
-  }
+    fetchData();
+  }, [isActive]);
   //handle Deactive User
-  const handleDeactiveUser=()=>{
-    const type = 0;
-    const postData = {
-      type: type
-    }
-    console.log(postData);
+  const handleDeactiveUser = () => {
+    const formData = new FormData();
+    formData.append("status", 0);
     const requestOptions = {
       method: "POST",
       headers: {
         Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
       },
-      body: JSON.stringify(postData)
+      body: formData,
     };
     fetch(`https://tellpe.com/api/v1/user/${selectedId}/status`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          refetch();
+          setIsActive(0);
         } else if (jsonResponse.status === "error") {
           toast.error(jsonResponse.message);
         }
       })
       .catch((error) => console.error(error));
-  }
+  };
   return (
     <div className="p-24 min-h-screen">
       <div className="flex flex-col sm:flex-row justify-between">
         <div className="flex gap-4">
-          <Button variant="contained" color="secondary">
+          <Button
+            variant="contained"
+            color="secondary"
+            onClick={() => setIsActive(1)}
+          >
             Actives
           </Button>
-          <Button variant="contained" color="error">
+          <Button
+            variant="contained"
+            color="error"
+            onClick={() => setIsActive(0)}
+          >
             Deactives
           </Button>
         </div>
@@ -117,17 +125,17 @@ export default function Employee() {
         <>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHead>
+              <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell>Name</TableCell>
-                  <TableCell>Email</TableCell>
-                  <TableCell>Address</TableCell>
-                  <TableCell>Phone</TableCell>
-                  <TableCell>Edit</TableCell>
+                  <TableCell className="text-white">Name</TableCell>
+                  <TableCell className="text-white">Email</TableCell>
+                  <TableCell className="text-white">Address</TableCell>
+                  <TableCell className="text-white">Phone</TableCell>
+                  <TableCell className="text-white">Edit</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {data.data.map((d) => (
+                {employees.map((d) => (
                   <TableRow
                     key={d.id}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -160,22 +168,27 @@ export default function Employee() {
                           horizontal: "right",
                         }}
                       >
-                        <MenuItem
-                          className="p-8"
-                          component={Link}
-                          to={`/company/update-employee/${selectedId}`}
-                        >
-                          <EditIcon className="mr-5 text-navy" />
-                          Update
-                        </MenuItem>
                         {d.status === 1 ? (
-                          <MenuItem className="p-8" onClick={handleDeactiveUser}>
-                            <CheckCircleIcon className="mr-5 text-red-500" />
-                            Deactive
-                          </MenuItem>
+                          <>
+                            <MenuItem
+                              className="p-8"
+                              component={Link}
+                              to={`/company/update-employee/${selectedId}`}
+                            >
+                              <EditIcon className="mr-5 text-navy" />
+                              Update
+                            </MenuItem>
+                            <MenuItem
+                              className="p-8"
+                              onClick={handleDeactiveUser}
+                            >
+                              <UnpublishedIcon className="mr-5 text-red-500" />
+                              Deactive
+                            </MenuItem>
+                          </>
                         ) : (
                           <MenuItem className="p-8">
-                            <UnpublishedIcon className="mr-5 text-navy" />
+                            <CheckCircleIcon className="mr-5 text-green-500" />
                             Active
                           </MenuItem>
                         )}
