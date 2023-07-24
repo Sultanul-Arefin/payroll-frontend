@@ -22,6 +22,7 @@ export default function Employee() {
   const [selectedId, setSelectedId] = useState("");
   const [employees, setEmployees] = useState([]);
   const [isActive, setIsActive] = useState(1);
+  const [searchInput, setSearchInput] = useState(null);
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event, id) => {
@@ -37,7 +38,10 @@ export default function Employee() {
   //get employee data
   useEffect(() => {
     let url = "";
-    if (isActive === 0) {
+    if(searchInput){
+      url = `https://tellpe.com/api/v1/user?search=${searchInput}`
+    }
+    else if (isActive === 0) {
       url = `https://tellpe.com/api/v1/user?is_activated=0`;
     } else {
       url = "https://tellpe.com/api/v1/user?is_activated=1";
@@ -59,7 +63,7 @@ export default function Employee() {
     };
 
     fetchData();
-  }, [isActive]);
+  }, [isActive, searchInput]);
   //handle Deactive User
   const handleUserStatus = (status) => {
     const formData = new FormData();
@@ -94,16 +98,22 @@ export default function Employee() {
         <div className="flex gap-4">
           <Button
             variant="contained"
-            // color={ isActive === 0 ? 'secondary' : " "}
-            className={ isActive === 1 ? 'bg-navy text-white hover:bg-navy' : "bg-transparent text-navy"}
+            className={
+              isActive === 1
+                ? "bg-navy text-white hover:bg-navy"
+                : "bg-transparent text-navy"
+            }
             onClick={() => setIsActive(1)}
           >
             Actives
           </Button>
           <Button
             variant="contained"
-            // color={ isActive === 0 ? 'secondary' : " "}
-            className={ isActive === 0 ? 'bg-navy text-white hover:bg-navy' : "bg-transparent text-navy"}
+            className={
+              isActive === 0
+                ? "bg-navy text-white hover:bg-navy"
+                : "bg-transparent text-navy"
+            }
             onClick={() => setIsActive(0)}
           >
             Deactives
@@ -113,6 +123,7 @@ export default function Employee() {
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />
             <input
+              onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search here"
               className="h-full px-4 rounded-r-full"
             />

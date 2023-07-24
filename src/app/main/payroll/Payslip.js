@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -10,7 +10,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 import {
   Button,
   FormControl,
@@ -21,6 +21,7 @@ import {
 import Loader from "src/components/Loader";
 import PostHeader from "src/helpers/PostHeader";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function Payslip() {
   const [departments, setDepartments] = useState([]);
@@ -114,22 +115,19 @@ export default function Payslip() {
     fetchData();
   }, []);
   //handle Add New Payslip
-  const handleAddNewPayslip =(e)=>{
+  const handleAddNewPayslip = (e) => {
     e.preventDefault();
-    const department_id = departmentId;
     const employee_id = employeeId;
     const from_date = fromDate;
     const to_date = toDate;
     const payment_date = e.target.payment_date.value;
     const postData = {
-      department_id,
       employee_id,
       from_date,
       to_date,
-      payment_date
-    }
-    console.log(postData);
-    fetch(`https://tellpe.com/api/v1/employee-salary-items`, {
+      payment_date,
+    };
+    fetch(`https://tellpe.com/api/v1/request-for-payslip`, {
       method: "POST",
       headers: PostHeader,
       body: JSON.stringify(postData),
@@ -137,13 +135,14 @@ export default function Payslip() {
       .then((res) => res.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          console.log((jsonResponse.message));
-          navigate("/payroll/payslip-setup");
+          console.log(jsonResponse.message);
+          navigate(`/payroll/payslip-setup/${employeeId}`);
+          localStorage.setItem("payslipUser", JSON.stringify(postData));
         } else if (jsonResponse.status === "error") {
           console.error(jsonResponse.message);
         }
       });
-  }
+  };
   return (
     <div className="p-24 min-h-screen">
       <div className="flex justify-between items-center mt-10">
@@ -170,7 +169,7 @@ export default function Payslip() {
                   color="error"
                   size="small"
                 >
-                  <CloseIcon/>
+                  <CloseIcon />
                 </Button>
               </div>
               <FormControl fullWidth className="mt-16">
@@ -201,7 +200,7 @@ export default function Payslip() {
                   label="Select Employee"
                   defaultValue=""
                   disabled={employees.length === 0}
-                  onChange={(e)=> setEmployeeId(e.target.value)}
+                  onChange={(e) => setEmployeeId(e.target.value)}
                 >
                   {employees.map((e, i) => (
                     <MenuItem key={i} value={e.id}>
@@ -234,7 +233,11 @@ export default function Payslip() {
               </div>
               <div className="mt-16">
                 <p>Payment Date</p>
-                <TextField type="date" name="payment_date" className="w-1/2 mt-4" />
+                <TextField
+                  type="date"
+                  name="payment_date"
+                  className="w-1/2 mt-4"
+                />
               </div>
             </DialogContent>
             <DialogActions>
@@ -249,7 +252,7 @@ export default function Payslip() {
         <Loader />
       ) : (
         <TableContainer component={Paper} className="mt-20">
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <Table aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
                 <TableCell className="font-semibold text-white">Name</TableCell>

@@ -1,4 +1,4 @@
-import React, { createContext } from 'react'
+import React, { createContext, useState } from 'react'
 
 export const AuthContext = createContext()
 export default function AuthProvider({children}) {
@@ -8,7 +8,7 @@ export default function AuthProvider({children}) {
     const authInfo = {
         signedUser,
         companyInfo,
-        packageInfo
+        packageInfo,
     }
   return (
     <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>

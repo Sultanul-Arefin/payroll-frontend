@@ -89,7 +89,7 @@ const routes = [
     element: <Payslip/>,
   },
   {
-    path: '/payroll/payslip-setup',
+    path: '/payroll/payslip-setup/:id',
     element: <PayslipSetup/>,
   },
   {
