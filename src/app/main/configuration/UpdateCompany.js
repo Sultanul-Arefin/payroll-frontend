@@ -13,6 +13,7 @@ export default function UpdateCompany() {
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const accessToken = localStorage.getItem("accessToken");
 
   const {
     id,
@@ -39,7 +40,6 @@ export default function UpdateCompany() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const accessToken = localStorage.getItem("accessToken");
         const response = await fetch("https://tellpe.com/api/v1/company", {
           headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -98,7 +98,7 @@ export default function UpdateCompany() {
     const requestOptions = {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       body: formdata,
     };
@@ -124,14 +124,6 @@ export default function UpdateCompany() {
           className="rounded-lg bg-white p-24 dark:!bg-navy-700"
         >
           <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-            {/* {updatedCompanyLogo ? (
-              <img
-                src={URL.createObjectURL(updatedCompanyLogo)}
-                alt="company_logo"
-              />
-            ) : (
-              <img src={company_logo} alt="company_logo" />
-            )} */}
             {updatedCompanyLogo ? (
               <img
                 src={URL.createObjectURL(updatedCompanyLogo)}

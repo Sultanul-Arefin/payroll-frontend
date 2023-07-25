@@ -9,8 +9,10 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import PostHeader from "src/helpers/PostHeader";
 
 export default function PayslipSetup() {
   const { id } = useParams();
@@ -19,6 +21,7 @@ export default function PayslipSetup() {
   const [items, setItems] = useState([]);
   const [calculations, setCalculations] = useState([]);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   // get items data
   useEffect(() => {
     const fetchData = async () => {
@@ -65,11 +68,28 @@ export default function PayslipSetup() {
 
     fetchData();
   }, []);
+  //handle Run Payslip
+  const handleRunPayslip =()=>{
+    fetch(`https://tellpe.com/api/v1/run-payslip`, {
+      method: "POST",
+      headers: PostHeader,
+      body: JSON.stringify(payslipUser),
+    })
+      .then((res) => res.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          navigate(`/payroll/payslip`);
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }
+      });
+  }
   return (
     <div className="p-24 min-h-screen">
       <div className="flex justify-between items-center">
         <p className="text-3xl font-bold">Payslip Setup</p>
-        <Button variant="contained" color="secondary">
+        <Button variant="contained" color="secondary" onClick={handleRunPayslip}>
           Run Payslip
         </Button>
       </div>

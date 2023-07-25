@@ -23,6 +23,7 @@ import AddDesignation from '../main/configuration/AddDesignation';
 import Attendance from '../attendance/Attendance';
 import Payslip from '../main/payroll/Payslip';
 import PayslipSetup from '../main/payroll/PayslipSetup';
+import PrivateRoute from 'src/routes/PrivateRoutes';
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -46,67 +47,67 @@ const routes = [
   },
   {
     path: '/home',
-    element: <Home/>,
+    element: <PrivateRoute><Home/></PrivateRoute>,
   },
   {
     path: '/company/details',
-    element: <CompanyDetails/>,
+    element: <PrivateRoute><CompanyDetails/></PrivateRoute>,
   },
   {
     path: '/company/update',
-    element: <UpdateCompany/>,
+    element: <PrivateRoute><UpdateCompany/></PrivateRoute>,
   },
   {
     path: '/company/add-department',
-    element: <AddDepartment/>,
+    element: <PrivateRoute><AddDepartment/></PrivateRoute>,
   },
   {
     path: '/company/employee',
-    element: <Employee/>,
+    element: <PrivateRoute><Employee/></PrivateRoute>,
   },
   {
     path: '/company/add-employee',
-    element: <AddEmployee/>,
+    element: <PrivateRoute><AddEmployee/></PrivateRoute>,
   },
   {
     path: '/company/add-designation',
-    element: <AddDesignation/>,
+    element: <PrivateRoute><AddDesignation/></PrivateRoute>,
   },
   {
     path: '/company/update-employee/:id',
-    element: <UpdateEmployee/>,
+    element: <PrivateRoute><UpdateEmployee/></PrivateRoute>,
   },
   {
     path: '/payroll/categorey-list',
-    element: <CategoreyList/>,
+    element: <PrivateRoute><CategoreyList/></PrivateRoute>,
   },
   {
     path: '/payroll/create-payslip-item',
-    element: <CreatePayslipItem/>,
+    element: <PrivateRoute><CreatePayslipItem/></PrivateRoute>,
   },
   {
     path: '/payroll/payslip',
-    element: <Payslip/>,
+    element: <PrivateRoute><Payslip/></PrivateRoute>,
   },
   {
     path: '/payroll/payslip-setup/:id',
-    element: <PayslipSetup/>,
+    element: <PrivateRoute><PayslipSetup/></PrivateRoute>,
   },
   {
     path: '/projects',
-    element: <Projects/>,
+    element: <PrivateRoute><Projects/></PrivateRoute>,
   },
   {
     path: '/tasklist/:id',
-    element: <TaskList/>,
+    element: <PrivateRoute><TaskList/></PrivateRoute>,
   },
   {
     path: '/add_project',
-    element: <AddNewProject/>,
+    element: <PrivateRoute><AddNewProject/></PrivateRoute>,
   },
   {
     path: '/attandance',
-    element: <Attendance/>,
+    element: <PrivateRoute><Attendance/></PrivateRoute>,
   },
 ];
 

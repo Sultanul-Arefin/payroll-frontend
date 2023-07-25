@@ -60,24 +60,24 @@ function UserMenu(props) {
       >
         <div className="hidden md:flex flex-col mx-4 items-end">
           <Typography component="span" className="font-semibold flex">
-            {signedUser.user_name}
+            {signedUser?.user_name}
           </Typography>
           <Typography
             className="text-11 font-medium capitalize"
             color="text.secondary"
           >
-            {signedUser.user_role}
+            {signedUser?.user_role}
           </Typography>
         </div>
 
-        {user.data.photoURL ? (
+        {user?.data.photoURL ? (
           <Avatar
             className="md:mx-4"
             alt="user photo"
-            src={user.data.photoURL}
+            src={user?.data.photoURL}
           />
         ) : (
-          <Avatar className="md:mx-4">{user.data.displayName[0]}</Avatar>
+          <Avatar className="md:mx-4">{user?.data.displayName[0]}</Avatar>
         )}
       </Button>
 

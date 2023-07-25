@@ -28,7 +28,7 @@ function Logo() {
           alt="logo"
         />
         <span className="react-text text-24 ml-10">
-          <strong>{companyInfo.company_name.slice(0,6)}...</strong>
+          <strong>{companyInfo?.company_name.slice(0,6)}...</strong>
         </span>
       </div>
     </Root>
