@@ -73,7 +73,6 @@ export default function CategoreyList() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           setOpen(!open);
-          //   refetch();
         } else if (jsonResponse.status === "error") {
           toast.error(jsonResponse.message);
         }
@@ -143,10 +142,10 @@ export default function CategoreyList() {
       ) : (
         <TableContainer component={Paper} className="mt-10">
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHead>
+            <TableHead className="bg-navy">
               <TableRow>
-                <TableCell>CATEGOREY</TableCell>
-                <TableCell>DETAILS</TableCell>
+                <TableCell className="text-white">CATEGOREY</TableCell>
+                <TableCell className="text-white">DETAILS</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

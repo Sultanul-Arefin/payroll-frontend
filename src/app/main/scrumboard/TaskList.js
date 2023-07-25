@@ -91,10 +91,7 @@ export default function TaskList() {
     // Send a POST request to your API with the payload
     fetch("https://tellpe.com/api/v1/change-task-column", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-      },
+      headers: PostHeader,
       body: JSON.stringify(payload),
     })
       .then((response) => response.json())

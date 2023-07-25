@@ -77,7 +77,7 @@ export default function AddEmployee() {
     const requestOptions = {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       body: formData,
     };

@@ -197,6 +197,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                     name="task_title"
                     required
                     className="relative"
+                    fullWidth
                   />
                   <div className="flex gap-2">
                     <Button

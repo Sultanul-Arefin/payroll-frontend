@@ -21,7 +21,6 @@ import {
 import Loader from "src/components/Loader";
 import PostHeader from "src/helpers/PostHeader";
 import { useNavigate } from "react-router-dom";
-import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function Payslip() {
   const [departments, setDepartments] = useState([]);

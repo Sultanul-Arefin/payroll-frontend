@@ -16,7 +16,6 @@ export default function PayslipSetup() {
   const { id } = useParams();
   const accessToken = localStorage.getItem("accessToken");
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
-  console.log(payslipUser);
   const [items, setItems] = useState([]);
   const [calculations, setCalculations] = useState([]);
   const [loading, setLoading] = useState(false);

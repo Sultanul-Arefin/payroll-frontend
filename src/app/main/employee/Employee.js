@@ -23,6 +23,7 @@ export default function Employee() {
   const [employees, setEmployees] = useState([]);
   const [isActive, setIsActive] = useState(1);
   const [searchInput, setSearchInput] = useState(null);
+  const accessToken = localStorage.getItem("accessToken");
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event, id) => {
@@ -51,7 +52,7 @@ export default function Employee() {
       try {
         const response = await fetch(url, {
           headers: {
-            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            Authorization: `Bearer ${accessToken}`,
           },
         });
         const jsonData = await response.json();
@@ -75,7 +76,7 @@ export default function Employee() {
     const requestOptions = {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       body: formData,
     };
