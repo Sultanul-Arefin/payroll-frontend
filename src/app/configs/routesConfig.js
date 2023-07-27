@@ -1,113 +1,199 @@
-import FuseUtils from '@fuse/utils';
-import FuseLoading from '@fuse/core/FuseLoading';
-import { Navigate } from 'react-router-dom';
-import settingsConfig from 'app/configs/settingsConfig';
-import SignInConfig from '../main/sign-in/SignInConfig';
-import SignUpConfig from '../main/sign-up/SignUpConfig';
-import SignOutConfig from '../main/sign-out/SignOutConfig';
-import Error404Page from '../main/404/Error404Page';
-import ExampleConfig from '../main/example/ExampleConfig';
-import Home from '../main/home/Home';
-import CompanyDetails from '../main/configuration/CompanyDetails';
-import UpdateCompany from '../main/configuration/UpdateCompany';
-import Employee from '../main/employee/Employee';
-import AddEmployee from '../main/employee/AddEmployee';
-import CategoreyList from '../main/payroll/CategoreyList';
-import CreatePayslipItem from '../main/payroll/CreatePayslipItem';
-import AddDepartment from '../main/configuration/AddDepartment';
-import TaskList from '../main/scrumboard/TaskList';
-import AddNewProject from '../main/scrumboard/AddNewProject';
-import Projects from '../main/scrumboard/Projects';
-import UpdateEmployee from '../main/employee/UpdateEmployee';
-import AddDesignation from '../main/configuration/AddDesignation';
-import Attendance from '../attendance/Attendance';
-import Payslip from '../main/payroll/Payslip';
-import PayslipSetup from '../main/payroll/PayslipSetup';
-import PrivateRoute from 'src/routes/PrivateRoutes';
+import FuseUtils from "@fuse/utils";
+import FuseLoading from "@fuse/core/FuseLoading";
+import { Navigate } from "react-router-dom";
+import settingsConfig from "app/configs/settingsConfig";
+import SignInConfig from "../main/sign-in/SignInConfig";
+import SignUpConfig from "../main/sign-up/SignUpConfig";
+import SignOutConfig from "../main/sign-out/SignOutConfig";
+import Error404Page from "../main/404/Error404Page";
+import ExampleConfig from "../main/example/ExampleConfig";
+import Home from "../main/home/Home";
+import CompanyDetails from "../main/configuration/CompanyDetails";
+import UpdateCompany from "../main/configuration/UpdateCompany";
+import Employee from "../main/employee/Employee";
+import AddEmployee from "../main/employee/AddEmployee";
+import CategoreyList from "../main/payroll/CategoreyList";
+import CreatePayslipItem from "../main/payroll/CreatePayslipItem";
+import AddDepartment from "../main/configuration/AddDepartment";
+import TaskList from "../main/scrumboard/TaskList";
+import AddNewProject from "../main/scrumboard/AddNewProject";
+import Projects from "../main/scrumboard/Projects";
+import UpdateEmployee from "../main/employee/UpdateEmployee";
+import AddDesignation from "../main/configuration/AddDesignation";
+import Attendance from "../attendance/Attendance";
+import Payslip from "../main/payroll/Payslip";
+import PayslipSetup from "../main/payroll/PayslipSetup";
+import PrivateRoute from "src/routes/PrivateRoutes";
+import HolidayTimeManagement from "../main/holidaymanagement/HolidayTimeManagement";
+import Leave from "../leave/Leave";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
-  ...FuseUtils.generateRoutesFromConfigs(routeConfigs, settingsConfig.defaultAuth),
+  ...FuseUtils.generateRoutesFromConfigs(
+    routeConfigs,
+    settingsConfig.defaultAuth
+  ),
   {
-    path: '/',
+    path: "/",
     element: <Navigate to="/" />,
     auth: settingsConfig.defaultAuth,
   },
   {
-    path: 'loading',
+    path: "loading",
     element: <FuseLoading />,
   },
   {
-    path: '404',
+    path: "404",
     element: <Error404Page />,
   },
   {
-    path: '*',
+    path: "*",
     element: <Navigate to="404" />,
   },
   {
-    path: '/home',
-    element: <PrivateRoute><Home/></PrivateRoute>,
+    path: "/home",
+    element: (
+      <PrivateRoute>
+        <Home />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/details',
-    element: <PrivateRoute><CompanyDetails/></PrivateRoute>,
+    path: "/company/details",
+    element: (
+      <PrivateRoute>
+        <CompanyDetails />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/update',
-    element: <PrivateRoute><UpdateCompany/></PrivateRoute>,
+    path: "/company/update",
+    element: (
+      <PrivateRoute>
+        <UpdateCompany />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/add-department',
-    element: <PrivateRoute><AddDepartment/></PrivateRoute>,
+    path: "/company/add-department",
+    element: (
+      <PrivateRoute>
+        <AddDepartment />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/employee',
-    element: <PrivateRoute><Employee/></PrivateRoute>,
+    path: "/company/employee",
+    element: (
+      <PrivateRoute>
+        <Employee />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/add-employee',
-    element: <PrivateRoute><AddEmployee/></PrivateRoute>,
+    path: "/company/add-employee",
+    element: (
+      <PrivateRoute>
+        <AddEmployee />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/add-designation',
-    element: <PrivateRoute><AddDesignation/></PrivateRoute>,
+    path: "/company/add-designation",
+    element: (
+      <PrivateRoute>
+        <AddDesignation />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/company/update-employee/:id',
-    element: <PrivateRoute><UpdateEmployee/></PrivateRoute>,
+    path: "/company/update-employee/:id",
+    element: (
+      <PrivateRoute>
+        <UpdateEmployee />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/payroll/categorey-list',
-    element: <PrivateRoute><CategoreyList/></PrivateRoute>,
+    path: "/payroll/categorey-list",
+    element: (
+      <PrivateRoute>
+        <CategoreyList />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/payroll/create-payslip-item',
-    element: <PrivateRoute><CreatePayslipItem/></PrivateRoute>,
+    path: "/payroll/create-payslip-item",
+    element: (
+      <PrivateRoute>
+        <CreatePayslipItem />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/payroll/payslip',
-    element: <PrivateRoute><Payslip/></PrivateRoute>,
+    path: "/payroll/payslip",
+    element: (
+      <PrivateRoute>
+        <Payslip />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/payroll/payslip-setup/:id',
-    element: <PrivateRoute><PayslipSetup/></PrivateRoute>,
+    path: "/payroll/payslip-setup/:id",
+    element: (
+      <PrivateRoute>
+        <PayslipSetup />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/projects',
-    element: <PrivateRoute><Projects/></PrivateRoute>,
+    path: "/projects",
+    element: (
+      <PrivateRoute>
+        <Projects />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/tasklist/:id',
-    element: <PrivateRoute><TaskList/></PrivateRoute>,
+    path: "/tasklist/:id",
+    element: (
+      <PrivateRoute>
+        <TaskList />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/add_project',
-    element: <PrivateRoute><AddNewProject/></PrivateRoute>,
+    path: "/add_project",
+    element: (
+      <PrivateRoute>
+        <AddNewProject />
+      </PrivateRoute>
+    ),
   },
   {
-    path: '/attandance',
-    element: <PrivateRoute><Attendance/></PrivateRoute>,
+    path: "/attandance",
+    element: (
+      <PrivateRoute>
+        <Attendance />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/leave",
+    element: (
+      <PrivateRoute>
+        <Leave />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/holiday_time_management",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <HolidayTimeManagement />{" "}
+      </PrivateRoute>
+    ),
   },
 ];
 

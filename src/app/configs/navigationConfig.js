@@ -71,6 +71,22 @@ const navigationConfig = [
     translate: 'Attandance',
   },
   {
+    id: 'leave',
+    title: 'Leave',
+    type: 'item',
+    icon: 'heroicons-outline:logout',
+    url: '/leave',
+    translate: 'Leave',
+  },
+  {
+    id: 'holiday',
+    title: 'Holiday',
+    type: 'item',
+    icon: 'heroicons-outline:calendar',
+    url: '/holiday_time_management',
+    translate: 'Holiday',
+  },
+  {
     id: "payroll",
     title: "Payroll",
     type: "collapse",

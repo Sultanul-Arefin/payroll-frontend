@@ -10,8 +10,13 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { Button, TextField } from "@mui/material";
 import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
+import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
+import "react-circular-progressbar/dist/styles.css";
 
 export default function Attendance() {
+  //progress bar
+  const percentage = 90;
+  //rendering days
   const renderElement = (workingPeriods) => {
     const times = 24; // Number of times to render the element
     const elements = [];
@@ -100,15 +105,40 @@ export default function Attendance() {
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
         <div>
           <p className="font-semibold">Attendance Status</p>
-          <div className="min-h-[180px] mt-16 p-16 rounded-xl flex justify-between items-center bg-white shadow">
-            <AccountCircleIcon className="text-[36px] text-navy" />
-            <div>
-              <p className="text-gray-600">AVG HRS/DAY</p>
-              <p className="mt-8 text-xl font-semibold">05:46 PM</p>
+          <div className="min-h-[180px] flex items-center gap-16 mt-16 p-16">
+            <div className="flex flex-col gap-8 items-center">
+              <div style={{ width: 120, height: 120 }}>
+                <CircularProgressbar
+                  value={percentage}
+                  text={`${percentage}%`}
+                  background
+                  backgroundPadding={6}
+                  styles={buildStyles({
+                    backgroundColor: "#3730A3",
+                    textColor: "#fff",
+                    pathColor: "#fff",
+                    trailColor: "transparent",
+                  })}
+                />
+              </div>
+              <p className="text-gray-600 font-semibold">ON TIME</p>
             </div>
-            <div>
-              <p className="text-gray-600">ON TIME</p>
-              <p className="mt-8 text-xl font-semibold">98%</p>
+            <div className="flex flex-col gap-8 items-center">
+              <div style={{ width: 120, height: 120 }}>
+                <CircularProgressbar
+                  value={percentage}
+                  text={`${percentage}%`}
+                  background
+                  backgroundPadding={6}
+                  styles={buildStyles({
+                    backgroundColor: "#3730A3",
+                    textColor: "#fff",
+                    pathColor: "#fff",
+                    trailColor: "transparent",
+                  })}
+                />
+              </div>
+              <p className="text-gray-600 font-semibold">Average Time</p>
             </div>
           </div>
         </div>
