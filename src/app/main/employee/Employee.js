@@ -65,7 +65,7 @@ export default function Employee() {
 
     fetchData();
   }, [isActive, searchInput]);
-  //handle Deactive User
+  //handle Active & Deactive User
   const handleUserStatus = (status) => {
     const formData = new FormData();
     if (status === 0) {
