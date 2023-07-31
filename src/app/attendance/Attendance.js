@@ -105,8 +105,8 @@ export default function Attendance() {
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
         <div>
           <p className="font-semibold">Attendance Status</p>
-          <div className="min-h-[180px] flex items-center gap-16 mt-16 p-16">
-            <div className="flex flex-col gap-8 items-center">
+          <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
+            <div className="flex flex-col gap-8 items-center ">
               <div style={{ width: 120, height: 120 }}>
                 <CircularProgressbar
                   value={percentage}
