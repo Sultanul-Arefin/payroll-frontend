@@ -61,88 +61,88 @@ export default function RequestLeave() {
       .catch((error) => console.error(error));
   };
   return (
-    <form onSubmit={handleRequestLeave}>
-      <div className="grid sm:grid-cols-2 gap-16">
-        <div>
-          <div className="flex justify-between mb-8">
-            <p>Select Dates</p>
-            {selectedDates.length > 0 && (
-              <>
-                <div className="relative">
-                  <DateRangeIcon
-                    aria-describedby={id}
-                    onClick={handleClick}
-                    className="cursor-pointer text-navy"
-                  />
-                  <p className="absolute -top-8 -right-8 font-semibold text-navy">
-                    {selectedDates.length}
-                  </p>
-                </div>
-                <Popover
-                  id={id}
-                  open={open}
-                  anchorEl={anchorEl}
-                  onClose={handleClose}
-                  anchorOrigin={{
-                    vertical: "bottom",
-                    horizontal: "left",
-                  }}
-                >
-                  <ul className="flex flex-col gap-8 p-16">
-                    {selectedDates.map((date, index) => (
-                      <li key={index} className="text-sm">
-                        {date}
-                      </li>
-                    ))}
-                  </ul>
-                </Popover>
-              </>
-            )}
+      <form onSubmit={handleRequestLeave}>
+        <div className="grid sm:grid-cols-2 gap-16">
+          <div>
+            <div className="flex justify-between mb-8">
+              <div>Select Dates</div>
+              {selectedDates.length > 0 && (
+                <>
+                  <div className="relative">
+                    <DateRangeIcon
+                      aria-describedby={id}
+                      onClick={handleClick}
+                      className="cursor-pointer text-navy"
+                    />
+                    <p className="absolute -top-8 -right-8 font-semibold text-navy">
+                      {selectedDates.length}
+                    </p>
+                  </div>
+                  <Popover
+                    id={id}
+                    open={open}
+                    anchorEl={anchorEl}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                  >
+                    <ul className="flex flex-col gap-8 p-16">
+                      {selectedDates.map((date, index) => (
+                        <li key={index} className="text-sm">
+                          {date}
+                        </li>
+                      ))}
+                    </ul>
+                  </Popover>
+                </>
+              )}
+            </div>
+            <TextField type="date" onChange={handleDateChange} fullWidth />
           </div>
-          <TextField type="date" onChange={handleDateChange} fullWidth />
+          <div>
+            <div className="mb-8">Select Reason</div>
+            <FormControl className="w-full">
+              <InputLabel id="leave-label">Leave reason</InputLabel>
+              <Select
+                defaultValue=""
+                labelId="leave-label"
+                name="leave_type"
+                id="leave_type"
+                label="Leave reason"
+              >
+                <MenuItem value={1}>Annual</MenuItem>
+                <MenuItem value={2}>Sick</MenuItem>
+                <MenuItem value={3}>Unpaid</MenuItem>
+                <MenuItem value={4}>Maternity</MenuItem>
+              </Select>
+            </FormControl>
+          </div>
+          <div>
+            <div className="mb-8">Enter Message</div>
+            <TextField required label="Enter Message" name="leave_message" fullWidth />
+          </div>
+          <div>
+            <div className="mb-8">Select Document</div>
+            <span className="sr-only">Choose Pet photo</span>
+            <input
+              type="file"
+              name="image"
+              className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
+            />
+          </div>
         </div>
-        <div>
-          <p className="mb-8">Select Reason</p>
-          <FormControl className="w-full">
-            <InputLabel id="leave-label">Leave reason</InputLabel>
-            <Select
-              defaultValue=""
-              labelId="leave-label"
-              name="leave_type"
-              id="leave_type"
-              label="Leave reason"
-            >
-              <MenuItem value={1}>Annual</MenuItem>
-              <MenuItem value={2}>Sick</MenuItem>
-              <MenuItem value={3}>Unpaid</MenuItem>
-              <MenuItem value={4}>Maternity</MenuItem>
-            </Select>
-          </FormControl>
+        <div className="flex justify-end">
+          <Button
+            className="mt-16"
+            type="submit"
+            variant="contained"
+            color="secondary"
+          >
+            Submit
+          </Button>
         </div>
-        <div>
-          <p className="mb-8">Enter Message</p>
-          <TextField label="Enter Message" name="leave_message" fullWidth />
-        </div>
-        <div>
-          <p className="mb-8">Select Document</p>
-          <span className="sr-only">Choose Pet photo</span>
-          <input
-            type="file"
-            name="image"
-            className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
-          />
-        </div>
-      </div>
-      <div className="flex justify-end">
-        <Button
-          className="mt-16"
-          type="submit"
-          variant="contained"
-          color="secondary"
-        >
-          Submit
-        </Button>
-      </div>
-    </form>
+      </form>
   );
 }

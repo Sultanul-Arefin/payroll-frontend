@@ -1,6 +1,10 @@
 import {
   Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
   Paper,
+  Select,
   Table,
   TableBody,
   TableCell,
@@ -12,7 +16,6 @@ import { useQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
-import PostHeader from "src/helpers/PostHeader";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import HolidayDetailsDialogue from "./HolidayDetailsDialogue";
 
@@ -30,6 +33,7 @@ export default function HolidayTimeManagement() {
 
   const handleClose = () => {
     setOpen(false);
+    setLeaveMessage("");
   };
   //get requested leave list
   const { isLoading, isError, data, error, refetch } = useQuery(
@@ -55,33 +59,48 @@ export default function HolidayTimeManagement() {
   if (isError) {
     return toast.error(error.message);
   }
-  console.log(data.data);
-  //handle leave approve or deny
-  const handleAppproveDenyLeave = (statusId, leaveId) => {
-    const user_leave_id = leaveId;
-    const action_message = leaveMessage;
-    const status = statusId;
-    const postData = { user_leave_id, action_message, status };
-    const requestOptions = {
-      method: "POST",
-      headers: PostHeader,
-      body: JSON.stringify(postData),
-    };
-    fetch(`https://tellpe.com/api/v1/leave-status`, requestOptions)
-      .then((response) => response.json())
-      .then((jsonResponse) => {
-        if (jsonResponse.status === "success") {
-          toast.success(jsonResponse.message);
-          setLeaveMessage("");
-        } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
-        }
-      })
-      .catch((error) => console.error(error));
-  };
   return (
     <div className="p-24">
       <p className="text-xl font-semibold">Holiday Time Management</p>
+      <div className="my-8 flex flex-col sm:flex-row sm:justify-between sm:items-center">
+        <div className="flex justify-between sm:justify-normal gap-4">
+          <Button variant="contained" color="secondary">
+            Pending
+          </Button>
+          <Button variant="contained">
+            Approved
+          </Button>
+          <Button variant="contained">
+            Denied
+          </Button>
+        </div>
+        <div className="flex gap-4 justify-between sm:justify-normal">
+          <FormControl sx={{ m: 1, minWidth: 120 }} fullWidth>
+            <InputLabel id="demo-simple-select-label">Department</InputLabel>
+            <Select
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              label="Department"
+            >
+              <MenuItem value={10}>IT</MenuItem>
+              <MenuItem value={20}>Network</MenuItem>
+              <MenuItem value={30}>Software</MenuItem>
+            </Select>
+          </FormControl>
+          <FormControl sx={{ m: 1, minWidth: 120 }} fullWidth>
+            <InputLabel id="demo-simple-select-label">Employee</InputLabel>
+            <Select
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              label="Employee"
+            >
+              <MenuItem value={10}>IT</MenuItem>
+              <MenuItem value={20}>Network</MenuItem>
+              <MenuItem value={30}>Software</MenuItem>
+            </Select>
+          </FormControl>
+        </div>
+      </div>
       <TableContainer component={Paper} className="mt-10">
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead className="bg-navy">
@@ -106,7 +125,7 @@ export default function HolidayTimeManagement() {
                   {d.employee_email}
                 </TableCell>
                 <TableCell component="th" scope="row">
-                  Department Name
+                  {d.employee_department ? d.employee_department : ""}
                 </TableCell>
                 <TableCell component="th" scope="row">
                   {d.leave_type_name}
@@ -121,6 +140,7 @@ export default function HolidayTimeManagement() {
                     color="secondary"
                     startIcon={<VisibilityIcon />}
                     onClick={() => handleClickOpen(d)}
+                    size="small"
                   >
                     View
                   </Button>
@@ -135,6 +155,8 @@ export default function HolidayTimeManagement() {
         leaveDetails={leaveDetails}
         handleClose={handleClose}
         open={open}
+        leaveMessage={leaveMessage}
+        setLeaveMessage={setLeaveMessage}
       />
     </div>
   );
