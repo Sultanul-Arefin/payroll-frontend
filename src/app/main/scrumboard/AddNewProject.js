@@ -1,6 +1,5 @@
 import React from "react";
 import { Button, Card, Divider, TextField, Typography } from "@mui/material";
-// import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import { useState } from "react";
@@ -19,7 +18,10 @@ export default function AddNewProject() {
     const postData = { project_title, project_description };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+      },
       body: JSON.stringify(postData),
     };
 

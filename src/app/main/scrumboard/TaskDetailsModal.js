@@ -17,7 +17,6 @@ import LabelIcon from "@mui/icons-material/Label";
 import GroupAddIcon from "@mui/icons-material/GroupAdd";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
-import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
 
 export default function TaskDetailsModal({
@@ -91,7 +90,10 @@ export default function TaskDetailsModal({
     };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+      },
       body: JSON.stringify(postData),
     };
     fetch(

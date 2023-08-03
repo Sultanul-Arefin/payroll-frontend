@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
-import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import TaskItem from "./TaskItem";
@@ -13,6 +12,7 @@ import { DragDropContext } from "react-beautiful-dnd";
 export default function TaskList() {
   const { id } = useParams();
   const [addColumn, setAddColumn] = useState(false);
+  const token = localStorage.getItem('accessToken')
   //get tasks information
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["tasks"],
@@ -21,7 +21,7 @@ export default function TaskList() {
   async function fetchGetData() {
     const response = await fetch(`https://tellpe.com/api/v1/task/${id}`, {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${token}`,
       },
     });
     if (!response.ok) {
@@ -45,7 +45,10 @@ export default function TaskList() {
     const postData = { project_id, project_column_name };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(postData),
     };
 
@@ -91,7 +94,10 @@ export default function TaskList() {
     // Send a POST request to your API with the payload
     fetch("https://tellpe.com/api/v1/change-task-column", {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(payload),
     })
       .then((response) => response.json())

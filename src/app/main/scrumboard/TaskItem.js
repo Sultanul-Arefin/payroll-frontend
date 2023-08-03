@@ -6,8 +6,7 @@ import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
 import EditIcon from "@mui/icons-material/Edit";
-import { Card, TextField, Button, Popover, MenuItem } from "@mui/material";
-import PostHeader from "src/helpers/PostHeader";
+import { Card, TextField, Button, Popover, MenuItem } from "@mui/material"
 import { toast } from "react-toastify";
 import TaskDetailsModal from "./TaskDetailsModal";
 import { Draggable, Droppable } from "react-beautiful-dnd";
@@ -71,7 +70,10 @@ export default function TaskItem({ d, i, id, refetch }) {
 
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
       body: JSON.stringify(postData),
     };
 
