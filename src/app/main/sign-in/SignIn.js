@@ -7,8 +7,8 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
-import { useContext } from "react";
-import { AuthContext } from "src/app/context/AuthProvider";
+// import { useContext } from "react";
+// import { AuthContext } from "src/app/context/AuthProvider";
 
 function SignInPage() {
   const navigate = useNavigate();

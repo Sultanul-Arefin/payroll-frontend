@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
-import PostHeader from "src/helpers/PostHeader";
 import {
   Button,
   Card,
@@ -24,6 +23,7 @@ import CheckIcon from "@mui/icons-material/Check";
 
 export default function AddDepartment() {
   const [updatedDepartment, setUpdatedDepartment] = useState("");
+  const token = localStorage.getItem('accessToken');
   //update name area
   const [updateArea, setUpdateArea] = useState({
     target: null,
@@ -40,7 +40,10 @@ export default function AddDepartment() {
     const postData = { department_id:id, department_name:updatedDepartment };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(postData),
     };
 
@@ -68,7 +71,7 @@ export default function AddDepartment() {
   async function fetchGetData() {
     const response = await fetch(`https://tellpe.com/api/v1/all-departments`, {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${token}`,
       },
     });
     if (!response.ok) {
@@ -93,7 +96,10 @@ export default function AddDepartment() {
     const postData = { department_name, parent_id };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(postData),
     };
 

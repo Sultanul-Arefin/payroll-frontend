@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -6,9 +6,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { Button, TextField } from "@mui/material";
-import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
@@ -83,17 +81,21 @@ export default function Attendance() {
     const postData = { dates: dates, in_time: in_time, out_time: out_time };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
       body: JSON.stringify(postData),
     };
-
     fetch(`https://tellpe.com/api/v1/attendance`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           e.target.reset();
           toast.success(jsonResponse.message);
-        } else if (jsonResponse.status === "warning") {
+        } else if (jsonResponse.status === "error") {
+          toast.error(jsonResponse.message);
+        }else if ( jsonResponse.status === "warning"){
           toast.error(jsonResponse.message);
         }
       })

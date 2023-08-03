@@ -128,7 +128,10 @@ export default function Payslip() {
     };
     fetch(`https://tellpe.com/api/v1/request-for-payslip`, {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
       body: JSON.stringify(postData),
     })
       .then((res) => res.json())

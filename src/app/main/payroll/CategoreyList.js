@@ -16,7 +16,6 @@ import TextField from "@mui/material/TextField";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
-import PostHeader from "src/helpers/PostHeader";
 import { Button, FormControl } from "@mui/material";
 
 export default function CategoreyList() {
@@ -65,7 +64,10 @@ export default function CategoreyList() {
     const itemData = { salary_items_category_id, name };
     fetch(`https://tellpe.com/api/v1/salary-items`, {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
       body: JSON.stringify(itemData),
     })
       .then((res) => res.json())

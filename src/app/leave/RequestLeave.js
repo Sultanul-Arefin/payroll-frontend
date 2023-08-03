@@ -9,7 +9,6 @@ import {
 import Popover from "@mui/material/Popover";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
-import PostHeader from "src/helpers/PostHeader";
 import DateRangeIcon from "@mui/icons-material/DateRange";
 
 export default function RequestLeave() {
@@ -44,7 +43,10 @@ export default function RequestLeave() {
     const postData = { leave_type, leave_message, dates };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+      },
       body: JSON.stringify(postData),
     };
 

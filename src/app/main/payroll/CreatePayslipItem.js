@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import { Button, FormControl, InputLabel, TextField } from "@mui/material";
-import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
 
 export default function CreatePayslipItems() {
@@ -107,7 +106,10 @@ export default function CreatePayslipItems() {
     }
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
       body: JSON.stringify(postData),
     };
     fetch(

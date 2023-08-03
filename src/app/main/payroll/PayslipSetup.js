@@ -12,10 +12,9 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
-import PostHeader from "src/helpers/PostHeader";
 
 export default function PayslipSetup() {
-  const { id } = useParams();
+  // const { id } = useParams();
   const accessToken = localStorage.getItem("accessToken");
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
@@ -72,7 +71,10 @@ export default function PayslipSetup() {
   const handleRunPayslip =()=>{
     fetch(`https://tellpe.com/api/v1/run-payslip`, {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
       body: JSON.stringify(payslipUser),
     })
       .then((res) => res.json())

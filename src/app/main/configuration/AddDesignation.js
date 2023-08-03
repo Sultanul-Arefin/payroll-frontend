@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
-import PostHeader from "src/helpers/PostHeader";
+// import PostHeader from "src/helpers/PostHeader";
 import { Button, Card, TextField } from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -15,6 +15,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
 
 export default function AddDesignation() {
+  const token = localStorage.getItem('accessToken');
   const [updatedDesignation, setUpdatedDesignation] = useState("");
   //update name area
   const [updateArea, setUpdateArea] = useState({
@@ -32,7 +33,10 @@ export default function AddDesignation() {
     const postData = { company_id:id, name:updatedDesignation };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(postData),
     };
 
@@ -60,7 +64,7 @@ export default function AddDesignation() {
   async function fetchGetData() {
     const response = await fetch(`https://tellpe.com/api/v1/designation`, {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${token}`,
       },
     });
     if (!response.ok) {
@@ -84,7 +88,10 @@ export default function AddDesignation() {
     const postData = { name };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
       body: JSON.stringify(postData),
     };
 
