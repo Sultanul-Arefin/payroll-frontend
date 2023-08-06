@@ -1,5 +1,5 @@
-import React, { Fragment, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
 import InputLabel from "@mui/material/InputLabel";
@@ -19,6 +19,7 @@ import DialogContent from "@mui/material/DialogContent";
 import { Button, FormControl } from "@mui/material";
 
 export default function CategoreyList() {
+  const navigate = useNavigate()
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -45,6 +46,11 @@ export default function CategoreyList() {
             },
           }
         );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
         const jsonData = await response.json();
         setCategories(jsonData.data);
       } catch (error) {
@@ -76,7 +82,11 @@ export default function CategoreyList() {
           toast.success(jsonResponse.message);
           setOpen(!open);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       });
   };

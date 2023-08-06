@@ -45,10 +45,15 @@ export default function UpdateCompany() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        
         const jsonData = await response.json();
         setData(jsonData.data);
       } catch (error) {
-        console.error(error);
+        navigate("/sign-in");
       }
       setLoading(false);
     };
@@ -109,7 +114,11 @@ export default function UpdateCompany() {
           navigate("/company/details");
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

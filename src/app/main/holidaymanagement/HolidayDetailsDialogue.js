@@ -7,7 +7,7 @@ import {
   Slide,
   TextField,
 } from "@mui/material";
-import React, { useState } from "react";
+import React from "react";
 import { toast } from "react-toastify";
 import PostHeader from "src/helpers/PostHeader";
 
@@ -21,7 +21,7 @@ export default function HolidayDetailsDialogue({
   handleClose,
   open,
   leaveMessage,
-  setLeaveMessage
+  setLeaveMessage,
 }) {
   const defaultEmployeeName = leaveDetails.employee_name || "";
   const defaultEmployeeEmail = leaveDetails.employee_email || "";
@@ -48,7 +48,11 @@ export default function HolidayDetailsDialogue({
           setLeaveMessage("");
           handleClose();
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));
@@ -97,27 +101,29 @@ export default function HolidayDetailsDialogue({
                 <TextField disabled value={defaultEmployeeLeaveMessage} />
               </div>
             </div>
-            <p className="my-8 font-semibold">Leave Dates</p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
-              {leaveDetails.leave_details?.map((ld, i) => (
-                <p key={i} className="px-8 py-4 bg-gray-300 rounded-full">
-                  {ld.date}
-                </p>
-              ))}
+            <div className="my-8">
+              <p className="font-semibold mb-8">Leave Dates</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
+                {leaveDetails.leave_details?.map((ld, i) => (
+                  <p key={i} className="px-8 py-4 bg-gray-300 rounded-full">
+                    {ld.date}
+                  </p>
+                ))}
+              </div>
             </div>
           </div>
-          <p>Enter Message</p>
 
-
-          
-          <TextField
-            placeholder="Enter Message"
-            size="small"
-            value={leaveMessage}
-            onChange={(e) => setLeaveMessage(e.target.value)}
-            fullWidth
-            className="mt-16"
-          />
+          <div>
+            <p className="font-semibold mb-8">Enter Message</p>
+            <TextField
+              placeholder="Enter Message"
+              size="small"
+              value={leaveMessage}
+              onChange={(e) => setLeaveMessage(e.target.value)}
+              fullWidth
+              className="mt-16"
+            />
+          </div>
         </DialogContent>
         <DialogActions>
           <Button

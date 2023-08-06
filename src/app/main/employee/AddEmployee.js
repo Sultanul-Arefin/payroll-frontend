@@ -89,7 +89,11 @@ export default function AddEmployee() {
           toast.success(jsonResponse.message);
           navigate("/company/employee");
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));
@@ -103,6 +107,11 @@ export default function AddEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        
         const jsonData = await response.json();
         setEmployess(jsonData.data);
       } catch (error) {
@@ -121,6 +130,10 @@ export default function AddEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setDesignations(jsonData.data);
       } catch (error) {
@@ -139,6 +152,10 @@ export default function AddEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setDepartments(jsonData.data);
       } catch (error) {

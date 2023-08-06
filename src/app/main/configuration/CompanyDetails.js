@@ -1,13 +1,14 @@
 import Loader from "../../../components/Loader";
 import React, { useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button, Typography } from "@mui/material";
 import TextField from "@mui/material/TextField";
 
 export default function CompanyDetails() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   const {
     company_logo,
     company_name,
@@ -38,10 +39,15 @@ export default function CompanyDetails() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        
         const jsonData = await response.json();
         setData(jsonData.data);
       } catch (error) {
-        console.error(error);
+        navigate("/sign-in");
       }
       setLoading(false);
     };

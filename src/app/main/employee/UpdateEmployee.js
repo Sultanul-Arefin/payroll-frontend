@@ -103,11 +103,14 @@ export default function UpdateEmployee() {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          // e.target.reset();
           toast.success(jsonResponse.message);
           navigate("/company/employee");
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));
@@ -122,6 +125,11 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        
         const jsonData = await response.json();
         setEmployee(jsonData.data);
         setDepartment(jsonData.data.department_id);
@@ -145,6 +153,10 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setEmployees(jsonData.data);
       } catch (error) {
@@ -163,6 +175,10 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setDesignations(jsonData.data);
       } catch (error) {
@@ -181,6 +197,10 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setDepartments(jsonData.data);
       } catch (error) {

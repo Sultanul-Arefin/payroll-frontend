@@ -13,9 +13,11 @@ import Paper from "@mui/material/Paper";
 import { useQuery } from "@tanstack/react-query";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
+import { useNavigate } from "react-router-dom";
 
 export default function AddDesignation() {
   const token = localStorage.getItem('accessToken');
+  const navigate = useNavigate();
   const [updatedDesignation, setUpdatedDesignation] = useState("");
   //update name area
   const [updateArea, setUpdateArea] = useState({
@@ -50,7 +52,11 @@ export default function AddDesignation() {
             status: false,
           });
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));
@@ -78,7 +84,7 @@ export default function AddDesignation() {
   }
 
   if (isError) {
-    return toast.error(error.message);
+    return navigate("/sign-in");
   }
 
   //add department function
@@ -103,7 +109,11 @@ export default function AddDesignation() {
           toast.success(jsonResponse.message);
           refetch();
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

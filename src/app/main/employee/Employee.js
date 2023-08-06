@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Table from "@mui/material/Table";
@@ -24,6 +24,7 @@ export default function Employee() {
   const [isActive, setIsActive] = useState(1);
   const [searchInput, setSearchInput] = useState(null);
   const accessToken = localStorage.getItem("accessToken");
+  const navigate = useNavigate();
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event, id) => {
@@ -55,6 +56,11 @@ export default function Employee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        
         const jsonData = await response.json();
         setEmployees(jsonData.data);
       } catch (error) {
@@ -88,7 +94,11 @@ export default function Employee() {
           setIsActive(status);
           setAnchorEl(null);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

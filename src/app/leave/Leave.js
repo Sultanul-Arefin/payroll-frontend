@@ -4,8 +4,7 @@ import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
-import { InputLabel, Paper, TextField } from "@mui/material";
-import { FormControl, MenuItem, Select } from "@mui/base";
+import { Paper } from "@mui/material";
 import RequestLeave from "./RequestLeave";
 
 function CustomTabPanel(props) {
@@ -21,7 +20,7 @@ function CustomTabPanel(props) {
     >
       {value === index && (
         <Box sx={{ p: 3 }}>
-          <Typography>{children}</Typography>
+          <Typography component="div">{children}</Typography>
         </Box>
       )}
     </div>

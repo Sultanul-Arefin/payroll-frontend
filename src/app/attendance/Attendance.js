@@ -10,8 +10,10 @@ import { Button, TextField } from "@mui/material";
 import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
+import { useNavigate } from "react-router-dom";
 
 export default function Attendance() {
+  const navigate = useNavigate()
   //progress bar
   const percentage = 90;
   //rendering days
@@ -94,7 +96,11 @@ export default function Attendance() {
           e.target.reset();
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }else if ( jsonResponse.status === "warning"){
           toast.error(jsonResponse.message);
         }
@@ -171,8 +177,8 @@ export default function Attendance() {
             className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
           >
             <div className="flex justify-between">
-              <p className="text-xl">{currentTime}</p>
-              <p className="text-xl">{currentDate}</p>
+              <p className="text-xl font-semibold text-navy">{currentTime}</p>
+              <p className="text-xl font-semibold text-navy">{currentDate}</p>
             </div>
             <div className="mt-8">
               <div className="flex gap-8 mb-8">

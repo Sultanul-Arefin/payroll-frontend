@@ -29,7 +29,7 @@ export default function CreatePayslipItems() {
     }
   }, [serviceId]);
 
-  //get serviceNames data
+  // get serviceNames data
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -41,8 +41,13 @@ export default function CreatePayslipItems() {
             },
           }
         );
-        const jsonData = await response.json();
-        setCategories(jsonData.data);
+
+        if (response.status === 401) {
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setCategories(jsonData.data);
+        }
       } catch (error) {
         console.error(error);
       }
@@ -51,7 +56,7 @@ export default function CreatePayslipItems() {
     fetchData();
   }, []);
 
-  //get departments data
+  // get departments data
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -60,8 +65,14 @@ export default function CreatePayslipItems() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
-        const jsonData = await response.json();
-        setDepartments(jsonData.data);
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setDepartments(jsonData.data);
+        }
       } catch (error) {
         console.error(error);
       }
@@ -69,6 +80,7 @@ export default function CreatePayslipItems() {
 
     fetchData();
   }, []);
+
   //get employees data
   useEffect(() => {
     if (departmentId) {
@@ -122,7 +134,11 @@ export default function CreatePayslipItems() {
           navigate("/payroll/categorey-list");
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

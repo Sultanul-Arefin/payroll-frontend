@@ -10,8 +10,10 @@ import Popover from "@mui/material/Popover";
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import DateRangeIcon from "@mui/icons-material/DateRange";
+import { useNavigate } from "react-router-dom";
 
 export default function RequestLeave() {
+  const navigate = useNavigate();
   const [selectedDates, setSelectedDates] = useState([]);
   //manage popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -57,7 +59,11 @@ export default function RequestLeave() {
           form.reset();
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

@@ -14,13 +14,14 @@ import {
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
-import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import HolidayDetailsDialogue from "./HolidayDetailsDialogue";
+import { useNavigate } from "react-router-dom";
 
 export default function HolidayTimeManagement() {
   const accessToken = localStorage.getItem("accessToken");
+  const navigate = useNavigate();
   const [leaveMessage, setLeaveMessage] = useState("");
   //dualogue manage
   const [leaveDetails, setLeaveDetails] = useState("");
@@ -46,6 +47,7 @@ export default function HolidayTimeManagement() {
         Authorization: `Bearer ${accessToken}`,
       },
     });
+
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
@@ -57,7 +59,7 @@ export default function HolidayTimeManagement() {
   }
 
   if (isError) {
-    return toast.error(error.message);
+    return navigate("/sign-in");;
   }
   return (
     <div className="p-24">

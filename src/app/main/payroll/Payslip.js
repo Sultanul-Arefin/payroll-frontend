@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -19,7 +19,6 @@ import {
   Select,
 } from "@mui/material";
 import Loader from "src/components/Loader";
-import PostHeader from "src/helpers/PostHeader";
 import { useNavigate } from "react-router-dom";
 
 export default function Payslip() {
@@ -62,7 +61,7 @@ export default function Payslip() {
     setOpen(false);
   };
 
-  //get departments data
+  // get departments data
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -71,8 +70,14 @@ export default function Payslip() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
-        const jsonData = await response.json();
-        setDepartments(jsonData.data);
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setDepartments(jsonData.data);
+        }
       } catch (error) {
         console.error(error);
       }
@@ -80,7 +85,8 @@ export default function Payslip() {
 
     fetchData();
   }, []);
-  //get employees data
+
+  // get employees data
   useEffect(() => {
     if (departmentId) {
       fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
@@ -88,12 +94,26 @@ export default function Payslip() {
           Authorization: `Bearer ${accessToken}`,
         },
       })
-        .then((res) => res.json())
-        .then((data) => setEmployees(data.data));
+        .then((res) => {
+          if (res.status === 401) {
+            // Handle 401 Unauthorized
+            navigate("/sign-in");
+          } else {
+            return res.json();
+          }
+        })
+        .then((data) => {
+          if (data) {
+            setEmployees(data.data);
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+        });
     }
   }, [departmentId]);
 
-  // get payslip data
+  // get payslips data
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -103,8 +123,14 @@ export default function Payslip() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
-        const jsonData = await response.json();
-        setPayslips(jsonData.data);
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setPayslips(jsonData.data);
+        }
       } catch (error) {
         console.error(error);
       }
@@ -113,6 +139,7 @@ export default function Payslip() {
 
     fetchData();
   }, []);
+
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {
     e.preventDefault();
@@ -141,7 +168,11 @@ export default function Payslip() {
           navigate(`/payroll/payslip-setup/${employeeId}`);
           localStorage.setItem("payslipUser", JSON.stringify(postData));
         } else if (jsonResponse.status === "error") {
-          console.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            console.error(jsonResponse.message);
+          }
         }
       });
   };

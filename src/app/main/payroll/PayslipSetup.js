@@ -34,8 +34,13 @@ export default function PayslipSetup() {
             },
           }
         );
-        const jsonData = await response.json();
-        setItems(jsonData.data);
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setItems(jsonData.data);
+        }
       } catch (error) {
         console.error(error);
       }
@@ -57,8 +62,13 @@ export default function PayslipSetup() {
             },
           }
         );
-        const jsonData = await response.json();
-        setCalculations(jsonData.data);
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setCalculations(jsonData.data);
+        }
       } catch (error) {
         console.error(error);
       }
@@ -68,7 +78,7 @@ export default function PayslipSetup() {
     fetchData();
   }, []);
   //handle Run Payslip
-  const handleRunPayslip =()=>{
+  const handleRunPayslip = () => {
     fetch(`https://tellpe.com/api/v1/run-payslip`, {
       method: "POST",
       headers: {
@@ -83,15 +93,23 @@ export default function PayslipSetup() {
           toast.success(jsonResponse.message);
           navigate(`/payroll/payslip`);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            console.error(jsonResponse.message);
+          }
         }
       });
-  }
+  };
   return (
     <div className="p-24 min-h-screen">
       <div className="flex justify-between items-center">
         <p className="text-3xl font-bold">Payslip Setup</p>
-        <Button variant="contained" color="secondary" onClick={handleRunPayslip}>
+        <Button
+          variant="contained"
+          color="secondary"
+          onClick={handleRunPayslip}
+        >
           Run Payslip
         </Button>
       </div>
