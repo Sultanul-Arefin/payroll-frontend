@@ -3,7 +3,6 @@ import { Button, Card, Divider, TextField, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import { useState } from "react";
-import PostHeader from "src/helpers/PostHeader";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
@@ -33,7 +32,11 @@ export default function AddNewProject() {
           toast.success(jsonResponse.message);
           navigate("/projects");
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

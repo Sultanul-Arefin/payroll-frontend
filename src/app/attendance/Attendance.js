@@ -13,7 +13,7 @@ import "react-circular-progressbar/dist/styles.css";
 import { useNavigate } from "react-router-dom";
 
 export default function Attendance() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   //progress bar
   const percentage = 90;
   //rendering days
@@ -46,6 +46,85 @@ export default function Attendance() {
 
     return elements;
   };
+  // Function to calculate the percentage based on time
+  const calculatePercentage = (currentTime, inTime, outTime) => {
+    const now = new Date();
+    const start = new Date(now);
+    const end = new Date(now);
+
+    const [inHour, inMinute] = inTime.split(":");
+    start.setHours(parseInt(inHour, 10));
+    start.setMinutes(parseInt(inMinute, 10));
+
+    const [outHour, outMinute] = outTime.split(":");
+    end.setHours(parseInt(outHour, 10));
+    end.setMinutes(parseInt(outMinute, 10));
+
+    if (currentTime < start || currentTime > end) {
+      return 0;
+    }
+
+    const totalTime = end - start;
+    const elapsedTime = currentTime - start;
+
+    return (elapsedTime / totalTime) * 100;
+  };
+
+  const TimeSlots = ({ timeSlots }) => {
+    const now = new Date();
+
+    return (
+      <div className="flex">
+        {Array.from({ length: 24 }, (_, index) => {
+          const currentTime = new Date(now);
+          currentTime.setHours(index);
+
+          const currentMinutes = currentTime.getMinutes();
+          const currentHour = currentTime.getHours();
+
+          const matchingSlot = timeSlots.find(
+            (slot) =>
+              currentHour >= parseInt(slot.in_time.split(":")[0], 10) &&
+              currentHour <= parseInt(slot.out_time.split(":")[0], 10)
+          );
+
+          const percentage = calculatePercentage(
+            currentTime,
+            matchingSlot?.in_time || "00:00",
+            matchingSlot?.out_time || "00:00"
+          );
+
+          const fillColor = matchingSlot ? "#3730A3" : "#f0f0f0";
+
+          return (
+            <div key={index} style={{ width: 20, height: 20, margin: "4px" }}>
+              <CircularProgressbar
+                value={percentage}
+                background
+                backgroundPadding={6}
+                styles={buildStyles({
+                  backgroundColor: fillColor,
+                  textColor: "#fff",
+                  pathColor: "#fff",
+                  trailColor: "transparent",
+                })}
+              />
+            </div>
+          );
+        })}
+      </div>
+    );
+  };
+  const timeSlots = [
+    {
+      in_time: "09:30",
+      out_time: "11:30",
+    },
+    {
+      in_time: "12:00",
+      out_time: "14:15",
+    },
+  ];
   //update current date and time
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
@@ -101,7 +180,7 @@ export default function Attendance() {
           } else {
             toast.error(jsonResponse.message);
           }
-        }else if ( jsonResponse.status === "warning"){
+        } else if (jsonResponse.status === "warning") {
           toast.error(jsonResponse.message);
         }
       })
@@ -220,13 +299,7 @@ export default function Attendance() {
             >
               <TableCell>11 july</TableCell>
               <TableCell>
-                <div className="flex gap-2">
-                  {renderElement([
-                    ["08:30", "13:00"],
-                    ["16:30", "18:30"],
-                  ])}
-                  {/* Pass the working periods */}
-                </div>
+                <TimeSlots timeSlots={timeSlots} />
               </TableCell>
               <TableCell>8 Hours</TableCell>
               <TableCell>8 Hours</TableCell>

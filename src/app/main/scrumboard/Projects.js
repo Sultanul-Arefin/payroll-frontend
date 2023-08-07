@@ -4,10 +4,12 @@ import { motion } from "framer-motion";
 import NewBoardItem from "./NewBoardItem";
 import Loader from "../../../components/Loader";
 import ProjectItem from "./ProjectItem";
+import { useNavigate } from "react-router-dom";
 
 export default function Projects() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
   //get projects
   useEffect(() => {
     const fetchData = async () => {
@@ -19,6 +21,10 @@ export default function Projects() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setData(jsonData.data);
       } catch (error) {

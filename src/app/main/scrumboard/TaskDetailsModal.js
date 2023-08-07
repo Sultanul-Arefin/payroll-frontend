@@ -18,6 +18,7 @@ import GroupAddIcon from "@mui/icons-material/GroupAdd";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 export default function TaskDetailsModal({
   taskDetails,
@@ -27,6 +28,7 @@ export default function TaskDetailsModal({
 }) {
   const [selectedIDs, setSelectedIDs] = useState([]);
   const [selectedUsers, setSelectedUsers] = useState(taskDetails.users || []);
+  const navigate = useNavigate();
   //handle assigned members to projects
   const handleSelect = (event, values) => {
     const selectedIDs = values.map((value) => value.id);
@@ -47,6 +49,10 @@ export default function TaskDetailsModal({
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
         const jsonData = await response.json();
         setMembers(jsonData.data);
       } catch (error) {
@@ -107,7 +113,11 @@ export default function TaskDetailsModal({
           refetch();
           handleDialogueClose();
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

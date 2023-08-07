@@ -10,8 +10,10 @@ import { Card, TextField, Button, Popover, MenuItem } from "@mui/material"
 import { toast } from "react-toastify";
 import TaskDetailsModal from "./TaskDetailsModal";
 import { Draggable, Droppable } from "react-beautiful-dnd";
+import { useNavigate } from "react-router-dom";
 
 export default function TaskItem({ d, i, id, refetch }) {
+  const navigate = useNavigate();
   //task details modal
   const [taskDetails, setTaskDetails] = useState({});
   //task area controllar
@@ -88,7 +90,11 @@ export default function TaskItem({ d, i, id, refetch }) {
             status: false,
           });
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));

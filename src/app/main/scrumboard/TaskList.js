@@ -1,6 +1,6 @@
 import { Button, Card, TextField } from "@mui/material";
 import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
@@ -10,9 +10,10 @@ import TaskItem from "./TaskItem";
 import { DragDropContext } from "react-beautiful-dnd";
 
 export default function TaskList() {
+  const navigate = useNavigate();
   const { id } = useParams();
   const [addColumn, setAddColumn] = useState(false);
-  const token = localStorage.getItem('accessToken')
+  const token = localStorage.getItem("accessToken");
   //get tasks information
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["tasks"],
@@ -35,7 +36,7 @@ export default function TaskList() {
   }
 
   if (isError) {
-    return toast.error(error.message);
+    return navigate("/sign-in");
   }
   //add column
   const handleAddColumn = (e) => {
@@ -61,7 +62,11 @@ export default function TaskList() {
           refetch();
           setAddColumn(false);
         } else if (jsonResponse.status === "error") {
-          toast.error(jsonResponse.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => console.error(error));
@@ -106,7 +111,11 @@ export default function TaskList() {
           toast.success(data.message);
           refetch();
         } else if (data.status === "error") {
-          toast.error(data.message);
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
         }
       })
       .catch((error) => {
