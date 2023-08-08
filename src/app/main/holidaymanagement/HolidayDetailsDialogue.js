@@ -9,7 +9,6 @@ import {
 } from "@mui/material";
 import React from "react";
 import { toast } from "react-toastify";
-import PostHeader from "src/helpers/PostHeader";
 
 // Dialogue transition
 const Transition = React.forwardRef(function Transition(props, ref) {
@@ -37,7 +36,10 @@ export default function HolidayDetailsDialogue({
     const postData = { user_leave_id, action_message, status };
     const requestOptions = {
       method: "POST",
-      headers: PostHeader,
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
       body: JSON.stringify(postData),
     };
     fetch(`https://tellpe.com/api/v1/leave-status`, requestOptions)
@@ -64,6 +66,8 @@ export default function HolidayDetailsDialogue({
         open={open}
         onClose={handleClose}
         TransitionComponent={Transition}
+        maxWidth="md"
+        fullWidth={true}
         keepMounted
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-slide-description"
@@ -82,30 +86,30 @@ export default function HolidayDetailsDialogue({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div>
                 <p className="mb-8 font-semibold">Name</p>
-                <TextField disabled value={defaultEmployeeName} />
+                <TextField disabled value={defaultEmployeeName} fullWidth/>
               </div>
               <div>
                 <p className="mb-8 font-semibold">Email</p>
-                <TextField disabled value={defaultEmployeeEmail} />
+                <TextField disabled value={defaultEmployeeEmail} fullWidth/>
               </div>
               <div>
                 <p className="mb-8 font-semibold">Department</p>
-                <TextField disabled value={defaultEmployeeDepartment} />
+                <TextField disabled value={defaultEmployeeDepartment} fullWidth/>
               </div>
               <div>
                 <p className="mb-8 font-semibold">Leave type</p>
-                <TextField disabled value={defaultEmployeeLeaveType} />
+                <TextField disabled value={defaultEmployeeLeaveType} fullWidth/>
               </div>
               <div>
                 <p className="mb-8 font-semibold">Message</p>
-                <TextField disabled value={defaultEmployeeLeaveMessage} />
+                <p>{defaultEmployeeLeaveMessage}</p>
               </div>
             </div>
-            <div className="my-8">
+            <div className="mt-8">
               <p className="font-semibold mb-8">Leave Dates</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
                 {leaveDetails.leave_details?.map((ld, i) => (
-                  <p key={i} className="px-8 py-4 bg-gray-300 rounded-full">
+                  <p key={i} className="px-8 py-4 bg-gray-300 rounded-full w-fit">
                     {ld.date}
                   </p>
                 ))}
@@ -113,15 +117,14 @@ export default function HolidayDetailsDialogue({
             </div>
           </div>
 
-          <div>
+          <div className="mt-8">
             <p className="font-semibold mb-8">Enter Message</p>
             <TextField
-              placeholder="Enter Message"
-              size="small"
               value={leaveMessage}
               onChange={(e) => setLeaveMessage(e.target.value)}
               fullWidth
-              className="mt-16"
+              multiline
+              rows={4}
             />
           </div>
         </DialogContent>

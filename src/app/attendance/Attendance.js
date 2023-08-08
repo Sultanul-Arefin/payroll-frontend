@@ -15,116 +15,7 @@ import { useNavigate } from "react-router-dom";
 export default function Attendance() {
   const navigate = useNavigate();
   //progress bar
-  const percentage = 90;
-  //rendering days
-  const renderElement = (workingPeriods) => {
-    const times = 24; // Number of times to render the element
-    const elements = [];
-
-    for (let i = 0; i < times; i++) {
-      let backgroundColor = "bg-gray-400"; // Default background color
-
-      // Check if the current iteration falls within any working period
-      for (let j = 0; j < workingPeriods.length; j++) {
-        const [startTime, endTime] = workingPeriods[j];
-        const startHour = Number(startTime.split(":")[0]);
-        const endHour = Number(endTime.split(":")[0]);
-
-        if (i >= startHour && i < endHour) {
-          backgroundColor = "bg-navy"; // Apply a different background color
-          break; // Exit the loop if a match is found
-        }
-      }
-
-      elements.push(
-        <div
-          key={i}
-          className={`w-12 h-12 rounded-full ${backgroundColor}`}
-        ></div>
-      );
-    }
-
-    return elements;
-  };
-  // Function to calculate the percentage based on time
-  const calculatePercentage = (currentTime, inTime, outTime) => {
-    const now = new Date();
-    const start = new Date(now);
-    const end = new Date(now);
-
-    const [inHour, inMinute] = inTime.split(":");
-    start.setHours(parseInt(inHour, 10));
-    start.setMinutes(parseInt(inMinute, 10));
-
-    const [outHour, outMinute] = outTime.split(":");
-    end.setHours(parseInt(outHour, 10));
-    end.setMinutes(parseInt(outMinute, 10));
-
-    if (currentTime < start || currentTime > end) {
-      return 0;
-    }
-
-    const totalTime = end - start;
-    const elapsedTime = currentTime - start;
-
-    return (elapsedTime / totalTime) * 100;
-  };
-
-  const TimeSlots = ({ timeSlots }) => {
-    const now = new Date();
-
-    return (
-      <div className="flex">
-        {Array.from({ length: 24 }, (_, index) => {
-          const currentTime = new Date(now);
-          currentTime.setHours(index);
-
-          const currentMinutes = currentTime.getMinutes();
-          const currentHour = currentTime.getHours();
-
-          const matchingSlot = timeSlots.find(
-            (slot) =>
-              currentHour >= parseInt(slot.in_time.split(":")[0], 10) &&
-              currentHour <= parseInt(slot.out_time.split(":")[0], 10)
-          );
-
-          const percentage = calculatePercentage(
-            currentTime,
-            matchingSlot?.in_time || "00:00",
-            matchingSlot?.out_time || "00:00"
-          );
-
-          const fillColor = matchingSlot ? "#3730A3" : "#f0f0f0";
-
-          return (
-            <div key={index} style={{ width: 20, height: 20, margin: "4px" }}>
-              <CircularProgressbar
-                value={percentage}
-                background
-                backgroundPadding={6}
-                styles={buildStyles({
-                  backgroundColor: fillColor,
-                  textColor: "#fff",
-                  pathColor: "#fff",
-                  trailColor: "transparent",
-                })}
-              />
-            </div>
-          );
-        })}
-      </div>
-    );
-  };
-  const timeSlots = [
-    {
-      in_time: "09:30",
-      out_time: "11:30",
-    },
-    {
-      in_time: "12:00",
-      out_time: "14:15",
-    },
-  ];
+  const percentage = 50;
   //update current date and time
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
@@ -294,12 +185,12 @@ export default function Attendance() {
           </TableHead>
           <TableBody>
             <TableRow
-              hover
               sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
               <TableCell>11 july</TableCell>
               <TableCell>
-                <TimeSlots timeSlots={timeSlots} />
+                <div className="h-12 w-12 rounded-full bg-navy relative">
+                </div>
               </TableCell>
               <TableCell>8 Hours</TableCell>
               <TableCell>8 Hours</TableCell>
