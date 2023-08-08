@@ -1,6 +1,7 @@
 import { Paper } from "@mui/material";
 import React from "react";
 import HomeChart from "./HomeChart";
+// import HomeCalendar from "./HomeCalendar";
 export default function Home() {
   const Overviews = [
     {
@@ -45,7 +46,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-24 mt-16">
           {Overviews.map((o, i) => (
             <Paper key={i} className="p-24 text-center">
-              <p className="font-semibold text-[16px] text-gray-500">
+              <p className="text-[16px] text-gray-500">
                 {o.name}
               </p>
               <p className="text-[64px] font-bold text-navy">{o.number}</p>
@@ -81,6 +82,7 @@ export default function Home() {
       <div className="mt-16">
         <p className="font-semibold text-[24px] mb-16">Monthly Data</p>
         <HomeChart />
+        {/* <HomeCalendar/> */}
       </div>
     </section>
   );
