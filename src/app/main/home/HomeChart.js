@@ -27,7 +27,7 @@ const data = [
 
 const HomeChart = () => {
   return (
-    <Paper className="flex mt-24 justify-center items-center w-full h-[32rem] lg:h-[64rem]">
+    <Paper className="flex justify-center items-center w-full h-[32rem] lg:h-[64rem]">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           width={500}

@@ -35,87 +35,87 @@ export default function ViewPayslip() {
   return (
     <section className="p-24">
       <p className="text-xl font-bold dark:text-white">EMPLOYEE PAYSLIP</p>
-      <div className="mt-16 grid md:grid-cols-2 gap-16">
+      <div className="mt-24 grid md:grid-cols-2 gap-16">
         <Paper className="p-24">
           <p className="font-semibold">Employee Details</p>
           <div className="mt-8 grid grid-cols-2 gap-4">
-            <p>Name: {employee.name}</p>
-            <p>Id: {employee.id}</p>
-            <p>Email: {employee.email}</p>
-            <p>Contact: {employee.contact}</p>
-            <p>Address: {employee.address}</p>
-            <p>Designation: {employee.designation}</p>
-            <p>Employee Type: {employee.type}</p>
-            <p>Entry Date{employee.entry_date}</p>
-            <p>Month: {employee.month}</p>
-            <p>Pay Period: {employee.pay_period}</p>
-            <p>Social No: {employee.social_no}</p>
-            <p>Tax No: {employee.tax_no}</p>
+            <p> <span className="font-semibold">Name:</span> {employee.name}</p>
+            <p> <span className="font-semibold">Id:</span> {employee.id}</p>
+            <p> <span className="font-semibold">Email:</span> {employee.email}</p>
+            <p> <span className="font-semibold">Contact:</span> {employee.contact}</p>
+            <p> <span className="font-semibold">Address:</span> {employee.address}</p>
+            <p> <span className="font-semibold">Designation:</span> {employee.designation}</p>
+            <p> <span className="font-semibold">Employee Type:</span> {employee.type}</p>
+            <p> <span className="font-semibold">Entry Date: </span>{employee.entry_date}</p>
+            <p> <span className="font-semibold">Month:</span> {employee.month}</p>
+            <p> <span className="font-semibold">Pay Period:</span> {employee.pay_period}</p>
+            <p> <span className="font-semibold">Social No:</span> {employee.social_no}</p>
+            <p> <span className="font-semibold">Tax No:</span> {employee.tax_no}</p>
           </div>
         </Paper>
         <Paper className="p-24">
           <p className="font-semibold">Company Details</p>
           <div className="mt-8 grid grid-cols-2 gap-4">
-            <p>Name: {company.name}</p>
-            <p>Email: {company.email}</p>
-            <p>Website: {company.website}</p>
-            <p>Registration No: {company.registration_no}</p>
-            <p>Government No: {company.government_no}</p>
-            <p>Address: {company.address}</p>
+            <p><span className="font-semibold">Name:</span> {company.name}</p>
+            <p><span className="font-semibold">Email:</span> {company.email}</p>
+            <p><span className="font-semibold">Website:</span> {company.website}</p>
+            <p><span className="font-semibold">Registration No:</span> {company.registration_no}</p>
+            <p><span className="font-semibold">Government No:</span> {company.government_no}</p>
+            <p><span className="font-semibold">Address:</span> {company.address}</p>
           </div>
         </Paper>
       </div>
       <div>
-        <p className="font-semibold mt-16">
+        <p className="font-semibold mt-24 text-xl">
           Government Employment Convention Regulation References:
         </p>
-        <TableContainer component={Paper} className="mt-16">
+        <TableContainer component={Paper} className="mt-24">
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Pay Details
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Base Amount / Hours
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Rate
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Fixed Pay Details
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Additional Pay
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Wage Deductions
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Total Fixed Pay
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Taxable Allowances
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Non-Taxable Allowances
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Total Gross Pay
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Taxable Gross Pay
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Tax Ammount
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Pay due before deductions
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Staff Social Charges
                 </TableCell>
-                <TableCell className="text-white text-center text-sm">
+                <TableCell className="text-white text-normal text-center">
                   Total Net Pay
                 </TableCell>
               </TableRow>
@@ -136,36 +136,36 @@ export default function ViewPayslip() {
                 </TableRow>
               ))} */}
               <TableRow className="bg-blue-gray-A700">
-                <TableCell className="text-white text-sm">Total</TableCell>
-                <TableCell className="text-white text-sm"></TableCell>
-                <TableCell className="text-white text-sm"></TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
-                <TableCell className="text-white text-sm">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">Total</TableCell>
+                <TableCell className="text-white text-normal text-center"></TableCell>
+                <TableCell className="text-white text-normal text-center"></TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center">5040</TableCell>
               </TableRow>
             </TableBody>
           </Table>
         </TableContainer>
-        <TableContainer component={Paper} className="mt-16">
+        <TableContainer component={Paper} className="mt-24">
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white text-sm">
-                  SOCIAL DEDUCTIONS
+                <TableCell className="text-white text-normal text-center">
+                  OTHERS DEDUCTIONS
                 </TableCell>
-                <TableCell className="text-white text-sm">
+                <TableCell className="text-white text-normal text-center" colSpan={3}>
                   Employee (Staff) Social Charges
                 </TableCell>
-                <TableCell className="text-white text-sm">
+                <TableCell className="text-white text-normal text-center" colSpan={3}>
                   Company Contribution
                 </TableCell>
               </TableRow>
@@ -173,48 +173,75 @@ export default function ViewPayslip() {
             <TableBody>
               <TableRow className="border-b-4">
                 <TableCell></TableCell>
-                <TableCell>
-                  {/* <TableRow> */}
-                    <TableCell className="text-sm">Base</TableCell>
-                    <TableCell className="text-sm">Rate/Percentage</TableCell>
-                    <TableCell className="text-sm">Amount</TableCell>
-                  {/* </TableRow> */}
-                </TableCell>
-                <TableCell>
-                  {/* <TableRow> */}
-                    <TableCell className="text-sm">Base</TableCell>
-                    <TableCell className="text-sm">Rate/Percentage</TableCell>
-                    <TableCell className="text-sm">Amount</TableCell>
-                  {/* </TableRow> */}
-                </TableCell>
+                <TableCell className="text-normal text-center border-l-4">Base</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Rate/Percentage</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Amount</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Base</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Rate/Percentage</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Amount</TableCell>
               </TableRow>
               <TableRow>
-                <TableCell className="text-sm">Total</TableCell>
-                <TableCell>
-                  {/* <TableRow> */}
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell className="text-sm">0</TableCell>
-                  {/* </TableRow> */}
-                </TableCell>
-                <TableCell>
-                  {/* <TableRow> */}
-                    <TableCell></TableCell>
-                    <TableCell></TableCell>
-                    <TableCell className="text-sm">0</TableCell>
-                  {/* </TableRow> */}
-                </TableCell>
+                <TableCell className="text-normal text-center">Total</TableCell>
+                <TableCell></TableCell>
+                <TableCell></TableCell>
+                <TableCell className="text-normal text-center border-l-4 border-r-4">0</TableCell>
+                <TableCell></TableCell>
+                <TableCell></TableCell>
+                <TableCell className="text-normal text-center border-l-4">0</TableCell>
               </TableRow>
               <TableRow className="bg-blue-gray-A700">
-                <TableCell className="text-white text-sm" colSpan={2}>
+                <TableCell className="text-white text-normal text-center" colSpan={4}>
                   Total Employee (Staff) Contributions & Deductibles:
                 </TableCell>
-                <TableCell className="text-white text-sm">0</TableCell>
+                <TableCell className="text-white text-center" colSpan={3}>0</TableCell>
               </TableRow>
             </TableBody>
           </Table>
         </TableContainer>
-        <TableContainer component={Paper} className="mt-16">
+        <TableContainer component={Paper} className="mt-24">
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHead className="bg-navy">
+              <TableRow>
+                <TableCell className="text-white text-normal text-center">
+                  SOCIAL DEDUCTIONS
+                </TableCell>
+                <TableCell className="text-white text-normal text-center" colSpan={3}>
+                  Employee (Staff) Social Charges
+                </TableCell>
+                <TableCell className="text-white text-normal text-center" colSpan={3}>
+                  Company Contribution
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow className="border-b-4">
+                <TableCell></TableCell>
+                <TableCell className="text-normal text-center border-l-4">Base</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Rate/Percentage</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Amount</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Base</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Rate/Percentage</TableCell>
+                <TableCell className="text-normal text-center border-l-4">Amount</TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell className="text-normal text-center">Total</TableCell>
+                <TableCell></TableCell>
+                <TableCell></TableCell>
+                <TableCell className="text-normal text-center border-l-4 border-r-4">0</TableCell>
+                <TableCell></TableCell>
+                <TableCell></TableCell>
+                <TableCell className="text-normal text-center border-l-4">0</TableCell>
+              </TableRow>
+              <TableRow className="bg-blue-gray-A700">
+                <TableCell className="text-white text-normal text-center" colSpan={4}>
+                  Total Employee (Staff) Contributions & Deductibles:
+                </TableCell>
+                <TableCell className="text-white text-center" colSpan={3}>0</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </TableContainer>
+        <TableContainer component={Paper} className="mt-24">
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
@@ -258,97 +285,96 @@ export default function ViewPayslip() {
             <TableBody>
               <TableRow className="border-b-4">
                 <TableCell>Mounthly</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
               </TableRow>
               <TableRow className="border-b-4">
                 <TableCell>Yearly</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
-                <TableCell className="text-sm">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
+                <TableCell className="text-normal text-center border-l-4">100</TableCell>
               </TableRow>
-              <TableRow className="border-b-4 bg-gray-A700">
+              <TableRow className="border-b-4 bg-blue-gray-A700">
                 <TableCell></TableCell>
-                <TableCell className="text-sm text-white text-center">
+                <TableCell className="text-normal text-white text-center">
                   HOLIDAY N-1
                 </TableCell>
-                <TableCell className="text-sm text-white text-center">
+                <TableCell className="text-normal text-white text-center">
                   HOLIDAY N
                 </TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
               </TableRow>
               <TableRow className="border-b-4">
-                <TableCell className="text-sm">Holiday Due</TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm">9</TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-xl font-semibold" colSpan={4}>Net Pay:18000</TableCell>
-                {/* <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell> */}
+                <TableCell className="text-normal text-center">Holiday Due</TableCell>
+                <TableCell className="text-normal text-center border-l-4"></TableCell>
+                <TableCell className="text-normal text-center border-l-4 border-r-4">9</TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-xl font-semibold" colSpan={4}>
+                  Net Pay:18000
+                </TableCell>
               </TableRow>
               <TableRow className="border-b-4">
-                <TableCell className="text-sm">Taken</TableCell>
-                <TableCell className="text-sm">1</TableCell>
-                <TableCell className="text-sm">0</TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
+                <TableCell className="text-normal text-center">Taken</TableCell>
+                <TableCell className="text-normal text-center border-l-4">1</TableCell>
+                <TableCell className="text-normal text-center border-l-4 border-r-4">0</TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
               </TableRow>
               <TableRow className="border-b-4">
-                <TableCell className="text-sm">Balance</TableCell>
-                <TableCell className="text-sm">9</TableCell>
-                <TableCell className="text-sm">10</TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
-                <TableCell className="text-sm"></TableCell>
+                <TableCell className="text-normal text-center">Balance</TableCell>
+                <TableCell className="text-normal text-center border-l-4">9</TableCell>
+                <TableCell className="text-normal text-center border-l-4 border-r-4">10</TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
+                <TableCell className="text-normal text-center"></TableCell>
               </TableRow>
             </TableBody>
           </Table>

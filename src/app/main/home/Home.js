@@ -46,9 +46,7 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-24 mt-16">
           {Overviews.map((o, i) => (
             <Paper key={i} className="p-24 text-center">
-              <p className="text-[16px] text-gray-500">
-                {o.name}
-              </p>
+              <p className="text-[16px] text-gray-500">{o.name}</p>
               <p className="text-[64px] font-bold text-navy">{o.number}</p>
               <p className="text-[14px] font-semibold">{o.title}</p>
             </Paper>
@@ -79,10 +77,11 @@ export default function Home() {
           ))}
         </div>
       </div>
-      <div className="mt-16">
-        <p className="font-semibold text-[24px] mb-16">Monthly Data</p>
+      <div>
+        <p className="font-semibold text-[24px] my-16">Monthly Data</p>
         <HomeChart />
-        <HomeCalendar/>
+        <p className="font-semibold text-[24px] my-16">Holiday Calendar</p>
+        <HomeCalendar />
       </div>
     </section>
   );
