@@ -19,7 +19,7 @@ import {
   Select,
 } from "@mui/material";
 import Loader from "src/components/Loader";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Payslip() {
   const [departments, setDepartments] = useState([]);
@@ -320,9 +320,11 @@ export default function Payslip() {
                     {p.payment_date.slice(0, 10)}
                   </TableCell>
                   <TableCell component="th" scope="row" className="flex gap-4">
-                    <Button variant="contained" color="info">
-                      View
-                    </Button>
+                    <Link to="/payroll/view-payslip">
+                      <Button variant="contained" color="info">
+                        View
+                      </Button>
+                    </Link>
                     <Button variant="contained" color="secondary">
                       Return
                     </Button>

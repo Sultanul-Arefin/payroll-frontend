@@ -26,6 +26,7 @@ import PayslipSetup from "../main/payroll/PayslipSetup";
 import PrivateRoute from "src/routes/PrivateRoutes";
 import HolidayTimeManagement from "../main/holidaymanagement/HolidayTimeManagement";
 import Leave from "../leave/Leave";
+import ViewPayslip from "../main/payroll/ViewPayslip";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -143,6 +144,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <PayslipSetup />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/view-payslip",
+    element: (
+      <PrivateRoute>
+        <ViewPayslip />
       </PrivateRoute>
     ),
   },

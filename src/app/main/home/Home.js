@@ -1,7 +1,7 @@
 import { Paper } from "@mui/material";
 import React from "react";
 import HomeChart from "./HomeChart";
-// import HomeCalendar from "./HomeCalendar";
+import HomeCalendar from "./HomeCalendar";
 export default function Home() {
   const Overviews = [
     {
@@ -82,7 +82,7 @@ export default function Home() {
       <div className="mt-16">
         <p className="font-semibold text-[24px] mb-16">Monthly Data</p>
         <HomeChart />
-        {/* <HomeCalendar/> */}
+        <HomeCalendar/>
       </div>
     </section>
   );

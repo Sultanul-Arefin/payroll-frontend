@@ -2,15 +2,14 @@ import { Paper } from "@mui/material";
 import React from "react";
 import {
   XAxis,
-  YAxis,
   Tooltip,
   ResponsiveContainer,
   AreaChart,
   Area,
-  CartesianGrid,
 } from "recharts";
 
 const data = [
+  { name: "", Staff_Cost: 0, Gross_Pay: 0 },
   { name: "Jan", Staff_Cost: 10000, Gross_Pay: 20000 },
   { name: "Feb", Staff_Cost: 15000, Gross_Pay: 22000 },
   { name: "Mar", Staff_Cost: 12000, Gross_Pay: 21000 },
@@ -23,11 +22,12 @@ const data = [
   { name: "Oct", Staff_Cost: 8000, Gross_Pay: 15000 },
   { name: "Nov", Staff_Cost: 15000, Gross_Pay: 35000 },
   { name: "Dec", Staff_Cost: 8000, Gross_Pay: 15000 },
+  { name: "", Staff_Cost: 0, Gross_Pay: 0 },
 ];
 
 const HomeChart = () => {
   return (
-    <Paper className="shadow-xl flex mt-24 justify-center items-center w-full h-[32rem] lg:h-[64rem]">
+    <Paper className="flex mt-24 justify-center items-center w-full h-[32rem] lg:h-[64rem]">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           width={500}
@@ -40,10 +40,8 @@ const HomeChart = () => {
             bottom: 0,
           }}
         >
-          {/* <CartesianGrid strokeDasharray="3 3" /> */}
-          <XAxis dataKey="name" />
-          {/* <YAxis /> */}
-          <Tooltip />
+          <XAxis dataKey="name" label={false} />
+          <Tooltip dataKey="name"/>
           <Area
             type="monotone"
             dataKey="Staff_Cost"
