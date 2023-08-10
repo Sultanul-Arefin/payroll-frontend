@@ -50,7 +50,7 @@ function SignInPage() {
             .then((jsonData) => {
               navigate("/home");
               // Save the second API response to local storage
-              localStorage.setItem("permissions", JSON.stringify(jsonData.data.permssions));
+              localStorage.setItem("permissions", JSON.stringify(jsonData.data));
             })
             .catch((error) => {
               console.error(error);

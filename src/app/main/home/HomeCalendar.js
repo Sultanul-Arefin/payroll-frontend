@@ -48,7 +48,7 @@ export default function HomeCalendar() {
     <p className="bg-navy p-4 text-center">{arg.event.title}</p>
   );
   return (
-    <>
+    <div className="flex flex-col">
       <p className="font-semibold text-[24px] my-16">Holiday Calendar</p>
       <Paper className="p-24">
         <FullCalendar
@@ -60,6 +60,6 @@ export default function HomeCalendar() {
           eventContent={eventContent}
         />
       </Paper>
-    </>
+    </div>
   );
 }

@@ -138,4 +138,4 @@ const filterAndModify = (config, permissions) => {
 // Filter and modify the navigationConfig based on permissions
 const filteredNavigationConfig = filterAndModify(navigationConfig, permissions);
 
-export default filteredNavigationConfig;
+export default navigationConfig;

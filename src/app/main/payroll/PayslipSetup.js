@@ -1,5 +1,6 @@
 import {
   Button,
+  Divider,
   Paper,
   Table,
   TableBody,
@@ -19,6 +20,7 @@ export default function PayslipSetup() {
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
   const [calculations, setCalculations] = useState([]);
+  console.log(calculations);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   // get items data
@@ -157,47 +159,22 @@ export default function PayslipSetup() {
           {loading ? (
             <Loader />
           ) : (
-            <TableContainer component={Paper} className="mt-20">
-              <Table aria-label="simple table">
-                <TableHead className="bg-navy">
-                  <TableRow>
-                    <TableCell className="font-semibold text-white">
-                      Id
-                    </TableCell>
-                    <TableCell className="font-semibold text-white">
-                      Categorey Id
-                    </TableCell>
-                    <TableCell className="font-semibold text-white">
-                      Name
-                    </TableCell>
-                    <TableCell className="font-semibold text-white">
-                      Ammount
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {calculations.map((c, i) => (
-                    <TableRow
-                      key={i}
-                      sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                    >
-                      <TableCell component="th" scope="row">
-                        {c.id}
-                      </TableCell>
-                      <TableCell component="th" scope="row">
-                        {c.category_id}
-                      </TableCell>
-                      <TableCell component="th" scope="row">
-                        {c.category_name}
-                      </TableCell>
-                      <TableCell component="th" scope="row">
-                        {c.amount}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
+            <Paper className="mt-20 flex flex-col gap-6">
+              <div className="p-12 flex justify-between border-b-4">
+                <p className="font-semibold">Categorey Name</p>
+                <p className="font-semibold">Amount</p>
+              </div>
+              {calculations.map((c, i) => (
+                <div key={i} className="p-12 flex justify-between border-b-4">
+                  <p>{c.category_name}</p>
+                  <p>{c.amount}</p>
+                </div>
+              ))}
+              <div className="p-12 flex justify-between">
+                <p className="font-semibold">Net Pay</p>
+                <p className="font-semibold">0000</p>
+              </div>
+            </Paper>
           )}
         </div>
       </div>
