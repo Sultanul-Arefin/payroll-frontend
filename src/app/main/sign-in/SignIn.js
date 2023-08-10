@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
+import { useEffect } from "react";
 // import { useContext } from "react";
 // import { AuthContext } from "src/app/context/AuthProvider";
 
@@ -31,12 +32,33 @@ function SignInPage() {
         if (data.status === "success") {
           localStorage.setItem("accessToken", data.data.token);
           localStorage.setItem("userInfo", JSON.stringify(data.data.user_info));
-          localStorage.setItem("companyInfo", JSON.stringify(data.data.company_info));
-          localStorage.setItem("packageInfo", JSON.stringify(data.data.package_info));
-          navigate("/home");
-          toast.success(data.message);
-        }else if(data.status === "error"){
-          toast.error(data.message)
+          localStorage.setItem(
+            "companyInfo",
+            JSON.stringify(data.data.company_info)
+          );
+          localStorage.setItem(
+            "packageInfo",
+            JSON.stringify(data.data.package_info)
+          );
+          // Additional API Call
+          fetch("https://tellpe.com/api/v1/permissions/users", {
+            headers: {
+              Authorization: `Bearer ${data.data.token}`, // Use the newly received token
+            },
+          })
+            .then((response) => response.json())
+            .then((jsonData) => {
+              navigate("/home");
+              // Save the second API response to local storage
+              localStorage.setItem("permissions", JSON.stringify(jsonData.data.permssions));
+            })
+            .catch((error) => {
+              console.error(error);
+            });
+          
+          // toast.success(data.message);
+        } else if (data.status === "error") {
+          toast.error(data.message);
         }
       })
       .catch((e) => console.error(e));
@@ -80,10 +102,7 @@ function SignInPage() {
             />
 
             <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between">
-              <Link
-                className="text-md font-medium"
-                to="/forget-password"
-              >
+              <Link className="text-md font-medium" to="/forget-password">
                 Forgot password?
               </Link>
             </div>

@@ -1,12 +1,6 @@
 import { Paper } from "@mui/material";
 import React from "react";
-import {
-  XAxis,
-  Tooltip,
-  ResponsiveContainer,
-  AreaChart,
-  Area,
-} from "recharts";
+import { XAxis, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 
 const data = [
   { name: "", Staff_Cost: 0, Gross_Pay: 0 },
@@ -27,38 +21,41 @@ const data = [
 
 const HomeChart = () => {
   return (
-    <Paper className="flex justify-center items-center w-full h-[32rem] lg:h-[64rem]">
-      <ResponsiveContainer width="100%" height="100%">
-        <AreaChart
-          width={500}
-          height={300}
-          data={data}
-          margin={{
-            top: 0,
-            right: 0,
-            left: 0,
-            bottom: 0,
-          }}
-        >
-          <XAxis dataKey="name" label={false} />
-          <Tooltip dataKey="name"/>
-          <Area
-            type="monotone"
-            dataKey="Staff_Cost"
-            stackId="1"
-            stroke="#0096FF"
-            fill="#0096FF"
-          />
-          <Area
-            type="monotone"
-            dataKey="Gross_Pay"
-            stackId="1"
-            stroke="#3730A3"
-            fill="#3730A3"
-          />
-        </AreaChart>
-      </ResponsiveContainer>
-    </Paper>
+    <>
+      <p className="font-semibold text-[24px] my-16">Monthly Data</p>
+      <Paper className="flex justify-center items-center w-full h-[32rem] lg:h-[64rem]">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart
+            width={500}
+            height={300}
+            data={data}
+            margin={{
+              top: 0,
+              right: 0,
+              left: 0,
+              bottom: 0,
+            }}
+          >
+            <XAxis dataKey="name" label={false} />
+            <Tooltip dataKey="name" />
+            <Area
+              type="monotone"
+              dataKey="Staff_Cost"
+              stackId="1"
+              stroke="#0096FF"
+              fill="#0096FF"
+            />
+            <Area
+              type="monotone"
+              dataKey="Gross_Pay"
+              stackId="1"
+              stroke="#3730A3"
+              fill="#3730A3"
+            />
+          </AreaChart>
+        </ResponsiveContainer>
+      </Paper>
+    </>
   );
 };
 

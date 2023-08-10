@@ -6,7 +6,7 @@ import tr from "./navigation-i18n/tr";
 i18next.addResourceBundle("en", "navigation", en);
 i18next.addResourceBundle("tr", "navigation", tr);
 i18next.addResourceBundle("ar", "navigation", ar);
-
+const permissions = JSON.parse(localStorage.getItem("permissions")) || [];
 const navigationConfig = [
   {
     id: "home",
@@ -47,6 +47,29 @@ const navigationConfig = [
     ],
   },
   {
+    id: "payroll",
+    title: "Payroll",
+    type: "collapse",
+    icon: "heroicons-outline:credit-card",
+    translate: "PAYROLL",
+    children: [
+      {
+        id: "employee_list",
+        title: "Salary Items",
+        type: "item",
+        url: "/payroll/categorey-list",
+        end: true,
+      },
+      {
+        id: "payslip",
+        title: "Create Payslip",
+        type: "item",
+        url: "/payroll/payslip",
+        end: true,
+      },
+    ],
+  },
+  {
     id: "employee",
     title: "Employee",
     type: "collapse",
@@ -61,6 +84,14 @@ const navigationConfig = [
         end: true,
       },
     ],
+  },
+  {
+    id: 'projects',
+    title: 'Projects',
+    type: 'item',
+    icon: 'heroicons-outline:view-boards',
+    url: '/projects',
+    translate: 'PROJECTS',
   },
   {
     id: 'attandance',
@@ -86,37 +117,25 @@ const navigationConfig = [
     url: '/holiday_time_management',
     translate: 'Holiday',
   },
-  {
-    id: "payroll",
-    title: "Payroll",
-    type: "collapse",
-    icon: "heroicons-outline:credit-card",
-    translate: "PAYROLL",
-    children: [
-      {
-        id: "employee_list",
-        title: "Salary Items",
-        type: "item",
-        url: "/payroll/categorey-list",
-        end: true,
-      },
-      {
-        id: "payslip",
-        title: "Create Payslip",
-        type: "item",
-        url: "/payroll/payslip",
-        end: true,
-      },
-    ],
-  },
-  {
-    id: 'projects',
-    title: 'Projects',
-    type: 'item',
-    icon: 'heroicons-outline:view-boards',
-    url: '/projects',
-    translate: 'PROJECTS',
-  },
 ];
+// Function to recursively filter and modify the navigationConfig
+const filterAndModify = (config, permissions) => {
+  return config.map(item => {
+    const permissionItem = permissions.find(perm => perm.id === item.id);
+    
+    if (permissionItem) {
+      const newItem = { ...item };
+      if (permissionItem.childeren) {
+        newItem.children = filterAndModify(item.children, permissionItem.childeren);
+      }
+      return newItem;
+    }
+    
+    return null;
+  }).filter(Boolean);
+};
 
-export default navigationConfig;
+// Filter and modify the navigationConfig based on permissions
+const filteredNavigationConfig = filterAndModify(navigationConfig, permissions);
+
+export default filteredNavigationConfig;
