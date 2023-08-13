@@ -28,6 +28,7 @@ import HolidayTimeManagement from "../main/holidaymanagement/HolidayTimeManageme
 import Leave from "../leave/Leave";
 import ViewPayslip from "../main/payroll/ViewPayslip";
 import CategoreyListDetails from "../main/payroll/CategoreyListDetails";
+import EmployeProfile from "../main/employee/EmployeProfile";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -210,6 +211,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <HolidayTimeManagement />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/profile",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EmployeProfile />{" "}
       </PrivateRoute>
     ),
   },

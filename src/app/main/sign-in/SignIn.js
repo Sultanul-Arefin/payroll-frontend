@@ -7,9 +7,6 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
-import { useEffect } from "react";
-// import { useContext } from "react";
-// import { AuthContext } from "src/app/context/AuthProvider";
 
 function SignInPage() {
   const navigate = useNavigate();
@@ -40,6 +37,7 @@ function SignInPage() {
             "packageInfo",
             JSON.stringify(data.data.package_info)
           );
+          localStorage.setItem("userId", data.data.id)
           // Additional API Call
           fetch("https://tellpe.com/api/v1/permissions/users", {
             headers: {
@@ -48,9 +46,9 @@ function SignInPage() {
           })
             .then((response) => response.json())
             .then((jsonData) => {
-              navigate("/home");
               // Save the second API response to local storage
               localStorage.setItem("permissions", JSON.stringify(jsonData.data));
+              navigate("/home");
             })
             .catch((error) => {
               console.error(error);

@@ -70,7 +70,7 @@ export default function HomeCompanyOverview() {
       ) : (
         <div>
           <p className="font-semibold text-[24px]">Company Overview</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-24 mt-24">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-24 mt-24">
             <Paper className="p-12 text-center">
               <p className="text-[16px] text-gray-500">Total Employee</p>
               <p className="text-[64px] font-bold text-navy">

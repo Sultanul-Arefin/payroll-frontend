@@ -94,11 +94,19 @@ const navigationConfig = [
     translate: 'PROJECTS',
   },
   {
+    id: 'profile',
+    title: 'Profile',
+    type: 'item',
+    icon: 'heroicons-outline:document-text',
+    url: '/profile',
+    translate: 'PROFILE',
+  },
+  {
     id: "attendance",
-    title: "Attendance",
+    title: "Appearance",
     type: "collapse",
     icon: "heroicons-outline:finger-print",
-    translate: "Attendance",
+    translate: "APPEARANCE",
     children: [
       {
         id: "attendance",
