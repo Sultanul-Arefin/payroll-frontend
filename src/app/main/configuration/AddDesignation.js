@@ -76,6 +76,9 @@ export default function AddDesignation() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
+    if(response.status === 401){
+      navigate("/sign-in");
+    }
     return response.json();
   }
 
@@ -84,7 +87,7 @@ export default function AddDesignation() {
   }
 
   if (isError) {
-    return navigate("/sign-in");
+    return console.error(isError.message);
   }
 
   //add department function

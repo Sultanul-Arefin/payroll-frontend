@@ -27,6 +27,7 @@ import PrivateRoute from "src/routes/PrivateRoutes";
 import HolidayTimeManagement from "../main/holidaymanagement/HolidayTimeManagement";
 import Leave from "../leave/Leave";
 import ViewPayslip from "../main/payroll/ViewPayslip";
+import CategoreyListDetails from "../main/payroll/CategoreyListDetails";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -120,6 +121,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <CategoreyList />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/categorey-list-details/:id",
+    element: (
+      <PrivateRoute>
+        <CategoreyListDetails />
       </PrivateRoute>
     ),
   },

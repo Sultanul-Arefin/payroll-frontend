@@ -19,7 +19,7 @@ import DialogContent from "@mui/material/DialogContent";
 import { Button, FormControl } from "@mui/material";
 
 export default function CategoreyList() {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -109,7 +109,7 @@ export default function CategoreyList() {
           <Dialog open={open} onClose={handleClose}>
             <form onSubmit={addSalaryItem}>
               <DialogContent>
-              <p className="text-[18px] mb-16 font-bold">Add Items</p>
+                <p className="text-[18px] mb-16 font-bold">Add Items</p>
                 <FormControl fullWidth>
                   <InputLabel id="select-categorey-label">
                     Select Categorey
@@ -170,9 +170,11 @@ export default function CategoreyList() {
                     {c.name}
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Button variant="contained" color="secondary">
-                      View
-                    </Button>
+                    <Link to={`/payroll/categorey-list-details/${c.id}`}>
+                      <Button variant="contained" color="secondary">
+                        View
+                      </Button>
+                    </Link>
                   </TableCell>
                 </TableRow>
               ))}

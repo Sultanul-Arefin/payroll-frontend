@@ -39,22 +39,22 @@ export default function HomeEmployeeAction() {
                   Documents
                 </Button>
               </Link>
-              <Link>
+              <Link to="/attandance">
                 <Button variant="contained" color="success">
                   Attendance
                 </Button>
               </Link>
-              <Link>
+              <Link to={'/projects'}>
                 <Button variant="contained" color="warning">
                   Task
                 </Button>
               </Link>
-              <Link>
+              <Link to='/payroll/payslip'>
                 <Button variant="contained" color="secondary">
                   Payslip
                 </Button>
               </Link>
-              <Link>
+              <Link to='/leave'>
                 <Button variant="contained" color="error">
                   Leave
                 </Button>

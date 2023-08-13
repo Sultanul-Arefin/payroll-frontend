@@ -70,7 +70,7 @@ export default function AddDepartment() {
 
   }
   //get company parent departments
-  const { isLoading, isError, data, error, refetch } = useQuery(
+  const { isLoading, isError, data, refetch } = useQuery(
     ["departments"],
     fetchGetData
   );
@@ -83,6 +83,9 @@ export default function AddDepartment() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
+    if(response.status === 401){
+      navigate("/sign-in");
+    }
     return response.json();
   }
 
@@ -91,7 +94,7 @@ export default function AddDepartment() {
   }
 
   if (isError) {
-    return navigate("/sign-in");;
+    return console.error(isError.message);
   }
 
   //add department function

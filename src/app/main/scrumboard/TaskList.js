@@ -28,6 +28,9 @@ export default function TaskList() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
+    if(response.status === 401){
+      navigate("/sign-in");
+    }
     return response.json();
   }
 
@@ -36,7 +39,7 @@ export default function TaskList() {
   }
 
   if (isError) {
-    return navigate("/sign-in");
+    return console.error(isError.message);
   }
   //add column
   const handleAddColumn = (e) => {

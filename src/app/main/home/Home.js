@@ -8,21 +8,17 @@ export default function Home() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   return (
     <section className="p-24">
-      {userInfo.user_role === "super-admin" ? (
+      {userInfo.user_role === "employee" ? (
         <>
           <HomeEmployeeAction />
-          <div className="grid grid-cols-2 ">
-            <HomeCalendar />
-          </div>
+          <HomeCalendar />
         </>
       ) : (
         <>
           <HomeCompanyOverview />
           <HomeFinanceDashboard />
           <HomeChart />
-          <div className="">
-            <HomeCalendar />
-          </div>
+          <HomeCalendar />
         </>
       )}
     </section>
