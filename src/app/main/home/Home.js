@@ -11,14 +11,18 @@ export default function Home() {
       {userInfo.user_role === "employee" ? (
         <>
           <HomeEmployeeAction />
-          <HomeCalendar />
+          <div className="w-2/3">
+            <HomeCalendar />
+          </div>
         </>
       ) : (
         <>
           <HomeCompanyOverview />
           <HomeFinanceDashboard />
           <HomeChart />
-          <HomeCalendar />
+          <div className="w-2/3">
+            <HomeCalendar />
+          </div>
         </>
       )}
     </section>
