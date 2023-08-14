@@ -22,6 +22,8 @@ import Loader from "src/components/Loader";
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Payslip() {
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  const userId = localStorage.getItem("userId");
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
   const [employees, setEmployees] = useState([]);
@@ -114,11 +116,18 @@ export default function Payslip() {
   }, [departmentId]);
 
   // get payslips data
+  let url;
+  if (userInfo.user_role === "employee") {
+    url = `https://tellpe.com/api/v1/payslips?employee_id=${userId}`;
+  } else {
+    url = "https://tellpe.com/api/v1/payslips";
+  }
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
+
       try {
-        const response = await fetch("https://tellpe.com/api/v1/payslips", {
+        const response = await fetch(url, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -138,7 +147,9 @@ export default function Payslip() {
     };
 
     fetchData();
-  }, []);
+  }, [url]);
+
+  console.log(payslips);
 
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {

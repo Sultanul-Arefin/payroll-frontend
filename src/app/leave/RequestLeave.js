@@ -12,7 +12,7 @@ import { toast } from "react-toastify";
 import DateRangeIcon from "@mui/icons-material/DateRange";
 import { useNavigate } from "react-router-dom";
 
-export default function RequestLeave() {
+export default function RequestLeave({setValue}) {
   const navigate = useNavigate();
   const [selectedDates, setSelectedDates] = useState([]);
   //manage popover
@@ -56,7 +56,7 @@ export default function RequestLeave() {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          form.reset();
+          setValue(1);
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {

@@ -6,6 +6,7 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { Paper } from "@mui/material";
 import RequestLeave from "./RequestLeave";
+import LeaveReport from "./LeaveReport";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -64,10 +65,10 @@ export default function Leave() {
           </Tabs>
         </Box>
         <CustomTabPanel value={value} index={0}>
-          <RequestLeave />
+          <RequestLeave setValue={setValue}/>
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
-          Item Two
+          <LeaveReport/>
         </CustomTabPanel>
       </Box>
     </div>

@@ -24,10 +24,10 @@ export default function HolidayDetailsDialogue({
 }) {
   const defaultEmployeeName = leaveDetails.employee_name || "";
   const defaultEmployeeEmail = leaveDetails.employee_email || "";
+  const defaultLeaveId = leaveDetails.id || "";
   const defaultEmployeeDepartment = leaveDetails.employee_department || "";
   const defaultEmployeeLeaveType = leaveDetails.leave_type_name || "";
   const defaultEmployeeLeaveMessage = leaveDetails.employee_leave_message || "";
-
   //handle leave approve or deny
   const handleAppproveDenyLeave = (statusId, leaveId) => {
     const user_leave_id = leaveId;
@@ -84,32 +84,35 @@ export default function HolidayDetailsDialogue({
         <DialogContent>
           <div id="alert-dialog-slide-description">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <div>
-                <p className="mb-8 font-semibold">Name</p>
-                <TextField disabled value={defaultEmployeeName} fullWidth/>
-              </div>
-              <div>
-                <p className="mb-8 font-semibold">Email</p>
-                <TextField disabled value={defaultEmployeeEmail} fullWidth/>
-              </div>
-              <div>
-                <p className="mb-8 font-semibold">Department</p>
-                <TextField disabled value={defaultEmployeeDepartment} fullWidth/>
-              </div>
-              <div>
-                <p className="mb-8 font-semibold">Leave type</p>
-                <TextField disabled value={defaultEmployeeLeaveType} fullWidth/>
-              </div>
-              <div>
-                <p className="mb-8 font-semibold">Message</p>
-                <p>{defaultEmployeeLeaveMessage}</p>
-              </div>
+              <p>
+                <span className="font-semibold">Name:</span>{" "}
+                {defaultEmployeeName}
+              </p>
+              <p>
+                <span className="font-semibold">Email:</span>{" "}
+                {defaultEmployeeEmail}
+              </p>
+              <p>
+                <span className="font-semibold">Department:</span>{" "}
+                {defaultEmployeeDepartment}
+              </p>
+              <p>
+                <span className="font-semibold">Leave type:</span>{" "}
+                {defaultEmployeeLeaveType}
+              </p>
+              <p>
+                <span className="font-semibold">Leave type:</span>{" "}
+                {defaultEmployeeLeaveMessage}
+              </p>
             </div>
             <div className="mt-8">
               <p className="font-semibold mb-8">Leave Dates</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
                 {leaveDetails.leave_details?.map((ld, i) => (
-                  <p key={i} className="px-8 py-4 bg-gray-300 rounded-full w-fit">
+                  <p
+                    key={i}
+                    className="px-8 py-4 bg-gray-300 rounded-full w-fit"
+                  >
                     {ld.date}
                   </p>
                 ))}
@@ -133,7 +136,7 @@ export default function HolidayDetailsDialogue({
             variant="contained"
             color="success"
             onClick={() =>
-              handleAppproveDenyLeave(1, leaveDetails.leave_status)
+              handleAppproveDenyLeave(1, defaultLeaveId)
             }
           >
             Approve
@@ -142,7 +145,7 @@ export default function HolidayDetailsDialogue({
             variant="contained"
             color="warning"
             onClick={() =>
-              handleAppproveDenyLeave(3, 1, leaveDetails.leave_status)
+              handleAppproveDenyLeave(3, defaultLeaveId)
             }
           >
             Deny

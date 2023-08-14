@@ -4,6 +4,7 @@ import HomeCalendar from "./HomeCalendar";
 import HomeCompanyOverview from "./HomeCompanyOverview";
 import HomeFinanceDashboard from "./HomeFinanceDashboard";
 import HomeEmployeeAction from "./HomeEmployeeAction";
+import HomeAgenda from "./HomeAgenda";
 export default function Home() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   return (
@@ -11,8 +12,9 @@ export default function Home() {
       {userInfo.user_role === "employee" ? (
         <>
           <HomeEmployeeAction />
-          <div className="w-2/3">
-            <HomeCalendar />
+          <div className="md:w-2/3">
+            <HomeAgenda/>
+            {/* <HomeCalendar /> */}
           </div>
         </>
       ) : (
@@ -20,8 +22,9 @@ export default function Home() {
           <HomeCompanyOverview />
           <HomeFinanceDashboard />
           <HomeChart />
-          <div className="w-2/3">
-            <HomeCalendar />
+          <div className="md:w-2/3">
+            <HomeAgenda/>
+            {/* <HomeCalendar /> */}
           </div>
         </>
       )}
