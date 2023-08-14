@@ -1,19 +1,62 @@
 import {
+  Box,
   Button,
   FormControl,
   InputLabel,
   MenuItem,
+  Paper,
   Select,
+  Tab,
+  Tabs,
   TextField,
   Typography,
 } from "@mui/material";
+import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 
+function CustomTabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography component="div">{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+CustomTabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
+  };
+}
+
 export default function AddEmployee() {
+  const [value, setValue] = React.useState(0);
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
   const [userImage, setUserImage] = useState(null);
   const [gender, setGender] = useState("");
   const [department, setDepartment] = useState("");
@@ -111,7 +154,7 @@ export default function AddEmployee() {
           navigate("/sign-in");
           return;
         }
-        
+
         const jsonData = await response.json();
         setEmployess(jsonData.data);
       } catch (error) {
@@ -167,157 +210,185 @@ export default function AddEmployee() {
   }, []);
   return (
     <div className="p-24 min-h-screen">
-      <form
-        onSubmit={handleAddEmployee}
-        className="flex flex-col p-24 gap-16 w-full bg-white h-fit rounded-lg"
-      >
-        <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-          {userImage && (
-            <img src={URL.createObjectURL(userImage)} alt="preview_image" />
-          )}
-          <div className="absolute top-0 h-full w-full flex justify-center items-center">
-            <div className="flex gap-2">
-              <label htmlFor="user_image">
-                <CameraAltIcon className="text-white cursor-pointer" />
-              </label>
-              <DeleteIcon
-                className="text-white cursor-pointer"
-                onClick={() => setUserImage(null)}
+      <Box sx={{ width: "100%" }} component={Paper}>
+        <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+          <Tabs
+            value={value}
+            onChange={handleChange}
+            textColor="secondary"
+            indicatorColor="secondary"
+            aria-label="basic tabs example"
+            variant="fullWidth"
+          >
+            <Tab label="Employee Info" {...a11yProps(0)} />
+            <Tab label="Office Info" {...a11yProps(1)} />
+            <Tab label="Contract Docs" {...a11yProps(2)} />
+            <Tab label="Official Docs" {...a11yProps(3)} />
+            <Tab label="Other Docs" {...a11yProps(4)} />
+          </Tabs>
+        </Box>
+        <form onSubmit={handleAddEmployee}>
+          <CustomTabPanel value={value} index={0}>
+            <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
+              {userImage && (
+                <img src={URL.createObjectURL(userImage)} alt="preview_image" />
+              )}
+              <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                <div className="flex gap-2">
+                  <label htmlFor="user_image">
+                    <CameraAltIcon className="text-white cursor-pointer" />
+                  </label>
+                  <DeleteIcon
+                    className="text-white cursor-pointer"
+                    onClick={() => setUserImage(null)}
+                  />
+                </div>
+              </div>
+              <TextField
+                type="file"
+                id="user_image"
+                accept="image/jpeg, image/jpg, image/png"
+                onChange={(e) => setUserImage(e.target.files[0])}
+                name="user_image"
+                className="hidden"
               />
             </div>
-          </div>
-          <TextField
-            type="file"
-            id="user_image"
-            accept="image/jpeg, image/jpg, image/png"
-            onChange={(e) => setUserImage(e.target.files[0])}
-            name="user_image"
-            className="hidden"
-          />
-        </div>
-        <div>
-          <Typography variant="h6" className="font-semibold mb-16">
-            Personal Information
-          </Typography>
-          <div className="grid sm:grid-cols-2 gap-16">
-            <TextField label="Enter Name" name="name" />
-            <TextField name="date_of_birth" type="date" />
-            <FormControl fullWidth>
-              <InputLabel id="gender-label">Select Gender</InputLabel>
-              <Select
-                defaultValue=""
-                onChange={(e) => setGender(e.target.value)}
-                labelId="gender-label"
-                name="gender"
-                id="gender"
-                label="Select Gender"
-              >
-                <MenuItem value={0}>Female</MenuItem>
-                <MenuItem value={1}>Male</MenuItem>
-                <MenuItem value={2}>Other</MenuItem>
-              </Select>
-            </FormControl>
-            <TextField label="Enter Phone Number" name="user_phone" />
-            <TextField label="Enter Area" name="user_area" />
-            <TextField label="Enter City" name="user_city" />
-            <TextField label="Enter Zip Code" name="zip_code" />
-            <TextField label="Enter Country" name="country_id" />
-            <TextField label="Enter Passport Number" name="passport" />
-            <TextField label="Enter NID Number" name="nid" />
-            <TextField label="Enter Tin Number" name="tin" />
-          </div>
-        </div>
+            <div>
+              <Typography variant="h6" className="font-semibold mb-16">
+                Personal Information
+              </Typography>
+              <div className="grid sm:grid-cols-2 gap-16">
+                <TextField label="Enter Name" name="name" />
+                <TextField name="date_of_birth" type="date" />
+                <FormControl fullWidth>
+                  <InputLabel id="gender-label">Select Gender</InputLabel>
+                  <Select
+                    defaultValue=""
+                    onChange={(e) => setGender(e.target.value)}
+                    labelId="gender-label"
+                    name="gender"
+                    id="gender"
+                    label="Select Gender"
+                  >
+                    <MenuItem value={0}>Female</MenuItem>
+                    <MenuItem value={1}>Male</MenuItem>
+                    <MenuItem value={2}>Other</MenuItem>
+                  </Select>
+                </FormControl>
+                <TextField label="Enter Phone Number" name="user_phone" />
+                <TextField label="Enter Area" name="user_area" />
+                <TextField label="Enter City" name="user_city" />
+                <TextField label="Enter Zip Code" name="zip_code" />
+                <TextField label="Enter Country" name="country_id" />
+                <TextField label="Enter Passport Number" name="passport" />
+                <TextField label="Enter NID Number" name="nid" />
+                <TextField label="Enter Tin Number" name="tin" />
+              </div>
+            </div>
+          </CustomTabPanel>
+          <CustomTabPanel value={value} index={1}>
+            <div>
+              <Typography variant="h6" className="font-semibold mb-16">
+                Company Information
+              </Typography>
+              <div className="grid sm:grid-cols-2 gap-16">
+                <TextField label="Enter Company Id" name="company_id" />
+                <FormControl fullWidth>
+                  <InputLabel id="department-label">
+                    Enter Department
+                  </InputLabel>
+                  <Select
+                    defaultValue=""
+                    labelId="department-label"
+                    id="department_id"
+                    label="Enter Department"
+                    onChange={(e) => setDepartment(e.target.value)}
+                  >
+                    {departments.map((e, i) => (
+                      <MenuItem key={i} value={e.id}>
+                        {e.department_name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="designation-label">
+                    Enter Designation
+                  </InputLabel>
+                  <Select
+                    defaultValue=""
+                    labelId="designation-label"
+                    id="designation_id"
+                    label="Enter Designation"
+                    onChange={(e) => setDesignation(e.target.value)}
+                  >
+                    {designations.map((e, i) => (
+                      <MenuItem key={i} value={e.id}>
+                        {e.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="assign-label">Assign To</InputLabel>
+                  <Select
+                    defaultValue=""
+                    onChange={(e) => setAssign(e.target.value)}
+                    labelId="assign-label"
+                    id="assign_to"
+                    label="Assign To"
+                  >
+                    {employees.map((e, i) => (
+                      <MenuItem key={i} value={e.id}>
+                        {e.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <TextField name="joining_date" type="date" />
+              </div>
+              <div>
+                <Typography variant="h6" className="font-semibold my-16">
+                  Account Information
+                </Typography>
+                <div className="grid sm:grid-cols-2 gap-16">
+                  <TextField label="Enter Email" name="email" />
+                  <TextField
+                    label="Enter Password"
+                    name="password"
+                    type="password"
+                  />
+                </div>
+              </div>
+              <div>
+                <Typography variant="h6" className="font-semibold my-16">
+                  Bank Information
+                </Typography>
+                <div className="grid sm:grid-cols-2 gap-16">
+                  <TextField label="Enter Bank Name" name="bank_name" />
+                  <TextField
+                    label="Enter Swift Code"
+                    name="bank_bic_or_swift_code"
+                  />
+                  <TextField
+                    label="Enter Account Number"
+                    name="bank_iban_or_account_no"
+                  />
+                </div>
+              </div>
 
-        <div>
-          <Typography variant="h6" className="font-semibold mb-16">
-            Company Information
-          </Typography>
-          <div className="grid sm:grid-cols-2 gap-16">
-            <TextField label="Enter Company Id" name="company_id" />
-            <FormControl fullWidth>
-              <InputLabel id="department-label">Enter Department</InputLabel>
-              <Select
-                defaultValue=""
-                labelId="department-label"
-                id="department_id"
-                label="Enter Department"
-                onChange={(e) => setDepartment(e.target.value)}
+              <Button
+                variant="contained"
+                color="secondary"
+                type="submit"
+                className="w-fit"
               >
-                {departments.map((e, i) => (
-                  <MenuItem key={i} value={e.id}>
-                    {e.department_name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <FormControl fullWidth>
-              <InputLabel id="designation-label">Enter Designation</InputLabel>
-              <Select
-                defaultValue=""
-                labelId="designation-label"
-                id="designation_id"
-                label="Enter Designation"
-                onChange={(e) => setDesignation(e.target.value)}
-              >
-                {designations.map((e, i) => (
-                  <MenuItem key={i} value={e.id}>
-                    {e.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <FormControl fullWidth>
-              <InputLabel id="assign-label">Assign To</InputLabel>
-              <Select
-                defaultValue=""
-                onChange={(e) => setAssign(e.target.value)}
-                labelId="assign-label"
-                id="assign_to"
-                label="Assign To"
-              >
-                {employees.map((e, i) => (
-                  <MenuItem key={i} value={e.id}>
-                    {e.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <TextField name="joining_date" type="date" />
-          </div>
-        </div>
-
-        <div>
-          <Typography variant="h6" className="font-semibold mb-16">
-            Account Information
-          </Typography>
-          <div className="grid sm:grid-cols-2 gap-16">
-            <TextField label="Enter Email" name="email" />
-            <TextField label="Enter Password" name="password" type="password" />
-          </div>
-        </div>
-        <div>
-          <Typography variant="h6" className="font-semibold mb-16">
-            Bank Information
-          </Typography>
-          <div className="grid sm:grid-cols-2 gap-16">
-            <TextField label="Enter Bank Name" name="bank_name" />
-            <TextField label="Enter Swift Code" name="bank_bic_or_swift_code" />
-            <TextField
-              label="Enter Account Number"
-              name="bank_iban_or_account_no"
-            />
-          </div>
-        </div>
-
-        <Button
-          variant="contained"
-          color="secondary"
-          type="submit"
-          className="w-fit"
-        >
-          Add Employee
-        </Button>
-      </form>
+                Add Employee
+              </Button>
+            </div>
+          </CustomTabPanel>
+        </form>
+      </Box>
     </div>
   );
 }
