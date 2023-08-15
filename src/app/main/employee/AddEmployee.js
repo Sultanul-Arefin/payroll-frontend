@@ -1,20 +1,23 @@
 import {
   Box,
-  Button,
-  FormControl,
-  InputLabel,
-  MenuItem,
   Paper,
-  Select,
   Tab,
   Tabs,
+  FormControl,
+  InputLabel,
+  Select,
   TextField,
+  MenuItem,
   Typography,
+  Button,
+  Stack,
 } from "@mui/material";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import ContactDocuments from "./addEmployeeTabs/ContactDocuments";
+import OfficialDocuments from "./addEmployeeTabs/OfficialDocuments";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 
@@ -57,17 +60,51 @@ export default function AddEmployee() {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+  // personal information states
   const [userImage, setUserImage] = useState(null);
+  const [userName, setUserName] = useState("");
+  const [dob, setDob] = useState("");
   const [gender, setGender] = useState("");
+  const [userPhone, setUserPhone] = useState("");
+  const [userArea, setUserArea] = useState("");
+  const [userCity, setUserCity] = useState("");
+  const [userZipCide, setUserZipCide] = useState("");
+  const [userCountry, setUserCountry] = useState("");
+  const [userPassportNumber, setUserPassportNumber] = useState("");
+  const [userNidNumber, setUserNidNumber] = useState("");
+  const [userTinNumber, setUserTinNumber] = useState("");
+  // ofiice information states
+  const [companyId, setCompanyId] = useState("");
+  const [joiningDate, setJoiningDate] = useState("");
   const [department, setDepartment] = useState("");
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
-  const navigate = useNavigate();
-  const accessToken = localStorage.getItem("accessToken");
+  const [payslipType, setPayslipType] = useState("");
+  const [accountEmail, setAccountEmail] = useState("");
+  const [accountPassword, setAccountPassword] = useState("");
+  const [bankName, setBankName] = useState("");
+  const [swiftCode, setSwiftCode] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  //wages setup states
+  const [fixed, isFixed] = useState(false);
+  const [ordinaryTimeRate, setOrdinaryTimeRate] = useState("");
+  const [maternityLeaveRate, setMaternityLeaveRate] = useState("");
+  const [sickLeaveRate, setSickLeaveRate] = useState("");
+  const [paidSickLeaveRate, setPaidSickLeaveRate] = useState("");
+  const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState("");
+  const [absent, setAbsent] = useState("");
+  const [doubleOverTimeRate, setDoubleOverTimeRate] = useState("");
+  const [recuperatedHours, setRecuperatedHours] = useState("");
+  const [bonus, setBonus] = useState("");
+  const [overTimeRate, setOverTimeRate] = useState("");
+  const [holidayRate, setHolidayRate] = useState("");
+  //states of data array
   const [employees, setEmployess] = useState([]);
   const [designations, setDesignations] = useState([]);
   const [departments, setDepartments] = useState([]);
-  //add employee
+  const accessToken = localStorage.getItem("accessToken");
+  const navigate = useNavigate();
+  //add a employee
   const handleAddEmployee = (e) => {
     e.preventDefault();
     const form = e.target;
@@ -94,6 +131,7 @@ export default function AddEmployee() {
     const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
 
     const formData = new FormData();
+    // personal information
     formData.append("user_image", userImage);
     formData.append("name", name);
     formData.append("date_of_birth", date_of_birth);
@@ -106,13 +144,16 @@ export default function AddEmployee() {
     formData.append("passport", passport);
     formData.append("nid", nid);
     formData.append("tin", tin);
+    // company information
     formData.append("company_id", company_id);
     formData.append("joining_date", joining_date);
     formData.append("department_id", department);
     formData.append("designation_id", designation);
+    // account information
     formData.append("assign_to", assign);
     formData.append("email", email);
     formData.append("password", password);
+    // bank information
     formData.append("bank_name", bank_name);
     formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
     formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
@@ -141,7 +182,7 @@ export default function AddEmployee() {
       })
       .catch((error) => console.error(error));
   };
-  //get employee data
+  //get employees
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -224,11 +265,11 @@ export default function AddEmployee() {
             <Tab label="Office Info" {...a11yProps(1)} />
             <Tab label="Contract Docs" {...a11yProps(2)} />
             <Tab label="Official Docs" {...a11yProps(3)} />
-            <Tab label="Other Docs" {...a11yProps(4)} />
           </Tabs>
         </Box>
-        <form onSubmit={handleAddEmployee}>
-          <CustomTabPanel value={value} index={0}>
+        {/* personal information data field */}
+        <CustomTabPanel value={value} index={0}>
+          <div>
             <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
               {userImage && (
                 <img src={URL.createObjectURL(userImage)} alt="preview_image" />
@@ -254,140 +295,355 @@ export default function AddEmployee() {
               />
             </div>
             <div>
-              <Typography variant="h6" className="font-semibold mb-16">
+              <Typography variant="h6" className="font-semibold my-16">
                 Personal Information
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
-                <TextField label="Enter Name" name="name" />
-                <TextField name="date_of_birth" type="date" />
+                <TextField
+                  required
+                  label="Enter Name"
+                  name="name"
+                  defaultValue={userName}
+                  onChange={(e) => setUserName(e.target.value)}
+                />
+                <TextField
+                  required
+                  name="date_of_birth"
+                  type="date"
+                  label="Enter DOB"
+                  defaultValue={dob}
+                  onChange={(e) => setDob(e.target.value)}
+                  InputLabelProps={{
+                    shrink: true,
+                  }}
+                />
                 <FormControl fullWidth>
                   <InputLabel id="gender-label">Select Gender</InputLabel>
                   <Select
-                    defaultValue=""
+                    defaultValue={gender}
                     onChange={(e) => setGender(e.target.value)}
                     labelId="gender-label"
                     name="gender"
                     id="gender"
                     label="Select Gender"
+                    required
                   >
                     <MenuItem value={0}>Female</MenuItem>
                     <MenuItem value={1}>Male</MenuItem>
-                    <MenuItem value={2}>Other</MenuItem>
                   </Select>
                 </FormControl>
-                <TextField label="Enter Phone Number" name="user_phone" />
-                <TextField label="Enter Area" name="user_area" />
-                <TextField label="Enter City" name="user_city" />
-                <TextField label="Enter Zip Code" name="zip_code" />
-                <TextField label="Enter Country" name="country_id" />
-                <TextField label="Enter Passport Number" name="passport" />
-                <TextField label="Enter NID Number" name="nid" />
-                <TextField label="Enter Tin Number" name="tin" />
+                <TextField
+                  required
+                  label="Enter Phone Number"
+                  name="user_phone"
+                  defaultValue={userPhone}
+                  onChange={(e) => setUserPhone(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter Area"
+                  name="user_area"
+                  defaultValue={userArea}
+                  onChange={(e) => setUserArea(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter City"
+                  name="user_city"
+                  defaultValue={userCity}
+                  onChange={(e) => setUserCity(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter Zip Code"
+                  name="zip_code"
+                  defaultValue={userZipCide}
+                  onChange={(e) => setUserZipCide(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter Country"
+                  name="country_id"
+                  defaultValue={userCountry}
+                  onChange={(e) => setUserCountry(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter Passport Number"
+                  name="passport"
+                  defaultValue={userPassportNumber}
+                  onChange={(e) => setUserPassportNumber(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter NID Number"
+                  name="nid"
+                  defaultValue={userNidNumber}
+                  onChange={(e) => setUserNidNumber(e.target.value)}
+                />
+                <TextField
+                  required
+                  label="Enter Tin Number"
+                  name="tin"
+                  defaultValue={userTinNumber}
+                  onChange={(e) => setUserTinNumber(e.target.value)}
+                />
+              </div>
+              <div className="flex justify-center mt-24">
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => setValue(1)}
+                >
+                  Next
+                </Button>
               </div>
             </div>
-          </CustomTabPanel>
-          <CustomTabPanel value={value} index={1}>
+          </div>
+        </CustomTabPanel>
+        {/* office information data field */}
+        <CustomTabPanel value={value} index={1}>
+          <div>
+            <Typography variant="h6" className="font-semibold mb-16">
+              Company Information
+            </Typography>
+            <div className="grid sm:grid-cols-2 gap-16">
+              <TextField
+                label="Enter Company Id"
+                name="company_id"
+                defaultValue={companyId}
+                onChange={(e) => setCompanyId(e.target.value)}
+              />
+              <TextField
+                name="joining_date"
+                type="date"
+                label="Enter Joining Date"
+                InputLabelProps={{
+                  shrink: true,
+                }}
+                defaultValue={joiningDate}
+                onChange={(e) => setJoiningDate(e.target.value)}
+              />
+              <FormControl fullWidth>
+                <InputLabel id="department-label">Enter Department</InputLabel>
+                <Select
+                  defaultValue={department}
+                  labelId="department-label"
+                  id="department_id"
+                  label="Enter Department"
+                  onChange={(e) => setDepartment(e.target.value)}
+                >
+                  {departments.map((e, i) => (
+                    <MenuItem key={i} value={e.id}>
+                      {e.department_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <FormControl fullWidth>
+                <InputLabel id="designation-label">
+                  Enter Designation
+                </InputLabel>
+                <Select
+                  defaultValue={designation}
+                  labelId="designation-label"
+                  id="designation_id"
+                  label="Enter Designation"
+                  onChange={(e) => setDesignation(e.target.value)}
+                >
+                  {designations.map((e, i) => (
+                    <MenuItem key={i} value={e.id}>
+                      {e.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <FormControl fullWidth>
+                <InputLabel id="assign-label">Assign To</InputLabel>
+                <Select
+                  defaultValue={assign}
+                  onChange={(e) => setAssign(e.target.value)}
+                  labelId="assign-label"
+                  id="assign_to"
+                  label="Assign To"
+                >
+                  {employees.map((e, i) => (
+                    <MenuItem key={i} value={e.id}>
+                      {e.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <FormControl fullWidth>
+                <InputLabel id="payslip-label">Payslip Type</InputLabel>
+                <Select
+                  defaultValue={payslipType}
+                  onChange={(e) => setPayslipType(e.target.value)}
+                  labelId="payslip-label"
+                  name="payslip"
+                  id="payslip"
+                  label="Payslip Type"
+                  required
+                >
+                  <MenuItem value={0}>Universal</MenuItem>
+                  <MenuItem value={1}>French</MenuItem>
+                </Select>
+              </FormControl>
+            </div>
             <div>
-              <Typography variant="h6" className="font-semibold mb-16">
-                Company Information
+              <Typography variant="h6" className="font-semibold my-16">
+                Account Information
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
-                <TextField label="Enter Company Id" name="company_id" />
-                <FormControl fullWidth>
-                  <InputLabel id="department-label">
-                    Enter Department
-                  </InputLabel>
-                  <Select
-                    defaultValue=""
-                    labelId="department-label"
-                    id="department_id"
-                    label="Enter Department"
-                    onChange={(e) => setDepartment(e.target.value)}
-                  >
-                    {departments.map((e, i) => (
-                      <MenuItem key={i} value={e.id}>
-                        {e.department_name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-                <FormControl fullWidth>
-                  <InputLabel id="designation-label">
-                    Enter Designation
-                  </InputLabel>
-                  <Select
-                    defaultValue=""
-                    labelId="designation-label"
-                    id="designation_id"
-                    label="Enter Designation"
-                    onChange={(e) => setDesignation(e.target.value)}
-                  >
-                    {designations.map((e, i) => (
-                      <MenuItem key={i} value={e.id}>
-                        {e.name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-                <FormControl fullWidth>
-                  <InputLabel id="assign-label">Assign To</InputLabel>
-                  <Select
-                    defaultValue=""
-                    onChange={(e) => setAssign(e.target.value)}
-                    labelId="assign-label"
-                    id="assign_to"
-                    label="Assign To"
-                  >
-                    {employees.map((e, i) => (
-                      <MenuItem key={i} value={e.id}>
-                        {e.name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-                <TextField name="joining_date" type="date" />
+                <TextField
+                  label="Enter Email"
+                  name="email"
+                  type="text"
+                  defaultValue={accountEmail}
+                  onChange={(e) => setAccountEmail(e.target.value)}
+                />
+                <TextField
+                  label="Enter Password"
+                  name="password"
+                  type="password"
+                  defaultValue={accountPassword}
+                  onChange={(e) => setAccountPassword(e.target.value)}
+                />
               </div>
-              <div>
-                <Typography variant="h6" className="font-semibold my-16">
-                  Account Information
-                </Typography>
-                <div className="grid sm:grid-cols-2 gap-16">
-                  <TextField label="Enter Email" name="email" />
-                  <TextField
-                    label="Enter Password"
-                    name="password"
-                    type="password"
-                  />
-                </div>
+            </div>
+            <div>
+              <Typography variant="h6" className="font-semibold my-16">
+                Bank Information
+              </Typography>
+              <div className="grid sm:grid-cols-2 gap-16">
+                <TextField
+                  label="Enter Bank Name"
+                  name="bank_name"
+                  defaultValue={bankName}
+                  onChange={(e) => setBankName(e.target.value)}
+                />
+                <TextField
+                  label="Enter Swift Code"
+                  name="bank_bic_or_swift_code"
+                  defaultValue={swiftCode}
+                  onChange={(e) => setSwiftCode(e.target.value)}
+                />
+                <TextField
+                  label="Enter Account Number"
+                  name="bank_iban_or_account_no"
+                  defaultValue={accountNumber}
+                  onChange={(e) => setAccountNumber(e.target.value)}
+                />
               </div>
-              <div>
-                <Typography variant="h6" className="font-semibold my-16">
-                  Bank Information
-                </Typography>
-                <div className="grid sm:grid-cols-2 gap-16">
-                  <TextField label="Enter Bank Name" name="bank_name" />
-                  <TextField
-                    label="Enter Swift Code"
-                    name="bank_bic_or_swift_code"
+            </div>
+            <div>
+              <Typography variant="h6" className="font-semibold my-16">
+                Wages Setup(This is minimum wage setup for company edit for
+                individual staff setup)
+              </Typography>
+              <div className="flex flex-col sm:flex-row gap-16 text-[14px] mb-16">
+                <div className="flex items-center gap-4 w-1/2">
+                  <input
+                    checked={fixed}
+                    type="checkbox"
+                    id="role"
+                    name="role"
+                    onChange={(e) => isFixed(e.target.checked)}
                   />
-                  <TextField
-                    label="Enter Account Number"
-                    name="bank_iban_or_account_no"
-                  />
+                  <p>Wages Setup(Fixed Pay)</p>
                 </div>
+                {fixed && (
+                  <TextField label="Enter Amount" className="w-full sm:w-1/2" />
+                )}
               </div>
 
+              <div className="grid sm:grid-cols-2 gap-16">
+                <TextField
+                  label="ORDINARY TIME RATE (PER HR)"
+                  name="MATERNITY LEAVE RATE (PER HR)"
+                  defaultValue={ordinaryTimeRate}
+                  onChange={(e) => setOrdinaryTimeRate(e.target.value)}
+                />
+                <TextField
+                  label="MATERNITY LEAVE RATE (PER HR)"
+                  name="MATERNITY LEAVE RATE (PER HR)"
+                  defaultValue={maternityLeaveRate}
+                  onChange={(e) => setMaternityLeaveRate(e.target.value)}
+                />
+                <TextField
+                  label="PAID SICK LEAVE RATE (PER HR)"
+                  name="PAID SICK LEAVE RATE (PER HR)"
+                  defaultValue={paidSickLeaveRate}
+                  onChange={(e) => setPaidSickLeaveRate(e.target.value)}
+                />
+                <TextField
+                  label="UNPAID SICK LEAVE RATE (PER HR)"
+                  name="UNPAID SICK LEAVE RATE (PER HR)"
+                  defaultValue={unPaidSickLeaveRate}
+                  onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
+                />
+                <TextField
+                  label="ABSENT"
+                  name="ABSENT"
+                  defaultValue={absent}
+                  onChange={(e) => setAbsent(e.target.value)}
+                />
+                <TextField
+                  label="DOUBLE OVERTIME RATE (PER HR)"
+                  name="DOUBLE OVERTIME RATE (PER HR)"
+                  defaultValue={doubleOverTimeRate}
+                  onChange={(e) => setDoubleOverTimeRate(e.target.value)}
+                />
+                <TextField
+                  label="RECUPERATED HOURS (PER HR)"
+                  name="RECUPERATED HOURS (PER HR)"
+                  defaultValue={recuperatedHours}
+                  onChange={(e) => setRecuperatedHours(e.target.value)}
+                />
+                <TextField
+                  label="BONUS (PER HR)"
+                  name="BONUS (PER HR)"
+                  defaultValue={bonus}
+                  onChange={(e) => setBonus(e.target.value)}
+                />
+                <TextField
+                  label="OVERTIME RATE (PER HR)"
+                  name="OVERTIME RATE (PER HR)"
+                  defaultValue={overTimeRate}
+                  onChange={e => setOverTimeRate(e.target.value)}
+                />
+                <TextField
+                  label="HOLIDAY RATE (PER HR)"
+                  name="HOLIDAY RATE (PER HR)"
+                  defaultValue={holidayRate}
+                  onChange={e => setHolidayRate(e.target.value)}
+                />
+              </div>
+            </div>
+            <div className="flex justify-center mt-24 gap-8">
               <Button
                 variant="contained"
                 color="secondary"
-                type="submit"
-                className="w-fit"
+                onClick={() => setValue(0)}
               >
-                Add Employee
+                Prev
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => setValue(2)}
+              >
+                Next
               </Button>
             </div>
-          </CustomTabPanel>
-        </form>
+          </div>
+        </CustomTabPanel>
+        <CustomTabPanel value={value} index={2}>
+          <ContactDocuments />
+        </CustomTabPanel>
+        <CustomTabPanel value={value} index={3}>
+          <OfficialDocuments />
+        </CustomTabPanel>
       </Box>
     </div>
   );
