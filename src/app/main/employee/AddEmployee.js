@@ -10,14 +10,11 @@ import {
   MenuItem,
   Typography,
   Button,
-  Stack,
 } from "@mui/material";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import ContactDocuments from "./addEmployeeTabs/ContactDocuments";
-import OfficialDocuments from "./addEmployeeTabs/OfficialDocuments";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 
@@ -89,7 +86,6 @@ export default function AddEmployee() {
   const [fixed, isFixed] = useState(false);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState("");
   const [maternityLeaveRate, setMaternityLeaveRate] = useState("");
-  const [sickLeaveRate, setSickLeaveRate] = useState("");
   const [paidSickLeaveRate, setPaidSickLeaveRate] = useState("");
   const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState("");
   const [absent, setAbsent] = useState("");
@@ -98,6 +94,21 @@ export default function AddEmployee() {
   const [bonus, setBonus] = useState("");
   const [overTimeRate, setOverTimeRate] = useState("");
   const [holidayRate, setHolidayRate] = useState("");
+  //contract docs
+  const [contractLetter, setContractLetter] = useState(null);
+  const [nid, setNid] = useState(null);
+  const [cv, setCv] = useState(null);
+  //contract docs
+  const [passport, setPassport] = useState("");
+  const [visa, setVisa] = useState("");
+  const [permit, setPermit] = useState("");
+  const [immigration, setImmigration] = useState("");
+  const handleImageChange = (setStateFunction, file) => {
+    setStateFunction(file);
+  };
+  const handleImageDelete = (setStateFunction) => {
+    setStateFunction(null);
+  };
   //states of data array
   const [employees, setEmployess] = useState([]);
   const [designations, setDesignations] = useState([]);
@@ -610,13 +621,13 @@ export default function AddEmployee() {
                   label="OVERTIME RATE (PER HR)"
                   name="OVERTIME RATE (PER HR)"
                   defaultValue={overTimeRate}
-                  onChange={e => setOverTimeRate(e.target.value)}
+                  onChange={(e) => setOverTimeRate(e.target.value)}
                 />
                 <TextField
                   label="HOLIDAY RATE (PER HR)"
                   name="HOLIDAY RATE (PER HR)"
                   defaultValue={holidayRate}
-                  onChange={e => setHolidayRate(e.target.value)}
+                  onChange={(e) => setHolidayRate(e.target.value)}
                 />
               </div>
             </div>
@@ -638,11 +649,97 @@ export default function AddEmployee() {
             </div>
           </div>
         </CustomTabPanel>
+        {/* contract documents */}
         <CustomTabPanel value={value} index={2}>
-          <ContactDocuments />
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+            {[
+              {
+                state: contractLetter,
+                setState: setContractLetter,
+                label: "Contract Letter",
+              },
+              { state: nid, setState: setNid, label: "National ID Card" },
+              { state: cv, setState: setCv, label: "CV/Resume" },
+            ].map((item, index) => (
+              <div key={index} className="flex flex-col gap-8 p-8 items-center">
+                <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
+                  {item.state && (
+                    <img
+                      src={URL.createObjectURL(item.state)}
+                      alt={`${item.label} preview`}
+                      className="min-h-full"
+                    />
+                  )}
+                  <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                    <div className="flex gap-2">
+                      <label htmlFor={`image_${index}`}>
+                        <CameraAltIcon className="text-white cursor-pointer" />
+                      </label>
+                      <DeleteIcon
+                        className="text-white cursor-pointer"
+                        onClick={() => handleImageDelete(item.setState)}
+                      />
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    id={`image_${index}`}
+                    accept="image/jpeg, image/jpg, image/png"
+                    onChange={(e) =>
+                      handleImageChange(item.setState, e.target.files[0])
+                    }
+                    name="user_image"
+                    className="hidden"
+                  />
+                </div>
+                <p className="font-semibold">{item.label}</p>
+              </div>
+            ))}
+          </section>
         </CustomTabPanel>
         <CustomTabPanel value={value} index={3}>
-          <OfficialDocuments />
+        <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+            {[
+              { state: passport, setState: setPassport, label: 'Passport' },
+              { state: visa, setState: setVisa, label: 'Visa' },
+              { state: permit, setState: setPermit, label: 'Permit' },
+              { state: immigration, setState: setImmigration, label: 'Immigration' },
+            ].map((item, index) => (
+              <div key={index} className="flex flex-col gap-8 p-8 items-center">
+                <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
+                  {item.state && (
+                    <img
+                      src={URL.createObjectURL(item.state)}
+                      alt={`${item.label} preview`}
+                      className="min-h-full"
+                    />
+                  )}
+                  <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                    <div className="flex gap-2">
+                      <label htmlFor={`image_${index}`}>
+                        <CameraAltIcon className="text-white cursor-pointer" />
+                      </label>
+                      <DeleteIcon
+                        className="text-white cursor-pointer"
+                        onClick={() => handleImageDelete(item.setState)}
+                      />
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    id={`image_${index}`}
+                    accept="image/jpeg, image/jpg, image/png"
+                    onChange={(e) =>
+                      handleImageChange(item.setState, e.target.files[0])
+                    }
+                    name="user_image"
+                    className="hidden"
+                  />
+                </div>
+                <p className="font-semibold">{item.label}</p>
+              </div>
+            ))}
+          </section>
         </CustomTabPanel>
       </Box>
     </div>

@@ -4,7 +4,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { TextField } from "@mui/material";
 
 export default function ContactDocuments() {
-  const [contactLetter, setContractLetter] = useState(null);
   return (
     <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
       <div className="flex flex-col gap-8 p-8 items-center">
