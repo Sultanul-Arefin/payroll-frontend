@@ -77,13 +77,16 @@ export default function AddEmployee() {
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
   const [payslipType, setPayslipType] = useState("");
+  // account information
   const [accountEmail, setAccountEmail] = useState("");
   const [accountPassword, setAccountPassword] = useState("");
+  // bank information
   const [bankName, setBankName] = useState("");
   const [swiftCode, setSwiftCode] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   //wages setup states
   const [fixed, isFixed] = useState(false);
+  const [wages, setWages] = useState("");
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState("");
   const [maternityLeaveRate, setMaternityLeaveRate] = useState("");
   const [paidSickLeaveRate, setPaidSickLeaveRate] = useState("");
@@ -116,59 +119,71 @@ export default function AddEmployee() {
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   //add a employee
-  const handleAddEmployee = (e) => {
-    e.preventDefault();
-    const form = e.target;
+  const handleAddEmployee = () => {
+    // e.preventDefault();
+    // const form = e.target;
     // personal information
-    const name = form.name.value;
-    const date_of_birth = form.date_of_birth.value;
-    const user_phone = form.user_phone.value;
-    const user_area = form.user_area.value;
-    const user_city = form.user_city.value;
-    const zip_code = form.zip_code.value;
-    const country_id = form.country_id.value;
-    const passport = form.passport.value;
-    const nid = form.nid.value;
-    const tin = form.tin.value;
+    // const name = form.name.value;
+    // const date_of_birth = form.date_of_birth.value;
+    // const user_phone = form.user_phone.value;
+    // const user_area = form.user_area.value;
+    // const user_city = form.user_city.value;
+    // const zip_code = form.zip_code.value;
+    // const country_id = form.country_id.value;
+    // const passport = form.passport.value;
+    // const nid = form.nid.value;
+    // const tin = form.tin.value;
     // company information
-    const company_id = form.company_id.value;
-    const joining_date = form.joining_date.value;
+    // const company_id = form.company_id.value;
+    // const joining_date = form.joining_date.value;
     // account information
-    const email = form.email.value;
-    const password = form.password.value;
+    // const email = form.email.value;
+    // const password = form.password.value;
     // bank information
-    const bank_name = form.bank_name.value;
-    const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
-    const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
+    // const bank_name = form.bank_name.value;
+    // const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
+    // const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
 
     const formData = new FormData();
     // personal information
     formData.append("user_image", userImage);
-    formData.append("name", name);
-    formData.append("date_of_birth", date_of_birth);
+    formData.append("name", userName);
+    formData.append("date_of_birth", dob);
     formData.append("gender", gender);
-    formData.append("user_phone", user_phone);
-    formData.append("user_area", user_area);
-    formData.append("user_city", user_city);
-    formData.append("zip_code", zip_code);
-    formData.append("country_id", country_id);
-    formData.append("passport", passport);
-    formData.append("nid", nid);
-    formData.append("tin", tin);
+    formData.append("user_phone", userPhone);
+    formData.append("user_area", userArea);
+    formData.append("user_city", userCity);
+    formData.append("zip_code", userZipCide);
+    formData.append("country_id", userCountry);
+    formData.append("passport", userPassportNumber);
+    formData.append("nid", userNidNumber);
+    formData.append("tin", userTinNumber);
     // company information
-    formData.append("company_id", company_id);
-    formData.append("joining_date", joining_date);
+    formData.append("company_id", companyId);
+    formData.append("joining_date", joiningDate);
     formData.append("department_id", department);
     formData.append("designation_id", designation);
-    // account information
     formData.append("assign_to", assign);
-    formData.append("email", email);
-    formData.append("password", password);
+    formData.append("payslip_type", payslipType);
+    // account information
+    formData.append("email", accountEmail);
+    formData.append("password", accountPassword);
     // bank information
-    formData.append("bank_name", bank_name);
-    formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
-    formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
-
+    formData.append("bank_name", bankName);
+    formData.append("bank_bic_or_swift_code", swiftCode);
+    formData.append("bank_iban_or_account_no", accountNumber);
+    //wages setup states
+    formData.append("wages", wages);
+    formData.append("ordinary_time_rate", ordinaryTimeRate);
+    formData.append("maternity_time_rate", maternityLeaveRate);
+    formData.append("paid_sick_leave_rate", paidSickLeaveRate);
+    formData.append("unpaid_sick_leave_rate", unPaidSickLeaveRate);
+    formData.append("absent", absent);
+    formData.append("double_overtime_rate", doubleOverTimeRate);
+    formData.append("recuperated_hour", recuperatedHours);
+    formData.append("bonus", bonus);
+    formData.append("overtime_rate", overTimeRate);
+    formData.append("holiday_rate", holidayRate);
     const requestOptions = {
       method: "POST",
       headers: {
@@ -180,7 +195,6 @@ export default function AddEmployee() {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          e.target.reset();
           toast.success(jsonResponse.message);
           navigate("/company/employee");
         } else if (jsonResponse.status === "error") {
@@ -564,7 +578,12 @@ export default function AddEmployee() {
                   <p>Wages Setup(Fixed Pay)</p>
                 </div>
                 {fixed && (
-                  <TextField label="Enter Amount" className="w-full sm:w-1/2" />
+                  <TextField
+                    label="Enter Amount"
+                    className="w-full sm:w-1/2"
+                    defaultValue={wages}
+                    onChange={(e) => setWages(e.target.value)}
+                  />
                 )}
               </div>
 
@@ -647,6 +666,15 @@ export default function AddEmployee() {
                 Next
               </Button>
             </div>
+            <div className="flex justify-end">
+              <Button
+                variant="contained"
+                color="success"
+                onClick={handleAddEmployee}
+              >
+                Save
+              </Button>
+            </div>
           </div>
         </CustomTabPanel>
         {/* contract documents */}
@@ -696,14 +724,43 @@ export default function AddEmployee() {
               </div>
             ))}
           </section>
+          <div className="flex justify-center mt-24 gap-8">
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => setValue(1)}
+            >
+              Prev
+            </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => setValue(3)}
+            >
+              Next
+            </Button>
+          </div>
+          <div className="flex justify-end">
+            <Button
+              variant="contained"
+              color="success"
+              onClick={handleAddEmployee}
+            >
+              Save
+            </Button>
+          </div>
         </CustomTabPanel>
         <CustomTabPanel value={value} index={3}>
-        <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
             {[
-              { state: passport, setState: setPassport, label: 'Passport' },
-              { state: visa, setState: setVisa, label: 'Visa' },
-              { state: permit, setState: setPermit, label: 'Permit' },
-              { state: immigration, setState: setImmigration, label: 'Immigration' },
+              { state: passport, setState: setPassport, label: "Passport" },
+              { state: visa, setState: setVisa, label: "Visa" },
+              { state: permit, setState: setPermit, label: "Permit" },
+              {
+                state: immigration,
+                setState: setImmigration,
+                label: "Immigration",
+              },
             ].map((item, index) => (
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
                 <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
@@ -740,6 +797,24 @@ export default function AddEmployee() {
               </div>
             ))}
           </section>
+          <div className="flex justify-center mt-24 gap-8">
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => setValue(2)}
+            >
+              Prev
+            </Button>
+          </div>
+          <div className="flex justify-end">
+            <Button
+              variant="contained"
+              color="success"
+              onClick={handleAddEmployee}
+            >
+              Save
+            </Button>
+          </div>
         </CustomTabPanel>
       </Box>
     </div>
