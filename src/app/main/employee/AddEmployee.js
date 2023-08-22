@@ -99,13 +99,20 @@ export default function AddEmployee() {
   const [holidayRate, setHolidayRate] = useState("");
   //contract docs
   const [contractLetter, setContractLetter] = useState(null);
+  const [changeContractLetter, setChangeContractLetter] = useState(null);
   const [nid, setNid] = useState(null);
   const [cv, setCv] = useState(null);
-  //contract docs
-  const [passport, setPassport] = useState("");
-  const [visa, setVisa] = useState("");
-  const [permit, setPermit] = useState("");
-  const [immigration, setImmigration] = useState("");
+  //official docs
+  const [passport, setPassport] = useState(null);
+  const [visa, setVisa] = useState(null);
+  const [permit, setPermit] = useState(null);
+  const [immigration, setImmigration] = useState(null);
+  //other documents
+  const [otherDocs1, setOtherDocs1] = useState(null);
+  const [otherDocs2, setOtherDocs2] = useState(null);
+  const [otherDocs3, setOtherDocs3] = useState(null);
+  const [otherDocs4, setOtherDocs4] = useState(null);
+  const [otherDocs5, setOtherDocs5] = useState(null);
   const handleImageChange = (setStateFunction, file) => {
     setStateFunction(file);
   };
@@ -184,6 +191,22 @@ export default function AddEmployee() {
     formData.append("bonus", bonus);
     formData.append("overtime_rate", overTimeRate);
     formData.append("holiday_rate", holidayRate);
+    //contarct docs
+    formData.append("contact_letter", contractLetter);
+    formData.append("change_contact-letter", changeContractLetter);
+    formData.append("nid_card", nid);
+    formData.append("cv", cv);
+    //official docs
+    formData.append("passport", passport);
+    formData.append("vis", visa);
+    formData.append("work_permit", permit);
+    formData.append("immigration_application", immigration);
+    //other docs
+    formData.append("other_docs_1", otherDocs1);
+    formData.append("other_docs_2", otherDocs2);
+    formData.append("other_docs_3", otherDocs3);
+    formData.append("other_docs_4", otherDocs4);
+    formData.append("other_docs_5", otherDocs5);
     const requestOptions = {
       method: "POST",
       headers: {
@@ -290,6 +313,7 @@ export default function AddEmployee() {
             <Tab label="Office Info" {...a11yProps(1)} />
             <Tab label="Contract Docs" {...a11yProps(2)} />
             <Tab label="Official Docs" {...a11yProps(3)} />
+            <Tab label="Other Docs" {...a11yProps(4)} />
           </Tabs>
         </Box>
         {/* personal information data field */}
@@ -681,13 +705,18 @@ export default function AddEmployee() {
         <CustomTabPanel value={value} index={2}>
           <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
             {[
+              { state: nid, setState: setNid, label: "National ID Card" },
+              { state: cv, setState: setCv, label: "CV/Resume" },
               {
                 state: contractLetter,
                 setState: setContractLetter,
                 label: "Contract Letter",
               },
-              { state: nid, setState: setNid, label: "National ID Card" },
-              { state: cv, setState: setCv, label: "CV/Resume" },
+              {
+                state: changeContractLetter,
+                setState: setChangeContractLetter,
+                label: "Change Contract Letter",
+              },
             ].map((item, index) => (
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
                 <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
@@ -750,6 +779,7 @@ export default function AddEmployee() {
             </Button>
           </div>
         </CustomTabPanel>
+        {/* officials documents */}
         <CustomTabPanel value={value} index={3}>
           <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
             {[
@@ -802,6 +832,97 @@ export default function AddEmployee() {
               variant="contained"
               color="secondary"
               onClick={() => setValue(2)}
+            >
+              Prev
+            </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => setValue(4)}
+            >
+              Next
+            </Button>
+          </div>
+          <div className="flex justify-end">
+            <Button
+              variant="contained"
+              color="success"
+              onClick={handleAddEmployee}
+            >
+              Save
+            </Button>
+          </div>
+        </CustomTabPanel>
+        {/* Other documents */}
+        <CustomTabPanel value={value} index={4}>
+          <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+            {[
+              {
+                state: otherDocs1,
+                setState: setOtherDocs1,
+                label: "Other Document 1",
+              },
+              {
+                state: otherDocs2,
+                setState: setOtherDocs2,
+                label: "Other Document 2",
+              },
+              {
+                state: otherDocs3,
+                setState: setOtherDocs3,
+                label: "Other Document 3",
+              },
+              {
+                state: otherDocs4,
+                setState: setOtherDocs4,
+                label: "Other Document 4",
+              },
+              {
+                state: otherDocs5,
+                setState: setOtherDocs5,
+                label: "Other Document 5",
+              },
+            ].map((item, index) => (
+              <div key={index} className="flex flex-col gap-8 p-8 items-center">
+                <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
+                  {item.state && (
+                    <img
+                      src={URL.createObjectURL(item.state)}
+                      alt={`${item.label} preview`}
+                      className="min-h-full"
+                    />
+                  )}
+                  <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                    <div className="flex gap-2">
+                      <label htmlFor={`image_${index}`}>
+                        <CameraAltIcon className="text-white cursor-pointer" />
+                      </label>
+                      <DeleteIcon
+                        className="text-white cursor-pointer"
+                        onClick={() => handleImageDelete(item.setState)}
+                      />
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    id={`image_${index}`}
+                    accept="image/jpeg, image/jpg, image/png"
+                    onChange={(e) =>
+                      handleImageChange(item.setState, e.target.files[0])
+                    }
+                    name="user_image"
+                    className="hidden"
+                  />
+                </div>
+                <p className="font-semibold">{item.label}</p>
+              </div>
+            ))}
+          </section>
+          <div className="flex justify-center mt-24 gap-8">
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={() => setValue(3)}
             >
               Prev
             </Button>
