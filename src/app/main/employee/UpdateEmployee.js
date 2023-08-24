@@ -23,7 +23,6 @@ export default function UpdateEmployee() {
   const {
     assign_to,
     company_id,
-    // created_at,
     department_id,
     designation_id,
     email,
@@ -60,13 +59,11 @@ export default function UpdateEmployee() {
     const joining_date = form.joining_date.value;
     // account information
     // const email = form.email.value;
-    // const password = form.password.value;
-    const payment_type = form.payment_type.value;
+    // const password = form.password.value
     // bank information
     const bank_name = form.bank_name.value;
     const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
     const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
-    console.log(designation, assign, department);
     const formData = new FormData();
     formData.append("user_image", userImage);
     formData.append("name", name);

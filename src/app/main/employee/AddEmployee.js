@@ -16,6 +16,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
+import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 
 function CustomTabPanel(props) {
@@ -334,7 +335,7 @@ export default function AddEmployee() {
                   />
                 </div>
               </div>
-              <TextField
+              <input
                 type="file"
                 id="user_image"
                 accept="image/jpeg, image/jpg, image/png"
@@ -721,16 +722,24 @@ export default function AddEmployee() {
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
                 <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
                   {item.state && (
-                    <img
-                      src={URL.createObjectURL(item.state)}
-                      alt={`${item.label} preview`}
-                      className="min-h-full"
-                    />
+                    <div>
+                      {item.state.type.startsWith("image") ? (
+                        <img
+                          src={URL.createObjectURL(item.state)}
+                          alt={`${item.label} preview`}
+                          className="min-h-full"
+                        />
+                      ) : (
+                        <p className="text-center font-semibold">
+                          {item.state.name}
+                        </p>
+                      )}
+                    </div>
                   )}
                   <div className="absolute top-0 h-full w-full flex justify-center items-center">
                     <div className="flex gap-2">
                       <label htmlFor={`image_${index}`}>
-                        <CameraAltIcon className="text-white cursor-pointer" />
+                        <UploadFileIcon className="text-white cursor-pointer" />
                       </label>
                       <DeleteIcon
                         className="text-white cursor-pointer"
@@ -741,7 +750,7 @@ export default function AddEmployee() {
                   <input
                     type="file"
                     id={`image_${index}`}
-                    accept="image/jpeg, image/jpg, image/png"
+                    accept="image/jpeg, image/jpg, image/png, .doc, .docx, .pdf"
                     onChange={(e) =>
                       handleImageChange(item.setState, e.target.files[0])
                     }
@@ -795,16 +804,24 @@ export default function AddEmployee() {
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
                 <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
                   {item.state && (
-                    <img
-                      src={URL.createObjectURL(item.state)}
-                      alt={`${item.label} preview`}
-                      className="min-h-full"
-                    />
+                    <div>
+                      {item.state.type.startsWith("image") ? (
+                        <img
+                          src={URL.createObjectURL(item.state)}
+                          alt={`${item.label} preview`}
+                          className="min-h-full"
+                        />
+                      ) : (
+                        <p className="text-center font-semibold">
+                          {item.state.name}
+                        </p>
+                      )}
+                    </div>
                   )}
                   <div className="absolute top-0 h-full w-full flex justify-center items-center">
                     <div className="flex gap-2">
                       <label htmlFor={`image_${index}`}>
-                        <CameraAltIcon className="text-white cursor-pointer" />
+                        <UploadFileIcon className="text-white cursor-pointer" />
                       </label>
                       <DeleteIcon
                         className="text-white cursor-pointer"
@@ -815,7 +832,7 @@ export default function AddEmployee() {
                   <input
                     type="file"
                     id={`image_${index}`}
-                    accept="image/jpeg, image/jpg, image/png"
+                    accept="image/jpeg, image/jpg, image/png, .doc, .docx, .pdf"
                     onChange={(e) =>
                       handleImageChange(item.setState, e.target.files[0])
                     }
@@ -886,16 +903,25 @@ export default function AddEmployee() {
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
                 <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
                   {item.state && (
-                    <img
-                      src={URL.createObjectURL(item.state)}
-                      alt={`${item.label} preview`}
-                      className="min-h-full"
-                    />
+                    <div>
+                      {item.state.type.startsWith("image") ? (
+                        <img
+                          src={URL.createObjectURL(item.state)}
+                          alt={`${item.label} preview`}
+                          className="min-h-full"
+                        />
+                      ) : (
+                        <p className="text-center font-semibold">
+                          {item.state.name}
+                        </p>
+                      )}
+                    </div>
                   )}
+
                   <div className="absolute top-0 h-full w-full flex justify-center items-center">
                     <div className="flex gap-2">
                       <label htmlFor={`image_${index}`}>
-                        <CameraAltIcon className="text-white cursor-pointer" />
+                        <UploadFileIcon className="text-white cursor-pointer" />
                       </label>
                       <DeleteIcon
                         className="text-white cursor-pointer"
@@ -906,7 +932,7 @@ export default function AddEmployee() {
                   <input
                     type="file"
                     id={`image_${index}`}
-                    accept="image/jpeg, image/jpg, image/png"
+                    accept="image/jpeg, image/jpg, image/png, .doc, .docx, .pdf"
                     onChange={(e) =>
                       handleImageChange(item.setState, e.target.files[0])
                     }
