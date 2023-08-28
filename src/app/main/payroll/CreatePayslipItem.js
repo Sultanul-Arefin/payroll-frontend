@@ -4,8 +4,10 @@ import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import { Button, FormControl, InputLabel, TextField } from "@mui/material";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function CreatePayslipItems() {
+  const { t } = useTranslation();
   const [serviceId, setServiceId] = useState(null);
   const [isGeneral, setIsGeneral] = useState(true);
   const [categories, setCategories] = useState([]);
@@ -145,7 +147,9 @@ export default function CreatePayslipItems() {
   };
   return (
     <div className="p-24 min-h-screen">
-      <p className="text-xl font-bold dark:text-white">Create PaySlip Items</p>
+      <p className="text-xl font-bold dark:text-white">
+        {t("CreatePayslipItem")}
+      </p>
       <form
         onSubmit={handleAddSalary}
         className="mt-5 rounded-md bg-white p-24 shadow-md"
@@ -153,7 +157,7 @@ export default function CreatePayslipItems() {
         <div className="grid sm:grid-cols-2 gap-16">
           <div>
             <div className="flex gap-4 text-[14px] mb-16">
-              <p>Issued to</p>
+              <p>{t("IssuedTo")}</p>
               <div className="flex items-center gap-4">
                 <input
                   checked={isGeneral}
@@ -162,23 +166,23 @@ export default function CreatePayslipItems() {
                   name="role"
                   onChange={(e) => setIsGeneral(e.target.checked)}
                 />
-                <p>General or Individual</p>
+                <p>{t("GeneralorIndividual")}</p>
               </div>
             </div>
             <div>
-              <TextField name="amount" label="Enter Amount" fullWidth />
+              <TextField name="amount" label={t("EnterAmount")} fullWidth />
               {isGeneral === false && (
                 <div className="mt-16">
                   <FormControl fullWidth className="mb-16">
                     <InputLabel id="department-name-label">
-                      Select Department Name
+                      {t("SelectDepartmentName")}
                     </InputLabel>
                     <Select
                       defaultValue=""
                       labelId="department-name-label"
                       id="department_name"
                       name="department_name"
-                      label="Select Department Name"
+                      label={t("SelectDepartmentName")}
                       onChange={(e) => setDepartmentId(e.target.value)}
                     >
                       {departments.map((d, i) => (
@@ -190,7 +194,7 @@ export default function CreatePayslipItems() {
                   </FormControl>
                   <FormControl fullWidth className="mb-16">
                     <InputLabel id="employee-label">
-                      Select Employee Name
+                      {t("SelectEmployeeName")}
                     </InputLabel>
                     <Select
                       defaultValue=""
@@ -213,15 +217,17 @@ export default function CreatePayslipItems() {
           </div>
 
           <div>
-            <p className="text-[14px] mb-16">Select Service & Salary Item</p>
+            <p className="text-[14px] mb-16">{t("SelectService&SalaryItem")}</p>
             <FormControl fullWidth>
-              <InputLabel id="select-service-label">Select Service</InputLabel>
+              <InputLabel id="select-service-label">
+                {t("SelectService")}
+              </InputLabel>
               <Select
                 defaultValue=""
                 labelId="select-service-label"
                 id="select-service"
                 name="service_name"
-                label="Select Service"
+                label={t("SelectService")}
                 onChange={(e) => setServiceId(e.target.value)}
               >
                 {categories.map((c, i) => (
@@ -232,13 +238,15 @@ export default function CreatePayslipItems() {
               </Select>
             </FormControl>
             <FormControl fullWidth className="mt-16">
-              <InputLabel id="salary-item-label">Select Salary Item</InputLabel>
+              <InputLabel id="salary-item-label">
+                {t("SelectSalaryItem")}
+              </InputLabel>
               <Select
                 defaultValue=""
                 labelId="salary-item-label"
                 id="salary-item"
                 name="salary_item_id"
-                label="Select Salary Item"
+                label={t("SelectSalaryItem")}
                 disabled={salaryItems.length === 0}
               >
                 {salaryItems.map((si, i) => (
@@ -252,10 +260,12 @@ export default function CreatePayslipItems() {
         </div>
         <div className="mt-10 flex gap-4">
           <Button variant="contained" type="submit" color="secondary">
-            Save
+          {t("Save")}
           </Button>
           <Link to="/payroll/categorey-list">
-            <Button>Cancel</Button>
+            <Button>
+            {t("Cancel")}
+            </Button>
           </Link>
         </div>
       </form>

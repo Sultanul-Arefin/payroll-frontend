@@ -14,9 +14,11 @@ import { useQuery } from "@tanstack/react-query";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function AddDesignation() {
-  const token = localStorage.getItem('accessToken');
+  const { t } = useTranslation();
+  const token = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [updatedDesignation, setUpdatedDesignation] = useState("");
   //update name area
@@ -31,8 +33,8 @@ export default function AddDesignation() {
     });
   };
   //handle Update Designation
-  const handleUpdateDesignation=(id)=>{
-    const postData = { company_id:id, name:updatedDesignation };
+  const handleUpdateDesignation = (id) => {
+    const postData = { company_id: id, name: updatedDesignation };
     const requestOptions = {
       method: "POST",
       headers: {
@@ -60,8 +62,7 @@ export default function AddDesignation() {
         }
       })
       .catch((error) => console.error(error));
-
-  }
+  };
   //get all designation
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["designation"],
@@ -76,7 +77,7 @@ export default function AddDesignation() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
-    if(response.status === 401){
+    if (response.status === 401) {
       navigate("/sign-in");
     }
     return response.json();
@@ -129,13 +130,13 @@ export default function AddDesignation() {
           className="p-24 flex flex-col gap-6"
         >
           <TextField
-            label="Enter Designation Name"
-            placeholder="Enter Designation Name"
+            label={t("EnterDesignationName")}
+            placeholder={t("EnterDesignationName")}
             name="designation_name"
             required
           />
           <Button type="submit" color="secondary" variant="contained">
-            Add
+            {t("Add")}
           </Button>
         </form>
       </Card>
@@ -143,8 +144,8 @@ export default function AddDesignation() {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell>Designation Name</TableCell>
-              <TableCell>Action</TableCell>
+              <TableCell>{t("DesignationName")}</TableCell>
+              <TableCell>{t("Action")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -165,7 +166,7 @@ export default function AddDesignation() {
                         <div className="w-fit flex items-center h-full gap-2">
                           <button
                             className="bg-navy rounded-full"
-                            onClick={()=> handleUpdateDesignation(d.id)}
+                            onClick={() => handleUpdateDesignation(d.id)}
                           >
                             <CheckIcon className="text-white" />
                           </button>
@@ -188,7 +189,7 @@ export default function AddDesignation() {
                     variant="contained"
                     onClick={() => handleUpdateArea(d.id)}
                   >
-                    Update
+                    {t("Update")}
                   </Button>
                 </TableCell>
               </TableRow>

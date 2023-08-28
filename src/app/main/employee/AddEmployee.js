@@ -193,13 +193,13 @@ export default function AddEmployee() {
     formData.append("overtime_rate", overTimeRate);
     formData.append("holiday_rate", holidayRate);
     //contarct docs
-    formData.append("contact_letter", contractLetter);
-    formData.append("change_contact-letter", changeContractLetter);
-    formData.append("nid_card", nid);
+    formData.append("contract_letter", contractLetter);
+    formData.append("change_contract-letter", changeContractLetter);
+    formData.append("national_id_card", nid);
     formData.append("cv", cv);
     //official docs
     formData.append("passport", passport);
-    formData.append("vis", visa);
+    formData.append("visa", visa);
     formData.append("work_permit", permit);
     formData.append("immigration_application", immigration);
     //other docs

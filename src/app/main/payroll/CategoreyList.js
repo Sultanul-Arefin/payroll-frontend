@@ -17,8 +17,10 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import { Button, FormControl } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function CategoreyList() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
 
@@ -96,7 +98,7 @@ export default function CategoreyList() {
         <div className="flex items-center gap-4">
           <Link to="/payroll/create-payslip-item">
             <Button variant="contained" color="secondary">
-              Create Payslip Item
+              {t("CreatePayslipItem")}
             </Button>
           </Link>
           <Button
@@ -104,21 +106,21 @@ export default function CategoreyList() {
             color="secondary"
             onClick={handleClickOpen}
           >
-            Add Items
+            {t("AddItems")}
           </Button>
           <Dialog open={open} onClose={handleClose}>
             <form onSubmit={addSalaryItem}>
               <DialogContent>
-                <p className="text-[18px] mb-16 font-bold">Add Items</p>
+                <p className="text-[18px] mb-16 font-bold">{t("AddItems")}</p>
                 <FormControl fullWidth>
                   <InputLabel id="select-categorey-label">
-                    Select Categorey
+                    {t("SelectCategorey")}
                   </InputLabel>
                   <Select
                     labelId="select-categorey-label"
                     id="select-categorey"
                     name="categorey_name"
-                    label="Select Categorey"
+                    label={t("SelectCategorey")}
                   >
                     {categories.map((c, i) => (
                       <MenuItem key={i} value={c.id}>
@@ -131,7 +133,7 @@ export default function CategoreyList() {
                   autoFocus
                   margin="dense"
                   id="name"
-                  label="Enter Item Name"
+                  label={t("EnterItemName")}
                   name="item_name"
                   type="text"
                   fullWidth
@@ -140,9 +142,9 @@ export default function CategoreyList() {
                 />
               </DialogContent>
               <DialogActions>
-                <Button onClick={handleClose}>Cancel</Button>
+                <Button onClick={handleClose}>{t("Cancel")}</Button>
                 <Button type="submit" variant="contained" color="secondary">
-                  Add
+                  {t("Add")}
                 </Button>
               </DialogActions>
             </form>
@@ -156,8 +158,8 @@ export default function CategoreyList() {
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white">CATEGOREY</TableCell>
-                <TableCell className="text-white">DETAILS</TableCell>
+                <TableCell className="text-white"> {t("CATEGOREY")}</TableCell>
+                <TableCell className="text-white"> {t("DETAILS")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -172,7 +174,7 @@ export default function CategoreyList() {
                   <TableCell component="th" scope="row">
                     <Link to={`/payroll/categorey-list-details/${c.id}`}>
                       <Button variant="contained" color="secondary">
-                        View
+                        {t("View")}
                       </Button>
                     </Link>
                   </TableCell>

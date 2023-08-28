@@ -1,5 +1,6 @@
 import { Paper } from "@mui/material";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { XAxis, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts";
 
 const data = [
@@ -20,9 +21,10 @@ const data = [
 ];
 
 const HomeChart = () => {
+  const { t } = useTranslation();
   return (
     <>
-      <p className="font-semibold text-[24px] my-16">Monthly Data</p>
+      <p className="font-semibold text-[24px] my-16">{t('HomeMounthly')}</p>
       <Paper className="flex justify-center items-center w-full h-[32rem] lg:h-[64rem]">
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart

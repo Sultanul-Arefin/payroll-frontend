@@ -1,37 +1,46 @@
-import { ThemeProvider } from '@mui/material/styles';
-import AppBar from '@mui/material/AppBar';
-import Hidden from '@mui/material/Hidden';
-import Toolbar from '@mui/material/Toolbar';
-import clsx from 'clsx';
-import { memo } from 'react';
-import { useSelector } from 'react-redux';
-import { selectFuseCurrentLayoutConfig, selectToolbarTheme } from 'app/store/fuse/settingsSlice';
-import { selectFuseNavbar } from 'app/store/fuse/navbarSlice';
-import AdjustFontSize from '../../shared-components/AdjustFontSize';
-import FullScreenToggle from '../../shared-components/FullScreenToggle';
-import LanguageSwitcher from '../../shared-components/LanguageSwitcher';
-import NotificationPanelToggleButton from '../../shared-components/notificationPanel/NotificationPanelToggleButton';
-import NavigationShortcuts from '../../shared-components/NavigationShortcuts';
-import NavigationSearch from '../../shared-components/NavigationSearch';
-import NavbarToggleButton from '../../shared-components/NavbarToggleButton';
-import UserMenu from '../../shared-components/UserMenu';
-import QuickPanelToggleButton from '../../shared-components/quickPanel/QuickPanelToggleButton';
-import ChatPanelToggleButton from '../../shared-components/chatPanel/ChatPanelToggleButton';
+import { ThemeProvider } from "@mui/material/styles";
+import AppBar from "@mui/material/AppBar";
+import Hidden from "@mui/material/Hidden";
+import Toolbar from "@mui/material/Toolbar";
+import clsx from "clsx";
+import { memo } from "react";
+import { useSelector } from "react-redux";
+import {
+  selectFuseCurrentLayoutConfig,
+  selectToolbarTheme,
+} from "app/store/fuse/settingsSlice";
+import { selectFuseNavbar } from "app/store/fuse/navbarSlice";
+import AdjustFontSize from "../../shared-components/AdjustFontSize";
+import FullScreenToggle from "../../shared-components/FullScreenToggle";
+import LanguageSwitcher from "../../shared-components/LanguageSwitcher";
+import NotificationPanelToggleButton from "../../shared-components/notificationPanel/NotificationPanelToggleButton";
+import NavigationShortcuts from "../../shared-components/NavigationShortcuts";
+import NavigationSearch from "../../shared-components/NavigationSearch";
+import NavbarToggleButton from "../../shared-components/NavbarToggleButton";
+import UserMenu from "../../shared-components/UserMenu";
+import QuickPanelToggleButton from "../../shared-components/quickPanel/QuickPanelToggleButton";
+import ChatPanelToggleButton from "../../shared-components/chatPanel/ChatPanelToggleButton";
+import { useTranslation } from "react-i18next";
 
 function ToolbarLayout1(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
   const navbar = useSelector(selectFuseNavbar);
   const toolbarTheme = useSelector(selectToolbarTheme);
+  const { i18n } = useTranslation();
+
+  const handleLanguageChange = (language) => {
+    i18n.changeLanguage(language);
+  };
 
   return (
     <ThemeProvider theme={toolbarTheme}>
       <AppBar
         id="fuse-toolbar"
-        className={clsx('flex relative z-20 shadow-md', props.className)}
+        className={clsx("flex relative z-20 shadow-md", props.className)}
         color="default"
         sx={{
           backgroundColor: (theme) =>
-            theme.palette.mode === 'light'
+            theme.palette.mode === "light"
               ? toolbarTheme.palette.background.paper
               : toolbarTheme.palette.background.default,
         }}
@@ -39,15 +48,15 @@ function ToolbarLayout1(props) {
       >
         <Toolbar className="p-0 min-h-48 md:min-h-64">
           <div className="flex flex-1 px-16">
-            {config.navbar.display && config.navbar.position === 'left' && (
+            {config.navbar.display && config.navbar.position === "left" && (
               <>
                 <Hidden lgDown>
-                  {(config.navbar.style === 'style-3' ||
-                    config.navbar.style === 'style-3-dense') && (
+                  {(config.navbar.style === "style-3" ||
+                    config.navbar.style === "style-3-dense") && (
                     <NavbarToggleButton className="w-40 h-40 p-0 mx-0" />
                   )}
 
-                  {config.navbar.style === 'style-1' && !navbar.open && (
+                  {config.navbar.style === "style-1" && !navbar.open && (
                     <NavbarToggleButton className="w-40 h-40 p-0 mx-0" />
                   )}
                 </Hidden>
@@ -64,8 +73,14 @@ function ToolbarLayout1(props) {
           </div>
 
           <div className="flex items-center px-8 h-full overflow-x-auto">
-            <LanguageSwitcher />
-
+            {/* <LanguageSwitcher /> */}
+            <div className="flex gap-2">
+              <button onClick={() => handleLanguageChange("en")}>
+                English
+              </button>
+              <button onClick={() => handleLanguageChange("es")}>Spain</button>
+              {/* Add more language buttons as needed */}
+            </div>
             {/* <AdjustFontSize /> */}
 
             {/* <FullScreenToggle /> */}
@@ -83,10 +98,12 @@ function ToolbarLayout1(props) {
             <UserMenu />
           </div>
 
-          {config.navbar.display && config.navbar.position === 'right' && (
+          {config.navbar.display && config.navbar.position === "right" && (
             <>
               <Hidden lgDown>
-                {!navbar.open && <NavbarToggleButton className="w-40 h-40 p-0 mx-0" />}
+                {!navbar.open && (
+                  <NavbarToggleButton className="w-40 h-40 p-0 mx-0" />
+                )}
               </Hidden>
 
               <Hidden lgUp>

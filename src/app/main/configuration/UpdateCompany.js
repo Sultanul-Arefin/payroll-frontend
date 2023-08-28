@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useTranslation } from "react-i18next";
 
 export default function UpdateCompany() {
   const [updatedCompanyLogo, setUpdatedCompanyLogo] = useState(null);
@@ -14,6 +15,7 @@ export default function UpdateCompany() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
+  const { t } = useTranslation();
 
   const {
     id,
@@ -49,7 +51,7 @@ export default function UpdateCompany() {
           navigate("/sign-in");
           return;
         }
-        
+
         const jsonData = await response.json();
         setData(jsonData.data);
       } catch (error) {
@@ -167,72 +169,72 @@ export default function UpdateCompany() {
             />
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            Company Information
+            {t("CompanyInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="company_name"
               defaultValue={company_name}
-              label="Company Name"
+              label={t("CompanyName")}
             />
             <TextField
               name="company_email"
               defaultValue={company_email}
-              label="Company Email"
+              label={t("CompanyEmail")}
             />
             <TextField
               name="company_phone"
               defaultValue={company_phone}
-              label="Company Phone Number"
+              label={t("CompanyPhone")}
             />
             <TextField
               name="company_address"
               defaultValue={company_address}
-              label="Company Address"
+              label={t("CompanyAddress")}
             />
             <TextField
               name="company_registration_no"
               defaultValue={company_registration_no}
-              label="Company Registration No"
+              label={t("CompanyRegistration")}
             />
             <TextField
               name="company_website"
               defaultValue={company_website}
-              label="Company Website"
+              label={t("CompanyWebsite")}
             />
             <TextField
               name="government_employee_no"
               defaultValue={government_employee_no}
-              label="Government Employee no"
+              label={t("CompanyEmployeeNo")}
             />
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            Bank Information
+            {t("CompanyBankInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <TextField
               name="bank_name"
               defaultValue={bank_name}
-              label="Bank Name"
+              label={t("CompanyBankName")}
             />
             <TextField
               name="bank_iban_or_account_no"
               defaultValue={bank_iban_or_account_no}
-              label="Bank Account Number"
+              label={t("CompanyAccountNo")}
             />
             <TextField
               name="bank_bic_or_swift_code"
               defaultValue={bank_bic_or_swift_code}
-              label="Bank Swift Code"
+              label={t("CompanySwiftCode")}
             />
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            User Information
+            {t("CompanySwiftCode")}
           </Typography>
           {/* Calender and clock here */}
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <div>
-              <p className="dark:text-white">Fiscal Year (From)</p>
+              <p className="dark:text-white">{t("CompanyFiscalFrom")}</p>
               <TextField
                 defaultValue={fiscal_year_from}
                 type="date"
@@ -241,7 +243,7 @@ export default function UpdateCompany() {
               />
             </div>
             <div>
-              <p className="dark:text-white">Fiscal Year (To)</p>
+              <p className="dark:text-white">{t("CompanyFiscalTo")}</p>
               <TextField
                 defaultValue={fiscal_year_to}
                 type="date"
@@ -255,23 +257,23 @@ export default function UpdateCompany() {
             <TextField
               name="contact_person_name"
               defaultValue={contact_person_name}
-              label="Contact Person Email"
+              label={t("CompanyContactPersonName")}
             />
 
             <TextField
               name="contact_person_email"
               defaultValue={contact_person_email}
-              label="Contact Person Email"
+              label={t("CompanyContactPersonEmail")}
             />
 
             <TextField
               name="contact_person_phone"
               defaultValue={contact_person_phone}
-              label="Contact Person Phone"
+              label={t("CompanyContactPersonPhone")}
             />
           </div>
           <Button variant="contained" color="secondary" type="submit">
-            Update Company
+            {t("CompanyUpdateButton")}
           </Button>
         </form>
       )}

@@ -1,7 +1,9 @@
 import { Paper } from '@mui/material';
 import React from 'react'
+import { useTranslation } from 'react-i18next';
 
 export default function HomeFinanceDashboard() {
+  const { t } = useTranslation();
     const finances = [
         {
           name: "Paid Salary",
@@ -18,27 +20,42 @@ export default function HomeFinanceDashboard() {
       ];
   return (
     <div className="mt-24">
-        <p className="font-semibold text-[24px]">Finance dashboard</p>
+        <p className="font-semibold text-[24px]">{t('HomeFinance')}</p>
         <div className="grid sm:grid-cols-2 gap-24 mt-24">
-          {finances.map((f, i) => (
-            <Paper key={i} className="p-24">
-              <p className="font-semibold text-[18px]">{f.name}</p>
+            <Paper className="p-24">
+              <p className="font-semibold text-[18px]">{t('HomePaidSalary')}</p>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-24 mt-24">
                 <div>
-                  <p className="text-[16px] text-gray-500">Card Limit</p>
-                  <p className="text-[24px] font-medium mt-8">{f.card_limit}</p>
+                  <p className="text-[16px] text-gray-500">{t('HomeCardLimit')}</p>
+                  <p className="text-[24px] font-medium mt-8">34,500.00</p>
                 </div>
                 <div>
-                  <p className="text-[16px] text-gray-500">Spent</p>
-                  <p className="text-[24px] font-medium mt-8">{f.spent}</p>
+                  <p className="text-[16px] text-gray-500">{t('HomeSpent')}</p>
+                  <p className="text-[24px] font-medium mt-8">34,500.00</p>
                 </div>
                 <div>
-                  <p className="text-[16px] text-gray-500">Minimum</p>
-                  <p className="text-[24px] font-medium mt-8">{f.minimum}</p>
+                  <p className="text-[16px] text-gray-500">{t('HomeMinimum')}</p>
+                  <p className="text-[24px] font-medium mt-8">34,500.00</p>
                 </div>
               </div>
             </Paper>
-          ))}
+            <Paper className="p-24">
+              <p className="font-semibold text-[18px]">{t('HomeTotalStaffCost')}</p>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-24 mt-24">
+                <div>
+                  <p className="text-[16px] text-gray-500">{t('HomeCardLimit')}</p>
+                  <p className="text-[24px] font-medium mt-8">34,500.00</p>
+                </div>
+                <div>
+                  <p className="text-[16px] text-gray-500">{t('HomeSpent')}</p>
+                  <p className="text-[24px] font-medium mt-8">34,500.00</p>
+                </div>
+                <div>
+                  <p className="text-[16px] text-gray-500">{t('HomeMinimum')}</p>
+                  <p className="text-[24px] font-medium mt-8">34,500.00</p>
+                </div>
+              </div>
+            </Paper>
         </div>
       </div>
   )

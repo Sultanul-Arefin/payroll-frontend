@@ -3,9 +3,10 @@ import React, { useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, Typography } from "@mui/material";
-import TextField from "@mui/material/TextField";
+import { useTranslation } from "react-i18next";
 
 export default function CompanyDetails() {
+  const { t } = useTranslation();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -77,85 +78,92 @@ export default function CompanyDetails() {
 
             <Link to="/company/update">
               <Button variant="contained" color="secondary">
-                Update Company
+                {t("CompanyUpdateButton")}
               </Button>
             </Link>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            Company Information
+            {t("CompanyInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <p>
-              <span className="font-semibold">Name:</span>
+              <span className="font-semibold">{t("CompanyName")}:</span>
               <br /> {company_name}
             </p>
             <p>
-              <span className="font-semibold">Email:</span>
+              <span className="font-semibold">{t("CompanyEmail")}:</span>
               <br /> {company_email}
             </p>
             <p>
-              <span className="font-semibold">Phone:</span>
+              <span className="font-semibold">{t("CompanyPhone")}:</span>
               <br /> {company_phone}
             </p>
             <p>
-              <span className="font-semibold">Address:</span> {company_address}
+              <span className="font-semibold">{t("CompanyAddress")}:</span>{" "}
+              <br /> {company_address}
             </p>
             <p>
-              <span className="font-semibold">Registration No:</span>
+              <span className="font-semibold">{t("CompanyRegistration")}:</span>
               <br /> {company_registration_no}
             </p>
             <p>
-              <span className="font-semibold">Company Website:</span>
+              <span className="font-semibold">{t("CompanyWebsite")}:</span>
               <br /> {company_website}
             </p>
             <p>
-              <span className="font-semibold">Government Employee No:</span>
+              <span className="font-semibold">{t("CompanyEmployeeNo")}:</span>
               <br /> {government_employee_no}
             </p>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            Bank Information
+            {t("CompanyBankInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
             <p>
-              <span className="font-semibold">Name:</span>
+              <span className="font-semibold">{t("CompanyBankName")}:</span>
               <br /> {bank_name}
             </p>
             <p>
-              <span className="font-semibold">Account No:</span>
+              <span className="font-semibold">{t("CompanyAccountNo")}:</span>
               <br /> {bank_iban_or_account_no}
             </p>
             <p>
-              <span className="font-semibold">Swift Code:</span>
+              <span className="font-semibold">{t("CompanySwiftCode")}:</span>
               <br /> {bank_bic_or_swift_code}
             </p>
             <p>
-              <span className="font-semibold">Created at:</span>
+              <span className="font-semibold">{t("CompanyCreatedAt")}:</span>
               <br /> {created_at}
             </p>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            User Information
+            {t("CompanyUserInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
-          <p>
-              <span className="font-semibold">Fiscal From:</span>
+            <p>
+              <span className="font-semibold">{t("CompanyFiscalFrom")}:</span>
               <br /> {fiscal_year_from}
             </p>
             <p>
-              <span className="font-semibold">Fiscal To:</span>
+              <span className="font-semibold">{t("CompanyFiscalTo")}:</span>
               <br /> {fiscal_year_to}
             </p>
             <p>
-              <span className="font-semibold">Contact Person Name:</span>
+              <span className="font-semibold">
+                {t("CompanyContactPersonName")}:
+              </span>
               <br /> {contact_person_name}
             </p>
             <p>
-              <span className="font-semibold">Contact Person Email:</span>
+              <span className="font-semibold">
+                {t("CompanyContactPersonEmail")}:
+              </span>
               <br /> {contact_person_email}
             </p>
             <p>
-              <span className="font-semibold">Contact Person Phone:</span>
+              <span className="font-semibold">
+                {t("CompanyContactPersonPhone")}:
+              </span>
               <br /> {contact_person_phone}
             </p>
           </div>

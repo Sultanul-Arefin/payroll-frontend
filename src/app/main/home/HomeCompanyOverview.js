@@ -1,8 +1,10 @@
 import { Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import Loader from "src/components/Loader";
 
 export default function HomeCompanyOverview() {
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const [employessCount, setEmployessCount] = useState({});
@@ -69,31 +71,27 @@ export default function HomeCompanyOverview() {
         <Loader />
       ) : (
         <div>
-          <p className="font-semibold text-[24px]">Company Overview</p>
+          <p className="font-semibold text-[24px]">{t('HomeCompany')}</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-24 mt-24">
             <Paper className="p-12 text-center">
-              <p className="text-[16px] text-gray-500">Total Employee</p>
               <p className="text-[64px] font-bold text-navy">
                 {employessCount?.count}
               </p>
-              <p className="text-[14px] font-semibold">Employees</p>
+              <p className="text-[14px] font-semibold">{t('HomeEmployees')}</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[16px] text-gray-500">Total Departments</p>
               <p className="text-[64px] font-bold text-navy">
                 {departmentsCount?.count}
               </p>
-              <p className="text-[14px] font-semibold">Departments</p>
+              <p className="text-[14px] font-semibold">{t('HomeDepartments')}</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[16px] text-gray-500">Attendance Request</p>
               <p className="text-[64px] font-bold text-navy">16</p>
-              <p className="text-[14px] font-semibold">Requests</p>
+              <p className="text-[14px] font-semibold">{t('HomeRequests')}</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[16px] text-gray-500">Leave Request</p>
               <p className="text-[64px] font-bold text-navy">16</p>
-              <p className="text-[14px] font-semibold">Requests</p>
+              <p className="text-[14px] font-semibold">{t('HomeRequests')}</p>
             </Paper>
           </div>
         </div>
