@@ -18,9 +18,12 @@ import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
+  const {t} = useTranslation();
 
   return (
     <div
@@ -310,11 +313,11 @@ export default function AddEmployee() {
             aria-label="basic tabs example"
             variant="fullWidth"
           >
-            <Tab label="Employee Info" {...a11yProps(0)} />
-            <Tab label="Office Info" {...a11yProps(1)} />
-            <Tab label="Contract Docs" {...a11yProps(2)} />
-            <Tab label="Official Docs" {...a11yProps(3)} />
-            <Tab label="Other Docs" {...a11yProps(4)} />
+            <Tab label={t("EmployeeInfo")} {...a11yProps(0)} />
+            <Tab label={t("OfficeInfo")} {...a11yProps(1)} />
+            <Tab label={t("ContractDocs")} {...a11yProps(2)} />
+            <Tab label={t("OfficialDocs")} {...a11yProps(3)} />
+            <Tab label={t("OtherDocs")} {...a11yProps(4)} />
           </Tabs>
         </Box>
         {/* personal information data field */}
@@ -346,12 +349,12 @@ export default function AddEmployee() {
             </div>
             <div>
               <Typography variant="h6" className="font-semibold my-16">
-                Personal Information
+                {t("PersonalInformation")}
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
                   required
-                  label="Enter Name"
+                  label={t("EnterName")}
                   name="name"
                   defaultValue={userName}
                   onChange={(e) => setUserName(e.target.value)}
@@ -360,7 +363,7 @@ export default function AddEmployee() {
                   required
                   name="date_of_birth"
                   type="date"
-                  label="Enter DOB"
+                  label={t("EnterDOB")}
                   defaultValue={dob}
                   onChange={(e) => setDob(e.target.value)}
                   InputLabelProps={{
@@ -375,7 +378,7 @@ export default function AddEmployee() {
                     labelId="gender-label"
                     name="gender"
                     id="gender"
-                    label="Select Gender"
+                    label={t("SelectGender")}
                     required
                   >
                     <MenuItem value={0}>Female</MenuItem>
@@ -384,56 +387,56 @@ export default function AddEmployee() {
                 </FormControl>
                 <TextField
                   required
-                  label="Enter Phone Number"
+                  label={t("EnterPhoneNumber")}
                   name="user_phone"
                   defaultValue={userPhone}
                   onChange={(e) => setUserPhone(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter Area"
+                  label={t("EnterArea")}
                   name="user_area"
                   defaultValue={userArea}
                   onChange={(e) => setUserArea(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter City"
+                  label={t("EnterCity")}
                   name="user_city"
                   defaultValue={userCity}
                   onChange={(e) => setUserCity(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter Zip Code"
+                  label={t("EnterZipCode")}
                   name="zip_code"
                   defaultValue={userZipCide}
                   onChange={(e) => setUserZipCide(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter Country"
+                  label={t("EnterCountry")}
                   name="country_id"
                   defaultValue={userCountry}
                   onChange={(e) => setUserCountry(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter Passport Number"
+                  label={t("EnterPassportNumber")}
                   name="passport"
                   defaultValue={userPassportNumber}
                   onChange={(e) => setUserPassportNumber(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter NID Number"
+                  label={t("EnterNIDNumber")}
                   name="nid"
                   defaultValue={userNidNumber}
                   onChange={(e) => setUserNidNumber(e.target.value)}
                 />
                 <TextField
                   required
-                  label="Enter Tin Number"
+                  label={t("EnterTinNumber")}
                   name="tin"
                   defaultValue={userTinNumber}
                   onChange={(e) => setUserTinNumber(e.target.value)}
@@ -445,7 +448,7 @@ export default function AddEmployee() {
                   color="secondary"
                   onClick={() => setValue(1)}
                 >
-                  Next
+                  {t("Next")}
                 </Button>
               </div>
             </div>
@@ -455,11 +458,11 @@ export default function AddEmployee() {
         <CustomTabPanel value={value} index={1}>
           <div>
             <Typography variant="h6" className="font-semibold mb-16">
-              Company Information
+              {t("CompanyInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <TextField
-                label="Enter Company Id"
+                label={t("EnterCompanyId")}
                 name="company_id"
                 defaultValue={companyId}
                 onChange={(e) => setCompanyId(e.target.value)}
@@ -467,7 +470,7 @@ export default function AddEmployee() {
               <TextField
                 name="joining_date"
                 type="date"
-                label="Enter Joining Date"
+                label={t("EnterJoiningDate")}
                 InputLabelProps={{
                   shrink: true,
                 }}
@@ -475,12 +478,14 @@ export default function AddEmployee() {
                 onChange={(e) => setJoiningDate(e.target.value)}
               />
               <FormControl fullWidth>
-                <InputLabel id="department-label">Enter Department</InputLabel>
+                <InputLabel id="department-label">
+                  {t("EnterDepartment")}
+                </InputLabel>
                 <Select
                   defaultValue={department}
                   labelId="department-label"
                   id="department_id"
-                  label="Enter Department"
+                  label={t("EnterDepartment")}
                   onChange={(e) => setDepartment(e.target.value)}
                 >
                   {departments.map((e, i) => (
@@ -492,13 +497,13 @@ export default function AddEmployee() {
               </FormControl>
               <FormControl fullWidth>
                 <InputLabel id="designation-label">
-                  Enter Designation
+                {t("EnterDesignation")}
                 </InputLabel>
                 <Select
                   defaultValue={designation}
                   labelId="designation-label"
                   id="designation_id"
-                  label="Enter Designation"
+                  label={t("EnterDesignation")}
                   onChange={(e) => setDesignation(e.target.value)}
                 >
                   {designations.map((e, i) => (
@@ -509,13 +514,15 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="assign-label">Assign To</InputLabel>
+                <InputLabel id="assign-label">
+                  {t("AssignTo")}
+                </InputLabel>
                 <Select
                   defaultValue={assign}
                   onChange={(e) => setAssign(e.target.value)}
                   labelId="assign-label"
                   id="assign_to"
-                  label="Assign To"
+                  label={t("AssignTo")}
                 >
                   {employees.map((e, i) => (
                     <MenuItem key={i} value={e.id}>
@@ -525,14 +532,16 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="payslip-label">Payslip Type</InputLabel>
+                <InputLabel id="payslip-label">
+                  {t("PayslipType")}
+                </InputLabel>
                 <Select
                   defaultValue={payslipType}
                   onChange={(e) => setPayslipType(e.target.value)}
                   labelId="payslip-label"
                   name="payslip"
                   id="payslip"
-                  label="Payslip Type"
+                  label={t("PayslipType")}
                   required
                 >
                   <MenuItem value={0}>Universal</MenuItem>
@@ -542,18 +551,18 @@ export default function AddEmployee() {
             </div>
             <div>
               <Typography variant="h6" className="font-semibold my-16">
-                Account Information
+                {t("AccountInformation")}
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
-                  label="Enter Email"
+                  label={t("EnterEmail")}
                   name="email"
                   type="text"
                   defaultValue={accountEmail}
                   onChange={(e) => setAccountEmail(e.target.value)}
                 />
                 <TextField
-                  label="Enter Password"
+                  label={t("EnterPassword")}
                   name="password"
                   type="password"
                   defaultValue={accountPassword}
@@ -563,23 +572,23 @@ export default function AddEmployee() {
             </div>
             <div>
               <Typography variant="h6" className="font-semibold my-16">
-                Bank Information
+                {t("BankInformation")}
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
-                  label="Enter Bank Name"
+                  label={t("EnterBankName")}
                   name="bank_name"
                   defaultValue={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                 />
                 <TextField
-                  label="Enter Swift Code"
+                  label={t("EnterSwiftCode")}
                   name="bank_bic_or_swift_code"
                   defaultValue={swiftCode}
                   onChange={(e) => setSwiftCode(e.target.value)}
                 />
                 <TextField
-                  label="Enter Account Number"
+                  label={t("EnterAccountNumber")}
                   name="bank_iban_or_account_no"
                   defaultValue={accountNumber}
                   onChange={(e) => setAccountNumber(e.target.value)}
@@ -588,8 +597,7 @@ export default function AddEmployee() {
             </div>
             <div>
               <Typography variant="h6" className="font-semibold my-16">
-                Wages Setup(This is minimum wage setup for company edit for
-                individual staff setup)
+                {t("WagesSetup")}
               </Typography>
               <div className="flex flex-col sm:flex-row gap-16 text-[14px] mb-16">
                 <div className="flex items-center gap-4 w-1/2">
@@ -600,7 +608,7 @@ export default function AddEmployee() {
                     name="role"
                     onChange={(e) => isFixed(e.target.checked)}
                   />
-                  <p>Wages Setup(Fixed Pay)</p>
+                  <p>{t("WagesSetup(FixedPay)")}</p>
                 </div>
                 {fixed && (
                   <TextField
@@ -614,61 +622,61 @@ export default function AddEmployee() {
 
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
-                  label="ORDINARY TIME RATE (PER HR)"
+                  label={t("Ordinary")}
                   name="MATERNITY LEAVE RATE (PER HR)"
                   defaultValue={ordinaryTimeRate}
                   onChange={(e) => setOrdinaryTimeRate(e.target.value)}
                 />
                 <TextField
-                  label="MATERNITY LEAVE RATE (PER HR)"
+                  label={t("Maternity")}
                   name="MATERNITY LEAVE RATE (PER HR)"
                   defaultValue={maternityLeaveRate}
                   onChange={(e) => setMaternityLeaveRate(e.target.value)}
                 />
                 <TextField
-                  label="PAID SICK LEAVE RATE (PER HR)"
+                  label={t("PaidSick")}
                   name="PAID SICK LEAVE RATE (PER HR)"
                   defaultValue={paidSickLeaveRate}
                   onChange={(e) => setPaidSickLeaveRate(e.target.value)}
                 />
                 <TextField
-                  label="UNPAID SICK LEAVE RATE (PER HR)"
+                  label={t("UnPaidSick")}
                   name="UNPAID SICK LEAVE RATE (PER HR)"
                   defaultValue={unPaidSickLeaveRate}
                   onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
                 />
                 <TextField
-                  label="ABSENT"
+                  label={t("Absent")}
                   name="ABSENT"
                   defaultValue={absent}
                   onChange={(e) => setAbsent(e.target.value)}
                 />
                 <TextField
-                  label="DOUBLE OVERTIME RATE (PER HR)"
+                  label={t("DoubleOvertime")}
                   name="DOUBLE OVERTIME RATE (PER HR)"
                   defaultValue={doubleOverTimeRate}
                   onChange={(e) => setDoubleOverTimeRate(e.target.value)}
                 />
                 <TextField
-                  label="RECUPERATED HOURS (PER HR)"
+                  label={t("RecuperatedHours")}
                   name="RECUPERATED HOURS (PER HR)"
                   defaultValue={recuperatedHours}
                   onChange={(e) => setRecuperatedHours(e.target.value)}
                 />
                 <TextField
-                  label="BONUS (PER HR)"
+                  label={t("Bonus")}
                   name="BONUS (PER HR)"
                   defaultValue={bonus}
                   onChange={(e) => setBonus(e.target.value)}
                 />
                 <TextField
-                  label="OVERTIME RATE (PER HR)"
+                  label={t("Overtime")}
                   name="OVERTIME RATE (PER HR)"
                   defaultValue={overTimeRate}
                   onChange={(e) => setOverTimeRate(e.target.value)}
                 />
                 <TextField
-                  label="HOLIDAY RATE (PER HR)"
+                  label={t("HolidayRate")}
                   name="HOLIDAY RATE (PER HR)"
                   defaultValue={holidayRate}
                   onChange={(e) => setHolidayRate(e.target.value)}
@@ -681,14 +689,14 @@ export default function AddEmployee() {
                 color="secondary"
                 onClick={() => setValue(0)}
               >
-                Prev
+                {t("Prev")}
               </Button>
               <Button
                 variant="contained"
                 color="secondary"
                 onClick={() => setValue(2)}
               >
-                Next
+                {t("Next")}
               </Button>
             </div>
             <div className="flex justify-end">
@@ -697,7 +705,7 @@ export default function AddEmployee() {
                 color="success"
                 onClick={handleAddEmployee}
               >
-                Save
+                {t("Save")}
               </Button>
             </div>
           </div>
@@ -706,17 +714,17 @@ export default function AddEmployee() {
         <CustomTabPanel value={value} index={2}>
           <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
             {[
-              { state: nid, setState: setNid, label: "National ID Card" },
-              { state: cv, setState: setCv, label: "CV/Resume" },
+              { state: nid, setState: setNid, label: t("NationalIDCard") },
+              { state: cv, setState: setCv, label: t("CV/Resume") },
               {
                 state: contractLetter,
                 setState: setContractLetter,
-                label: "Contract Letter",
+                label: t("ContractLetter"),
               },
               {
                 state: changeContractLetter,
                 setState: setChangeContractLetter,
-                label: "Change Contract Letter",
+                label: t("ChangeContractLetter"),
               },
             ].map((item, index) => (
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
@@ -768,14 +776,14 @@ export default function AddEmployee() {
               color="secondary"
               onClick={() => setValue(1)}
             >
-              Prev
+              {t("Prev")}
             </Button>
             <Button
               variant="contained"
               color="secondary"
               onClick={() => setValue(3)}
             >
-              Next
+              {t("Next")}
             </Button>
           </div>
           <div className="flex justify-end">
@@ -784,7 +792,7 @@ export default function AddEmployee() {
               color="success"
               onClick={handleAddEmployee}
             >
-              Save
+              {t("Save")}
             </Button>
           </div>
         </CustomTabPanel>
@@ -792,13 +800,13 @@ export default function AddEmployee() {
         <CustomTabPanel value={value} index={3}>
           <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
             {[
-              { state: passport, setState: setPassport, label: "Passport" },
-              { state: visa, setState: setVisa, label: "Visa" },
-              { state: permit, setState: setPermit, label: "Permit" },
+              { state: passport, setState: setPassport, label: t("Passport") },
+              { state: visa, setState: setVisa, label: t("Visa") },
+              { state: permit, setState: setPermit, label: t("Permit") },
               {
                 state: immigration,
                 setState: setImmigration,
-                label: "Immigration",
+                label: t("Immigration"),
               },
             ].map((item, index) => (
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
@@ -850,14 +858,14 @@ export default function AddEmployee() {
               color="secondary"
               onClick={() => setValue(2)}
             >
-              Prev
+              {t("Prev")}
             </Button>
             <Button
               variant="contained"
               color="secondary"
               onClick={() => setValue(4)}
             >
-              Next
+              {t("Next")}
             </Button>
           </div>
           <div className="flex justify-end">
@@ -866,7 +874,7 @@ export default function AddEmployee() {
               color="success"
               onClick={handleAddEmployee}
             >
-              Save
+              {t("Save")}
             </Button>
           </div>
         </CustomTabPanel>
@@ -877,27 +885,27 @@ export default function AddEmployee() {
               {
                 state: otherDocs1,
                 setState: setOtherDocs1,
-                label: "Other Document 1",
+                label: t("OtherDocument"),
               },
               {
                 state: otherDocs2,
                 setState: setOtherDocs2,
-                label: "Other Document 2",
+                label: t("OtherDocument"),
               },
               {
                 state: otherDocs3,
                 setState: setOtherDocs3,
-                label: "Other Document 3",
+                label: t("OtherDocument"),
               },
               {
                 state: otherDocs4,
                 setState: setOtherDocs4,
-                label: "Other Document 4",
+                label: t("OtherDocument"),
               },
               {
                 state: otherDocs5,
                 setState: setOtherDocs5,
-                label: "Other Document 5",
+                label: t("OtherDocument"),
               },
             ].map((item, index) => (
               <div key={index} className="flex flex-col gap-8 p-8 items-center">
@@ -940,7 +948,7 @@ export default function AddEmployee() {
                     className="hidden"
                   />
                 </div>
-                <p className="font-semibold">{item.label}</p>
+                <p className="font-semibold">{item.label} {index+1}</p>
               </div>
             ))}
           </section>
@@ -950,7 +958,7 @@ export default function AddEmployee() {
               color="secondary"
               onClick={() => setValue(3)}
             >
-              Prev
+              {t("Prev")}
             </Button>
           </div>
           <div className="flex justify-end">
@@ -959,7 +967,7 @@ export default function AddEmployee() {
               color="success"
               onClick={handleAddEmployee}
             >
-              Save
+              {t("Save")}
             </Button>
           </div>
         </CustomTabPanel>

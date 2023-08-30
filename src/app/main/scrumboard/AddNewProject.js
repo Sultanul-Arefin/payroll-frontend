@@ -5,8 +5,10 @@ import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function AddNewProject() {
+  const {t} = useTranslation();
   const [addProjectTitle, setAddProjectTitle] = useState(false);
   const navigate = useNavigate();
   //handle add projects
@@ -47,13 +49,13 @@ export default function AddNewProject() {
         <Card className="p-24 sm:w-1/2">
           <form onSubmit={handleAddProject} className="flex flex-col gap-16">
             <TextField
-              label="Project Title"
+              label={t("ProjectTitle")}
               name="project_title"
               className="w-full"
               required
             />
             <TextField
-              label="Project Description"
+              label={t("ProjectDescription")}
               name="project_description"
               className="w-full"
               required
@@ -65,7 +67,7 @@ export default function AddNewProject() {
                 type="submit"
                 size="small"
               >
-                Add
+                {t('Add')}
               </Button>
               <Button
                 color="error"
@@ -84,7 +86,7 @@ export default function AddNewProject() {
           onClick={() => setAddProjectTitle(true)}
         >
           <Typography variant="h5" className="font-bold">
-            Untitled Project
+            {t('UntitledProject')}
           </Typography>
           <RemoveRedEyeIcon />
         </div>

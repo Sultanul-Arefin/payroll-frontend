@@ -8,8 +8,10 @@ import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import TaskItem from "./TaskItem";
 import { DragDropContext } from "react-beautiful-dnd";
+import { useTranslation } from "react-i18next";
 
 export default function TaskList() {
+  const {t} = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [addColumn, setAddColumn] = useState(false);
@@ -139,7 +141,7 @@ export default function TaskList() {
             {addColumn ? (
               <Card className="p-16 h-fit min-w-[250px]">
                 <form onSubmit={handleAddColumn}>
-                  <TextField label="Column Name" name="project_column_name" />
+                  <TextField label={t("ColumnName")} name="project_column_name" />
                   <div className="flex gap-2">
                     <Button
                       color="secondary"
@@ -148,7 +150,7 @@ export default function TaskList() {
                       size="small"
                       type="submit"
                     >
-                      Add
+                      {t("Add")}
                     </Button>
                     <Button
                       color="error"
@@ -169,7 +171,9 @@ export default function TaskList() {
                 className="min-w-[250px]"
               >
                 <AddCircleOutlineIcon className="mr-8" />
-                <span>Add another column</span>
+                <span>
+                  {t("AddAnotherColumn")}
+                </span>
               </Button>
             )}
           </div>

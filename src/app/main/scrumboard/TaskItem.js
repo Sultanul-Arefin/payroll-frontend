@@ -11,8 +11,10 @@ import { toast } from "react-toastify";
 import TaskDetailsModal from "./TaskDetailsModal";
 import { Draggable, Droppable } from "react-beautiful-dnd";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function TaskItem({ d, i, id, refetch }) {
+  const {t} = useTranslation();
   const navigate = useNavigate();
   //task details modal
   const [taskDetails, setTaskDetails] = useState({});
@@ -157,7 +159,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                 <MenuItem className="p-8">
                   <p onClick={() => handleColumnArea(d.id)}>
                     <EditIcon className="mr-5 text-gray-500" />
-                    Rename List
+                    {t("RenameList")}
                   </p>
                 </MenuItem>
               </Popover>
@@ -201,7 +203,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                   onSubmit={(e) => handleAddTask(e, d.id)}
                 >
                   <TextField
-                    label="Task Title"
+                    label={t("TaskTitle")}
                     name="task_title"
                     required
                     className="relative"
@@ -215,7 +217,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                       size="small"
                       type="submit"
                     >
-                      Add
+                      {t('Add')}
                     </Button>
                     <Button
                       color="error"
@@ -234,7 +236,9 @@ export default function TaskItem({ d, i, id, refetch }) {
                   className="mt-8 w-full flex text-gray-400"
                 >
                   <AddCircleOutlineIcon className="mr-8" />
-                  <span>Add another task</span>
+                  <span>
+                    {t("AddAnotherTask")}
+                  </span>
                 </Button>
               )}
             </div>

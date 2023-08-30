@@ -20,8 +20,10 @@ import {
 } from "@mui/material";
 import Loader from "src/components/Loader";
 import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function Payslip() {
+  const { t } = useTranslation();
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const userId = localStorage.getItem("userId");
   const [departments, setDepartments] = useState([]);
@@ -191,10 +193,10 @@ export default function Payslip() {
     <div className="p-24 min-h-screen">
       <div className="flex justify-between items-center mt-10">
         <p className="text-xl font-bold dark:text-white">
-          General Payslip List
+          {t("GeneralPayslipList")}
         </p>
         <Button variant="contained" color="secondary" onClick={handleClickOpen}>
-          Create New Payslip
+          {t("CreateNewPayslip")}
         </Button>
         {/* create new payslip modal */}
         <Dialog
@@ -206,7 +208,7 @@ export default function Payslip() {
           <form onSubmit={handleAddNewPayslip}>
             <DialogContent>
               <div className="flex justify-between">
-                <p className="text-[18px] font-bold">Create New Payslip</p>
+                <p className="text-[18px] font-bold">{t("CreateNewPayslip")}</p>
                 <Button
                   onClick={handleClose}
                   variant="contained"
@@ -218,12 +220,12 @@ export default function Payslip() {
               </div>
               <FormControl fullWidth className="mt-16">
                 <InputLabel id="select-department-label">
-                  Select Department
+                  {t("SelectDepartment")}
                 </InputLabel>
                 <Select
                   labelId="select-department-label"
                   id="select-department"
-                  label="Select Department"
+                  label={t("SelectDepartment")}
                   defaultValue=""
                   onChange={(e) => setDepartmentId(e.target.value)}
                 >
@@ -236,12 +238,12 @@ export default function Payslip() {
               </FormControl>
               <FormControl fullWidth className="mt-16">
                 <InputLabel id="select-employee-label">
-                  Select Employee
+                  {t("SelectEmployee")}
                 </InputLabel>
                 <Select
                   labelId="select-employee-label"
                   id="select-employee"
-                  label="Select Employee"
+                  label={t("SelectEmployee")}
                   defaultValue=""
                   disabled={employees.length === 0}
                   onChange={(e) => setEmployeeId(e.target.value)}
@@ -255,7 +257,7 @@ export default function Payslip() {
               </FormControl>
               <div className="flex mt-16 gap-8">
                 <div className="w-1/2">
-                  <p>From</p>
+                  <p>{t("From")}</p>
                   <TextField
                     type="date"
                     fullWidth
@@ -265,7 +267,7 @@ export default function Payslip() {
                   />
                 </div>
                 <div className="w-1/2">
-                  <p>To</p>
+                  <p>{t("To")}</p>
                   <TextField
                     type="date"
                     fullWidth
@@ -276,7 +278,7 @@ export default function Payslip() {
                 </div>
               </div>
               <div className="mt-16">
-                <p>Payment Date</p>
+                <p>{t("PaymentDate")}</p>
                 <TextField
                   type="date"
                   name="payment_date"
@@ -286,7 +288,7 @@ export default function Payslip() {
             </DialogContent>
             <DialogActions>
               <Button type="submit" variant="contained" color="secondary">
-                View Payslip
+                {t("ViewPayslip")}
               </Button>
             </DialogActions>
           </form>
@@ -299,16 +301,20 @@ export default function Payslip() {
           <Table aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="font-semibold text-white">Name</TableCell>
                 <TableCell className="font-semibold text-white">
-                  Email
+                  {t("Name")}
                 </TableCell>
                 <TableCell className="font-semibold text-white">
-                  Month
+                  {t("Email")}
                 </TableCell>
-                <TableCell className="font-semibold text-white">Date</TableCell>
                 <TableCell className="font-semibold text-white">
-                  Action
+                  {t("Month")}
+                </TableCell>
+                <TableCell className="font-semibold text-white">
+                  {t("Date")}
+                </TableCell>
+                <TableCell className="font-semibold text-white">
+                  {t("Action")}
                 </TableCell>
               </TableRow>
             </TableHead>
@@ -333,14 +339,14 @@ export default function Payslip() {
                   <TableCell component="th" scope="row" className="flex gap-4">
                     <Link to="/payroll/view-payslip">
                       <Button variant="contained" color="info">
-                        View
+                      {t("View")}
                       </Button>
                     </Link>
                     <Button variant="contained" color="secondary">
-                      Return
+                    {t("Return")}
                     </Button>
                     <Button variant="contained" color="error">
-                      Delete
+                    {t("Delete")}
                     </Button>
                   </TableCell>
                 </TableRow>

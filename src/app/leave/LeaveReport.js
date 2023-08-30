@@ -13,8 +13,11 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Loader from "src/components/Loader";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 
 export default function LeaveReport() {
+  const {t} = useTranslation()
   const navigate = useNavigate();
   const id = localStorage.getItem("userId");
   //get leave request
@@ -51,11 +54,11 @@ export default function LeaveReport() {
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
         <TableHead className="bg-navy">
           <TableRow>
-            <TableCell className="text-white">Name</TableCell>
-            <TableCell className="text-white">Email</TableCell>
-            <TableCell className="text-white">Leave Reason</TableCell>
-            <TableCell className="text-white">Status</TableCell>
-            <TableCell className="text-white">Action</TableCell>
+            <TableCell className="text-white">{t("Name")}</TableCell>
+            <TableCell className="text-white">{t("Email")}</TableCell>
+            <TableCell className="text-white">{t("LeaveReason")}</TableCell>
+            <TableCell className="text-white">{t("Status")}</TableCell>
+            <TableCell className="text-white">{t("Action")}</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>

@@ -11,8 +11,10 @@ import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function Attendance() {
+  const {t} = useTranslation();
   const navigate = useNavigate();
   //progress bar
   const percentage = 50;
@@ -82,7 +84,9 @@ export default function Attendance() {
     <div className="p-24">
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
         <div>
-          <p className="font-semibold">Attendance Status</p>
+          <p className="font-semibold">
+            {t("AttendanceStatus")}
+          </p>
           <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
             <div className="flex flex-col gap-8 items-center ">
               <div style={{ width: 120, height: 120 }}>
@@ -121,7 +125,9 @@ export default function Attendance() {
           </div>
         </div>
         <div>
-          <p className="font-semibold">Timings</p>
+          <p className="font-semibold">
+            {t("Timings")}
+          </p>
           <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">
             <div className="flex justify-between items-center space-x-4">
               {days.map((day, index) => (
@@ -141,7 +147,9 @@ export default function Attendance() {
           </div>
         </div>
         <div>
-          <p className="font-semibold">Action</p>
+          <p className="font-semibold">
+            {t("Action")}
+          </p>
           <form
             onSubmit={handleAddAttendance}
             className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
@@ -156,31 +164,37 @@ export default function Attendance() {
                 <TextField type="time" fullWidth name="out_time" />
               </div>
               <Button type="submit" variant="contained" color="secondary">
-                Add Attendance
+                {t("AddAttendance")}
               </Button>
             </div>
           </form>
         </div>
       </div>
-      <p className="mt-16 font-semibold">Logs</p>
+      <p className="mt-16 font-semibold">
+      {t("Log")}
+      </p>
       <TableContainer component={Paper} className="mt-16">
         <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
           <TableHead className="bg-navy">
             <TableRow>
-              <TableCell className="text-white font-semibold">Date</TableCell>
               <TableCell className="text-white font-semibold">
-                Attendance Visual
+                {t("Date")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Effective Hours
+                {t("AttendanceVisual")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Gross Hours
+                {t("EffectiveHours")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Arrival
+                {t("GrossHours")}
               </TableCell>
-              <TableCell className="text-white font-semibold">Log</TableCell>
+              <TableCell className="text-white font-semibold">
+                {t("Arrival")}
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                {t("Log")}
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

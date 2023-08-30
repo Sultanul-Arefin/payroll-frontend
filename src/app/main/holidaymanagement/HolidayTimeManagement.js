@@ -18,8 +18,10 @@ import Loader from "src/components/Loader";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import HolidayDetailsDialogue from "./HolidayDetailsDialogue";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function HolidayTimeManagement() {
+  const {t} = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [leaveMessage, setLeaveMessage] = useState("");
@@ -67,7 +69,7 @@ export default function HolidayTimeManagement() {
   }
   return (
     <div className="p-24">
-      <p className="text-xl font-semibold">Holiday Time Management</p>
+      <p className="text-xl font-semibold">{t("HolidayManagement")}</p>
       <div className="my-8 flex flex-col sm:flex-row sm:justify-between sm:items-center">
         <div className="flex justify-between sm:justify-normal gap-4">
           <Button variant="contained" color="secondary">
@@ -111,11 +113,11 @@ export default function HolidayTimeManagement() {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead className="bg-navy">
             <TableRow>
-              <TableCell className="text-white">Name</TableCell>
-              <TableCell className="text-white">Email</TableCell>
-              <TableCell className="text-white">Department</TableCell>
-              <TableCell className="text-white">Leave Reason</TableCell>
-              <TableCell className="text-white">Action</TableCell>
+              <TableCell className="text-white">{t("Name")}</TableCell>
+              <TableCell className="text-white">{t("Email")}</TableCell>
+              <TableCell className="text-white">{t("Department")}</TableCell>
+              <TableCell className="text-white">{t("LeaveReason")}</TableCell>
+              <TableCell className="text-white">{t("Action")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

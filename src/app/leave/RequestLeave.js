@@ -11,8 +11,10 @@ import React, { useState } from "react";
 import { toast } from "react-toastify";
 import DateRangeIcon from "@mui/icons-material/DateRange";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function RequestLeave({setValue}) {
+  const {t} = useTranslation()
   const navigate = useNavigate();
   const [selectedDates, setSelectedDates] = useState([]);
   //manage popover
@@ -73,7 +75,9 @@ export default function RequestLeave({setValue}) {
         <div className="grid sm:grid-cols-2 gap-16">
           <div>
             <div className="flex justify-between mb-8">
-              <div>Select Dates</div>
+              <div>
+                {t("SelectDates")}
+              </div>
               {selectedDates.length > 0 && (
                 <>
                   <div className="relative">
@@ -110,15 +114,15 @@ export default function RequestLeave({setValue}) {
             <TextField type="date" onChange={handleDateChange} fullWidth />
           </div>
           <div>
-            <div className="mb-8">Select Reason</div>
+            <div className="mb-8">{t("SelectReason")}</div>
             <FormControl className="w-full">
-              <InputLabel id="leave-label">Leave reason</InputLabel>
+              <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
               <Select
                 defaultValue=""
                 labelId="leave-label"
                 name="leave_type"
                 id="leave_type"
-                label="Leave reason"
+                label={t("SelectReason")}
               >
                 <MenuItem value={1}>Annual</MenuItem>
                 <MenuItem value={2}>Sick</MenuItem>
@@ -128,12 +132,13 @@ export default function RequestLeave({setValue}) {
             </FormControl>
           </div>
           <div>
-            <div className="mb-8">Enter Message</div>
-            <TextField required label="Enter Message" name="leave_message" fullWidth />
+            <div className="mb-8">{t("EnterMessage")}</div>
+            <TextField required label={t("EnterMessage")} name="leave_message" fullWidth />
           </div>
           <div>
-            <div className="mb-8">Select Document</div>
-            <span className="sr-only">Choose Pet photo</span>
+            <div className="mb-8">
+              {t("SelectDocument")}
+            </div>
             <input
               type="file"
               name="image"
@@ -148,7 +153,7 @@ export default function RequestLeave({setValue}) {
             variant="contained"
             color="secondary"
           >
-            Submit
+            {t("Submit")}
           </Button>
         </div>
       </form>

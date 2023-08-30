@@ -5,8 +5,10 @@ import NewBoardItem from "./NewBoardItem";
 import Loader from "../../../components/Loader";
 import ProjectItem from "./ProjectItem";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function Projects() {
+  const {t}= useTranslation();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -46,7 +48,7 @@ export default function Projects() {
             animate={{ opacity: 1, transition: { delay: 0.1 } }}
           >
             <Typography className="mt-16 text-3xl md:text-6xl font-extrabold tracking-tight leading-7 sm:leading-10 text-center">
-              Project Management
+              {t('ProjectManagement')}
             </Typography>
           </motion.div>
 
