@@ -21,16 +21,12 @@ import UserMenu from "../../shared-components/UserMenu";
 import QuickPanelToggleButton from "../../shared-components/quickPanel/QuickPanelToggleButton";
 import ChatPanelToggleButton from "../../shared-components/chatPanel/ChatPanelToggleButton";
 import { useTranslation } from "react-i18next";
+import TranslationButtons from "app/theme-layouts/shared-components/TranslationButtons";
 
 function ToolbarLayout1(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
   const navbar = useSelector(selectFuseNavbar);
   const toolbarTheme = useSelector(selectToolbarTheme);
-  const { i18n } = useTranslation();
-
-  const handleLanguageChange = (language) => {
-    i18n.changeLanguage(language);
-  };
 
   return (
     <ThemeProvider theme={toolbarTheme}>
@@ -74,13 +70,7 @@ function ToolbarLayout1(props) {
 
           <div className="flex items-center px-8 h-full overflow-x-auto">
             {/* <LanguageSwitcher /> */}
-            <div className="flex gap-2">
-              <button onClick={() => handleLanguageChange("en")}>
-                English
-              </button>
-              <button onClick={() => handleLanguageChange("es")}>Spain</button>
-              {/* Add more language buttons as needed */}
-            </div>
+            <TranslationButtons/>
             {/* <AdjustFontSize /> */}
 
             {/* <FullScreenToggle /> */}

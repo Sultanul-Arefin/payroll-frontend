@@ -1,7 +1,6 @@
 // Internet Explorer 11 requires polyfills and partially supported by this project.
 // import 'react-app-polyfill/ie11';
 // import 'react-app-polyfill/stable';
-import i18n from 'i18next';
 import "./styles/app-base.css";
 import "./styles/app-components.css";
 import "./styles/app-utilities.css";
@@ -12,27 +11,12 @@ import reportWebVitals from "./reportWebVitals";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-import global_en from "../src/translation/en/global.json";
-import global_es from "../src/translation/es/global.json";
 import i18next from "i18next";
+import i18n from 'i18next';
 import { I18nextProvider } from "react-i18next";
 
-i18next.init({
-  interpolation: { escapeValue: false },
-  lng: "en",
-  resources: {
-    en: {
-      global: global_en,
-    },
-    es: {
-      global: global_es,
-    },
-  },
-});
-
 i18n.init({
-  interpolation: { escapeValue: false }, // React already does escaping
+  interpolation: { escapeValue: false }, 
   lng: 'en', // Default language
   resources: {
     en: {

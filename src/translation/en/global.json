@@ -154,5 +154,6 @@
     "Visa":"Visa",
     "Permit":"Permit",
     "Immigration":"Immigration",
-    "OtherDocument":"Other Document"
+    "OtherDocument":"Other Document",
+    "HOME":"Home"
 }
