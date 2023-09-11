@@ -18,13 +18,10 @@ import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { useTranslation } from "react-i18next";
 import { t } from "i18next";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
-  const {t} = useTranslation();
-
   return (
     <div
       role="tabpanel"
@@ -57,7 +54,6 @@ function a11yProps(index) {
 
 export default function AddEmployee() {
   const [value, setValue] = React.useState(0);
-
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
