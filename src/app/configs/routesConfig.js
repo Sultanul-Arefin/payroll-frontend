@@ -29,6 +29,7 @@ import Leave from "../leave/Leave";
 import ViewPayslip from "../main/payroll/ViewPayslip";
 import CategoreyListDetails from "../main/payroll/CategoreyListDetails";
 import EmployeProfile from "../main/employee/EmployeProfile";
+import FrenchPayslip from "../main/payroll/FrenchPayslip";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -146,6 +147,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <Payslip />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/french-payslip",
+    element: (
+      <PrivateRoute>
+        <FrenchPayslip />
       </PrivateRoute>
     ),
   },

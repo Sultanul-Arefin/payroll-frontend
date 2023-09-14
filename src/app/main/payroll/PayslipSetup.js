@@ -19,7 +19,7 @@ export default function PayslipSetup() {
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
   const [calculations, setCalculations] = useState([]);
-  console.log(calculations);
+  // console.log(calculations);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   // get items data
@@ -159,7 +159,7 @@ export default function PayslipSetup() {
             <Loader />
           ) : (
             <Paper className="mt-20 flex flex-col gap-6">
-              <div className="p-12 flex justify-between border-b-4">
+              <div className="p-12 flex justify-between border-b-4 bg-navy text-white rounded">
                 <p className="font-semibold">Categorey Name</p>
                 <p className="font-semibold">Amount</p>
               </div>
