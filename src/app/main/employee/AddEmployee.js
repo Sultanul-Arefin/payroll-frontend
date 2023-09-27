@@ -127,30 +127,6 @@ export default function AddEmployee() {
   const navigate = useNavigate();
   //add a employee
   const handleAddEmployee = () => {
-    // e.preventDefault();
-    // const form = e.target;
-    // personal information
-    // const name = form.name.value;
-    // const date_of_birth = form.date_of_birth.value;
-    // const user_phone = form.user_phone.value;
-    // const user_area = form.user_area.value;
-    // const user_city = form.user_city.value;
-    // const zip_code = form.zip_code.value;
-    // const country_id = form.country_id.value;
-    // const passport = form.passport.value;
-    // const nid = form.nid.value;
-    // const tin = form.tin.value;
-    // company information
-    // const company_id = form.company_id.value;
-    // const joining_date = form.joining_date.value;
-    // account information
-    // const email = form.email.value;
-    // const password = form.password.value;
-    // bank information
-    // const bank_name = form.bank_name.value;
-    // const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
-    // const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
-
     const formData = new FormData();
     // personal information
     formData.append("user_image", userImage);
@@ -193,20 +169,20 @@ export default function AddEmployee() {
     formData.append("holiday_rate", holidayRate);
     //contarct docs
     formData.append("contract_letter", contractLetter);
-    formData.append("change_contract-letter", changeContractLetter);
-    formData.append("national_id_card", nid);
-    formData.append("cv", cv);
+    // formData.append("change_contract-letter", changeContractLetter);
+    // formData.append("national_id_card", nid);
+    // formData.append("cv", cv);
     //official docs
     formData.append("passport", passport);
-    formData.append("visa", visa);
-    formData.append("work_permit", permit);
-    formData.append("immigration_application", immigration);
+    // formData.append("visa", visa);
+    // formData.append("work_permit", permit);
+    // formData.append("immigration_application", immigration);
     //other docs
-    formData.append("other_docs_1", otherDocs1);
-    formData.append("other_docs_2", otherDocs2);
-    formData.append("other_docs_3", otherDocs3);
-    formData.append("other_docs_4", otherDocs4);
-    formData.append("other_docs_5", otherDocs5);
+    // formData.append("other_docs_1", otherDocs1);
+    // formData.append("other_docs_2", otherDocs2);
+    // formData.append("other_docs_3", otherDocs3);
+    // formData.append("other_docs_4", otherDocs4);
+    // formData.append("other_docs_5", otherDocs5);
     const requestOptions = {
       method: "POST",
       headers: {
@@ -493,7 +469,7 @@ export default function AddEmployee() {
               </FormControl>
               <FormControl fullWidth>
                 <InputLabel id="designation-label">
-                {t("EnterDesignation")}
+                  {t("EnterDesignation")}
                 </InputLabel>
                 <Select
                   defaultValue={designation}
@@ -510,9 +486,7 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="assign-label">
-                  {t("AssignTo")}
-                </InputLabel>
+                <InputLabel id="assign-label">{t("AssignTo")}</InputLabel>
                 <Select
                   defaultValue={assign}
                   onChange={(e) => setAssign(e.target.value)}
@@ -528,9 +502,7 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="payslip-label">
-                  {t("PayslipType")}
-                </InputLabel>
+                <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
                 <Select
                   defaultValue={payslipType}
                   onChange={(e) => setPayslipType(e.target.value)}
@@ -731,7 +703,7 @@ export default function AddEmployee() {
                         <img
                           src={URL.createObjectURL(item.state)}
                           alt={`${item.label} preview`}
-                          className="min-h-full"
+                          className="min-h-full min-w-full"
                         />
                       ) : (
                         <p className="text-center font-semibold">
@@ -813,7 +785,7 @@ export default function AddEmployee() {
                         <img
                           src={URL.createObjectURL(item.state)}
                           alt={`${item.label} preview`}
-                          className="min-h-full"
+                          className="min-h-full min-w-full"
                         />
                       ) : (
                         <p className="text-center font-semibold">
@@ -944,7 +916,9 @@ export default function AddEmployee() {
                     className="hidden"
                   />
                 </div>
-                <p className="font-semibold">{item.label} {index+1}</p>
+                <p className="font-semibold">
+                  {item.label} {index + 1}
+                </p>
               </div>
             ))}
           </section>

@@ -63,7 +63,6 @@ export default function UpdateEmployee() {
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
-  console.log(employee);
   const {
     assign_to,
     company_id,
@@ -73,6 +72,33 @@ export default function UpdateEmployee() {
     name,
     user_details,
   } = employee;
+
+  // attachments array
+  const [contractDocs, setContractDocs] = useState([]);
+  const [officialDocs, setOfficialDocs] = useState([]);
+  const [otherDocs, setOtherDocs] = useState([]);
+
+  useEffect(() => {
+    if (employee) {
+      // Filter user_attachments based on heading_type
+      const contractDocuments = employee.user_attachments?.filter(
+        (doc) => doc.heading_type === 1
+      );
+      const officialDocuments = employee.user_attachments?.filter(
+        (doc) => doc.heading_type === 2
+      );
+      const otherDocuments = employee.user_attachments?.filter(
+        (doc) => doc.heading_type === 3
+      );
+
+      // Set the filtered arrays
+      setContractDocs(contractDocuments);
+      setOfficialDocs(officialDocuments);
+      setOtherDocs(otherDocuments);
+    }
+  }, [employee]);
+
+  //inital states
   const [userImage, setUserImage] = useState(null);
   const [updatedGender, setUpdatedGender] = useState("");
   const [department, setDepartment] = useState("");
@@ -85,8 +111,8 @@ export default function UpdateEmployee() {
   const [departments, setDepartments] = useState([]);
   //contract docs
   const [contractLetter, setContractLetter] = useState(null);
-  const [changeContractLetter, setChangeContractLetter] = useState(null);
   const [nid, setNid] = useState(null);
+  const [changeContractLetter, setChangeContractLetter] = useState(null);
   const [cv, setCv] = useState(null);
   //official docs
   const [passport, setPassport] = useState(null);
@@ -279,231 +305,6 @@ export default function UpdateEmployee() {
       {loading ? (
         <Loader />
       ) : (
-        // <form
-        //   onSubmit={handleUpdateEmployee}
-        //   className="flex flex-col p-24 gap-16 w-full bg-white h-fit rounded-lg"
-        // >
-        //   <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-        //     {userImage && (
-        //       <img src={URL.createObjectURL(userImage)} alt="preview_image" />
-        //     )}
-        //     <div className="absolute top-0 h-full w-full flex justify-center items-center">
-        //       <div className="flex gap-2">
-        //         <label htmlFor="user_image">
-        //           <CameraAltIcon className="text-white cursor-pointer" />
-        //         </label>
-        //         <DeleteIcon
-        //           className="text-white cursor-pointer"
-        //           onClick={() => setUserImage(null)}
-        //         />
-        //       </div>
-        //     </div>
-        //     <TextField
-        //       type="file"
-        //       id="user_image"
-        //       accept="image/jpeg, image/jpg, image/png"
-        //       onChange={(e) => setUserImage(e.target.files[0])}
-        //       name="user_image"
-        //       className="hidden"
-        //     />
-        //   </div>
-        //   <div>
-        //     <Typography variant="h6" className="font-semibold mb-16">
-        //       Personal Information
-        //     </Typography>
-        //     <div className="grid sm:grid-cols-2 gap-16">
-        //       <TextField label="Enter Name" name="name" defaultValue={name} />
-        //       <TextField
-        //         name="date_of_birth"
-        //         type="date"
-        //         defaultValue={user_details?.date_of_birth}
-        //       />
-        //       <FormControl fullWidth>
-        //         <InputLabel id="gender-label">Select Gender</InputLabel>
-        //         <Select
-        //           defaultValue={user_details?.gender}
-        //           onChange={(e) => setUpdatedGender(e.target.value)}
-        //           labelId="gender-label"
-        //           name="gender"
-        //           id="gender"
-        //           label="Select Gender"
-        //         >
-        //           <MenuItem value={0}>Female</MenuItem>
-        //           <MenuItem value={1}>Male</MenuItem>
-        //           <MenuItem value={2}>Other</MenuItem>
-        //         </Select>
-        //       </FormControl>
-        //       <TextField
-        //         label="Enter Phone Number"
-        //         name="user_phone"
-        //         defaultValue={user_details?.user_phone}
-        //       />
-        //       <TextField
-        //         label="Enter Area"
-        //         name="user_area"
-        //         defaultValue={user_details?.user_area}
-        //       />
-        //       <TextField
-        //         label="Enter City"
-        //         name="user_city"
-        //         defaultValue={user_details?.user_city}
-        //       />
-        //       <TextField
-        //         label="Enter Zip Code"
-        //         name="zip_code"
-        //         defaultValue={user_details?.zip_code}
-        //       />
-        //       <TextField
-        //         label="Enter Country"
-        //         name="country_id"
-        //         defaultValue={user_details?.country_id}
-        //       />
-        //       <TextField
-        //         label="Enter Passport Number"
-        //         name="passport"
-        //         defaultValue={user_details?.passport}
-        //       />
-        //       <TextField
-        //         label="Enter NID Number"
-        //         name="nid"
-        //         defaultValue={user_details?.nid}
-        //       />
-        //       <TextField
-        //         label="Enter Tin Number"
-        //         name="tin"
-        //         defaultValue={user_details?.tin}
-        //       />
-        //     </div>
-        //   </div>
-
-        //   <div>
-        //     <Typography variant="h6" className="font-semibold mb-16">
-        //       Company Information
-        //     </Typography>
-        //     <div className="grid sm:grid-cols-2 gap-16">
-        //       <TextField
-        //         label="Enter Company Id"
-        //         name="company_id"
-        //         defaultValue={company_id}
-        //       />
-        //       <FormControl fullWidth>
-        //         <InputLabel id="department-label">Enter Department</InputLabel>
-        //         <Select
-        //           defaultValue={department_id}
-        //           labelId="department-label"
-        //           id="department_id"
-        //           label="Enter Department"
-        //           onChange={(e) => setDepartment(e.target.value)}
-        //         >
-        //           {departments.map((e, i) => (
-        //             <MenuItem key={i} value={e.id}>
-        //               {e.department_name}
-        //             </MenuItem>
-        //           ))}
-        //         </Select>
-        //       </FormControl>
-        //       <FormControl fullWidth>
-        //         <InputLabel id="designation-label">
-        //           Enter Designation
-        //         </InputLabel>
-        //         <Select
-        //           defaultValue={designation_id}
-        //           labelId="designation-label"
-        //           id="designation_id"
-        //           label="Enter Designation"
-        //           onChange={(e) => setDesignation(e.target.value)}
-        //         >
-        //           {designations.map((e, i) => (
-        //             <MenuItem key={i} value={e.id}>
-        //               {e.name}
-        //             </MenuItem>
-        //           ))}
-        //         </Select>
-        //       </FormControl>
-        //       <FormControl fullWidth>
-        //         <InputLabel id="assign-label">Assign To</InputLabel>
-        //         <Select
-        //           defaultValue={assign_to}
-        //           onChange={(e) => setAssign(e.target.value)}
-        //           labelId="assign-label"
-        //           id="assign_to"
-        //           label="Assign To"
-        //         >
-        //           {employees.map((e, i) => (
-        //             <MenuItem key={i} value={e.id}>
-        //               {e.name}
-        //             </MenuItem>
-        //           ))}
-        //         </Select>
-        //       </FormControl>
-        //       <TextField
-        //         name="joining_date"
-        //         type="date"
-        //         defaultValue={user_details?.joining_date}
-        //       />
-        //     </div>
-        //   </div>
-
-        //   <div>
-        //     <Typography variant="h6" className="font-semibold mb-16">
-        //       Account Information
-        //     </Typography>
-        //     <div className="grid sm:grid-cols-2 gap-16">
-        //       <TextField
-        //         disabled
-        //         label="Enter Email"
-        //         name="email"
-        //         defaultValue={email}
-        //       />
-        //       <FormControl fullWidth>
-        //         <InputLabel id="payment-type-label">Payment Type</InputLabel>
-        //         <Select
-        //           defaultValue={user_details?.payment_type}
-        //           onChange={(e) => setPaymentType(e.target.value)}
-        //           labelId="payment-type-label"
-        //           name="payment_type"
-        //           id="payment_type"
-        //           label="Payment Type"
-        //         >
-        //           <MenuItem value={0}>Hourly</MenuItem>
-        //           <MenuItem value={1}>Weekly</MenuItem>
-        //           <MenuItem value={2}>Monthly</MenuItem>
-        //         </Select>
-        //       </FormControl>
-        //     </div>
-        //   </div>
-        //   <div>
-        //     <Typography variant="h6" className="font-semibold mb-16">
-        //       Bank Information
-        //     </Typography>
-        //     <div className="grid sm:grid-cols-2 gap-16">
-        //       <TextField
-        //         label="Enter Bank Name"
-        //         name="bank_name"
-        //         defaultValue={user_details?.bank_name}
-        //       />
-        //       <TextField
-        //         label="Enter Swift Code"
-        //         name="bank_bic_or_swift_code"
-        //         defaultValue={user_details?.bank_bic_or_swift_code}
-        //       />
-        //       <TextField
-        //         label="Enter Account Number"
-        //         name="bank_iban_or_account_no"
-        //         defaultValue={user_details?.bank_iban_or_account_no}
-        //       />
-        //     </div>
-        //   </div>
-
-        //   <Button
-        //     variant="contained"
-        //     color="secondary"
-        //     type="submit"
-        //     className="w-fit"
-        //   >
-        //     Update Employee
-        //   </Button>
-        // </form>
         <Box sx={{ width: "100%" }} component={Paper}>
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <Tabs
@@ -614,7 +415,7 @@ export default function UpdateEmployee() {
                     required
                     label={t("EnterZipCode")}
                     name="zip_code"
-                    // defaultValue={userZipCide}
+                    defaultValue={user_details?.zip_code}
                     // onChange={(e) => setUserZipCide(e.target.value)}
                   />
                   <TextField
@@ -746,7 +547,7 @@ export default function UpdateEmployee() {
                   </Select>
                 </FormControl>
               </div>
-              <div>
+              {/* <div>
                 <Typography variant="h6" className="font-semibold my-16">
                   {t("AccountInformation")}
                 </Typography>
@@ -756,17 +557,17 @@ export default function UpdateEmployee() {
                     name="email"
                     type="text"
                     defaultValue={email}
-                    // onChange={(e) => setAccountEmail(e.target.value)}
+                    onChange={(e) => setAccountEmail(e.target.value)}
                   />
-                  {/* <TextField
+                  <TextField
                     label={t("EnterPassword")}
                     name="password"
                     type="password"
                     defaultValue={accountPassword}
                     onChange={(e) => setAccountPassword(e.target.value)}
-                  /> */}
+                  />
                 </div>
-              </div>
+              </div> */}
               <div>
                 <Typography variant="h6" className="font-semibold my-16">
                   {t("BankInformation")}
@@ -928,17 +729,29 @@ export default function UpdateEmployee() {
           <CustomTabPanel value={value} index={2}>
             <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
               {[
-                { state: nid, setState: setNid, label: t("NationalIDCard") },
-                { state: cv, setState: setCv, label: t("CV/Resume") },
+                {
+                  state: nid,
+                  setState: setNid,
+                  label: t("NationalIDCard"),
+                  data: contractDocs?.find((c) => c.item_type === 1),
+                },
+                {
+                  state: cv,
+                  setState: setCv,
+                  label: t("CV/Resume"),
+                  data: contractDocs?.find((c) => c.item_type === 2),
+                },
                 {
                   state: contractLetter,
                   setState: setContractLetter,
                   label: t("ContractLetter"),
+                  data: contractDocs?.find((c) => c.item_type === 3),
                 },
                 {
                   state: changeContractLetter,
                   setState: setChangeContractLetter,
                   label: t("ChangeContractLetter"),
+                  data: contractDocs?.find((c) => c.item_type === 4),
                 },
               ].map((item, index) => (
                 <div
@@ -946,20 +759,10 @@ export default function UpdateEmployee() {
                   className="flex flex-col gap-8 p-8 items-center"
                 >
                   <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
-                    {item.state && (
-                      <div>
-                        {item.state.type.startsWith("image") ? (
-                          <img
-                            src={URL.createObjectURL(item.state)}
-                            alt={`${item.label} preview`}
-                            className="min-h-full"
-                          />
-                        ) : (
-                          <p className="text-center font-semibold">
-                            {item.state.name}
-                          </p>
-                        )}
-                      </div>
+                    {item.state ? (
+                      <img src={URL.createObjectURL(item.state)} />
+                    ) : (
+                      <img src={item.data?.file_name} />
                     )}
                     <div className="absolute top-0 h-full w-full flex justify-center items-center">
                       <div className="flex gap-2">
@@ -1021,13 +824,25 @@ export default function UpdateEmployee() {
                   state: passport,
                   setState: setPassport,
                   label: t("Passport"),
+                  data: officialDocs?.find((c) => c.item_type === 1),
                 },
-                { state: visa, setState: setVisa, label: t("Visa") },
-                { state: permit, setState: setPermit, label: t("Permit") },
+                {
+                  state: visa,
+                  setState: setVisa,
+                  label: t("Visa"),
+                  data: officialDocs?.find((c) => c.item_type === 2),
+                },
+                {
+                  state: permit,
+                  setState: setPermit,
+                  label: t("Permit"),
+                  data: officialDocs?.find((c) => c.item_type === 3),
+                },
                 {
                   state: immigration,
                   setState: setImmigration,
                   label: t("Immigration"),
+                  data: officialDocs?.find((c) => c.item_type === 4),
                 },
               ].map((item, index) => (
                 <div
@@ -1035,20 +850,10 @@ export default function UpdateEmployee() {
                   className="flex flex-col gap-8 p-8 items-center"
                 >
                   <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
-                    {item.state && (
-                      <div>
-                        {item.state.type.startsWith("image") ? (
-                          <img
-                            src={URL.createObjectURL(item.state)}
-                            alt={`${item.label} preview`}
-                            className="min-h-full"
-                          />
-                        ) : (
-                          <p className="text-center font-semibold">
-                            {item.state.name}
-                          </p>
-                        )}
-                      </div>
+                    {item.state ? (
+                      <img src={URL.createObjectURL(item.state)} />
+                    ) : (
+                      <img src={item.data?.file_name} />
                     )}
                     <div className="absolute top-0 h-full w-full flex justify-center items-center">
                       <div className="flex gap-2">
@@ -1110,26 +915,31 @@ export default function UpdateEmployee() {
                   state: otherDocs1,
                   setState: setOtherDocs1,
                   label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 1),
                 },
                 {
                   state: otherDocs2,
                   setState: setOtherDocs2,
                   label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 2),
                 },
                 {
                   state: otherDocs3,
                   setState: setOtherDocs3,
                   label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 3),
                 },
                 {
                   state: otherDocs4,
                   setState: setOtherDocs4,
                   label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 4),
                 },
                 {
                   state: otherDocs5,
                   setState: setOtherDocs5,
                   label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 5),
                 },
               ].map((item, index) => (
                 <div
@@ -1137,20 +947,10 @@ export default function UpdateEmployee() {
                   className="flex flex-col gap-8 p-8 items-center"
                 >
                   <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
-                    {item.state && (
-                      <div>
-                        {item.state.type.startsWith("image") ? (
-                          <img
-                            src={URL.createObjectURL(item.state)}
-                            alt={`${item.label} preview`}
-                            className="min-h-full"
-                          />
-                        ) : (
-                          <p className="text-center font-semibold">
-                            {item.state.name}
-                          </p>
-                        )}
-                      </div>
+                    {item.state ? (
+                      <img src={URL.createObjectURL(item.state)} />
+                    ) : (
+                      <img src={item.data?.file_name} />
                     )}
 
                     <div className="absolute top-0 h-full w-full flex justify-center items-center">
