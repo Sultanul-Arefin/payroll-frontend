@@ -167,7 +167,7 @@ const routes = [
     ),
   },
   {
-    path: "/payroll/view-payslip",
+    path: "/payroll/view-payslip/:id",
     element: (
       <PrivateRoute>
         <ViewPayslip />

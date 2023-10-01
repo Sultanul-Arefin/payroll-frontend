@@ -7,9 +7,11 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 
 export default function ViewPayslip() {
+  const {id} = useParams();
   const employee = {
     name: "Nashed",
     id: "EMP-63",
@@ -32,6 +34,33 @@ export default function ViewPayslip() {
     registration_no: "C-150397/2019",
     government_no: "53521773100012",
   };
+  const [viewsData, setViewsData] = useState({})
+  const {payslip_info} = viewsData;
+  console.log(payslip_info);
+  // get views data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(`https://tellpe.com/api/v1/preview-payslip/${id}`, {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+          },
+        });
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setViewsData(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
     <section className="p-24">
       <p className="text-xl font-bold dark:text-white">EMPLOYEE PAYSLIP</p>
@@ -121,36 +150,51 @@ export default function ViewPayslip() {
               </TableRow>
             </TableHead>
             <TableBody>
-              {/* {rows.map((row) => (
+              {payslip_info?.items_details.map((row) => (
                 <TableRow
-                  key={row.name}
+                  key={row.id}
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  className="border-b-4"
                 >
                   <TableCell component="th" scope="row">
-                    {row.name}
+                    {row.id}
                   </TableCell>
-                  <TableCell align="right">{row.calories}</TableCell>
-                  <TableCell align="right">{row.fat}</TableCell>
-                  <TableCell align="right">{row.carbs}</TableCell>
-                  <TableCell align="right">{row.protein}</TableCell>
+                  <TableCell align="right" className="border-l-4">
+                    
+                  </TableCell>
+                  <TableCell align="right" className="border-l-4">
+                  {row.amount}
+                  </TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
+                  <TableCell align="right" className="border-l-4"></TableCell>
                 </TableRow>
-              ))} */}
+              ))}
               <TableRow className="bg-blue-gray-A700">
                 <TableCell className="text-white text-normal text-center">Total</TableCell>
-                <TableCell className="text-white text-normal text-center"></TableCell>
-                <TableCell className="text-white text-normal text-center"></TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
-                <TableCell className="text-white text-normal text-center">5040</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">0</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">0</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">0</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">0</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">0</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">0</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.taxable_allowance}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.non_taxable_allowance}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.total_gross_pay}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.taxable_gross_pay}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.tax_amount}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.pay_due_before_deduction}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.staff_social_charges}</TableCell>
+                <TableCell className="text-white text-normal text-center border-l-4">{payslip_info?.total_net_pay}</TableCell>
               </TableRow>
             </TableBody>
           </Table>

@@ -18,6 +18,7 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
+import { useQuery } from "@tanstack/react-query";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -68,6 +69,59 @@ export default function Attendance() {
 
   // Array of day names
   const days = ["S", "M", "T", "W", "T", "F", "S"];
+  // get attendance
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     setLoading(true);
+  //     try {
+  //       const accessToken = localStorage.getItem("accessToken");
+  //       const response = await fetch("https://tellpe.com/api/v1/attendance", {
+  //         headers: {
+  //           Authorization: `Bearer ${accessToken}`,
+  //         },
+  //       });
+  //       if (response.status === 401) {
+  //         return;
+  //       }
+  //       const jsonData = await response.json();
+  //       setAttendances(jsonData.data);
+  //     } catch (error) {
+  //       console.error(error);
+  //     }
+  //     setLoading(false);
+  //   };
+
+  //   fetchData();
+  // }, []);
+
+  //get tasks information
+  const { isLoading, isError, data, error, refetch } = useQuery(
+    ["attendance"],
+    fetchGetData
+  );
+  // console.log(data?.data);
+  async function fetchGetData() {
+    const response = await fetch(`https://tellpe.com/api/v1/attendance`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+    });
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    if(response.status === 401){
+      navigate("/sign-in");
+    }
+    return response.json();
+  }
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
+  if (isError) {
+    return console.error(isError.message);
+  }
 
   //add attendance
   const handleAddAttendance = (e) => {
@@ -89,6 +143,7 @@ export default function Attendance() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           e.target.reset();
+          refetch();
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -102,30 +157,6 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
-  // get attendance
-  useEffect(() => {
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch("https://tellpe.com/api/v1/attendance", {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
-        if (response.status === 401) {
-          return;
-        }
-        const jsonData = await response.json();
-        setAttendances(jsonData.data);
-      } catch (error) {
-        console.error(error);
-      }
-      setLoading(false);
-    };
-
-    fetchData();
-  }, []);
   return (
     <div className="p-24">
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
@@ -224,41 +255,19 @@ export default function Attendance() {
                 <TableCell className="text-white font-semibold">
                   Status
                 </TableCell>
-                {/* <TableCell className="text-white font-semibold">
-                  {t("AttendanceVisual")}
-                </TableCell>
-                <TableCell className="text-white font-semibold">
-                  {t("EffectiveHours")}
-                </TableCell>
-                <TableCell className="text-white font-semibold">
-                  {t("GrossHours")}
-                </TableCell>
-                <TableCell className="text-white font-semibold">
-                  {t("Arrival")}
-                </TableCell>
-                <TableCell className="text-white font-semibold">
-                  {t("Log")}
-                </TableCell> */}
                 <TableCell className="text-white font-semibold">
                   Action
                 </TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {attendances?.map((a, i) => (
+              {data?.data?.map((a, i) => (
                 <TableRow
                   key={i}
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell>{a.date}</TableCell>
                   <TableCell className="uppercase">{a.status}</TableCell>
-                  {/* <TableCell>
-                    <div className="h-12 w-12 rounded-full bg-navy relative"></div>
-                  </TableCell>
-                  <TableCell>8 Hours</TableCell>
-                  <TableCell>8 Hours</TableCell>
-                  <TableCell>9:00 am</TableCell>
-                  <TableCell>6:00 pm</TableCell> */}
                   <TableCell>
                     <Button
                       onClick={handleClickOpen}
@@ -274,14 +283,20 @@ export default function Attendance() {
                       keepMounted
                       onClose={handleClose}
                       aria-describedby="alert-dialog-slide-description"
+                      fullWidth={true}
+                      maxWidth={"lg"}
                     >
                       <DialogTitle>Details</DialogTitle>
                       <DialogContent>
-                        <Table>
+                        <Table className="rounded shadow">
                           <TableHead className="bg-navy">
                             <TableRow>
-                              <TableCell className="text-white">In Time</TableCell>
-                              <TableCell className="text-white">Out Time</TableCell>
+                              <TableCell className="text-white">
+                                In Time
+                              </TableCell>
+                              <TableCell className="text-white">
+                                Out Time
+                              </TableCell>
                             </TableRow>
                           </TableHead>
                           <TableBody>
@@ -295,7 +310,14 @@ export default function Attendance() {
                         </Table>
                       </DialogContent>
                       <DialogActions>
-                        <Button onClick={handleClose}>Close</Button>
+                        <Button
+                          onClick={handleClose}
+                          size="small"
+                          variant="contained"
+                          color="error"
+                        >
+                          Close
+                        </Button>
                       </DialogActions>
                     </Dialog>
                   </TableCell>

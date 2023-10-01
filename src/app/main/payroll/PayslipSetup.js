@@ -90,6 +90,7 @@ export default function PayslipSetup() {
     })
       .then((res) => res.json())
       .then((jsonResponse) => {
+        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           navigate(`/payroll/payslip`);

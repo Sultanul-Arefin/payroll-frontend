@@ -151,7 +151,7 @@ export default function Payslip() {
     fetchData();
   }, [url]);
 
-  console.log(payslips);
+  // console.log(payslips);
 
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {
@@ -337,7 +337,7 @@ export default function Payslip() {
                     {p.payment_date.slice(0, 10)}
                   </TableCell>
                   <TableCell component="th" scope="row" className="flex gap-4">
-                    <Link to="/payroll/view-payslip">
+                    <Link to={`/payroll/view-payslip/${p.id}`}>
                       <Button variant="contained" color="info">
                       {t("View")}
                       </Button>
