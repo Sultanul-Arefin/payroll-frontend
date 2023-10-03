@@ -19,9 +19,8 @@ export default function PayslipSetup() {
   const accessToken = localStorage.getItem("accessToken");
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
-  console.log(items);
   const [calculations, setCalculations] = useState([]);
-  console.log(calculations);
+  const [calculationsTotal, setCalculationsTotal] = useState({});
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   // get items data
@@ -71,6 +70,7 @@ export default function PayslipSetup() {
         } else {
           const jsonData = await response.json();
           setCalculations(jsonData.data);
+          setCalculationsTotal(jsonData.meta);
         }
       } catch (error) {
         console.error(error);
@@ -178,10 +178,10 @@ export default function PayslipSetup() {
               </div> */}
 
               <div className="flex justify-between">
-                <p>Wages</p>
-                <p>4000</p>
+                <p>{calculations[0]?.category_name}</p>
+                <p>{calculations[0]?.amount}</p>
               </div>
-              <div className="flex justify-between">
+              {/* <div className="flex justify-between">
                 <p>Double Overtime</p>
                 <p>4000</p>
               </div>
@@ -192,54 +192,51 @@ export default function PayslipSetup() {
               <div className="flex justify-between">
                 <p>Overtime</p>
                 <p>4000</p>
-              </div>
+              </div> */}
               <div className="flex justify-between">
-                <p>Less Direct Wage</p>
-                <p>4000</p>
-              </div>
-              <div className="flex justify-between">
-                <p>Deductions (Sick/Absent)</p>
-                <p></p>
+                <p>{calculations[1]?.category_name}</p>
+                <p>{calculations[1]?.amount}</p>
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">Total Pay</p>
-                <p className="font-semibold">10000</p>
+                <p className="font-semibold">{calculationsTotal?.total_pay}</p>
               </div>
               <Divider className="my-8" />
               <div className="flex justify-between">
-                <p>Plus Taxable Allowances</p>
-                <p>10000</p>
+                <p>{calculations[2]?.category_name}</p>
+                <p>{calculations[2]?.amount}</p>
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">
                   Total Pay +Taxable Allowances (Gross pay before tax)
                 </p>
-                <p className="font-semibold">10000</p>
+                <p className="font-semibold">
+                  {calculationsTotal?.gross_pay_before_tax}
+                </p>
               </div>
               <Divider className="my-8" />
+              <p className="font-semibold">Tax Deductions</p>
               <div className="flex justify-between">
-                <p className="font-semibold">Tax Deductions</p>
-                <p className="font-semibold"></p>
+                <p>{calculations[4]?.category_name}</p>
+                <p>{calculations[4]?.amount}</p>
               </div>
               <div className="flex justify-between">
-                <p>Income Tax</p>
-                <p>1500</p>
-              </div>
-              <div className="flex justify-between">
-                <p>Less Other/ top-up tax</p>
-                <p>2000</p>
+                <p>{calculations[5]?.category_name}</p>
+                <p>{calculations[5]?.amount}</p>
               </div>
               <div className="flex justify-between">
                 <p>GROSS PAY AFTER TAXES</p>
-                <p>2000</p>
+                <p>{calculationsTotal?.gross_pay_after_tax}</p>
               </div>
               <div className="flex justify-between">
-                <p>Plus Non-taxable Allowances</p>
-                <p>2000</p>
+                <p>{calculations[3]?.category_name}</p>
+                <p>{calculations[3]?.amount}</p>
               </div>
               <div className="flex justify-between">
-                <p className="font-semibold">Pay due before deductions</p>
-                <p className="font-semibold">2000</p>
+                <p>Pay due before deductions</p>
+                <p>
+                  <p>{calculationsTotal?.pay_due_before_deduction}</p>
+                </p>
               </div>
               <Divider className="my-8" />
               <div className="flex justify-between">
@@ -248,32 +245,36 @@ export default function PayslipSetup() {
               </div>
               <div className="flex justify-between">
                 <p>Total Employee Government Deduction</p>
-                <p>1500</p>
+                <p>0</p>
               </div>
               <div className="flex justify-between">
                 <p>Total Other Complimentary Deduction</p>
-                <p>2000</p>
+                <p>0</p>
               </div>
               <div className="flex justify-between">
                 <p>Total Employee Deduction</p>
-                <p>2000</p>
+                <p>0</p>
               </div>
               <Divider className="my-8" />
               <div className="flex justify-between">
                 <p className="font-semibold">Net Pay</p>
-                <p>2000</p>
+                <p className="font-semibold">{calculationsTotal?.net_pay}</p>
               </div>
               <div className="flex justify-between">
-                <p className="font-semibold">Total Company Government contribution</p>
+                <p className="font-semibold">
+                  Total Company Government contribution
+                </p>
                 <p className="font-semibold">2000</p>
               </div>
               <div className="flex justify-between">
-                <p className="font-semibold">Total Company Other Complimentary contribution</p>
-                <p className="font-semibold">2000</p>
+                <p className="font-semibold">
+                  Total Company Other Complimentary contribution
+                </p>
+                <p className="font-semibold">0</p>
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">Total Company contribution</p>
-                <p className="font-semibold">2000</p>
+                <p className="font-semibold">0</p>
               </div>
             </Paper>
           )}
