@@ -147,7 +147,7 @@ export default function AddEmployee() {
     formData.append("department_id", department);
     formData.append("designation_id", designation);
     formData.append("assign_to", assign);
-    formData.append("payslip_type", payslipType);
+    // formData.append("payslip_type", payslipType);
     // account information
     formData.append("email", accountEmail);
     formData.append("password", accountPassword);
@@ -168,21 +168,48 @@ export default function AddEmployee() {
     formData.append("overtime_rate", overTimeRate);
     formData.append("holiday_rate", holidayRate);
     //contarct docs
-    formData.append("contract_letter", contractLetter);
-    // formData.append("change_contract-letter", changeContractLetter);
-    // formData.append("national_id_card", nid);
-    // formData.append("cv", cv);
+    {
+      contractLetter && formData.append("contract_letter", contractLetter);
+    }
+    {
+      changeContractLetter &&
+        formData.append("change_contract-letter", changeContractLetter);
+    }
+    {
+      nid && formData.append("national_id_card", nid);
+    }
+    {
+      cv && formData.append("cv", cv);
+    }
     //official docs
-    formData.append("passport", passport);
-    // formData.append("visa", visa);
-    // formData.append("work_permit", permit);
-    // formData.append("immigration_application", immigration);
+    {
+      passport && formData.append("passport", passport);
+    }
+    {
+      visa && formData.append("visa", visa);
+    }
+    {
+      permit && formData.append("work_permit", permit);
+    }
+    {
+      immigration && formData.append("immigration_application", immigration);
+    }
     //other docs
-    // formData.append("other_docs_1", otherDocs1);
-    // formData.append("other_docs_2", otherDocs2);
-    // formData.append("other_docs_3", otherDocs3);
-    // formData.append("other_docs_4", otherDocs4);
-    // formData.append("other_docs_5", otherDocs5);
+    {
+      otherDocs1 && formData.append("other_docs_1", otherDocs1);
+    }
+    {
+      otherDocs2 && formData.append("other_docs_2", otherDocs2);
+    }
+    {
+      otherDocs3 && formData.append("other_docs_3", otherDocs3);
+    }
+    {
+      otherDocs4 && formData.append("other_docs_4", otherDocs4);
+    }
+    {
+      otherDocs5 && formData.append("other_docs_5", otherDocs5);
+    }
     const requestOptions = {
       method: "POST",
       headers: {

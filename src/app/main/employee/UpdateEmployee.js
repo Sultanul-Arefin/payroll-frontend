@@ -68,7 +68,6 @@ export default function UpdateEmployee() {
     company_id,
     department_id,
     designation_id,
-    email,
     name,
     user_details,
   } = employee;
@@ -97,18 +96,36 @@ export default function UpdateEmployee() {
       setOtherDocs(otherDocuments);
     }
   }, [employee]);
-
-  //inital states
+  //dynamic data states
+  const [employees, setEmployees] = useState([]);
+  const [designations, setDesignations] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  //personal information states
+  const navigate = useNavigate();
   const [userImage, setUserImage] = useState(null);
+  const [userName, setUserName] = useState("");
+  const [dob, setDob] = useState("");
   const [updatedGender, setUpdatedGender] = useState("");
+  const [userPhone, setUserPhone] = useState("");
+  const [userArea, setUserArea] = useState("");
+  const [userCity, setUserCity] = useState("");
+  const [userZipCide, setUserZipCide] = useState("");
+  const [userCountry, setUserCountry] = useState("");
+  const [userPassportNumber, setUserPassportNumber] = useState("");
+  const [userNidNumber, setUserNidNumber] = useState("");
+  const [userTinNumber, setUserTinNumber] = useState("");
+  //office information
+  const [companyId, setCompanyId] = useState("");
+  const [joiningDate, setJoiningDate] = useState("");
   const [department, setDepartment] = useState("");
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
   const [paymentType, setPaymentType] = useState("");
-  const navigate = useNavigate();
-  const [employees, setEmployees] = useState([]);
-  const [designations, setDesignations] = useState([]);
-  const [departments, setDepartments] = useState([]);
+  //bank information
+  // bank information
+  const [bankName, setBankName] = useState("");
+  const [swiftCode, setSwiftCode] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
   //contract docs
   const [contractLetter, setContractLetter] = useState(null);
   const [nid, setNid] = useState(null);
@@ -133,54 +150,101 @@ export default function UpdateEmployee() {
   };
   //update employee
   const handleUpdateEmployee = (e) => {
-    e.preventDefault();
-    const form = e.target;
+    // e.preventDefault();
+    // const form = e.target;
     // personal information
-    const name = form.name.value;
-    const date_of_birth = form.date_of_birth.value;
-    const user_phone = form.user_phone.value;
-    const user_area = form.user_area.value;
-    const user_city = form.user_city.value;
-    const zip_code = form.zip_code.value;
-    const country_id = form.country_id.value;
-    const passport = form.passport.value;
-    const nid = form.nid.value;
-    const tin = form.tin.value;
+    // const name = form.name.value;
+    // const date_of_birth = form.date_of_birth.value;
+    // const user_phone = form.user_phone.value;
+    // const user_area = form.user_area.value;
+    // const user_city = form.user_city.value;
+    // const zip_code = form.zip_code.value;
+    // const country_id = form.country_id.value;
+    // const passport = form.passport.value;
+    // const nid = form.nid.value;
+    // const tin = form.tin.value;
     // company information
-    const company_id = form.company_id.value;
-    const joining_date = form.joining_date.value;
+    // const company_id = form.company_id.value;
+    // const joining_date = form.joining_date.value;
     // account information
     // const email = form.email.value;
     // const password = form.password.value
     // bank information
-    const bank_name = form.bank_name.value;
-    const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
-    const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
+    // const bank_name = form.bank_name.value;
+    // const bank_bic_or_swift_code = form.bank_bic_or_swift_code.value;
+    // const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
 
     const formData = new FormData();
     formData.append("user_image", userImage);
-    formData.append("name", name);
-    formData.append("date_of_birth", date_of_birth);
+    formData.append("name", userName);
+    formData.append("date_of_birth", dob);
     formData.append("gender", updatedGender);
-    formData.append("user_phone", user_phone);
-    formData.append("user_area", user_area);
-    formData.append("user_city", user_city);
-    formData.append("zip_code", zip_code);
-    formData.append("country_id", country_id);
-    formData.append("passport", passport);
-    formData.append("nid", nid);
-    formData.append("tin", tin);
-    formData.append("company_id", company_id);
-    formData.append("joining_date", joining_date);
+    formData.append("user_phone", userPhone);
+    formData.append("user_area", userArea);
+    formData.append("user_city", userCity);
+    formData.append("zip_code", userZipCide);
+    formData.append("country_id", userCountry);
+    formData.append("passport", userPassportNumber);
+    formData.append("nid", userNidNumber);
+    formData.append("tin", userTinNumber);
+    //company information
+    formData.append("company_id", companyId);
+    formData.append("joining_date", joiningDate);
     formData.append("department_id", department);
     formData.append("designation_id", designation);
     formData.append("assign_to", assign);
+    // formData.append("payslip_type", payslipType);
+    //account information
     // formData.append("email", email);
     // formData.append("password", password);
+    //bank information
     formData.append("payment_type", paymentType);
-    formData.append("bank_name", bank_name);
-    formData.append("bank_bic_or_swift_code", bank_bic_or_swift_code);
-    formData.append("bank_iban_or_account_no", bank_iban_or_account_no);
+    formData.append("bank_name", bankName);
+    formData.append("bank_bic_or_swift_code", swiftCode);
+    formData.append("bank_iban_or_account_no", accountNumber);
+    //contarct docs
+    {
+      contractLetter && formData.append("contract_letter", contractLetter);
+    }
+    {
+      changeContractLetter &&
+        formData.append("change_contract-letter", changeContractLetter);
+    }
+    {
+      nid && formData.append("national_id_card", nid);
+    }
+    {
+      cv && formData.append("cv", cv);
+    }
+    //official docs
+    {
+      passport && formData.append("passport", passport);
+    }
+    {
+      visa && formData.append("visa", visa);
+    }
+    {
+      permit && formData.append("work_permit", permit);
+    }
+    {
+      immigration && formData.append("immigration_application", immigration);
+    }
+    //other docs
+    {
+      otherDocs1 && formData.append("other_docs_1", otherDocs1);
+    }
+    {
+      otherDocs2 && formData.append("other_docs_2", otherDocs2);
+    }
+    {
+      otherDocs3 && formData.append("other_docs_3", otherDocs3);
+    }
+    {
+      otherDocs4 && formData.append("other_docs_4", otherDocs4);
+    }
+    {
+      otherDocs5 && formData.append("other_docs_5", otherDocs5);
+    }
 
     const requestOptions = {
       method: "POST",
@@ -362,7 +426,7 @@ export default function UpdateEmployee() {
                     label={t("EnterName")}
                     name="name"
                     defaultValue={name}
-                    // onChange={(e) => setUserName(e.target.value)}
+                    onChange={(e) => setUserName(e.target.value)}
                   />
                   <TextField
                     required
@@ -370,7 +434,7 @@ export default function UpdateEmployee() {
                     type="date"
                     label={t("EnterDOB")}
                     defaultValue={user_details?.date_of_birth}
-                    // onChange={(e) => setDob(e.target.value)}
+                    onChange={(e) => setDob(e.target.value)}
                     InputLabelProps={{
                       shrink: true,
                     }}
@@ -395,56 +459,56 @@ export default function UpdateEmployee() {
                     label={t("EnterPhoneNumber")}
                     name="user_phone"
                     defaultValue={user_details?.user_phone}
-                    // onChange={(e) => setUserPhone(e.target.value)}
+                    onChange={(e) => setUserPhone(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterArea")}
                     name="user_area"
                     defaultValue={user_details?.user_area}
-                    // onChange={(e) => setUserArea(e.target.value)}
+                    onChange={(e) => setUserArea(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterCity")}
                     name="user_city"
                     defaultValue={user_details?.user_city}
-                    // onChange={(e) => setUserCity(e.target.value)}
+                    onChange={(e) => setUserCity(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterZipCode")}
                     name="zip_code"
                     defaultValue={user_details?.zip_code}
-                    // onChange={(e) => setUserZipCide(e.target.value)}
+                    onChange={(e) => setUserZipCide(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterCountry")}
                     name="country_id"
                     defaultValue={user_details?.country_id}
-                    // onChange={(e) => setUserCountry(e.target.value)}
+                    onChange={(e) => setUserCountry(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterPassportNumber")}
                     name="passport"
                     defaultValue={user_details?.passport}
-                    // onChange={(e) => setUserPassportNumber(e.target.value)}
+                    onChange={(e) => setUserPassportNumber(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterNIDNumber")}
                     name="nid"
                     defaultValue={user_details?.nid}
-                    // onChange={(e) => setUserNidNumber(e.target.value)}
+                    onChange={(e) => setUserNidNumber(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterTinNumber")}
                     name="tin"
                     defaultValue={user_details?.tin}
-                    // onChange={(e) => setUserTinNumber(e.target.value)}
+                    onChange={(e) => setUserTinNumber(e.target.value)}
                   />
                 </div>
                 <div className="flex justify-center mt-24">
@@ -470,14 +534,14 @@ export default function UpdateEmployee() {
                   label={t("EnterCompanyId")}
                   name="company_id"
                   defaultValue={company_id}
-                  // onChange={(e) => setCompanyId(e.target.value)}
+                  onChange={(e) => setCompanyId(e.target.value)}
                 />
                 <TextField
                   name="joining_date"
                   type="date"
                   label={t("EnterJoiningDate")}
                   defaultValue={user_details?.joining_date}
-                  // onChange={(e) => setJoiningDate(e.target.value)}
+                  onChange={(e) => setJoiningDate(e.target.value)}
                 />
                 <FormControl fullWidth>
                   <InputLabel id="department-label">
@@ -488,7 +552,7 @@ export default function UpdateEmployee() {
                     labelId="department-label"
                     id="department_id"
                     label={t("EnterDepartment")}
-                    // onChange={(e) => setDepartment(e.target.value)}
+                    onChange={(e) => setDepartment(e.target.value)}
                   >
                     {departments.map((e, i) => (
                       <MenuItem key={i} value={e.id}>
@@ -506,7 +570,7 @@ export default function UpdateEmployee() {
                     labelId="designation-label"
                     id="designation_id"
                     label={t("EnterDesignation")}
-                    // onChange={(e) => setDesignation(e.target.value)}
+                    onChange={(e) => setDesignation(e.target.value)}
                   >
                     {designations.map((e, i) => (
                       <MenuItem key={i} value={e.id}>
@@ -594,19 +658,19 @@ export default function UpdateEmployee() {
                     label={t("EnterBankName")}
                     name="bank_name"
                     defaultValue={user_details?.bank_name}
-                    // onChange={(e) => setBankName(e.target.value)}
+                    onChange={(e) => setBankName(e.target.value)}
                   />
                   <TextField
                     label={t("EnterSwiftCode")}
                     name="bank_bic_or_swift_code"
                     defaultValue={user_details?.bank_bic_or_swift_code}
-                    // onChange={(e) => setSwiftCode(e.target.value)}
+                    onChange={(e) => setSwiftCode(e.target.value)}
                   />
                   <TextField
                     label={t("EnterAccountNumber")}
                     name="bank_iban_or_account_no"
                     defaultValue={user_details?.bank_iban_or_account_no}
-                    // onChange={(e) => setAccountNumber(e.target.value)}
+                    onChange={(e) => setAccountNumber(e.target.value)}
                   />
                 </div>
               </div>

@@ -1,5 +1,6 @@
 import {
   Button,
+  Divider,
   Paper,
   Table,
   TableBody,
@@ -14,12 +15,13 @@ import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function PayslipSetup() {
-  // const { id } = useParams();
+  const { id } = useParams();
   const accessToken = localStorage.getItem("accessToken");
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
+  console.log(items);
   const [calculations, setCalculations] = useState([]);
-  // console.log(calculations);
+  console.log(calculations);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   // get items data
@@ -28,7 +30,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${1}`,
+          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${id}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -56,7 +58,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${1}`,
+          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${id}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -159,8 +161,8 @@ export default function PayslipSetup() {
           {loading ? (
             <Loader />
           ) : (
-            <Paper className="mt-20 flex flex-col gap-6">
-              <div className="p-12 flex justify-between border-b-4 bg-navy text-white rounded">
+            <Paper className="mt-20 flex flex-col gap-6 p-16">
+              {/* <div className="p-12 flex justify-between border-b-4 bg-navy text-white rounded">
                 <p className="font-semibold">Categorey Name</p>
                 <p className="font-semibold">Amount</p>
               </div>
@@ -173,6 +175,105 @@ export default function PayslipSetup() {
               <div className="p-12 flex justify-between">
                 <p className="font-semibold">Net Pay</p>
                 <p className="font-semibold">0000</p>
+              </div> */}
+
+              <div className="flex justify-between">
+                <p>Wages</p>
+                <p>4000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Double Overtime</p>
+                <p>4000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Bonus</p>
+                <p>4000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Overtime</p>
+                <p>4000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Less Direct Wage</p>
+                <p>4000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Deductions (Sick/Absent)</p>
+                <p></p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Total Pay</p>
+                <p className="font-semibold">10000</p>
+              </div>
+              <Divider className="my-8" />
+              <div className="flex justify-between">
+                <p>Plus Taxable Allowances</p>
+                <p>10000</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">
+                  Total Pay +Taxable Allowances (Gross pay before tax)
+                </p>
+                <p className="font-semibold">10000</p>
+              </div>
+              <Divider className="my-8" />
+              <div className="flex justify-between">
+                <p className="font-semibold">Tax Deductions</p>
+                <p className="font-semibold"></p>
+              </div>
+              <div className="flex justify-between">
+                <p>Income Tax</p>
+                <p>1500</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Less Other/ top-up tax</p>
+                <p>2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>GROSS PAY AFTER TAXES</p>
+                <p>2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Plus Non-taxable Allowances</p>
+                <p>2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Pay due before deductions</p>
+                <p className="font-semibold">2000</p>
+              </div>
+              <Divider className="my-8" />
+              <div className="flex justify-between">
+                <p className="font-semibold">Deductions</p>
+                <p className="font-semibold"></p>
+              </div>
+              <div className="flex justify-between">
+                <p>Total Employee Government Deduction</p>
+                <p>1500</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Total Other Complimentary Deduction</p>
+                <p>2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Total Employee Deduction</p>
+                <p>2000</p>
+              </div>
+              <Divider className="my-8" />
+              <div className="flex justify-between">
+                <p className="font-semibold">Net Pay</p>
+                <p>2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Total Company Government contribution</p>
+                <p className="font-semibold">2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Total Company Other Complimentary contribution</p>
+                <p className="font-semibold">2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Total Company contribution</p>
+                <p className="font-semibold">2000</p>
               </div>
             </Paper>
           )}

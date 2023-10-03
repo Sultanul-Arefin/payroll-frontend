@@ -35,14 +35,23 @@ export default function Attendance() {
   const [currentTime, setCurrentTime] = useState("");
   const [attendances, setAttendances] = useState([]);
 
-  const [open, setOpen] = React.useState(false);
+  // const [open, setOpen] = React.useState(false);
 
-  const handleClickOpen = () => {
-    setOpen(true);
+  // const handleClickOpen = () => {
+  //   setOpen(true);
+  // };
+
+  // const handleClose = () => {
+  //   setOpen(false);
+  // };
+  const [selectedRowIndex, setSelectedRowIndex] = useState(null);
+
+  const handleClickOpen = (index) => {
+    setSelectedRowIndex(index);
   };
 
   const handleClose = () => {
-    setOpen(false);
+    setSelectedRowIndex(null);
   };
 
   //time schedule
@@ -69,37 +78,12 @@ export default function Attendance() {
 
   // Array of day names
   const days = ["S", "M", "T", "W", "T", "F", "S"];
-  // get attendance
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const accessToken = localStorage.getItem("accessToken");
-  //       const response = await fetch("https://tellpe.com/api/v1/attendance", {
-  //         headers: {
-  //           Authorization: `Bearer ${accessToken}`,
-  //         },
-  //       });
-  //       if (response.status === 401) {
-  //         return;
-  //       }
-  //       const jsonData = await response.json();
-  //       setAttendances(jsonData.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //     setLoading(false);
-  //   };
-
-  //   fetchData();
-  // }, []);
 
   //get tasks information
   const { isLoading, isError, data, error, refetch } = useQuery(
     ["attendance"],
     fetchGetData
   );
-  // console.log(data?.data);
   async function fetchGetData() {
     const response = await fetch(`https://tellpe.com/api/v1/attendance`, {
       headers: {
@@ -242,9 +226,6 @@ export default function Attendance() {
         </div>
       </div>
       <p className="mt-16 font-semibold">{t("Log")}</p>
-      {loading ? (
-        <Loader />
-      ) : (
         <TableContainer component={Paper} className="mt-16">
           <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
             <TableHead className="bg-navy">
@@ -270,7 +251,7 @@ export default function Attendance() {
                   <TableCell className="uppercase">{a.status}</TableCell>
                   <TableCell>
                     <Button
-                      onClick={handleClickOpen}
+                      onClick={()=> handleClickOpen(i)}
                       size="small"
                       variant="contained"
                       color="secondary"
@@ -278,7 +259,7 @@ export default function Attendance() {
                       Details
                     </Button>
                     <Dialog
-                      open={open}
+                      open={selectedRowIndex === i}
                       TransitionComponent={Transition}
                       keepMounted
                       onClose={handleClose}
@@ -326,7 +307,6 @@ export default function Attendance() {
             </TableBody>
           </Table>
         </TableContainer>
-      )}
     </div>
   );
 }

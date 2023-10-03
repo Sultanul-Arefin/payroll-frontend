@@ -48,6 +48,22 @@ const navigationConfig = [
     ],
   },
   {
+    id: "employee",
+    title: "Employee",
+    type: "collapse",
+    icon: "heroicons-outline:user",
+    translate: "EMPLOYEE",
+    children: [
+      {
+        id: "employee_list",
+        title: "Employee List",
+        type: "item",
+        url: "/company/employee",
+        end: true,
+      },
+    ],
+  },
+  {
     id: "payroll",
     title: "Payroll",
     type: "collapse",
@@ -71,36 +87,20 @@ const navigationConfig = [
     ],
   },
   {
-    id: "employee",
-    title: "Employee",
-    type: "collapse",
-    icon: "heroicons-outline:user",
-    translate: "EMPLOYEE",
-    children: [
-      {
-        id: "employee_list",
-        title: "Employee List",
-        type: "item",
-        url: "/company/employee",
-        end: true,
-      },
-    ],
+    id: "projects",
+    title: "Projects",
+    type: "item",
+    icon: "heroicons-outline:view-boards",
+    url: "/projects",
+    translate: "PROJECTS",
   },
   {
-    id: 'projects',
-    title: 'Projects',
-    type: 'item',
-    icon: 'heroicons-outline:view-boards',
-    url: '/projects',
-    translate: 'PROJECTS',
-  },
-  {
-    id: 'profile',
-    title: 'Profile',
-    type: 'item',
-    icon: 'heroicons-outline:document-text',
-    url: '/profile',
-    translate: 'PROFILE',
+    id: "profile",
+    title: "Profile",
+    type: "item",
+    icon: "heroicons-outline:document-text",
+    url: "/profile",
+    translate: "PROFILE",
   },
   {
     id: "attendance",
@@ -135,19 +135,24 @@ const navigationConfig = [
 ];
 // Function to recursively filter and modify the navigationConfig
 const filterAndModify = (config, permissions) => {
-  return config.map(item => {
-    const permissionItem = permissions.find(perm => perm.id === item.id);
-    
-    if (permissionItem) {
-      const newItem = { ...item };
-      if (permissionItem.childeren) {
-        newItem.children = filterAndModify(item.children, permissionItem.childeren);
+  return config
+    .map((item) => {
+      const permissionItem = permissions.find((perm) => perm.id === item.id);
+
+      if (permissionItem) {
+        const newItem = { ...item };
+        if (permissionItem.childeren) {
+          newItem.children = filterAndModify(
+            item.children,
+            permissionItem.childeren
+          );
+        }
+        return newItem;
       }
-      return newItem;
-    }
-    
-    return null;
-  }).filter(Boolean);
+
+      return null;
+    })
+    .filter(Boolean);
 };
 
 // Filter and modify the navigationConfig based on permissions
