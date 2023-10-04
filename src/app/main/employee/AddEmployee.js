@@ -86,17 +86,49 @@ export default function AddEmployee() {
   const [accountNumber, setAccountNumber] = useState("");
   //wages setup states
   const [fixed, isFixed] = useState(false);
-  const [wages, setWages] = useState("");
-  const [ordinaryTimeRate, setOrdinaryTimeRate] = useState("");
-  const [maternityLeaveRate, setMaternityLeaveRate] = useState("");
-  const [paidSickLeaveRate, setPaidSickLeaveRate] = useState("");
-  const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState("");
-  const [absent, setAbsent] = useState("");
-  const [doubleOverTimeRate, setDoubleOverTimeRate] = useState("");
-  const [recuperatedHours, setRecuperatedHours] = useState("");
-  const [bonus, setBonus] = useState("");
-  const [overTimeRate, setOverTimeRate] = useState("");
-  const [holidayRate, setHolidayRate] = useState("");
+  const [wages, setWages] = useState(null);
+  const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
+  const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
+  const [paidSickLeaveRate, setPaidSickLeaveRate] = useState(null);
+  const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState(null);
+  const [absent, setAbsent] = useState(null);
+  const [doubleOverTimeRate, setDoubleOverTimeRate] = useState(null);
+  const [recuperatedHours, setRecuperatedHours] = useState(null);
+  const [bonus, setBonus] = useState(null);
+  const [overTimeRate, setOverTimeRate] = useState(null);
+  const [holidayRate, setHolidayRate] = useState(null);
+
+  useEffect(() => {
+    // Check if wages is updated and fixed is true
+    if (wages !== null && fixed) {
+      // Update other states based on 10% of wages
+      setOrdinaryTimeRate(wages * 0.1);
+      setMaternityLeaveRate(wages * 0.1);
+      setPaidSickLeaveRate(wages * 0.1);
+      setUnPaidSickLeaveRate(wages * 0.1);
+      setAbsent(wages * 0.1);
+      setDoubleOverTimeRate(wages * 0.1);
+      setRecuperatedHours(wages * 0.1);
+      setBonus(wages * 0.1);
+      setOverTimeRate(wages * 0.1);
+      setHolidayRate(wages * 0.1);
+    }
+    // Check if fixed is default and user updated the value of ordinary time rate
+    else if (!fixed && ordinaryTimeRate !== null) {
+      // Update other states based on 10 times more the ordinary time rate
+      // setWages(ordinaryTimeRate * 10);
+      setMaternityLeaveRate(ordinaryTimeRate * 10);
+      setPaidSickLeaveRate(ordinaryTimeRate * 10);
+      setUnPaidSickLeaveRate(ordinaryTimeRate * 10);
+      setAbsent(ordinaryTimeRate * 10);
+      setDoubleOverTimeRate(ordinaryTimeRate * 10);
+      setRecuperatedHours(ordinaryTimeRate * 10);
+      setBonus(ordinaryTimeRate * 10);
+      setOverTimeRate(ordinaryTimeRate * 10);
+      setHolidayRate(ordinaryTimeRate * 10);
+    }
+  }, [wages, fixed, ordinaryTimeRate]);
+
   //contract docs
   const [contractLetter, setContractLetter] = useState(null);
   const [changeContractLetter, setChangeContractLetter] = useState(null);
@@ -611,6 +643,7 @@ export default function AddEmployee() {
                     className="w-full sm:w-1/2"
                     defaultValue={wages}
                     onChange={(e) => setWages(e.target.value)}
+                    type="number"
                   />
                 )}
               </div>
@@ -619,62 +652,73 @@ export default function AddEmployee() {
                 <TextField
                   label={t("Ordinary")}
                   name="MATERNITY LEAVE RATE (PER HR)"
-                  defaultValue={ordinaryTimeRate}
+                  // defaultValue={ordinaryTimeRate}
+                  value={ordinaryTimeRate !== null ? ordinaryTimeRate.toString() : ''}
                   onChange={(e) => setOrdinaryTimeRate(e.target.value)}
+                  type="number"
                 />
                 <TextField
                   label={t("Maternity")}
                   name="MATERNITY LEAVE RATE (PER HR)"
-                  defaultValue={maternityLeaveRate}
-                  onChange={(e) => setMaternityLeaveRate(e.target.value)}
+                  // defaultValue={maternityLeaveRate}
+                  value={maternityLeaveRate !== null ? maternityLeaveRate.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("PaidSick")}
                   name="PAID SICK LEAVE RATE (PER HR)"
-                  defaultValue={paidSickLeaveRate}
-                  onChange={(e) => setPaidSickLeaveRate(e.target.value)}
+                  // defaultValue={paidSickLeaveRate}
+                  value={paidSickLeaveRate !== null ? paidSickLeaveRate.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("UnPaidSick")}
                   name="UNPAID SICK LEAVE RATE (PER HR)"
-                  defaultValue={unPaidSickLeaveRate}
-                  onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
+                  // defaultValue={unPaidSickLeaveRate}
+                  value={unPaidSickLeaveRate !== null ? unPaidSickLeaveRate.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("Absent")}
                   name="ABSENT"
-                  defaultValue={absent}
-                  onChange={(e) => setAbsent(e.target.value)}
+                  // defaultValue={absent}
+                  value={absent !== null ? absent.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("DoubleOvertime")}
                   name="DOUBLE OVERTIME RATE (PER HR)"
-                  defaultValue={doubleOverTimeRate}
-                  onChange={(e) => setDoubleOverTimeRate(e.target.value)}
+                  // defaultValue={doubleOverTimeRate}
+                  value={doubleOverTimeRate !== null ? doubleOverTimeRate.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("RecuperatedHours")}
                   name="RECUPERATED HOURS (PER HR)"
-                  defaultValue={recuperatedHours}
-                  onChange={(e) => setRecuperatedHours(e.target.value)}
+                  // defaultValue={recuperatedHours}
+                  value={recuperatedHours !== null ? recuperatedHours.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("Bonus")}
                   name="BONUS (PER HR)"
-                  defaultValue={bonus}
-                  onChange={(e) => setBonus(e.target.value)}
+                  // defaultValue={bonus}
+                  value={bonus !== null ? bonus.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("Overtime")}
                   name="OVERTIME RATE (PER HR)"
-                  defaultValue={overTimeRate}
-                  onChange={(e) => setOverTimeRate(e.target.value)}
+                  // defaultValue={overTimeRate}
+                  value={overTimeRate !== null ? overTimeRate.toString() : ''}
+                  type="number"
                 />
                 <TextField
                   label={t("HolidayRate")}
                   name="HOLIDAY RATE (PER HR)"
-                  defaultValue={holidayRate}
-                  onChange={(e) => setHolidayRate(e.target.value)}
+                  // defaultValue={holidayRate}
+                  value={holidayRate !== null ? holidayRate.toString() : ''}
+                  type="number"
                 />
               </div>
             </div>
