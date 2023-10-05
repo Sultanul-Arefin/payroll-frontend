@@ -11,6 +11,7 @@ export default function CreatePayslipItems() {
   const [serviceId, setServiceId] = useState(null);
   const [isGeneral, setIsGeneral] = useState(true);
   const [categories, setCategories] = useState([]);
+  const [addItemCategories, setAddItemCategories] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState(null);
   const [employees, setEmployees] = useState([]);
@@ -31,6 +32,8 @@ export default function CreatePayslipItems() {
     }
   }, [serviceId]);
 
+  
+
   // get serviceNames data
   useEffect(() => {
     const fetchData = async () => {
@@ -50,6 +53,33 @@ export default function CreatePayslipItems() {
           const jsonData = await response.json();
           setCategories(jsonData.data);
         }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get add items categories
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/salary-items-categories?add_new_salary_item=1",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        setAddItemCategories(jsonData.data);
       } catch (error) {
         console.error(error);
       }
@@ -230,7 +260,7 @@ export default function CreatePayslipItems() {
                 label={t("SelectService")}
                 onChange={(e) => setServiceId(e.target.value)}
               >
-                {categories.map((c, i) => (
+                {addItemCategories?.map((c, i) => (
                   <MenuItem key={i} value={c.id}>
                     {c.name}
                   </MenuItem>

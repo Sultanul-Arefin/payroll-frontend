@@ -33,8 +33,10 @@ export default function CategoreyList() {
   };
 
   const [categories, setCategories] = useState([]);
+  const [addItemCategories, setAddItemCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
+  
   //get categories data
   useEffect(() => {
     const fetchData = async () => {
@@ -55,6 +57,35 @@ export default function CategoreyList() {
 
         const jsonData = await response.json();
         setCategories(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+      setLoading(false);
+    };
+
+    fetchData();
+  }, []);
+
+  //get add items categories
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/salary-items-categories?add_new_salary_item=1",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        setAddItemCategories(jsonData.data);
       } catch (error) {
         console.error(error);
       }
@@ -122,7 +153,7 @@ export default function CategoreyList() {
                     name="categorey_name"
                     label={t("SelectCategorey")}
                   >
-                    {categories.map((c, i) => (
+                    {addItemCategories?.map((c, i) => (
                       <MenuItem key={i} value={c.id}>
                         {c.name}
                       </MenuItem>
