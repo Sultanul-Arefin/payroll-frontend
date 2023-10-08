@@ -24,8 +24,55 @@ i18n.init({
     },
     es: {
       translation: require('../src/translation/es/global.json')
-    }
-    // Add more languages here
+    },
+    fr: {
+      translation: require('../src/translation/fr/global.json')
+    },
+    ge: {
+      translation: require('../src/translation/ge/global.json')
+    },
+    sw: {
+      translation: require('../src/translation/sw/global.json')
+    },
+    po: {
+      translation: require('../src/translation/po/global.json')
+    },
+    ar: {
+      translation: require('../src/translation/ar/global.json')
+    },
+    de: {
+      translation: require('../src/translation/da/global.json')
+    },
+    au: {
+      translation: require('../src/translation/au/global.json')
+    },
+    no: {
+      translation: require('../src/translation/no/global.json')
+    },
+    ru: {
+      translation: require('../src/translation/ru/global.json')
+    },
+    ja: {
+      translation: require('../src/translation/ja/global.json')
+    },
+    ch: {
+      translation: require('../src/translation/ch/global.json')
+    },
+    it: {
+      translation: require('../src/translation/it/global.json')
+    },
+    tu: {
+      translation: require('../src/translation/tu/global.json')
+    },
+    in: {
+      translation: require('../src/translation/hi/global.json')
+    },
+    ur: {
+      translation: require('../src/translation/ur/global.json')
+    },
+    bn: {
+      translation: require('../src/translation/ba/global.json')
+    },
   }
 });
 

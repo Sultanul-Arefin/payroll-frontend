@@ -9,8 +9,7 @@ import { useTranslation } from "react-i18next";
 export default function CreatePayslipItems() {
   const { t } = useTranslation();
   const [serviceId, setServiceId] = useState(null);
-  const [isGeneral, setIsGeneral] = useState(true);
-  const [categories, setCategories] = useState([]);
+  const [isGeneral, setIsGeneral] = useState(false);
   const [addItemCategories, setAddItemCategories] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState(null);
@@ -18,7 +17,6 @@ export default function CreatePayslipItems() {
   const [salaryItems, setSalaryItems] = useState([]);
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
-
   //get salary items
   useEffect(() => {
     if (serviceId) {
@@ -31,35 +29,6 @@ export default function CreatePayslipItems() {
         .then((data) => setSalaryItems(data.data));
     }
   }, [serviceId]);
-
-  
-
-  // get serviceNames data
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch(
-          "https://tellpe.com/api/v1/salary-items-categories",
-          {
-            headers: {
-              Authorization: `Bearer ${accessToken}`,
-            },
-          }
-        );
-
-        if (response.status === 401) {
-          navigate("/sign-in");
-        } else {
-          const jsonData = await response.json();
-          setCategories(jsonData.data);
-        }
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchData();
-  }, []);
 
   //get add items categories
   useEffect(() => {
@@ -130,6 +99,9 @@ export default function CreatePayslipItems() {
     e.preventDefault();
     const salary_item_id = parseInt(e.target.salary_item_id.value);
     const amount = e.target.amount.value;
+    const company_deduction = e.target.company_deduction.value;
+    const employee_contribution = e.target.employee_contribution.value;
+    const employee_deduction = e.target.employee_deduction.value;
     let is_general = 0;
     let postData = {};
     if (isGeneral === true) {
@@ -138,6 +110,9 @@ export default function CreatePayslipItems() {
         salary_item_id: salary_item_id,
         amount: amount,
         is_percentage: 0,
+        company_deduction,
+        employee_contribution,
+        employee_deduction
       };
     } else {
       postData = {
@@ -146,6 +121,9 @@ export default function CreatePayslipItems() {
         amount: amount,
         employee_id: parseInt(e.target.employee_id.value),
         is_percentage: 0,
+        company_deduction,
+        employee_contribution,
+        employee_deduction
       };
     }
     const requestOptions = {
@@ -200,7 +178,13 @@ export default function CreatePayslipItems() {
               </div>
             </div>
             <div>
-              <TextField name="amount" label={t("EnterAmount")} fullWidth />
+              {
+                (serviceId === 7 || serviceId === 8) ?
+                null
+                :
+                <TextField name="amount" label={t("EnterAmount")} fullWidth />
+              }
+              
               {isGeneral === false && (
                 <div className="mt-16">
                   <FormControl fullWidth className="mb-16">
@@ -288,14 +272,26 @@ export default function CreatePayslipItems() {
             </FormControl>
           </div>
         </div>
+        <div className="flex flex-col sm:flex-row gap-16">
+          {
+            (serviceId === 7 || serviceId === 8) &&
+            <TextField label="Company Deductions" name="company_deduction" fullWidth />            
+          }
+          
+          {serviceId === 7 && (
+            <TextField label="Employee Contributions" name="employee_contribution" fullWidth />
+          )}
+
+          {serviceId === 8 && (
+            <TextField label="Employee Deductions" name="employee_deduction" fullWidth />
+          )}
+        </div>
         <div className="mt-10 flex gap-4">
           <Button variant="contained" type="submit" color="secondary">
-          {t("Save")}
+            {t("Save")}
           </Button>
           <Link to="/payroll/categorey-list">
-            <Button>
-            {t("Cancel")}
-            </Button>
+            <Button>{t("Cancel")}</Button>
           </Link>
         </div>
       </form>

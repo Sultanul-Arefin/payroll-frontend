@@ -9,16 +9,32 @@ import {
   TableRow,
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Loader from "src/components/Loader";
 import DeleteIcon from "@mui/icons-material/Delete";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 import { useTranslation } from "react-i18next";
+import HolidayDetailsDialogue from "../main/holidaymanagement/HolidayDetailsDialogue";
 
 export default function LeaveReport() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const id = localStorage.getItem("userId");
+  const [leaveMessage, setLeaveMessage] = useState("");
+  //dialogue manage
+  const [leaveDetails, setLeaveDetails] = useState("");
+  const [open, setOpen] = React.useState(false);
+
+  const handleClickOpen = (d) => {
+    setOpen(true);
+    setLeaveDetails(d);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+    setLeaveMessage("");
+  };
   //get leave request
   const { isLoading, isError, data } = useQuery(["leaves"], fetchGetData);
   async function fetchGetData() {
@@ -81,13 +97,29 @@ export default function LeaveReport() {
                     {d.leave_status}
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Button
+                    {/* <Button
                       variant="contained"
                       color="error"
                       startIcon={<DeleteIcon />}
                     >
                       Delete
+                    </Button> */}
+                    <Button
+                      variant="contained"
+                      color="secondary"
+                      startIcon={<VisibilityIcon />}
+                      onClick={() => handleClickOpen(d)}
+                      size="small"
+                    >
+                      View
                     </Button>
+                    <HolidayDetailsDialogue
+                      leaveDetails={leaveDetails}
+                      handleClose={handleClose}
+                      open={open}
+                      leaveMessage={leaveMessage}
+                      setLeaveMessage={setLeaveMessage}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

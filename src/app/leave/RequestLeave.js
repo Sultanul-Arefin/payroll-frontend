@@ -17,7 +17,6 @@ export default function RequestLeave({ setValue }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [types, setTypes] = useState([]);
-  console.log(types);
   //leave date picker
   const format = "YYYY/MM/DD";
   const [dates, setDates] = useState([]);

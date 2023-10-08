@@ -10,12 +10,14 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function PayslipSetup() {
   const { id } = useParams();
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
@@ -107,20 +109,24 @@ export default function PayslipSetup() {
   };
   return (
     <div className="p-24 min-h-screen">
-      <div className="flex justify-between items-center">
-        <p className="text-3xl font-bold">Payslip Setup</p>
-        <Button
-          variant="contained"
-          color="secondary"
-          onClick={handleRunPayslip}
-        >
-          Run Payslip
-        </Button>
-      </div>
-
+      <p className="text-3xl font-bold text-center">{t("PayslipSetup")}</p>
       <div className="md:flex gap-16">
         <div className="mt-20 md:w-2/5">
-          <p className="text-xl font-semibold">Pay Items</p>
+          <div className="flex justify-between">
+            <p className="text-xl font-semibold">{t("PayItems")}</p>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={handleRunPayslip}
+            >
+              {t("RunPayslip")}
+            </Button>
+          </div>
+          <ul className="list-decimal text-red p-12 font-semibold">
+            <li>{t("PayslipNote1")}</li>
+            <li>{t("PayslipNote2")}</li>
+            <li>{t("PayslipNote3")}</li>
+          </ul>
           {loading ? (
             <Loader />
           ) : (
@@ -129,10 +135,10 @@ export default function PayslipSetup() {
                 <TableHead className="bg-navy">
                   <TableRow>
                     <TableCell className="font-semibold text-white">
-                      Name
+                      {t("Name")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      Value
+                      {t("Value")}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -157,12 +163,11 @@ export default function PayslipSetup() {
         </div>
 
         <div className="mt-20 md:w-3/5">
-          <p className="text-xl font-semibold">Pay Calculation</p>
+          <p className="text-xl font-semibold">{t("PayCalculation")}</p>
           {loading ? (
             <Loader />
           ) : (
             <Paper className="mt-20 flex flex-col gap-6 p-16">
-
               <div className="flex justify-between">
                 <p>{calculations[0]?.category_name}</p>
                 <p>{calculations[0]?.amount}</p>
@@ -182,38 +187,44 @@ export default function PayslipSetup() {
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">
-                  Total Pay +Taxable Allowances (Gross pay before tax)
+                  {t("TotalPayTaxableAllowances")}
                 </p>
                 <p className="font-semibold">
                   {calculationsTotal?.gross_pay_before_tax}
                 </p>
               </div>
               <Divider className="my-8" />
-              <p className="font-semibold">Tax Deductions</p>
+              <p className="font-semibold">{t("TaxDeductions")}</p>
               <div className="flex justify-between">
                 <p>{calculations[4]?.category_name}</p>
                 <p>{calculations[4]?.amount}</p>
               </div>
               <div className="flex justify-between">
-                <p><span className="font-semibold">Less</span> {calculations[5]?.category_name}</p>
+                <p>
+                  <span className="font-semibold">{t("Less")}</span>{" "}
+                  {calculations[5]?.category_name}
+                </p>
                 <p>{calculations[5]?.amount}</p>
               </div>
               <div className="flex justify-between">
-                <p className="font-semibold">GROSS PAY AFTER TAXES</p>
+                <p className="font-semibold">{t("GrossPayAfterTaxes")}</p>
                 <p>{calculationsTotal?.gross_pay_after_tax}</p>
               </div>
               <div className="flex justify-between">
-                <p><span className="font-semibold">Plus</span> {calculations[3]?.category_name}</p>
+                <p>
+                  <span className="font-semibold">{t("Plus")}</span>{" "}
+                  {calculations[3]?.category_name}
+                </p>
                 <p>{calculations[3]?.amount}</p>
               </div>
               <div className="flex justify-between">
-                <p className="font-semibold">Pay due before deductions</p>
+                <p className="font-semibold">{t("PayDueBeforeDeductions")}</p>
                 <p>
                   <p>{calculationsTotal?.pay_due_before_deduction}</p>
                 </p>
               </div>
               <Divider className="my-8" />
-              <p className="font-semibold">Deductions</p>
+              <p className="font-semibold">{t("Deductions")}</p>
               <div className="flex justify-between">
                 <p>Total Employee Government Deduction</p>
                 <p>0</p>
@@ -228,7 +239,7 @@ export default function PayslipSetup() {
               </div>
               <Divider className="my-8" />
               <div className="flex justify-between">
-                <p className="font-semibold">Net Pay</p>
+                <p className="font-semibold">{t("NetPay")}</p>
                 <p className="font-semibold">{calculationsTotal?.net_pay}</p>
               </div>
               <div className="flex justify-between">

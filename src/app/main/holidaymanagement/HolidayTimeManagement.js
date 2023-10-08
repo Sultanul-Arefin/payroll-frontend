@@ -25,7 +25,7 @@ export default function HolidayTimeManagement() {
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [leaveMessage, setLeaveMessage] = useState("");
-  //dualogue manage
+  //dialogue manage
   const [leaveDetails, setLeaveDetails] = useState("");
   const [open, setOpen] = React.useState(false);
 
