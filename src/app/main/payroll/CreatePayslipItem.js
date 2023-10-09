@@ -8,8 +8,15 @@ import { useTranslation } from "react-i18next";
 
 export default function CreatePayslipItems() {
   const { t } = useTranslation();
+  // data state manage  ,
   const [serviceId, setServiceId] = useState(null);
   const [isGeneral, setIsGeneral] = useState(false);
+  const [amount, setAmount] = useState(null);
+  const [companyDeduction, setCompanyDeduction] = useState(null);
+  const [employeeDeduction, setEmployeeDeduction] = useState(null);
+  const [employeeContribution, setEmployeeContribution] = useState(null);
+
+  // data array manage 
   const [addItemCategories, setAddItemCategories] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState(null);
@@ -98,34 +105,31 @@ export default function CreatePayslipItems() {
   const handleAddSalary = (e) => {
     e.preventDefault();
     const salary_item_id = parseInt(e.target.salary_item_id.value);
-    const amount = e.target.amount.value;
-    const company_deduction = e.target.company_deduction.value;
-    const employee_contribution = e.target.employee_contribution.value;
-    const employee_deduction = e.target.employee_deduction.value;
     let is_general = 0;
     let postData = {};
     if (isGeneral === true) {
       postData = {
         is_general: 1,
         salary_item_id: salary_item_id,
-        amount: amount,
+        amount,
         is_percentage: 0,
-        company_deduction,
-        employee_contribution,
-        employee_deduction
+        company_deduction: companyDeduction,
+        employee_contribution: employeeContribution,
+        employee_deduction: employeeDeduction,
       };
     } else {
       postData = {
         is_general: is_general,
         salary_item_id: salary_item_id,
-        amount: amount,
+        amount,
         employee_id: parseInt(e.target.employee_id.value),
         is_percentage: 0,
-        company_deduction,
-        employee_contribution,
-        employee_deduction
+        company_deduction: companyDeduction,
+        employee_contribution: employeeContribution,
+        employee_deduction: employeeDeduction,
       };
     }
+    // console.log(postData);
     const requestOptions = {
       method: "POST",
       headers: {
@@ -162,77 +166,72 @@ export default function CreatePayslipItems() {
         onSubmit={handleAddSalary}
         className="mt-5 rounded-md bg-white p-24 shadow-md"
       >
-        <div className="grid sm:grid-cols-2 gap-16">
-          <div>
-            <div className="flex gap-4 text-[14px] mb-16">
-              <p>{t("IssuedTo")}</p>
-              <div className="flex items-center gap-4">
-                <input
-                  checked={isGeneral}
-                  type="checkbox"
-                  id="role"
-                  name="role"
-                  onChange={(e) => setIsGeneral(e.target.checked)}
-                />
-                <p>{t("GeneralorIndividual")}</p>
-              </div>
-            </div>
-            <div>
-              {
-                (serviceId === 7 || serviceId === 8) ?
-                null
-                :
-                <TextField name="amount" label={t("EnterAmount")} fullWidth />
-              }
-              
-              {isGeneral === false && (
-                <div className="mt-16">
-                  <FormControl fullWidth className="mb-16">
-                    <InputLabel id="department-name-label">
-                      {t("SelectDepartmentName")}
-                    </InputLabel>
-                    <Select
-                      defaultValue=""
-                      labelId="department-name-label"
-                      id="department_name"
-                      name="department_name"
-                      label={t("SelectDepartmentName")}
-                      onChange={(e) => setDepartmentId(e.target.value)}
-                    >
-                      {departments.map((d, i) => (
-                        <MenuItem key={i} value={d.id}>
-                          {d.department_name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                  <FormControl fullWidth className="mb-16">
-                    <InputLabel id="employee-label">
-                      {t("SelectEmployeeName")}
-                    </InputLabel>
-                    <Select
-                      defaultValue=""
-                      labelId="employee-label"
-                      id="employee_name"
-                      name="employee_id"
-                      label="Select Employee Name"
-                      disabled={employees.length === 0}
-                    >
-                      {employees.map((e, i) => (
-                        <MenuItem key={i} value={e.id}>
-                          {e.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </div>
-              )}
-            </div>
+        <div className="flex gap-4 text-[14px] mb-16">
+          <p>{t("IssuedTo")}</p>
+          <div className="flex items-center gap-4">
+            <input
+              checked={isGeneral}
+              type="checkbox"
+              id="role"
+              name="role"
+              onChange={(e) => setIsGeneral(e.target.checked)}
+            />
+            <p>{t("GeneralorIndividual")}</p>
           </div>
+        </div>
+        <div>
+          {serviceId === 7 || serviceId === 8 ? null : (
+            <TextField name="amount" onChange={e => setAmount(e.target.value)} label={t("EnterAmount")} fullWidth />
+          )}
 
-          <div>
-            <p className="text-[14px] mb-16">{t("SelectService&SalaryItem")}</p>
-            <FormControl fullWidth>
+          {isGeneral === false && (
+            <div className="flex flex-col sm:flex-row gap-16 mt-16">
+              <FormControl fullWidth className="">
+                <InputLabel id="department-name-label">
+                  {t("SelectDepartmentName")}
+                </InputLabel>
+                <Select
+                  defaultValue=""
+                  labelId="department-name-label"
+                  id="department_name"
+                  name="department_name"
+                  label={t("SelectDepartmentName")}
+                  onChange={(e) => setDepartmentId(e.target.value)}
+                >
+                  {departments.map((d, i) => (
+                    <MenuItem key={i} value={d.id}>
+                      {d.department_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <FormControl fullWidth className="">
+                <InputLabel id="employee-label">
+                  {t("SelectEmployeeName")}
+                </InputLabel>
+                <Select
+                  defaultValue=""
+                  labelId="employee-label"
+                  id="employee_name"
+                  name="employee_id"
+                  label="Select Employee Name"
+                  disabled={employees.length === 0}
+                >
+                  {employees.map((e, i) => (
+                    <MenuItem key={i} value={e.id}>
+                      {e.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-16">
+          {/* <p className="text-[14px]">{t("SelectService&SalaryItem")}</p> */}
+          <div className="flex flex-col sm:flex-row gap-16">
+            <FormControl fullWidth className="">
               <InputLabel id="select-service-label">
                 {t("SelectService")}
               </InputLabel>
@@ -251,7 +250,7 @@ export default function CreatePayslipItems() {
                 ))}
               </Select>
             </FormControl>
-            <FormControl fullWidth className="mt-16">
+            <FormControl fullWidth className="">
               <InputLabel id="salary-item-label">
                 {t("SelectSalaryItem")}
               </InputLabel>
@@ -272,21 +271,38 @@ export default function CreatePayslipItems() {
             </FormControl>
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row gap-16">
-          {
-            (serviceId === 7 || serviceId === 8) &&
-            <TextField label="Company Deductions" name="company_deduction" fullWidth />            
-          }
-          
+        <div className="flex flex-col sm:flex-row gap-16 mt-16">
+          {(serviceId === 7 || serviceId === 8) && (
+            <TextField
+              className=""
+              label="Company Deductions"
+              name="company_deduction"
+              fullWidth
+              onChange={(e)=> setCompanyDeduction(e.target.value)}
+            />
+          )}
+
           {serviceId === 7 && (
-            <TextField label="Employee Contributions" name="employee_contribution" fullWidth />
+            <TextField
+              className=""
+              label="Employee Contributions"
+              name="employee_contribution"
+              fullWidth
+              onChange={(e)=> setEmployeeContribution(e.target.value)}
+            />
           )}
 
           {serviceId === 8 && (
-            <TextField label="Employee Deductions" name="employee_deduction" fullWidth />
+            <TextField
+              className=""
+              label="Employee Deductions"
+              name="employee_deduction"
+              fullWidth
+              onChange={(e)=> setEmployeeDeduction(e.target.value)}
+            />
           )}
         </div>
-        <div className="mt-10 flex gap-4">
+        <div className="mt-16 flex gap-4">
           <Button variant="contained" type="submit" color="secondary">
             {t("Save")}
           </Button>
