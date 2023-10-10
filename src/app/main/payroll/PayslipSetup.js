@@ -1,5 +1,6 @@
 import {
   Button,
+  Divider,
   Paper,
   Table,
   TableBody,
@@ -9,16 +10,19 @@ import {
   TableRow,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function PayslipSetup() {
-  // const { id } = useParams();
+  const { id } = useParams();
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const payslipUser = JSON.parse(localStorage.getItem("payslipUser"));
   const [items, setItems] = useState([]);
   const [calculations, setCalculations] = useState([]);
+  const [calculationsTotal, setCalculationsTotal] = useState({});
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   // get items data
@@ -27,7 +31,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${1}`,
+          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${id}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -55,7 +59,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${1}`,
+          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${id}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -68,6 +72,7 @@ export default function PayslipSetup() {
         } else {
           const jsonData = await response.json();
           setCalculations(jsonData.data);
+          setCalculationsTotal(jsonData.meta);
         }
       } catch (error) {
         console.error(error);
@@ -89,6 +94,7 @@ export default function PayslipSetup() {
     })
       .then((res) => res.json())
       .then((jsonResponse) => {
+        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           navigate(`/payroll/payslip`);
@@ -103,20 +109,24 @@ export default function PayslipSetup() {
   };
   return (
     <div className="p-24 min-h-screen">
-      <div className="flex justify-between items-center">
-        <p className="text-3xl font-bold">Payslip Setup</p>
-        <Button
-          variant="contained"
-          color="secondary"
-          onClick={handleRunPayslip}
-        >
-          Run Payslip
-        </Button>
-      </div>
-
+      <p className="text-3xl font-bold text-center">{t("PayslipSetup")}</p>
       <div className="md:flex gap-16">
         <div className="mt-20 md:w-2/5">
-          <p className="text-xl font-semibold">Pay Items</p>
+          <div className="flex justify-between">
+            <p className="text-xl font-semibold">{t("PayItems")}</p>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={handleRunPayslip}
+            >
+              {t("RunPayslip")}
+            </Button>
+          </div>
+          <ul className="list-decimal text-red p-12 font-semibold">
+            <li>{t("PayslipNote1")}</li>
+            <li>{t("PayslipNote2")}</li>
+            <li>{t("PayslipNote3")}</li>
+          </ul>
           {loading ? (
             <Loader />
           ) : (
@@ -125,10 +135,10 @@ export default function PayslipSetup() {
                 <TableHead className="bg-navy">
                   <TableRow>
                     <TableCell className="font-semibold text-white">
-                      Name
+                      {t("Name")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      Value
+                      {t("Value")}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -153,51 +163,102 @@ export default function PayslipSetup() {
         </div>
 
         <div className="mt-20 md:w-3/5">
-          <p className="text-xl font-semibold">Pay Calculation</p>
+          <p className="text-xl font-semibold">{t("PayCalculation")}</p>
           {loading ? (
             <Loader />
           ) : (
-            <TableContainer component={Paper} className="mt-20">
-              <Table aria-label="simple table">
-                <TableHead className="bg-navy">
-                  <TableRow>
-                    <TableCell className="font-semibold text-white">
-                      Id
-                    </TableCell>
-                    <TableCell className="font-semibold text-white">
-                      Categorey Id
-                    </TableCell>
-                    <TableCell className="font-semibold text-white">
-                      Name
-                    </TableCell>
-                    <TableCell className="font-semibold text-white">
-                      Ammount
-                    </TableCell>
-                  </TableRow>
-                </TableHead>
-                <TableBody>
-                  {calculations.map((c, i) => (
-                    <TableRow
-                      key={i}
-                      sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                    >
-                      <TableCell component="th" scope="row">
-                        {c.id}
-                      </TableCell>
-                      <TableCell component="th" scope="row">
-                        {c.category_id}
-                      </TableCell>
-                      <TableCell component="th" scope="row">
-                        {c.category_name}
-                      </TableCell>
-                      <TableCell component="th" scope="row">
-                        {c.amount}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </TableContainer>
+            <Paper className="mt-20 flex flex-col gap-6 p-16">
+              <div className="flex justify-between">
+                <p>{calculations[0]?.category_name}</p>
+                <p>{calculations[0]?.amount}</p>
+              </div>
+              <div className="flex justify-between">
+                <p>{calculations[1]?.category_name}</p>
+                <p>{calculations[1]?.amount}</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Total Pay</p>
+                <p className="font-semibold">{calculationsTotal?.total_pay}</p>
+              </div>
+              <Divider className="my-8" />
+              <div className="flex justify-between">
+                <p>{calculations[2]?.category_name}</p>
+                <p>{calculations[2]?.amount}</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">
+                  {t("TotalPayTaxableAllowances")}
+                </p>
+                <p className="font-semibold">
+                  {calculationsTotal?.gross_pay_before_tax}
+                </p>
+              </div>
+              <Divider className="my-8" />
+              <p className="font-semibold">{t("TaxDeductions")}</p>
+              <div className="flex justify-between">
+                <p>{calculations[4]?.category_name}</p>
+                <p>{calculations[4]?.amount}</p>
+              </div>
+              <div className="flex justify-between">
+                <p>
+                  <span className="font-semibold">{t("Less")}</span>{" "}
+                  {calculations[5]?.category_name}
+                </p>
+                <p>{calculations[5]?.amount}</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">{t("GrossPayAfterTaxes")}</p>
+                <p>{calculationsTotal?.gross_pay_after_tax}</p>
+              </div>
+              <div className="flex justify-between">
+                <p>
+                  <span className="font-semibold">{t("Plus")}</span>{" "}
+                  {calculations[3]?.category_name}
+                </p>
+                <p>{calculations[3]?.amount}</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">{t("PayDueBeforeDeductions")}</p>
+                <p>
+                  <p>{calculationsTotal?.pay_due_before_deduction}</p>
+                </p>
+              </div>
+              <Divider className="my-8" />
+              <p className="font-semibold">{t("Deductions")}</p>
+              <div className="flex justify-between">
+                <p>Total Employee Government Deduction</p>
+                <p>0</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Total Other Complimentary Deduction</p>
+                <p>0</p>
+              </div>
+              <div className="flex justify-between">
+                <p>Total Employee Deduction</p>
+                <p>0</p>
+              </div>
+              <Divider className="my-8" />
+              <div className="flex justify-between">
+                <p className="font-semibold">{t("NetPay")}</p>
+                <p className="font-semibold">{calculationsTotal?.net_pay}</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">
+                  Total Company Government contribution
+                </p>
+                <p className="font-semibold">2000</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">
+                  Total Company Other Complimentary contribution
+                </p>
+                <p className="font-semibold">0</p>
+              </div>
+              <div className="flex justify-between">
+                <p className="font-semibold">Total Company contribution</p>
+                <p className="font-semibold">0</p>
+              </div>
+            </Paper>
           )}
         </div>
       </div>

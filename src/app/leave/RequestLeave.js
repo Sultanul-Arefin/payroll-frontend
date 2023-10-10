@@ -6,48 +6,47 @@ import {
   Select,
   TextField,
 } from "@mui/material";
-import Popover from "@mui/material/Popover";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import DateRangeIcon from "@mui/icons-material/DateRange";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import DatePicker from "react-multi-date-picker";
+import DatePanel from "react-multi-date-picker/plugins/date_panel";
 
-export default function RequestLeave() {
+export default function RequestLeave({ setValue }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const [selectedDates, setSelectedDates] = useState([]);
-  //manage popover
-  const [anchorEl, setAnchorEl] = React.useState(null);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
+  const [types, setTypes] = useState([]);
+  //leave date picker
+  const format = "YYYY/MM/DD";
+  const [dates, setDates] = useState([]);
+  // Function to format dates as per the desired format and save in a new array
+  const formatAndSaveDates = (dates) => {
+    return dates.map((date) => date.format(format));
   };
 
-  const handleClose = () => {
-    setAnchorEl(null);
+  // State to store the formatted dates
+  const [formattedDates, setFormattedDates] = useState(
+    formatAndSaveDates(dates)
+  );
+  // Function to update the formatted dates whenever dates change
+  const handleDateChange = (newDates) => {
+    setDates(newDates);
+    setFormattedDates(formatAndSaveDates(newDates));
   };
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popover" : undefined;
-
-  const handleDateChange = (event) => {
-    const selectedDate = event.target.value;
-    setSelectedDates((prevSelectedDates) => [
-      ...prevSelectedDates,
-      selectedDate,
-    ]);
-  };
+  // handle Request Leave
   const handleRequestLeave = (e) => {
     e.preventDefault();
     const form = e.target;
     const leave_type = form.leave_type.value;
     const leave_message = form.leave_message.value;
-    const dates = selectedDates;
+    const dates = formattedDates;
     const postData = { leave_type, leave_message, dates };
     const requestOptions = {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
       },
       body: JSON.stringify(postData),
     };
@@ -56,7 +55,7 @@ export default function RequestLeave() {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          form.reset();
+          setValue(1);
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -68,89 +67,99 @@ export default function RequestLeave() {
       })
       .catch((error) => console.error(error));
   };
+
+  // get leave types
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const accessToken = localStorage.getItem("accessToken");
+        const response = await fetch("https://tellpe.com/api/v1/leave-types", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (response.status === 401) {
+          return;
+        }
+        const jsonData = await response.json();
+        setTypes(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
-      <form onSubmit={handleRequestLeave}>
-        <div className="grid sm:grid-cols-2 gap-16">
-          <div>
-            <div className="flex justify-between mb-8">
-              <div>Select Dates</div>
-              {selectedDates.length > 0 && (
-                <>
-                  <div className="relative">
-                    <DateRangeIcon
-                      aria-describedby={id}
-                      onClick={handleClick}
-                      className="cursor-pointer text-navy"
-                    />
-                    <p className="absolute -top-8 -right-8 font-semibold text-navy">
-                      {selectedDates.length}
-                    </p>
-                  </div>
-                  <Popover
-                    id={id}
-                    open={open}
-                    anchorEl={anchorEl}
-                    onClose={handleClose}
-                    anchorOrigin={{
-                      vertical: "bottom",
-                      horizontal: "left",
-                    }}
-                  >
-                    <ul className="flex flex-col gap-8 p-16">
-                      {selectedDates.map((date, index) => (
-                        <li key={index} className="text-sm">
-                          {date}
-                        </li>
-                      ))}
-                    </ul>
-                  </Popover>
-                </>
-              )}
-            </div>
-            <TextField type="date" onChange={handleDateChange} fullWidth />
-          </div>
-          <div>
-            <div className="mb-8">Select Reason</div>
-            <FormControl className="w-full">
-              <InputLabel id="leave-label">Leave reason</InputLabel>
-              <Select
-                defaultValue=""
-                labelId="leave-label"
-                name="leave_type"
-                id="leave_type"
-                label="Leave reason"
-              >
-                <MenuItem value={1}>Annual</MenuItem>
-                <MenuItem value={2}>Sick</MenuItem>
-                <MenuItem value={3}>Unpaid</MenuItem>
-                <MenuItem value={4}>Maternity</MenuItem>
-              </Select>
-            </FormControl>
-          </div>
-          <div>
-            <div className="mb-8">Enter Message</div>
-            <TextField required label="Enter Message" name="leave_message" fullWidth />
-          </div>
-          <div>
-            <div className="mb-8">Select Document</div>
-            <span className="sr-only">Choose Pet photo</span>
-            <input
-              type="file"
-              name="image"
-              className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
-            />
-          </div>
+    <form onSubmit={handleRequestLeave}>
+      <div className="grid sm:grid-cols-2 gap-16">
+        <div className="w-full">
+          <p className="mb-8">{t("SelectDates")}</p>
+          <DatePicker
+            value={dates}
+            minDate={new Date()}
+            onChange={handleDateChange}
+            multiple
+            sort
+            format={format}
+            calendarPosition="bottom-center"
+            plugins={[<DatePanel />]}
+            style={{
+              width: "100%",
+              padding: "25px",
+            }}
+            containerStyle={{
+              width: "100%",
+            }}
+          />
         </div>
-        <div className="flex justify-end">
-          <Button
-            className="mt-16"
-            type="submit"
-            variant="contained"
-            color="secondary"
-          >
-            Submit
-          </Button>
+        <div>
+          <div className="mb-8">{t("SelectReason")}</div>
+          <FormControl className="w-full">
+            <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
+            <Select
+              defaultValue=""
+              labelId="leave-label"
+              name="leave_type"
+              id="leave_type"
+              label={t("SelectReason")}
+            >
+              {types.map((t) => (
+                <MenuItem key={t.id} value={t.id}>
+                  {t.name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl>
         </div>
-      </form>
+        <div>
+          <div className="mb-8">{t("EnterMessage")}</div>
+          <TextField
+            required
+            label={t("EnterMessage")}
+            name="leave_message"
+            fullWidth
+          />
+        </div>
+        <div>
+          <div className="mb-8">{t("SelectDocument")}</div>
+          <input
+            type="file"
+            name="image"
+            className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
+          />
+        </div>
+      </div>
+      <div className="flex justify-end">
+        <Button
+          className="mt-16"
+          type="submit"
+          variant="contained"
+          color="secondary"
+        >
+          {t("Submit")}
+        </Button>
+      </div>
+    </form>
   );
 }

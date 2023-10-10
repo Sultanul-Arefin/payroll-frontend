@@ -11,15 +11,50 @@ import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import Loader from "src/components/Loader";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import Slide from "@mui/material/Slide";
+import { useQuery } from "@tanstack/react-query";
+
+const Transition = React.forwardRef(function Transition(props, ref) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
 
 export default function Attendance() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(false);
   //progress bar
   const percentage = 50;
   //update current date and time
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
+  const [attendances, setAttendances] = useState([]);
 
+  // const [open, setOpen] = React.useState(false);
+
+  // const handleClickOpen = () => {
+  //   setOpen(true);
+  // };
+
+  // const handleClose = () => {
+  //   setOpen(false);
+  // };
+  const [selectedRowIndex, setSelectedRowIndex] = useState(null);
+
+  const handleClickOpen = (index) => {
+    setSelectedRowIndex(index);
+  };
+
+  const handleClose = () => {
+    setSelectedRowIndex(null);
+  };
+
+  //time schedule
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date();
@@ -44,6 +79,34 @@ export default function Attendance() {
   // Array of day names
   const days = ["S", "M", "T", "W", "T", "F", "S"];
 
+  //get tasks information
+  const { isLoading, isError, data, error, refetch } = useQuery(
+    ["attendance"],
+    fetchGetData
+  );
+  async function fetchGetData() {
+    const response = await fetch(`https://tellpe.com/api/v1/attendance`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+    });
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    if(response.status === 401){
+      navigate("/sign-in");
+    }
+    return response.json();
+  }
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
+  if (isError) {
+    return console.error(isError.message);
+  }
+
   //add attendance
   const handleAddAttendance = (e) => {
     e.preventDefault();
@@ -64,6 +127,7 @@ export default function Attendance() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           e.target.reset();
+          refetch();
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -77,12 +141,11 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
-
   return (
     <div className="p-24">
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
         <div>
-          <p className="font-semibold">Attendance Status</p>
+          <p className="font-semibold">{t("AttendanceStatus")}</p>
           <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
             <div className="flex flex-col gap-8 items-center ">
               <div style={{ width: 120, height: 120 }}>
@@ -121,7 +184,7 @@ export default function Attendance() {
           </div>
         </div>
         <div>
-          <p className="font-semibold">Timings</p>
+          <p className="font-semibold">{t("Timings")}</p>
           <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">
             <div className="flex justify-between items-center space-x-4">
               {days.map((day, index) => (
@@ -141,7 +204,7 @@ export default function Attendance() {
           </div>
         </div>
         <div>
-          <p className="font-semibold">Action</p>
+          <p className="font-semibold">{t("Action")}</p>
           <form
             onSubmit={handleAddAttendance}
             className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
@@ -156,51 +219,94 @@ export default function Attendance() {
                 <TextField type="time" fullWidth name="out_time" />
               </div>
               <Button type="submit" variant="contained" color="secondary">
-                Add Attendance
+                {t("AddAttendance")}
               </Button>
             </div>
           </form>
         </div>
       </div>
-      <p className="mt-16 font-semibold">Logs</p>
-      <TableContainer component={Paper} className="mt-16">
-        <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
-          <TableHead className="bg-navy">
-            <TableRow>
-              <TableCell className="text-white font-semibold">Date</TableCell>
-              <TableCell className="text-white font-semibold">
-                Attendance Visual
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                Effective Hours
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                Gross Hours
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                Arrival
-              </TableCell>
-              <TableCell className="text-white font-semibold">Log</TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            <TableRow
-              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-            >
-              <TableCell>11 july</TableCell>
-              <TableCell>
-                <div className="h-12 w-12 rounded-full bg-navy relative">
-                </div>
-              </TableCell>
-              <TableCell>8 Hours</TableCell>
-              <TableCell>8 Hours</TableCell>
-              <TableCell>9:00 am</TableCell>
-              <TableCell>6:00 pm</TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </TableContainer>
-      <div></div>
+      <p className="mt-16 font-semibold">{t("Log")}</p>
+        <TableContainer component={Paper} className="mt-16">
+          <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
+            <TableHead className="bg-navy">
+              <TableRow>
+                <TableCell className="text-white font-semibold">
+                  {t("Date")}
+                </TableCell>
+                <TableCell className="text-white font-semibold">
+                  Status
+                </TableCell>
+                <TableCell className="text-white font-semibold">
+                  Action
+                </TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {data?.data?.map((a, i) => (
+                <TableRow
+                  key={i}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                >
+                  <TableCell>{a.date}</TableCell>
+                  <TableCell className="uppercase">{a.status}</TableCell>
+                  <TableCell>
+                    <Button
+                      onClick={()=> handleClickOpen(i)}
+                      size="small"
+                      variant="contained"
+                      color="secondary"
+                    >
+                      Details
+                    </Button>
+                    <Dialog
+                      open={selectedRowIndex === i}
+                      TransitionComponent={Transition}
+                      keepMounted
+                      onClose={handleClose}
+                      aria-describedby="alert-dialog-slide-description"
+                      fullWidth={true}
+                      maxWidth={"lg"}
+                    >
+                      <DialogTitle>Details</DialogTitle>
+                      <DialogContent>
+                        <Table className="rounded shadow">
+                          <TableHead className="bg-navy">
+                            <TableRow>
+                              <TableCell className="text-white">
+                                In Time
+                              </TableCell>
+                              <TableCell className="text-white">
+                                Out Time
+                              </TableCell>
+                            </TableRow>
+                          </TableHead>
+                          <TableBody>
+                            {a.details.map((ad, i) => (
+                              <TableRow key={i}>
+                                <TableCell>{ad.in_time}</TableCell>
+                                <TableCell>{ad.out_time}</TableCell>
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </DialogContent>
+                      <DialogActions>
+                        <Button
+                          onClick={handleClose}
+                          size="small"
+                          variant="contained"
+                          color="error"
+                        >
+                          Close
+                        </Button>
+                      </DialogActions>
+                    </Dialog>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
     </div>
   );
 }

@@ -7,8 +7,6 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
-// import { useContext } from "react";
-// import { AuthContext } from "src/app/context/AuthProvider";
 
 function SignInPage() {
   const navigate = useNavigate();
@@ -31,12 +29,34 @@ function SignInPage() {
         if (data.status === "success") {
           localStorage.setItem("accessToken", data.data.token);
           localStorage.setItem("userInfo", JSON.stringify(data.data.user_info));
-          localStorage.setItem("companyInfo", JSON.stringify(data.data.company_info));
-          localStorage.setItem("packageInfo", JSON.stringify(data.data.package_info));
-          navigate("/home");
-          toast.success(data.message);
-        }else if(data.status === "error"){
-          toast.error(data.message)
+          localStorage.setItem(
+            "companyInfo",
+            JSON.stringify(data.data.company_info)
+          );
+          localStorage.setItem(
+            "packageInfo",
+            JSON.stringify(data.data.package_info)
+          );
+          localStorage.setItem("userId", data.data.id)
+          // Additional API Call
+          fetch("https://tellpe.com/api/v1/permissions/users", {
+            headers: {
+              Authorization: `Bearer ${data.data.token}`, // Use the newly received token
+            },
+          })
+            .then((response) => response.json())
+            .then((jsonData) => {
+              // Save the second API response to local storage
+              localStorage.setItem("permissions", JSON.stringify(jsonData.data));
+              navigate("/home");
+            })
+            .catch((error) => {
+              console.error(error);
+            });
+          
+          // toast.success(data.message);
+        } else if (data.status === "error") {
+          toast.error(data.message);
         }
       })
       .catch((e) => console.error(e));
@@ -46,7 +66,7 @@ function SignInPage() {
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
       <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
-          <img className="w-48" src="assets/images/logo/logo.svg" alt="logo" />
+          <img className="w-48" src="https://bfin.company/wp-content/uploads/2018/09/cropped-fin-ok-1.png" alt="logo" />
 
           <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
             Sign in
@@ -80,10 +100,7 @@ function SignInPage() {
             />
 
             <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between">
-              <Link
-                className="text-md font-medium"
-                to="/forget-password"
-              >
+              <Link className="text-md font-medium" to="/forget-password">
                 Forgot password?
               </Link>
             </div>

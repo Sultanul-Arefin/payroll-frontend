@@ -1,12 +1,13 @@
-import i18next from "i18next";
-import ar from "./navigation-i18n/ar";
-import en from "./navigation-i18n/en";
-import tr from "./navigation-i18n/tr";
+// import i18next from "i18next";
+// import ar from "./navigation-i18n/ar";
+// import en from "./navigation-i18n/en";
+// import tr from "./navigation-i18n/tr";
 
-i18next.addResourceBundle("en", "navigation", en);
-i18next.addResourceBundle("tr", "navigation", tr);
-i18next.addResourceBundle("ar", "navigation", ar);
+// i18next.addResourceBundle("en", "navigation", en);
+// i18next.addResourceBundle("tr", "navigation", tr);
+// i18next.addResourceBundle("ar", "navigation", ar);
 
+const permissions = JSON.parse(localStorage.getItem("permissions")) || [];
 const navigationConfig = [
   {
     id: "home",
@@ -63,30 +64,6 @@ const navigationConfig = [
     ],
   },
   {
-    id: 'attandance',
-    title: 'Attandance',
-    type: 'item',
-    icon: 'heroicons-outline:login',
-    url: '/attandance',
-    translate: 'Attandance',
-  },
-  {
-    id: 'leave',
-    title: 'Leave',
-    type: 'item',
-    icon: 'heroicons-outline:logout',
-    url: '/leave',
-    translate: 'Leave',
-  },
-  {
-    id: 'holiday',
-    title: 'Holiday',
-    type: 'item',
-    icon: 'heroicons-outline:calendar',
-    url: '/holiday_time_management',
-    translate: 'Holiday',
-  },
-  {
     id: "payroll",
     title: "Payroll",
     type: "collapse",
@@ -110,13 +87,75 @@ const navigationConfig = [
     ],
   },
   {
-    id: 'projects',
-    title: 'Projects',
-    type: 'item',
-    icon: 'heroicons-outline:view-boards',
-    url: '/projects',
-    translate: 'PROJECTS',
+    id: "projects",
+    title: "Projects",
+    type: "item",
+    icon: "heroicons-outline:view-boards",
+    url: "/projects",
+    translate: "PROJECTS",
+  },
+  {
+    id: "profile",
+    title: "Profile",
+    type: "item",
+    icon: "heroicons-outline:document-text",
+    url: "/profile",
+    translate: "PROFILE",
+  },
+  {
+    id: "attendance",
+    title: "Appearance",
+    type: "collapse",
+    icon: "heroicons-outline:finger-print",
+    translate: "APPEARANCE",
+    children: [
+      {
+        id: "attendance",
+        title: "Attendance",
+        type: "item",
+        url: "/attandance",
+        end: true,
+      },
+      {
+        id: "leave",
+        title: "Leave",
+        type: "item",
+        url: "/leave",
+        end: true,
+      },
+      {
+        id: "holiday",
+        title: "Holiday",
+        type: "item",
+        url: "/holiday_time_management",
+        end: true,
+      },
+    ],
   },
 ];
+// Function to recursively filter and modify the navigationConfig
+const filterAndModify = (config, permissions) => {
+  return config
+    .map((item) => {
+      const permissionItem = permissions.find((perm) => perm.id === item.id);
 
-export default navigationConfig;
+      if (permissionItem) {
+        const newItem = { ...item };
+        if (permissionItem.childeren) {
+          newItem.children = filterAndModify(
+            item.children,
+            permissionItem.childeren
+          );
+        }
+        return newItem;
+      }
+
+      return null;
+    })
+    .filter(Boolean);
+};
+
+// Filter and modify the navigationConfig based on permissions
+const filteredNavigationConfig = filterAndModify(navigationConfig, permissions);
+
+export default filteredNavigationConfig;

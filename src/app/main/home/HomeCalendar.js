@@ -1,65 +1,65 @@
-import React from "react";
-import { DatePicker, LocalizationProvider } from "@mui/lab";
-import { Typography } from "@mui/material";
-import AdapterDateFns from "@mui/lab/AdapterDateFns";
+import React, { useEffect, useState } from "react";
+import FullCalendar from "@fullcalendar/react";
+import dayGridPlugin from "@fullcalendar/daygrid";
+import { Paper } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 
-const holidayData = [
-  {
-    date: "2023-06-08",
-    holiday_type: "Eid Holiday",
-  },
-  {
-    date: "2023-06-10",
-    holiday_type: "Eid Holiday",
-  },
-  {
-    date: "2023-06-20",
-    holiday_type: "Eid Holiday",
-  },
-  {
-    date: "2023-06-23",
-    holiday_type: "Eid Holiday",
-  },
-];
+export default function HomeCalendar() {
+  const accessToken = localStorage.getItem("accessToken");
+  const navigate = useNavigate();
+  // const [loading, setLoading] = useState(false);
+  const [holidays, setHolidays] = useState([]);
+  useEffect(() => {
+    const fetchData = async () => {
+      // setLoading(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/dashboard/holiday",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
-const HolidayCalendar = () => {
-  const holidayDates = holidayData.map((item) => new Date(item.date));
+        if (response.status === 401) {
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setHolidays(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+      // setLoading(false);
+    };
 
-  return (
-    <div>
-      <Typography variant="h6" align="center" gutterBottom>
-        Yearly Holidays Calendar
-      </Typography>
-      <LocalizationProvider dateAdapter={AdapterDateFns}>
-        <DatePicker
-          renderDay={(date, _locale) => {
-            const isHoliday = holidayDates.some(
-              (holidayDate) =>
-                holidayDate.getDate() === date.getDate() &&
-                holidayDate.getMonth() === date.getMonth() &&
-                holidayDate.getFullYear() === date.getFullYear()
-            );
-            return (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  backgroundColor: isHoliday ? "#1976d2" : "transparent",
-                  color: isHoliday ? "#ffffff" : "inherit",
-                  width: 36,
-                  height: 36,
-                  borderRadius: "50%",
-                }}
-              >
-                {date.getDate()}
-              </div>
-            );
-          }}
-        />
-      </LocalizationProvider>
+    fetchData();
+  }, []);
+  const dayHeaderContent = (arg) => (
+    <p className="md:text-xl uppercase">{arg.text}</p>
+  );
+  const dayCellContent = (arg) => (
+    <div className="flex flex-col items-center">
+      <div className="md:text-xl">{arg.dayNumberText}</div>
     </div>
   );
-};
-
-export default HolidayCalendar;
+  const eventContent = (arg) => (
+    <p className="bg-navy p-4 text-center">{arg.event.title}</p>
+  );
+  return (
+    <div className="flex flex-col">
+      <p className="font-semibold text-[24px] my-16">Holiday Calendar</p>
+      <Paper className="p-24">
+        <FullCalendar
+          plugins={[dayGridPlugin]}
+          initialView="dayGridMonth"
+          events={holidays}
+          dayHeaderContent={dayHeaderContent}
+          dayCellContent={dayCellContent}
+          eventContent={eventContent}
+        />
+      </Paper>
+    </div>
+  );
+}

@@ -6,8 +6,12 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import { Paper } from "@mui/material";
 import RequestLeave from "./RequestLeave";
+import LeaveReport from "./LeaveReport";
+import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 
 function CustomTabPanel(props) {
+  const {t} = useTranslation();
   const { children, value, index, ...other } = props;
 
   return (
@@ -49,7 +53,9 @@ export default function Leave() {
 
   return (
     <div className="p-24">
-      <p className="text-xl font-semibold mb-16">Holiday Management</p>
+      <p className="text-xl font-semibold mb-16">
+        {t("HolidayManagement")}
+      </p>
       <Box sx={{ width: "100%" }} component={Paper}>
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <Tabs
@@ -59,15 +65,15 @@ export default function Leave() {
             indicatorColor="secondary"
             aria-label="basic tabs example"
           >
-            <Tab label="Request Leave" {...a11yProps(0)} />
-            <Tab label="Check Report" {...a11yProps(1)} />
+            <Tab label={t("RequestLeave")} {...a11yProps(0)} />
+            <Tab label={t("CheckReport")} {...a11yProps(1)} />
           </Tabs>
         </Box>
         <CustomTabPanel value={value} index={0}>
-          <RequestLeave />
+          <RequestLeave setValue={setValue}/>
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
-          Item Two
+          <LeaveReport/>
         </CustomTabPanel>
       </Box>
     </div>

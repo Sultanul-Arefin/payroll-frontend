@@ -26,6 +26,10 @@ import PayslipSetup from "../main/payroll/PayslipSetup";
 import PrivateRoute from "src/routes/PrivateRoutes";
 import HolidayTimeManagement from "../main/holidaymanagement/HolidayTimeManagement";
 import Leave from "../leave/Leave";
+import ViewPayslip from "../main/payroll/ViewPayslip";
+import CategoreyListDetails from "../main/payroll/CategoreyListDetails";
+import EmployeProfile from "../main/employee/EmployeProfile";
+import FrenchPayslip from "../main/payroll/FrenchPayslip";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -123,6 +127,14 @@ const routes = [
     ),
   },
   {
+    path: "/payroll/categorey-list-details/:id",
+    element: (
+      <PrivateRoute>
+        <CategoreyListDetails />
+      </PrivateRoute>
+    ),
+  },
+  {
     path: "/payroll/create-payslip-item",
     element: (
       <PrivateRoute>
@@ -139,10 +151,26 @@ const routes = [
     ),
   },
   {
+    path: "/payroll/french-payslip",
+    element: (
+      <PrivateRoute>
+        <FrenchPayslip />
+      </PrivateRoute>
+    ),
+  },
+  {
     path: "/payroll/payslip-setup/:id",
     element: (
       <PrivateRoute>
         <PayslipSetup />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/view-payslip/:id",
+    element: (
+      <PrivateRoute>
+        <ViewPayslip />
       </PrivateRoute>
     ),
   },
@@ -192,6 +220,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <HolidayTimeManagement />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/profile",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EmployeProfile />{" "}
       </PrivateRoute>
     ),
   },

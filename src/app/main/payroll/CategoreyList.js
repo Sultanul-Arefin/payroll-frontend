@@ -17,9 +17,11 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import { Button, FormControl } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function CategoreyList() {
-  const navigate = useNavigate()
+  const { t } = useTranslation();
+  const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = () => {
@@ -31,8 +33,10 @@ export default function CategoreyList() {
   };
 
   const [categories, setCategories] = useState([]);
+  const [addItemCategories, setAddItemCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
+  
   //get categories data
   useEffect(() => {
     const fetchData = async () => {
@@ -53,6 +57,35 @@ export default function CategoreyList() {
 
         const jsonData = await response.json();
         setCategories(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+      setLoading(false);
+    };
+
+    fetchData();
+  }, []);
+
+  //get add items categories
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/salary-items-categories?add_new_salary_item=1",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        setAddItemCategories(jsonData.data);
       } catch (error) {
         console.error(error);
       }
@@ -96,7 +129,7 @@ export default function CategoreyList() {
         <div className="flex items-center gap-4">
           <Link to="/payroll/create-payslip-item">
             <Button variant="contained" color="secondary">
-              Create Payslip Item
+              {t("CreatePayslipItem")}
             </Button>
           </Link>
           <Button
@@ -104,23 +137,23 @@ export default function CategoreyList() {
             color="secondary"
             onClick={handleClickOpen}
           >
-            Add Items
+            {t("AddItems")}
           </Button>
           <Dialog open={open} onClose={handleClose}>
             <form onSubmit={addSalaryItem}>
               <DialogContent>
-              <p className="text-[18px] mb-16 font-bold">Add Items</p>
+                <p className="text-[18px] mb-16 font-bold">{t("AddItems")}</p>
                 <FormControl fullWidth>
                   <InputLabel id="select-categorey-label">
-                    Select Categorey
+                    {t("SelectCategorey")}
                   </InputLabel>
                   <Select
                     labelId="select-categorey-label"
                     id="select-categorey"
                     name="categorey_name"
-                    label="Select Categorey"
+                    label={t("SelectCategorey")}
                   >
-                    {categories.map((c, i) => (
+                    {addItemCategories?.map((c, i) => (
                       <MenuItem key={i} value={c.id}>
                         {c.name}
                       </MenuItem>
@@ -131,7 +164,7 @@ export default function CategoreyList() {
                   autoFocus
                   margin="dense"
                   id="name"
-                  label="Enter Item Name"
+                  label={t("EnterItemName")}
                   name="item_name"
                   type="text"
                   fullWidth
@@ -140,9 +173,9 @@ export default function CategoreyList() {
                 />
               </DialogContent>
               <DialogActions>
-                <Button onClick={handleClose}>Cancel</Button>
+                <Button onClick={handleClose}>{t("Cancel")}</Button>
                 <Button type="submit" variant="contained" color="secondary">
-                  Add
+                  {t("Add")}
                 </Button>
               </DialogActions>
             </form>
@@ -156,8 +189,8 @@ export default function CategoreyList() {
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white">CATEGOREY</TableCell>
-                <TableCell className="text-white">DETAILS</TableCell>
+                <TableCell className="text-white"> {t("CATEGOREY")}</TableCell>
+                <TableCell className="text-white"> {t("DETAILS")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -170,9 +203,11 @@ export default function CategoreyList() {
                     {c.name}
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Button variant="contained" color="secondary">
-                      View
-                    </Button>
+                    <Link to={`/payroll/categorey-list-details/${c.id}`}>
+                      <Button variant="contained" color="secondary">
+                        {t("View")}
+                      </Button>
+                    </Link>
                   </TableCell>
                 </TableRow>
               ))}

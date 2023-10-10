@@ -3,9 +3,10 @@ import React, { useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, Typography } from "@mui/material";
-import TextField from "@mui/material/TextField";
+import { useTranslation } from "react-i18next";
 
 export default function CompanyDetails() {
+  const { t } = useTranslation();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -43,7 +44,7 @@ export default function CompanyDetails() {
           navigate("/sign-in");
           return;
         }
-        
+
         const jsonData = await response.json();
         setData(jsonData.data);
       } catch (error) {
@@ -77,187 +78,94 @@ export default function CompanyDetails() {
 
             <Link to="/company/update">
               <Button variant="contained" color="secondary">
-                Update Company
+                {t("CompanyUpdateButton")}
               </Button>
             </Link>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            Company Information
+            {t("CompanyInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Company Name"
-              defaultValue={company_name}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Company Email"
-              defaultValue={company_email}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Company Phone"
-              defaultValue={company_phone}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Company Address"
-              defaultValue={company_address}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Company Registration Number"
-              defaultValue={company_registration_no}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Company Website"
-              defaultValue={company_website}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Government Employee Number"
-              defaultValue={government_employee_no}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
+            <p>
+              <span className="font-semibold">{t("CompanyName")}:</span>
+              <br /> {company_name}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyEmail")}:</span>
+              <br /> {company_email}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyPhone")}:</span>
+              <br /> {company_phone}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyAddress")}:</span>{" "}
+              <br /> {company_address}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyRegistration")}:</span>
+              <br /> {company_registration_no}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyWebsite")}:</span>
+              <br /> {company_website}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyEmployeeNo")}:</span>
+              <br /> {government_employee_no}
+            </p>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            Bank Information
+            {t("CompanyBankInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Bank Name"
-              defaultValue={bank_name}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Bank Account Number"
-              defaultValue={bank_iban_or_account_no}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Bank Swift Code"
-              defaultValue={bank_bic_or_swift_code}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Created At"
-              defaultValue={created_at}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
+            <p>
+              <span className="font-semibold">{t("CompanyBankName")}:</span>
+              <br /> {bank_name}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyAccountNo")}:</span>
+              <br /> {bank_iban_or_account_no}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanySwiftCode")}:</span>
+              <br /> {bank_bic_or_swift_code}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyCreatedAt")}:</span>
+              <br /> {created_at}
+            </p>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
-            User Information
+            {t("CompanyUserInformation")}
           </Typography>
           <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Fiscal From"
-              defaultValue={fiscal_year_from}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Fiscal To"
-              defaultValue={fiscal_year_to}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-          </div>
-
-          <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Contact Person Name"
-              defaultValue={contact_person_name}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Contact Person Email"
-              defaultValue={contact_person_email}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
-            <TextField
-              required
-              className="w-full"
-              id="outlined-required"
-              label="Contact Person Phone"
-              defaultValue={contact_person_phone}
-              InputProps={{
-                readOnly: true,
-              }}
-            />
+            <p>
+              <span className="font-semibold">{t("CompanyFiscalFrom")}:</span>
+              <br /> {fiscal_year_from}
+            </p>
+            <p>
+              <span className="font-semibold">{t("CompanyFiscalTo")}:</span>
+              <br /> {fiscal_year_to}
+            </p>
+            <p>
+              <span className="font-semibold">
+                {t("CompanyContactPersonName")}:
+              </span>
+              <br /> {contact_person_name}
+            </p>
+            <p>
+              <span className="font-semibold">
+                {t("CompanyContactPersonEmail")}:
+              </span>
+              <br /> {contact_person_email}
+            </p>
+            <p>
+              <span className="font-semibold">
+                {t("CompanyContactPersonPhone")}:
+              </span>
+              <br /> {contact_person_phone}
+            </p>
           </div>
         </div>
       )}

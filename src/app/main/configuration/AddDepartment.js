@@ -21,10 +21,12 @@ import { useQuery } from "@tanstack/react-query";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function AddDepartment() {
+  const { t } = useTranslation();
   const [updatedDepartment, setUpdatedDepartment] = useState("");
-  const token = localStorage.getItem('accessToken');
+  const token = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   //update name area
   const [updateArea, setUpdateArea] = useState({
@@ -38,8 +40,8 @@ export default function AddDepartment() {
     });
   };
   //handle Update Designation
-  const handleUpdateDepartment=(id)=>{
-    const postData = { department_id:id, department_name:updatedDepartment };
+  const handleUpdateDepartment = (id) => {
+    const postData = { department_id: id, department_name: updatedDepartment };
     const requestOptions = {
       method: "POST",
       headers: {
@@ -67,10 +69,9 @@ export default function AddDepartment() {
         }
       })
       .catch((error) => console.error(error));
-
-  }
+  };
   //get company parent departments
-  const { isLoading, isError, data, error, refetch } = useQuery(
+  const { isLoading, isError, data, refetch } = useQuery(
     ["departments"],
     fetchGetData
   );
@@ -83,6 +84,9 @@ export default function AddDepartment() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
+    if (response.status === 401) {
+      navigate("/sign-in");
+    }
     return response.json();
   }
 
@@ -91,7 +95,7 @@ export default function AddDepartment() {
   }
 
   if (isError) {
-    return navigate("/sign-in");;
+    return console.error(isError.message);
   }
 
   //add department function
@@ -134,18 +138,20 @@ export default function AddDepartment() {
           className="p-24 flex flex-col gap-6"
         >
           <TextField
-            label="Enter Department Name"
-            placeholder="Enter Department Name"
+            label={t("EnterDepartmentName")}
+            placeholder={t("EnterDepartmentName")}
             name="department_name"
             required
           />
           <FormControl fullWidth className="mt-8">
-            <InputLabel id="department-label">Enter Department Name</InputLabel>
+            <InputLabel id="department-label">
+              {t("SelectDepartmentName")}
+            </InputLabel>
             <Select
               name="parent_id"
               labelId="department-label"
               id="department_id"
-              label="Enter Department Name"
+              label={t("SelectDepartmentName")}
             >
               {data.data.map((option) => (
                 <MenuItem key={option.id} value={option.id}>
@@ -155,7 +161,7 @@ export default function AddDepartment() {
             </Select>
           </FormControl>
           <Button type="submit" color="secondary" variant="contained">
-            Add
+            {t("Add")}
           </Button>
         </form>
       </Card>
@@ -163,8 +169,8 @@ export default function AddDepartment() {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
             <TableRow>
-              <TableCell>Department Name</TableCell>
-              <TableCell>Action</TableCell>
+              <TableCell>{t("DepartmentName")}</TableCell>
+              <TableCell>{t("Action")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -185,15 +191,15 @@ export default function AddDepartment() {
                         <div className="w-fit flex items-center h-full gap-2">
                           <button
                             className="bg-navy rounded-full"
-                            onClick={()=> handleUpdateDepartment(d.id)}
+                            onClick={() => handleUpdateDepartment(d.id)}
                           >
-                            <CheckIcon className="text-white"/>
+                            <CheckIcon className="text-white" />
                           </button>
                           <button
                             className="bg-red-600 rounded-full"
                             onClick={() => setUpdateArea(false)}
                           >
-                            <CloseIcon className="text-white"/>
+                            <CloseIcon className="text-white" />
                           </button>
                         </div>
                       </div>
@@ -203,8 +209,13 @@ export default function AddDepartment() {
                   )}
                 </TableCell>
                 <TableCell>
-                  <Button onClick={() => handleUpdateArea(d.id)} type="submit" color="secondary" variant="contained">
-                    Update
+                  <Button
+                    onClick={() => handleUpdateArea(d.id)}
+                    type="submit"
+                    color="secondary"
+                    variant="contained"
+                  >
+                    {t("Update")}
                   </Button>
                 </TableCell>
               </TableRow>

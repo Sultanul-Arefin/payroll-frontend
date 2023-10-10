@@ -16,8 +16,10 @@ import UnpublishedIcon from "@mui/icons-material/Unpublished";
 import SearchIcon from "@mui/icons-material/Search";
 import { Popover, MenuItem } from "@mui/material";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function Employee() {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [selectedId, setSelectedId] = useState("");
   const [employees, setEmployees] = useState([]);
@@ -40,10 +42,9 @@ export default function Employee() {
   //get employee data
   useEffect(() => {
     let url = "";
-    if(searchInput){
-      url = `https://tellpe.com/api/v1/user?search=${searchInput}`
-    }
-    else if (isActive === 0) {
+    if (searchInput) {
+      url = `https://tellpe.com/api/v1/user?search=${searchInput}`;
+    } else if (isActive === 0) {
       url = `https://tellpe.com/api/v1/user?is_activated=0`;
     } else {
       url = "https://tellpe.com/api/v1/user?is_activated=1";
@@ -60,7 +61,7 @@ export default function Employee() {
           navigate("/sign-in");
           return;
         }
-        
+
         const jsonData = await response.json();
         setEmployees(jsonData.data);
       } catch (error) {
@@ -116,7 +117,7 @@ export default function Employee() {
             }
             onClick={() => setIsActive(1)}
           >
-            Actives
+            {t("Active")}
           </Button>
           <Button
             variant="contained"
@@ -127,7 +128,7 @@ export default function Employee() {
             }
             onClick={() => setIsActive(0)}
           >
-            Deactives
+            {t("Deactive")}
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
@@ -141,7 +142,7 @@ export default function Employee() {
           </div>
           <Link to="/company/add-employee">
             <Button variant="contained" color="secondary">
-              Add Employee
+              {t("AddEmployee")}
             </Button>
           </Link>
         </div>
@@ -154,11 +155,11 @@ export default function Employee() {
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell className="text-white">Name</TableCell>
-                  <TableCell className="text-white">Email</TableCell>
-                  <TableCell className="text-white">Address</TableCell>
-                  <TableCell className="text-white">Phone</TableCell>
-                  <TableCell className="text-white">Edit</TableCell>
+                  <TableCell className="text-white">{t("Name")} </TableCell>
+                  <TableCell className="text-white">{t("Email")} </TableCell>
+                  <TableCell className="text-white">{t("Address")} </TableCell>
+                  <TableCell className="text-white">{t("Phone")} </TableCell>
+                  <TableCell className="text-white">{t("Edit")} </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -203,14 +204,14 @@ export default function Employee() {
                               to={`/company/update-employee/${selectedId}`}
                             >
                               <EditIcon className="mr-5 text-navy" />
-                              Update
+                              {t("Update")}
                             </MenuItem>
                             <MenuItem
                               className="p-8"
                               onClick={() => handleUserStatus(0)}
                             >
                               <UnpublishedIcon className="mr-5 text-red-500" />
-                              Deactive
+                              {t("Deactive")}
                             </MenuItem>
                           </>
                         ) : (
@@ -219,7 +220,7 @@ export default function Employee() {
                             onClick={() => handleUserStatus(1)}
                           >
                             <CheckCircleIcon className="mr-5 text-green-500" />
-                            Active
+                            {t("Active")}
                           </MenuItem>
                         )}
                       </Popover>
