@@ -30,6 +30,7 @@ import ViewPayslip from "../main/payroll/ViewPayslip";
 import CategoreyListDetails from "../main/payroll/CategoreyListDetails";
 import EmployeProfile from "../main/employee/EmployeProfile";
 import FrenchPayslip from "../main/payroll/FrenchPayslip";
+import Notification from "../notification/Notification";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -229,6 +230,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <EmployeProfile />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/all_notification",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <Notification />{" "}
       </PrivateRoute>
     ),
   },

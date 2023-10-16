@@ -265,7 +265,7 @@ export default function Attendance() {
                       onClose={handleClose}
                       aria-describedby="alert-dialog-slide-description"
                       fullWidth={true}
-                      maxWidth={"lg"}
+                      maxWidth={"md"}
                     >
                       <DialogTitle>Details</DialogTitle>
                       <DialogContent>

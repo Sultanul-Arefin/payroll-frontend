@@ -227,15 +227,15 @@ export default function PayslipSetup() {
               <p className="font-semibold">{t("Deductions")}</p>
               <div className="flex justify-between">
                 <p>Total Employee Government Deduction</p>
-                <p>0</p>
+                <p>{calculations[6]?.amount?.employee_government_deduction}</p>
               </div>
               <div className="flex justify-between">
                 <p>Total Other Complimentary Deduction</p>
-                <p>0</p>
+                <p>{calculations[6]?.amount?.other_complimentary_deduction}</p>
               </div>
               <div className="flex justify-between">
                 <p>Total Employee Deduction</p>
-                <p>0</p>
+                <p>{calculations[6]?.amount?.employee_deduction}</p>
               </div>
               <Divider className="my-8" />
               <div className="flex justify-between">
@@ -246,17 +246,23 @@ export default function PayslipSetup() {
                 <p className="font-semibold">
                   Total Company Government contribution
                 </p>
-                <p className="font-semibold">2000</p>
+                <p className="font-semibold">
+                {calculations[7]?.amount?.company_governemnt_contribution}
+                </p>
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">
                   Total Company Other Complimentary contribution
                 </p>
-                <p className="font-semibold">0</p>
+                <p className="font-semibold">
+                {calculations[7]?.amount?.company_other_complimentary_contribution}
+                </p>
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">Total Company contribution</p>
-                <p className="font-semibold">0</p>
+                <p className="font-semibold">
+                {calculations[7]?.amount?.company_contribution}
+                </p>
               </div>
             </Paper>
           )}
