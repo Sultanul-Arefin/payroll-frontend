@@ -102,30 +102,30 @@ export default function AddEmployee() {
     // Check if wages is updated and fixed is true
     if (wages !== null && fixed) {
       // Update other states based on 10% of wages
-      setOrdinaryTimeRate(wages * 0.1);
-      setMaternityLeaveRate(wages * 0.1);
-      setPaidSickLeaveRate(wages * 0.1);
-      setUnPaidSickLeaveRate(wages * 0.1);
-      setAbsent(wages * 0.1);
-      setDoubleOverTimeRate(wages * 0.1);
-      setRecuperatedHours(wages * 0.1);
-      setBonus(wages * 0.1);
-      setOverTimeRate(wages * 0.1);
-      setHolidayRate(wages * 0.1);
+      setOrdinaryTimeRate((wages * 0.0058).toFixed(2));
+      setMaternityLeaveRate((wages * 0.0058).toFixed(2));
+      setPaidSickLeaveRate((wages * 0.0058).toFixed(2));
+      setUnPaidSickLeaveRate((wages * 0.0058).toFixed(2));
+      setAbsent((wages * 0.0058).toFixed(2));
+      setDoubleOverTimeRate((wages * 0.0115).toFixed(2));
+      setRecuperatedHours((wages * 0.0058).toFixed(2));
+      setBonus((wages * 0.0058).toFixed(2));
+      setOverTimeRate((wages * 0.0087).toFixed(2));
+      setHolidayRate((wages * 0.0058).toFixed(2));
     }
     // Check if fixed is default and user updated the value of ordinary time rate
     else if (!fixed && ordinaryTimeRate !== null) {
       // Update other states based on 10 times more the ordinary time rate
       // setWages(ordinaryTimeRate * 10);
-      setMaternityLeaveRate(ordinaryTimeRate * 10);
-      setPaidSickLeaveRate(ordinaryTimeRate * 10);
-      setUnPaidSickLeaveRate(ordinaryTimeRate * 10);
+      setMaternityLeaveRate(ordinaryTimeRate * 1);
+      setPaidSickLeaveRate(ordinaryTimeRate * 1);
+      setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
       setAbsent(ordinaryTimeRate * 10);
-      setDoubleOverTimeRate(ordinaryTimeRate * 10);
-      setRecuperatedHours(ordinaryTimeRate * 10);
-      setBonus(ordinaryTimeRate * 10);
-      setOverTimeRate(ordinaryTimeRate * 10);
-      setHolidayRate(ordinaryTimeRate * 10);
+      setDoubleOverTimeRate(ordinaryTimeRate * 2);
+      setRecuperatedHours(ordinaryTimeRate * 1);
+      setBonus(ordinaryTimeRate * 1);
+      setOverTimeRate(ordinaryTimeRate * 1.5);
+      setHolidayRate(ordinaryTimeRate * 1);
     }
   }, [wages, fixed, ordinaryTimeRate]);
 
@@ -663,6 +663,9 @@ export default function AddEmployee() {
                   // defaultValue={maternityLeaveRate}
                   value={maternityLeaveRate !== null ? maternityLeaveRate.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("PaidSick")}
@@ -670,6 +673,9 @@ export default function AddEmployee() {
                   // defaultValue={paidSickLeaveRate}
                   value={paidSickLeaveRate !== null ? paidSickLeaveRate.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("UnPaidSick")}
@@ -677,6 +683,9 @@ export default function AddEmployee() {
                   // defaultValue={unPaidSickLeaveRate}
                   value={unPaidSickLeaveRate !== null ? unPaidSickLeaveRate.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("Absent")}
@@ -684,6 +693,9 @@ export default function AddEmployee() {
                   // defaultValue={absent}
                   value={absent !== null ? absent.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("DoubleOvertime")}
@@ -691,6 +703,9 @@ export default function AddEmployee() {
                   // defaultValue={doubleOverTimeRate}
                   value={doubleOverTimeRate !== null ? doubleOverTimeRate.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("RecuperatedHours")}
@@ -698,6 +713,9 @@ export default function AddEmployee() {
                   // defaultValue={recuperatedHours}
                   value={recuperatedHours !== null ? recuperatedHours.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("Bonus")}
@@ -705,6 +723,9 @@ export default function AddEmployee() {
                   // defaultValue={bonus}
                   value={bonus !== null ? bonus.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("Overtime")}
@@ -712,6 +733,9 @@ export default function AddEmployee() {
                   // defaultValue={overTimeRate}
                   value={overTimeRate !== null ? overTimeRate.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
                 <TextField
                   label={t("HolidayRate")}
@@ -719,6 +743,9 @@ export default function AddEmployee() {
                   // defaultValue={holidayRate}
                   value={holidayRate !== null ? holidayRate.toString() : ''}
                   type="number"
+                  inputProps={
+                    { readOnly: true, }
+                  }
                 />
               </div>
             </div>

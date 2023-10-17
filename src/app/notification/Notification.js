@@ -52,7 +52,7 @@ export default function Notification() {
 
   //get all notifications
   const { isLoading, isError, data, refetch } = useQuery(
-    ["notifications"],
+    ["allnotifications"],
     fetchGetData
   );
   async function fetchGetData() {
