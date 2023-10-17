@@ -12,7 +12,6 @@ import { useQuery } from "@tanstack/react-query";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Loader from "src/components/Loader";
-import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { useTranslation } from "react-i18next";
 import HolidayDetailsDialogue from "../main/holidaymanagement/HolidayDetailsDialogue";

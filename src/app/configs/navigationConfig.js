@@ -104,7 +104,7 @@ const navigationConfig = [
   },
   {
     id: "attendance",
-    title: "Appearance",
+    title: "Attendance",
     type: "collapse",
     icon: "heroicons-outline:finger-print",
     translate: "APPEARANCE",
@@ -117,6 +117,22 @@ const navigationConfig = [
         end: true,
       },
       {
+        id: "attendance-management",
+        title: "Attendance Management",
+        type: "item",
+        url: "/attandance_management",
+        end: true,
+      },
+    ],
+  },
+  {
+    id: "leave",
+    title: "Leave",
+    type: "collapse",
+    icon: "heroicons-outline:finger-print",
+    translate: "Leave",
+    children: [
+      {
         id: "leave",
         title: "Leave",
         type: "item",
@@ -124,8 +140,8 @@ const navigationConfig = [
         end: true,
       },
       {
-        id: "holiday",
-        title: "Holiday",
+        id: "leave-management",
+        title: "Leave Management",
         type: "item",
         url: "/holiday_time_management",
         end: true,
@@ -158,4 +174,4 @@ const filterAndModify = (config, permissions) => {
 // Filter and modify the navigationConfig based on permissions
 const filteredNavigationConfig = filterAndModify(navigationConfig, permissions);
 
-export default filteredNavigationConfig;
+export default navigationConfig;
