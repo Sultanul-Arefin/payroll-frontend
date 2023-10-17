@@ -63,6 +63,8 @@ export default function UpdateEmployee() {
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
+  const [salaryItems, setSalaryItems] = useState([]);
+  // console.log(employee);
   const {
     assign_to,
     company_id,
@@ -71,8 +73,6 @@ export default function UpdateEmployee() {
     name,
     user_details,
   } = employee;
-
-  console.log(employee);
 
   // attachments array
   const [contractDocs, setContractDocs] = useState([]);
@@ -123,12 +123,56 @@ export default function UpdateEmployee() {
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
   const [payslipType, setPayslipType] = useState("");
-  //bank information
   // bank information
   const [paymentType, setPaymentType] = useState("");
   const [bankName, setBankName] = useState("");
   const [swiftCode, setSwiftCode] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
+  //wages setup states
+  const [fixed, isFixed] = useState(false);
+  const [wages, setWages] = useState(null);
+  const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
+  const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
+  const [paidSickLeaveRate, setPaidSickLeaveRate] = useState(null);
+  const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState(null);
+  const [absent, setAbsent] = useState(null);
+  const [doubleOverTimeRate, setDoubleOverTimeRate] = useState(null);
+  const [recuperatedHours, setRecuperatedHours] = useState(null);
+  const [bonus, setBonus] = useState(null);
+  const [overTimeRate, setOverTimeRate] = useState(null);
+  const [holidayRate, setHolidayRate] = useState(null);
+
+  useEffect(() => {
+    // Check if wages is updated and fixed is true
+    if (wages !== null && fixed) {
+      // Update other states based on 10% of wages
+      setOrdinaryTimeRate((wages * 0.0058).toFixed(2));
+      setMaternityLeaveRate((wages * 0.0058).toFixed(2));
+      setPaidSickLeaveRate((wages * 0.0058).toFixed(2));
+      setUnPaidSickLeaveRate((wages * 0.0058).toFixed(2));
+      setAbsent((wages * 0.0058).toFixed(2));
+      setDoubleOverTimeRate((wages * 0.0115).toFixed(2));
+      setRecuperatedHours((wages * 0.0058).toFixed(2));
+      setBonus((wages * 0.0058).toFixed(2));
+      setOverTimeRate((wages * 0.0087).toFixed(2));
+      setHolidayRate((wages * 0.0058).toFixed(2));
+    }
+    // Check if fixed is default and user updated the value of ordinary time rate
+    else if (!fixed && ordinaryTimeRate !== null) {
+      // Update other states based on 10 times more the ordinary time rate
+      // setWages(ordinaryTimeRate * 10);
+      setMaternityLeaveRate(ordinaryTimeRate * 1);
+      setPaidSickLeaveRate(ordinaryTimeRate * 1);
+      setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
+      setAbsent(ordinaryTimeRate * 10);
+      setDoubleOverTimeRate(ordinaryTimeRate * 2);
+      setRecuperatedHours(ordinaryTimeRate * 1);
+      setBonus(ordinaryTimeRate * 1);
+      setOverTimeRate(ordinaryTimeRate * 1.5);
+      setHolidayRate(ordinaryTimeRate * 1);
+    }
+  }, [wages, fixed, ordinaryTimeRate]);
+
   //contract docs
   const [contractLetter, setContractLetter] = useState(null);
   const [nid, setNid] = useState(null);
@@ -153,153 +197,64 @@ export default function UpdateEmployee() {
   };
   //update employee
   const handleUpdateEmployee = (e) => {
-
     const formData = new FormData();
-
+    //user information
     userImage && formData.append("user_image", userImage);
-
-    {
-      userName && formData.append("name", userName);
-      // : formData.append("name", name);
-    }
-    {
-      dob && formData.append("date_of_birth", dob);
-      // : formData.append("date_of_birth", user_details?.date_of_birth);
-    }
-    {
-      updatedGender && formData.append("gender", updatedGender);
-      // : formData.append("gender", user_details?.gender);
-    }
-    {
-      userPhone && formData.append("user_phone", userPhone);
-      // : formData.append("user_phone", user_details?.user_phone);
-    }
-    {
-      userArea && formData.append("user_area", userArea);
-      // : formData.append("user_area", user_details?.user_area);
-    }
-    {
-      userCity && formData.append("user_city", userCity);
-      // : formData.append("user_city", user_details?.user_city);
-    }
-    {
-      userZipCode && formData.append("zip_code", userZipCode);
-      // : formData.append("zip_code", user_details?.zip_code);
-    }
-    {
-      userCountry && formData.append("country_id", userCountry);
-      // : formData.append("country_id", user_details?.country_id);
-    }
-    {
-      userPassportNumber && formData.append("passport", userPassportNumber);
-      // : formData.append("passport", user_details?.passport);
-    }
-    {
-      userNidNumber && formData.append("nid", userNidNumber);
-      // : formData.append("nid", user_details?.nid);
-    }
-    {
-      userTinNumber && formData.append("tin", userTinNumber);
-      // : formData.append("tin", user_details?.tin);
-    }
+    userName && formData.append("name", userName);
+    dob && formData.append("date_of_birth", dob);
+    updatedGender && formData.append("gender", updatedGender);
+    userPhone && formData.append("user_phone", userPhone);
+    userArea && formData.append("user_area", userArea);
+    userCity && formData.append("user_city", userCity);
+    userZipCode && formData.append("zip_code", userZipCode);
+    userCountry && formData.append("country_id", userCountry);
+    userPassportNumber && formData.append("passport", userPassportNumber);
+    userNidNumber && formData.append("nid", userNidNumber);
+    userTinNumber && formData.append("tin", userTinNumber);
 
     //company information
-    {
-      companyId && formData.append("company_id", companyId);
-      // : formData.append("company_id", company_id);
-    }
-    {
-      joiningDate
-        && formData.append("joining_date", joiningDate)
-        // : formData.append("joining_date", user_details?.joining_date);
-    }
-    {
-      department
-        && formData.append("department_id", department)
-        // : formData.append("department_id", department_id);
-    }
-    {
-      designation
-        && formData.append("designation_id", designation)
-        // : formData.append("designation_id", designation_id);
-    }
-    {
-      assign
-        && formData.append("assign_to", assign)
-        // : formData.append("assign_to", assign_to);
-    }
-    {
-    }
-    // formData.append("payslip_type", payslipType);
-    //account information
-    // formData.append("email", email);
-    // formData.append("password", password);
+    companyId && formData.append("company_id", companyId);
+    joiningDate && formData.append("joining_date", joiningDate);
+    department && formData.append("department_id", department);
+    designation && formData.append("designation_id", designation);
+    assign && formData.append("assign_to", assign);
+
     //bank information
     // paymentType && formData.append("payment_type", paymentType);
-    {
-      bankName
-        && formData.append("bank_name", bankName)
-        // : formData.append("bank_name", user_details?.bank_name);
-    }
-    {
-      swiftCode
-        && formData.append("bank_bic_or_swift_code", swiftCode)
-        // : formData.append(
-        //     "bank_bic_or_swift_code",
-        //     user_details?.bank_bic_or_swift_code
-        //   );
-    }
-    {
-      accountNumber
-        && formData.append("bank_iban_or_account_no", accountNumber)
-        // : formData.append(
-        //     "bank_iban_or_account_no",
-        //     user_details?.bank_iban_or_account_no
-        //   );
-    }
+    bankName && formData.append("bank_name", bankName);
+    swiftCode && formData.append("bank_bic_or_swift_code", swiftCode);
+    accountNumber && formData.append("bank_iban_or_account_no", accountNumber);
+
+    //wages setup states
+    formData.append("wages", wages);
+    formData.append("ordinary_time_rate", ordinaryTimeRate);
+    formData.append("maternity_time_rate", maternityLeaveRate);
+    formData.append("paid_sick_leave_rate", paidSickLeaveRate);
+    formData.append("unpaid_sick_leave_rate", unPaidSickLeaveRate);
+    formData.append("absent", absent);
+    formData.append("double_overtime_rate", doubleOverTimeRate);
+    formData.append("recuperated_hour", recuperatedHours);
+    formData.append("bonus", bonus);
+    formData.append("overtime_rate", overTimeRate);
+    formData.append("holiday_rate", holidayRate);
+
     //contarct docs
-    {
-      contractLetter && formData.append("contract_letter", contractLetter);
-    }
-    {
-      changeContractLetter &&
-        formData.append("change_contract-letter", changeContractLetter);
-    }
-    {
-      nid && formData.append("national_id_card", nid);
-    }
-    {
-      cv && formData.append("cv", cv);
-    }
+    contractLetter && formData.append("contract_letter", contractLetter);
+    changeContractLetter &&
+      formData.append("change_contract-letter", changeContractLetter);
+    nid && formData.append("national_id_card", nid);
+    cv && formData.append("cv", cv);
     //official docs
-    {
-      passport && formData.append("passport", passport);
-    }
-    {
-      visa && formData.append("visa", visa);
-    }
-    {
-      permit && formData.append("work_permit", permit);
-    }
-    {
-      immigration && formData.append("immigration_application", immigration);
-    }
+    passport && formData.append("passport", passport);
+    visa && formData.append("visa", visa);
+    permit && formData.append("work_permit", permit);
+    immigration && formData.append("immigration_application", immigration);
     //other docs
-    {
-      otherDocs1 && formData.append("other_docs_1", otherDocs1);
-    }
-    {
-      otherDocs2 && formData.append("other_docs_2", otherDocs2);
-    }
-    {
-      otherDocs3 && formData.append("other_docs_3", otherDocs3);
-    }
-    {
-      otherDocs4 && formData.append("other_docs_4", otherDocs4);
-    }
-    {
-      otherDocs5 && formData.append("other_docs_5", otherDocs5);
-    }
+    otherDocs1 && formData.append("other_docs_1", otherDocs1);
+    otherDocs2 && formData.append("other_docs_2", otherDocs2);
+    otherDocs3 && formData.append("other_docs_3", otherDocs3);
+    otherDocs4 && formData.append("other_docs_4", otherDocs4);
+    otherDocs5 && formData.append("other_docs_5", otherDocs5);
 
     const requestOptions = {
       method: "POST",
@@ -345,6 +300,7 @@ export default function UpdateEmployee() {
         setDesignation(jsonData.data.designation_id);
         setAssign(jsonData.data.assign_to);
         setUpdatedGender(jsonData.data.user_details.gender);
+        setSalaryItems(jsonData.data.salary_items);
       } catch (error) {
         console.error(error);
       }
@@ -445,11 +401,13 @@ export default function UpdateEmployee() {
           <CustomTabPanel value={value} index={0}>
             <div>
               <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-                {userImage && (
+                {userImage ? (
                   <img
                     src={URL.createObjectURL(userImage)}
                     alt="preview_image"
                   />
+                ) : (
+                  <img src={user_details?.user_image} alt="preview_image" />
                 )}
                 <div className="absolute top-0 h-full w-full flex justify-center items-center">
                   <div className="flex gap-2">
@@ -497,7 +455,9 @@ export default function UpdateEmployee() {
                   <FormControl fullWidth>
                     <InputLabel id="gender-label">Select Gender</InputLabel>
                     <Select
-                      defaultValue={updatedGender ? updatedGender : user_details?.gender}
+                      defaultValue={
+                        updatedGender ? updatedGender : user_details?.gender
+                      }
                       onChange={(e) => setUpdatedGender(e.target.value)}
                       labelId="gender-label"
                       name="gender"
@@ -512,7 +472,9 @@ export default function UpdateEmployee() {
                     required
                     label={t("EnterPhoneNumber")}
                     name="user_phone"
-                    defaultValue={userPhone ? userPhone : user_details?.user_phone}
+                    defaultValue={
+                      userPhone ? userPhone : user_details?.user_phone
+                    }
                     onChange={(e) => setUserPhone(e.target.value)}
                   />
                   <TextField
@@ -533,35 +495,47 @@ export default function UpdateEmployee() {
                     required
                     label={t("EnterZipCode")}
                     name="zip_code"
-                    defaultValue={userZipCode ? userZipCode : user_details?.zip_code}
+                    defaultValue={
+                      userZipCode ? userZipCode : user_details?.zip_code
+                    }
                     onChange={(e) => setUserZipCide(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterCountry")}
                     name="country_id"
-                    defaultValue={userCountry ? userCountry : user_details?.country_id}
+                    defaultValue={
+                      userCountry ? userCountry : user_details?.country_id
+                    }
                     onChange={(e) => setUserCountry(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterPassportNumber")}
                     name="passport"
-                    defaultValue={userPassportNumber ? userPassportNumber : user_details?.passport}
+                    defaultValue={
+                      userPassportNumber
+                        ? userPassportNumber
+                        : user_details?.passport
+                    }
                     onChange={(e) => setUserPassportNumber(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterNIDNumber")}
                     name="nid"
-                    defaultValue={userNidNumber ? userNidNumber : user_details?.nid}
+                    defaultValue={
+                      userNidNumber ? userNidNumber : user_details?.nid
+                    }
                     onChange={(e) => setUserNidNumber(e.target.value)}
                   />
                   <TextField
                     required
                     label={t("EnterTinNumber")}
                     name="tin"
-                    defaultValue={userTinNumber ? userTinNumber : user_details?.tin}
+                    defaultValue={
+                      userTinNumber ? userTinNumber : user_details?.tin
+                    }
                     onChange={(e) => setUserTinNumber(e.target.value)}
                   />
                 </div>
@@ -594,7 +568,9 @@ export default function UpdateEmployee() {
                   name="joining_date"
                   type="date"
                   label={t("EnterJoiningDate")}
-                  defaultValue={joiningDate ? joiningDate : user_details?.joining_date}
+                  defaultValue={
+                    joiningDate ? joiningDate : user_details?.joining_date
+                  }
                   onChange={(e) => setJoiningDate(e.target.value)}
                 />
                 <FormControl fullWidth>
@@ -636,7 +612,7 @@ export default function UpdateEmployee() {
                 <FormControl fullWidth>
                   <InputLabel id="assign-label">{t("AssignTo")}</InputLabel>
                   <Select
-                    defaultValue={assign ? assign : assign_to }
+                    defaultValue={assign ? assign : assign_to}
                     onChange={(e) => setAssign(e.target.value)}
                     labelId="assign-label"
                     id="assign_to"
@@ -652,7 +628,7 @@ export default function UpdateEmployee() {
                 <FormControl fullWidth>
                   <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
                   <Select
-                    defaultValue={payslipType ? payslipType : 0 }
+                    defaultValue={payslipType ? payslipType : 0}
                     onChange={(e) => setPayslipType(e.target.value)}
                     labelId="payslip-label"
                     name="payslip"
@@ -675,7 +651,8 @@ export default function UpdateEmployee() {
                       Payment Type
                     </InputLabel>
                     <Select
-                      defaultValue={paymentType ? paymentType : user_details?.payment_type}
+                      defaultValue={paymentType ? paymentType : 0}
+                      // user_details?.payment_type
                       onChange={(e) => setPaymentType(e.target.value)}
                       labelId="payment-type-label"
                       name="payment_type"
@@ -696,18 +673,26 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("EnterSwiftCode")}
                     name="bank_bic_or_swift_code"
-                    defaultValue={swiftCode ? swiftCode : user_details?.bank_bic_or_swift_code}
+                    defaultValue={
+                      swiftCode
+                        ? swiftCode
+                        : user_details?.bank_bic_or_swift_code
+                    }
                     onChange={(e) => setSwiftCode(e.target.value)}
                   />
                   <TextField
                     label={t("EnterAccountNumber")}
                     name="bank_iban_or_account_no"
-                    defaultValue={accountNumber ? accountNumber : user_details?.bank_iban_or_account_no}
+                    defaultValue={
+                      accountNumber
+                        ? accountNumber
+                        : user_details?.bank_iban_or_account_no
+                    }
                     onChange={(e) => setAccountNumber(e.target.value)}
                   />
                 </div>
               </div>
-              {/* <div>
+              <div>
                 <Typography variant="h6" className="font-semibold my-16">
                   {t("WagesSetup")}
                 </Typography>
@@ -726,75 +711,114 @@ export default function UpdateEmployee() {
                     <TextField
                       label="Enter Amount"
                       className="w-full sm:w-1/2"
-                      defaultValue={wages}
+                      defaultValue={wages ? wages : salaryItems[0]?.amount}
                       onChange={(e) => setWages(e.target.value)}
+                      type="number"
                     />
                   )}
                 </div>
-
                 <div className="grid sm:grid-cols-2 gap-16">
                   <TextField
                     label={t("Ordinary")}
-                    name="MATERNITY LEAVE RATE (PER HR)"
-                    defaultValue={ordinaryTimeRate}
+                    name="Ordinary Time Rate (Per HR)"
+                    defaultValue={
+                      ordinaryTimeRate
+                        ? ordinaryTimeRate
+                        : salaryItems[1]?.amount
+                    }
                     onChange={(e) => setOrdinaryTimeRate(e.target.value)}
+                    type="number"
                   />
                   <TextField
                     label={t("Maternity")}
                     name="MATERNITY LEAVE RATE (PER HR)"
-                    defaultValue={maternityLeaveRate}
-                    onChange={(e) => setMaternityLeaveRate(e.target.value)}
+                    // defaultValue={ salary_items[2]?.amount }
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("PaidSick")}
                     name="PAID SICK LEAVE RATE (PER HR)"
-                    defaultValue={paidSickLeaveRate}
-                    onChange={(e) => setPaidSickLeaveRate(e.target.value)}
+                    // defaultValue={paidSickLeaveRate}
+                    value={
+                      paidSickLeaveRate !== null
+                        ? paidSickLeaveRate.toString()
+                        : ""
+                    }
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("UnPaidSick")}
                     name="UNPAID SICK LEAVE RATE (PER HR)"
-                    defaultValue={unPaidSickLeaveRate}
-                    onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
+                    // defaultValue={unPaidSickLeaveRate}
+                    value={
+                      unPaidSickLeaveRate !== null
+                        ? unPaidSickLeaveRate.toString()
+                        : ""
+                    }
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
-                    defaultValue={absent}
-                    onChange={(e) => setAbsent(e.target.value)}
+                    // defaultValue={absent}
+                    value={absent !== null ? absent.toString() : ""}
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("DoubleOvertime")}
                     name="DOUBLE OVERTIME RATE (PER HR)"
-                    defaultValue={doubleOverTimeRate}
-                    onChange={(e) => setDoubleOverTimeRate(e.target.value)}
+                    // defaultValue={doubleOverTimeRate}
+                    value={
+                      doubleOverTimeRate !== null
+                        ? doubleOverTimeRate.toString()
+                        : ""
+                    }
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("RecuperatedHours")}
                     name="RECUPERATED HOURS (PER HR)"
-                    defaultValue={recuperatedHours}
-                    onChange={(e) => setRecuperatedHours(e.target.value)}
+                    // defaultValue={recuperatedHours}
+                    value={
+                      recuperatedHours !== null
+                        ? recuperatedHours.toString()
+                        : ""
+                    }
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
-                    defaultValue={bonus}
-                    onChange={(e) => setBonus(e.target.value)}
+                    // defaultValue={bonus}
+                    value={bonus !== null ? bonus.toString() : ""}
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
-                    defaultValue={overTimeRate}
-                    onChange={(e) => setOverTimeRate(e.target.value)}
+                    // defaultValue={overTimeRate}
+                    value={overTimeRate !== null ? overTimeRate.toString() : ""}
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
-                    defaultValue={holidayRate}
-                    onChange={(e) => setHolidayRate(e.target.value)}
+                    // defaultValue={holidayRate}
+                    value={holidayRate !== null ? holidayRate.toString() : ""}
+                    type="number"
+                    inputProps={{ readOnly: true }}
                   />
                 </div>
-              </div> */}
+              </div>
+              s
               <div className="flex justify-center mt-24 gap-8">
                 <Button
                   variant="contained"
