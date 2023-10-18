@@ -22,6 +22,7 @@ import { useTranslation } from "react-i18next";
 
 export default function HolidayTimeManagement() {
   const {t} = useTranslation();
+  const [status, setStatus] = useState("Pending")
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [leaveMessage, setLeaveMessage] = useState("");
@@ -39,7 +40,7 @@ export default function HolidayTimeManagement() {
     setLeaveMessage("");
   };
   //get requested leave list
-  const { isLoading, isError, data, error, refetch } = useQuery(
+  const { isLoading, isError, data, refetch } = useQuery(
     ["leaves"],
     fetchGetData
   );
@@ -72,13 +73,13 @@ export default function HolidayTimeManagement() {
       <p className="text-xl font-semibold">{t("HolidayManagement")}</p>
       <div className="my-8 flex flex-col sm:flex-row sm:justify-between sm:items-center">
         <div className="flex justify-between sm:justify-normal gap-4">
-          <Button variant="contained" color="secondary">
+          <Button variant="contained" className={`${status === "Pending" && "bg-navy text-white"} hover:bg-navy hover:text-white duration-300 ease-linear`} onClick={()=> setStatus("Pending")}>
             Pending
           </Button>
-          <Button variant="contained">
+          <Button variant="contained" className={`${status === "Approved" && "bg-navy text-white"} hover:bg-navy hover:text-white duration-300 ease-linear`} onClick={()=> setStatus("Approved")}>
             Approved
           </Button>
-          <Button variant="contained">
+          <Button variant="contained" className={`${status === "Denied" && "bg-navy text-white"} hover:bg-navy hover:text-white duration-300 ease-linear`} onClick={()=> setStatus("Denied")}>
             Denied
           </Button>
         </div>
@@ -116,12 +117,13 @@ export default function HolidayTimeManagement() {
               <TableCell className="text-white">{t("Name")}</TableCell>
               <TableCell className="text-white">{t("Email")}</TableCell>
               <TableCell className="text-white">{t("Department")}</TableCell>
+              <TableCell className="text-white">{t("Status")}</TableCell>
               <TableCell className="text-white">{t("LeaveReason")}</TableCell>
               <TableCell className="text-white">{t("Action")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
-            {data.data.map((d) => (
+            {data.data.filter(d => d.leave_status === status).map((d) => (
               <TableRow
                 key={d.id}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
@@ -134,6 +136,9 @@ export default function HolidayTimeManagement() {
                 </TableCell>
                 <TableCell component="th" scope="row">
                   {d.employee_department ? d.employee_department : ""}
+                </TableCell>
+                <TableCell component="th" scope="row">
+                  {d.leave_status}
                 </TableCell>
                 <TableCell component="th" scope="row">
                   {d.leave_type_name}
@@ -165,6 +170,7 @@ export default function HolidayTimeManagement() {
         open={open}
         leaveMessage={leaveMessage}
         setLeaveMessage={setLeaveMessage}
+        refetch={refetch}
       />
     </div>
   );

@@ -22,7 +22,9 @@ export default function HolidayDetailsDialogue({
   open,
   leaveMessage,
   setLeaveMessage,
+  refetch,
 }) {
+  const { pathname } = useLocation();
   const defaultEmployeeName = leaveDetails.employee_name || "";
   const defaultEmployeeEmail = leaveDetails.employee_email || "";
   const defaultLeaveId = leaveDetails.id || "";
@@ -50,6 +52,7 @@ export default function HolidayDetailsDialogue({
           toast.success(jsonResponse.message);
           setLeaveMessage("");
           handleClose();
+          refetch();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -120,38 +123,38 @@ export default function HolidayDetailsDialogue({
               </div>
             </div>
           </div>
-
-          <div className="mt-8">
-            <p className="font-semibold mb-8">Enter Message</p>
-            <TextField
-              value={leaveMessage}
-              onChange={(e) => setLeaveMessage(e.target.value)}
-              fullWidth
-              multiline
-              rows={4}
-            />
-          </div>
+          {pathname !== "/leave" && (
+            <div className="mt-8">
+              <p className="font-semibold mb-8">Enter Message</p>
+              <TextField
+                value={leaveMessage}
+                onChange={(e) => setLeaveMessage(e.target.value)}
+                fullWidth
+                multiline
+                placeholder="Message is Required!"
+                rows={4}
+              />
+            </div>
+          )}
         </DialogContent>
-        <DialogActions>
-          <Button
-            variant="contained"
-            color="success"
-            onClick={() =>
-              handleAppproveDenyLeave(1, defaultLeaveId)
-            }
-          >
-            Approve
-          </Button>
-          <Button
-            variant="contained"
-            color="warning"
-            onClick={() =>
-              handleAppproveDenyLeave(3, defaultLeaveId)
-            }
-          >
-            Deny
-          </Button>
-        </DialogActions>
+        {pathname !== "/leave" && (
+          <DialogActions>
+            <Button
+              variant="contained"
+              color="success"
+              onClick={() => handleAppproveDenyLeave(1, defaultLeaveId)}
+            >
+              Approve
+            </Button>
+            <Button
+              variant="contained"
+              color="warning"
+              onClick={() => handleAppproveDenyLeave(3, defaultLeaveId)}
+            >
+              Deny
+            </Button>
+          </DialogActions>
+        )}
       </Dialog>
     </div>
   );

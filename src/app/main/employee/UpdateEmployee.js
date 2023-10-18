@@ -64,7 +64,7 @@ export default function UpdateEmployee() {
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
   const [salaryItems, setSalaryItems] = useState([]);
-  // console.log(employee);
+  console.log(salaryItems);
   const {
     assign_to,
     company_id,
@@ -711,7 +711,7 @@ export default function UpdateEmployee() {
                     <TextField
                       label="Enter Amount"
                       className="w-full sm:w-1/2"
-                      defaultValue={wages ? wages : salaryItems[0]?.amount}
+                      value={wages ? wages : salaryItems[0]?.amount}
                       onChange={(e) => setWages(e.target.value)}
                       type="number"
                     />
@@ -721,7 +721,7 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("Ordinary")}
                     name="Ordinary Time Rate (Per HR)"
-                    defaultValue={
+                    value={
                       ordinaryTimeRate
                         ? ordinaryTimeRate
                         : salaryItems[1]?.amount
@@ -732,18 +732,21 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("Maternity")}
                     name="MATERNITY LEAVE RATE (PER HR)"
-                    // defaultValue={ salary_items[2]?.amount }
+                    value={
+                      maternityLeaveRate
+                        ? maternityLeaveRate
+                        : salaryItems[2]?.amount
+                    }
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("PaidSick")}
                     name="PAID SICK LEAVE RATE (PER HR)"
-                    // defaultValue={paidSickLeaveRate}
                     value={
-                      paidSickLeaveRate !== null
-                        ? paidSickLeaveRate.toString()
-                        : ""
+                      paidSickLeaveRate
+                        ? paidSickLeaveRate
+                        : salaryItems[3]?.amount
                     }
                     type="number"
                     inputProps={{ readOnly: true }}
@@ -751,11 +754,10 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("UnPaidSick")}
                     name="UNPAID SICK LEAVE RATE (PER HR)"
-                    // defaultValue={unPaidSickLeaveRate}
                     value={
-                      unPaidSickLeaveRate !== null
-                        ? unPaidSickLeaveRate.toString()
-                        : ""
+                      unPaidSickLeaveRate
+                        ? unPaidSickLeaveRate
+                        : salaryItems[4]?.amount
                     }
                     type="number"
                     inputProps={{ readOnly: true }}
@@ -763,19 +765,21 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
-                    // defaultValue={absent}
-                    value={absent !== null ? absent.toString() : ""}
+                    value={
+                      absent
+                        ? absent
+                        : salaryItems[6]?.amount
+                    }
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("DoubleOvertime")}
                     name="DOUBLE OVERTIME RATE (PER HR)"
-                    // defaultValue={doubleOverTimeRate}
                     value={
-                      doubleOverTimeRate !== null
-                        ? doubleOverTimeRate.toString()
-                        : ""
+                      doubleOverTimeRate
+                        ? doubleOverTimeRate
+                        : salaryItems[9]?.amount
                     }
                     type="number"
                     inputProps={{ readOnly: true }}
@@ -783,11 +787,10 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("RecuperatedHours")}
                     name="RECUPERATED HOURS (PER HR)"
-                    // defaultValue={recuperatedHours}
                     value={
-                      recuperatedHours !== null
-                        ? recuperatedHours.toString()
-                        : ""
+                      recuperatedHours
+                        ? recuperatedHours
+                        : salaryItems[10]?.amount
                     }
                     type="number"
                     inputProps={{ readOnly: true }}
@@ -795,30 +798,38 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
-                    // defaultValue={bonus}
-                    value={bonus !== null ? bonus.toString() : ""}
+                    value={
+                      bonus
+                        ? bonus
+                        : salaryItems[7]?.amount
+                    }
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
-                    // defaultValue={overTimeRate}
-                    value={overTimeRate !== null ? overTimeRate.toString() : ""}
+                    value={
+                      overTimeRate
+                        ? overTimeRate
+                        : salaryItems[8]?.amount
+                    }
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
-                    // defaultValue={holidayRate}
-                    value={holidayRate !== null ? holidayRate.toString() : ""}
+                    value={
+                      holidayRate
+                        ? holidayRate
+                        : salaryItems[5]?.amount
+                    }
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                 </div>
               </div>
-              s
               <div className="flex justify-center mt-24 gap-8">
                 <Button
                   variant="contained"

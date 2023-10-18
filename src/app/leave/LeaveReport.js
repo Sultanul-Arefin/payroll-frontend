@@ -96,13 +96,6 @@ export default function LeaveReport() {
                     {d.leave_status}
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    {/* <Button
-                      variant="contained"
-                      color="error"
-                      startIcon={<DeleteIcon />}
-                    >
-                      Delete
-                    </Button> */}
                     <Button
                       variant="contained"
                       color="secondary"
