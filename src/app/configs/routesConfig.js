@@ -153,14 +153,6 @@ const routes = [
     ),
   },
   {
-    path: "/payroll/french-payslip",
-    element: (
-      <PrivateRoute>
-        <FrenchPayslip />
-      </PrivateRoute>
-    ),
-  },
-  {
     path: "/payroll/payslip-setup/:id",
     element: (
       <PrivateRoute>
@@ -168,14 +160,22 @@ const routes = [
       </PrivateRoute>
     ),
   },
-  {
-    path: "/payroll/view-payslip/:id",
-    element: (
-      <PrivateRoute>
-        <ViewPayslip />
-      </PrivateRoute>
-    ),
-  },
+  // {
+  //   path: "/payroll/view-payslip/:id",
+  //   element: (
+  //     <PrivateRoute>
+  //       <ViewPayslip />
+  //     </PrivateRoute>
+  //   ),
+  // },
+  // {
+  //   path: "/payroll/french-payslip/:id",
+  //   element: (
+  //     <PrivateRoute>
+  //       <FrenchPayslip />
+  //     </PrivateRoute>
+  //   ),
+  // },
   {
     path: "/projects",
     element: (

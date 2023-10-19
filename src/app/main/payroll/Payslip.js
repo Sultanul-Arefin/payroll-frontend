@@ -31,6 +31,7 @@ export default function Payslip() {
   const [employees, setEmployees] = useState([]);
   const [employeeId, setEmployeeId] = useState("");
   const [payslips, setPayslips] = useState([]);
+  console.log(payslips);
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -337,16 +338,24 @@ export default function Payslip() {
                     {p.payment_date.slice(0, 10)}
                   </TableCell>
                   <TableCell component="th" scope="row" className="flex gap-4">
-                    <Link to={`/payroll/view-payslip/${p.id}`}>
-                      <Button variant="contained" color="info">
-                      {t("View")}
-                      </Button>
-                    </Link>
+                    {p.employee_payslip_type === 2 ? (
+                      <Link to={`/payroll/french-payslip/${p.id}`}>
+                        <Button variant="contained" color="info">
+                          {t("View")}
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Link to={`/payroll/view-payslip/${p.id}`}>
+                        <Button variant="contained" color="info">
+                          {t("View")}
+                        </Button>
+                      </Link>
+                    )}
                     <Button variant="contained" color="secondary">
-                    {t("Return")}
+                      {t("Return")}
                     </Button>
                     <Button variant="contained" color="error">
-                    {t("Delete")}
+                      {t("Delete")}
                     </Button>
                   </TableCell>
                 </TableRow>

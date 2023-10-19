@@ -77,6 +77,7 @@ export default function AddEmployee() {
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
   const [payslipType, setPayslipType] = useState("");
+  const [attendanceType, setAttendanceType] = useState("");
   // account information
   const [accountEmail, setAccountEmail] = useState("");
   const [accountPassword, setAccountPassword] = useState("");
@@ -179,7 +180,8 @@ export default function AddEmployee() {
     formData.append("department_id", department);
     formData.append("designation_id", designation);
     formData.append("assign_to", assign);
-    // formData.append("payslip_type", payslipType);
+    formData.append("payslip_type", payslipType);
+    formData.append("attendance_type", attendanceType);
     // account information
     formData.append("email", accountEmail);
     formData.append("password", accountPassword);
@@ -571,8 +573,23 @@ export default function AddEmployee() {
                   label={t("PayslipType")}
                   required
                 >
-                  <MenuItem value={0}>Universal</MenuItem>
-                  <MenuItem value={1}>French</MenuItem>
+                  <MenuItem value={1}>Universal</MenuItem>
+                  <MenuItem value={2}>French</MenuItem>
+                </Select>
+              </FormControl>
+              <FormControl fullWidth>
+                <InputLabel id="attendance-label">Attendance Type</InputLabel>
+                <Select
+                  defaultValue={attendanceType}
+                  onChange={(e) => setAttendanceType(e.target.value)}
+                  labelId="attendance-label"
+                  name="attendance"
+                  id="attendance"
+                  label="Attendance Type"
+                  required
+                >
+                  <MenuItem value={1}>Web</MenuItem>
+                  <MenuItem value={2}>Machine</MenuItem>
                 </Select>
               </FormControl>
             </div>

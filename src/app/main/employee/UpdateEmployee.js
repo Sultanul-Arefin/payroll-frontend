@@ -64,7 +64,6 @@ export default function UpdateEmployee() {
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
   const [salaryItems, setSalaryItems] = useState([]);
-  console.log(salaryItems);
   const {
     assign_to,
     company_id,
@@ -73,6 +72,8 @@ export default function UpdateEmployee() {
     name,
     user_details,
   } = employee;
+
+  // console.log(employee);
 
   // attachments array
   const [contractDocs, setContractDocs] = useState([]);
@@ -123,6 +124,7 @@ export default function UpdateEmployee() {
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
   const [payslipType, setPayslipType] = useState("");
+  const [attendanceType, setAttendanceType] = useState("");
   // bank information
   const [paymentType, setPaymentType] = useState("");
   const [bankName, setBankName] = useState("");
@@ -160,7 +162,6 @@ export default function UpdateEmployee() {
     // Check if fixed is default and user updated the value of ordinary time rate
     else if (!fixed && ordinaryTimeRate !== null) {
       // Update other states based on 10 times more the ordinary time rate
-      // setWages(ordinaryTimeRate * 10);
       setMaternityLeaveRate(ordinaryTimeRate * 1);
       setPaidSickLeaveRate(ordinaryTimeRate * 1);
       setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
@@ -218,6 +219,8 @@ export default function UpdateEmployee() {
     department && formData.append("department_id", department);
     designation && formData.append("designation_id", designation);
     assign && formData.append("assign_to", assign);
+    payslipType && formData.append("payslip_type", payslipType);
+    attendanceType && formData.append("attendance_type", attendanceType);
 
     //bank information
     // paymentType && formData.append("payment_type", paymentType);
@@ -263,7 +266,7 @@ export default function UpdateEmployee() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/user/${id}`, requestOptions)
+    fetch(`https://tellpe.com/api/v1/user/update/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -628,7 +631,9 @@ export default function UpdateEmployee() {
                 <FormControl fullWidth>
                   <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
                   <Select
-                    defaultValue={payslipType ? payslipType : 0}
+                    defaultValue={
+                      payslipType ? payslipType : user_details?.payslip_type
+                    }
                     onChange={(e) => setPayslipType(e.target.value)}
                     labelId="payslip-label"
                     name="payslip"
@@ -636,8 +641,24 @@ export default function UpdateEmployee() {
                     label={t("PayslipType")}
                     required
                   >
-                    <MenuItem value={0}>Universal</MenuItem>
-                    <MenuItem value={1}>French</MenuItem>
+                    <MenuItem value={1}>Universal</MenuItem>
+                    <MenuItem value={2}>French</MenuItem>
+                  </Select>
+                </FormControl>
+
+                <FormControl fullWidth>
+                  <InputLabel id="attendance-label">Attendance Type</InputLabel>
+                  <Select
+                    defaultValue={attendanceType ? attendanceType : user_details?.attendance_type}
+                    onChange={(e) => setAttendanceType(e.target.value)}
+                    labelId="attendance-label"
+                    name="attendance"
+                    id="attendance"
+                    label="Attendance Type"
+                    required
+                  >
+                    <MenuItem value={1}>Web</MenuItem>
+                    <MenuItem value={2}>Machine</MenuItem>
                   </Select>
                 </FormControl>
               </div>
@@ -765,11 +786,7 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
-                    value={
-                      absent
-                        ? absent
-                        : salaryItems[6]?.amount
-                    }
+                    value={absent ? absent : salaryItems[6]?.amount}
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
@@ -798,33 +815,21 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
-                    value={
-                      bonus
-                        ? bonus
-                        : salaryItems[7]?.amount
-                    }
+                    value={bonus ? bonus : salaryItems[7]?.amount}
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
-                    value={
-                      overTimeRate
-                        ? overTimeRate
-                        : salaryItems[8]?.amount
-                    }
+                    value={overTimeRate ? overTimeRate : salaryItems[8]?.amount}
                     type="number"
                     inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
-                    value={
-                      holidayRate
-                        ? holidayRate
-                        : salaryItems[5]?.amount
-                    }
+                    value={holidayRate ? holidayRate : salaryItems[5]?.amount}
                     type="number"
                     inputProps={{ readOnly: true }}
                   />

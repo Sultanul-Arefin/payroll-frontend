@@ -14,30 +14,30 @@ import Loader from "src/components/Loader";
 export default function ViewPayslip() {
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
-  const employee = {
-    name: "Nashed",
-    id: "EMP-63",
-    email: "nashed@gmail.com",
-    contact: "+8801318214398",
-    address: "ECB Chattar, Dhaka 1206",
-    designation: "React Js Developer",
-    type: "Full Time",
-    entry_date: "14-05-23",
-    month: "July",
-    pay_period: "01-07-23 to 31-07-23",
-    social_no: "No NID",
-    tax_no: "No Tax No",
-  };
-  const company = {
-    name: "BFIN IT PVT LTD",
-    address: "2/23 Rajia Sultana road,mohammadpur,Dhaka.",
-    website: " https://www.bfin.company",
-    email: "finbco@gmail.com",
-    registration_no: "C-150397/2019",
-    government_no: "53521773100012",
-  };
+  // const employee = {
+  //   name: "Nashed",
+  //   id: "EMP-63",
+  //   email: "nashed@gmail.com",
+  //   contact: "+8801318214398",
+  //   address: "ECB Chattar, Dhaka 1206",
+  //   designation: "React Js Developer",
+  //   type: "Full Time",
+  //   entry_date: "14-05-23",
+  //   month: "July",
+  //   pay_period: "01-07-23 to 31-07-23",
+  //   social_no: "No NID",
+  //   tax_no: "No Tax No",
+  // };
+  // const company = {
+  //   name: "BFIN IT PVT LTD",
+  //   address: "2/23 Rajia Sultana road,mohammadpur,Dhaka.",
+  //   website: " https://www.bfin.company",
+  //   email: "finbco@gmail.com",
+  //   registration_no: "C-150397/2019",
+  //   government_no: "53521773100012",
+  // };
   const [viewsData, setViewsData] = useState({});
-  const { payslip_info } = viewsData;
+  const { payslip_info, user_info, company_info } = viewsData;
   console.log(viewsData);
   // get views data
   useEffect(() => {
@@ -70,7 +70,7 @@ export default function ViewPayslip() {
     fetchData();
   }, []);
   return (
-    <section className="p-24">
+    <section className="p-24 sm:container sm:mx-auto">
       <p className="text-xl font-bold dark:text-white">EMPLOYEE PAYSLIP</p>
       <div className="mt-24 grid md:grid-cols-2 gap-16">
         <Paper className="p-24">
@@ -78,30 +78,35 @@ export default function ViewPayslip() {
           <div className="mt-8 grid grid-cols-2 gap-4">
             <p>
               {" "}
-              <span className="font-semibold">Name:</span> {employee.name}
+              <span className="font-semibold">Name:</span> {user_info?.name}
             </p>
             <p>
               {" "}
-              <span className="font-semibold">Id:</span> {employee.id}
+              <span className="font-semibold">Id:</span> {user_info?.id}
             </p>
             <p>
               {" "}
-              <span className="font-semibold">Email:</span> {employee.email}
+              <span className="font-semibold">Email:</span> {user_info?.email}
             </p>
-            <p>
+            {/* <p>
               {" "}
               <span className="font-semibold">Contact:</span> {employee.contact}
-            </p>
-            <p>
+            </p> */}
+            {/* <p>
               {" "}
               <span className="font-semibold">Address:</span> {employee.address}
-            </p>
+            </p> */}
             <p>
               {" "}
               <span className="font-semibold">Designation:</span>{" "}
-              {employee.designation}
+              {user_info?.designation_id}
             </p>
             <p>
+              {" "}
+              <span className="font-semibold">Department:</span>{" "}
+              {user_info?.department_id}
+            </p>
+            {/* <p>
               {" "}
               <span className="font-semibold">Employee Type:</span>{" "}
               {employee.type}
@@ -128,31 +133,35 @@ export default function ViewPayslip() {
             <p>
               {" "}
               <span className="font-semibold">Tax No:</span> {employee.tax_no}
-            </p>
+            </p> */}
           </div>
         </Paper>
         <Paper className="p-24">
           <p className="font-semibold">Company Details</p>
           <div className="mt-8 grid grid-cols-2 gap-4">
             <p>
-              <span className="font-semibold">Name:</span> {company.name}
+              <span className="font-semibold">Name:</span>{" "}
+              {company_info?.company_name}
             </p>
             <p>
-              <span className="font-semibold">Email:</span> {company.email}
-            </p>
-            <p>
-              <span className="font-semibold">Website:</span> {company.website}
+              <span className="font-semibold">Email:</span>{" "}
+              {company_info?.company_email}
             </p>
             <p>
               <span className="font-semibold">Registration No:</span>{" "}
-              {company.registration_no}
+              {company_info?.company_registration_no}
             </p>
             <p>
               <span className="font-semibold">Government No:</span>{" "}
-              {company.government_no}
+              {company_info?.government_employee_no}
             </p>
             <p>
-              <span className="font-semibold">Address:</span> {company.address}
+              <span className="font-semibold">Website:</span>{" "}
+              {company_info?.company_website}
+            </p>
+            <p>
+              <span className="font-semibold">Address:</span>{" "}
+              {company_info?.company_address}
             </p>
           </div>
         </Paper>
@@ -522,129 +531,147 @@ export default function ViewPayslip() {
                 </TableHead>
                 <TableBody>
                   <TableRow className="border-b-4">
-                    <TableCell>Monthly</TableCell>                   
+                    <TableCell>Monthly</TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.hours
-                    }
+                      {payslip_info?.overall_calculation?.monthly[0]?.hours}
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.overtime_hours
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.overtime_hours
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.total_fixed_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_fixed_pay
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.taxable_allowances
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.taxable_allowances
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.non_taxable_allowances
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.non_taxable_allowances
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.total_gross_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_gross_pay
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.taxable_gross_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.taxable_gross_pay
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.ytd_tax_paid
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.ytd_tax_paid
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.total_staff_contribution
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_staff_contribution
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.total_company_contribution
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_company_contribution
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.total_staff_cost
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_staff_cost
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.monthly[0]?.total_net_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_net_pay
+                      }
                     </TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
                     <TableCell>Yearly</TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.hours
-                    }
+                      {payslip_info?.overall_calculation?.yearly[0]?.hours}
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.overtime_hours
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.overtime_hours
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.total_fixed_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_fixed_pay
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.taxable_allowances
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.taxable_allowances
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.non_taxable_allowances
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.non_taxable_allowances
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.total_gross_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_gross_pay
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.taxable_gross_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.taxable_gross_pay
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.ytd_tax_paid
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.ytd_tax_paid
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.total_staff_contribution
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_staff_contribution
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.total_company_contribution
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_company_contribution
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.total_staff_cost
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_staff_cost
+                      }
                     </TableCell>
                     <TableCell className="text-normal text-center border-l-4">
-                    {
-                      payslip_info?.overall_calculation?.yearly[0]?.total_net_pay
-                    }
+                      {
+                        payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_net_pay
+                      }
                     </TableCell>
                   </TableRow>
                   <TableRow className="border-b-4 bg-blue-gray-A700">
@@ -681,7 +708,7 @@ export default function ViewPayslip() {
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-xl font-semibold" colSpan={4}>
-                      Net Pay:18000
+                      Net Pay:
                     </TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
@@ -729,6 +756,20 @@ export default function ViewPayslip() {
                 </TableBody>
               </Table>
             </TableContainer>
+            <div className="mt-16 flex justify-center gap-8">
+              <Button color="error" variant="contained" size="small">
+                Back
+              </Button>
+              <Button color="success" variant="contained" size="small">
+                Print
+              </Button>
+              <Button color="secondary" variant="contained" size="small">
+                Email Payslip Version
+              </Button>
+              <Button color="success" variant="contained" size="small">
+                Email Staff Payslip in Dashboard
+              </Button>
+            </div>
           </>
         )}
       </div>

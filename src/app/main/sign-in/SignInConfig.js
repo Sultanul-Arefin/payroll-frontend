@@ -2,6 +2,9 @@ import SignIn from './SignIn';
 import authRoles from '../../auth/authRoles';
 import ForgetPassword from '../forgetpassword/ForgetPassword';
 import ResetPassword from '../resetpassword/ResetPassword';
+import PrivateRoute from 'src/routes/PrivateRoutes';
+import ViewPayslip from '../payroll/ViewPayslip';
+import FrenchPayslip from '../payroll/FrenchPayslip';
 
 const SignInConfig = {
   settings: {
@@ -38,6 +41,22 @@ const SignInConfig = {
     {
       path: 'reset-password',
       element: <ResetPassword />,
+    },
+    {
+      path: "/payroll/view-payslip/:id",
+      element: (
+        <PrivateRoute>
+          <ViewPayslip />
+        </PrivateRoute>
+      ),
+    },
+    {
+      path: "/payroll/french-payslip/:id",
+      element: (
+        <PrivateRoute>
+          <FrenchPayslip />
+        </PrivateRoute>
+      ),
     },
   ],
 };
