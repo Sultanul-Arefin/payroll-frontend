@@ -27,23 +27,11 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function Attendance() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
   //progress bar
   const percentage = 50;
   //update current date and time
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
-  const [attendances, setAttendances] = useState([]);
-
-  // const [open, setOpen] = React.useState(false);
-
-  // const handleClickOpen = () => {
-  //   setOpen(true);
-  // };
-
-  // const handleClose = () => {
-  //   setOpen(false);
-  // };
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
 
   const handleClickOpen = (index) => {
@@ -80,7 +68,7 @@ export default function Attendance() {
   const days = ["S", "M", "T", "W", "T", "F", "S"];
 
   //get tasks information
-  const { isLoading, isError, data, error, refetch } = useQuery(
+  const { isLoading, isError, data, refetch } = useQuery(
     ["attendance"],
     fetchGetData
   );
@@ -93,7 +81,7 @@ export default function Attendance() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
-    if(response.status === 401){
+    if (response.status === 401) {
       navigate("/sign-in");
     }
     return response.json();
@@ -203,110 +191,117 @@ export default function Attendance() {
             <p className="text-gray-600">Shift change on Monday, 11 July</p>
           </div>
         </div>
-        <div>
-          <p className="font-semibold">{t("Action")}</p>
-          <form
-            onSubmit={handleAddAttendance}
-            className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
-          >
-            <div className="flex justify-between">
-              <p className="text-xl font-semibold text-navy">{currentTime}</p>
-              <p className="text-xl font-semibold text-navy">{currentDate}</p>
+        {data?.meta?.attendance_type_key === 1 ? (
+          <div>
+            <p className="font-semibold">Web Attendance</p>
+            <div className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow list-decimal text-red font-semibold text-justify">
+              <p>* You're assigned to give attendance from machine.</p>
+              <p>* Please, give machine attendance.</p>
+              <p>* If you don't have machine access, please contact with HR - HR will change your attendance to regular/web attendance.</p>
             </div>
-            <div className="mt-8">
-              <div className="flex gap-8 mb-8">
-                <TextField type="time" fullWidth name="in_time" />
-                <TextField type="time" fullWidth name="out_time" />
+          </div>
+        ) : (
+          <div>
+            <p className="font-semibold">{t("Action")}</p>
+            <form
+              onSubmit={handleAddAttendance}
+              className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
+            >
+              <div className="flex justify-between">
+                <p className="text-xl font-semibold text-navy">{currentTime}</p>
+                <p className="text-xl font-semibold text-navy">{currentDate}</p>
               </div>
-              <Button type="submit" variant="contained" color="secondary">
-                {t("AddAttendance")}
-              </Button>
-            </div>
-          </form>
-        </div>
+              <div className="mt-8">
+                <div className="flex gap-8 mb-8">
+                  <TextField type="time" fullWidth name="in_time" />
+                  <TextField type="time" fullWidth name="out_time" />
+                </div>
+                <Button type="submit" variant="contained" color="secondary">
+                  {t("AddAttendance")}
+                </Button>
+              </div>
+            </form>
+          </div>
+        )}
       </div>
       <p className="mt-16 font-semibold">{t("Log")}</p>
-        <TableContainer component={Paper} className="mt-16">
-          <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
-            <TableHead className="bg-navy">
-              <TableRow>
-                <TableCell className="text-white font-semibold">
-                  {t("Date")}
-                </TableCell>
-                <TableCell className="text-white font-semibold">
-                  Status
-                </TableCell>
-                <TableCell className="text-white font-semibold">
-                  Action
+      <TableContainer component={Paper} className="mt-16">
+        <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
+          <TableHead className="bg-navy">
+            <TableRow>
+              <TableCell className="text-white font-semibold">
+                {t("Date")}
+              </TableCell>
+              <TableCell className="text-white font-semibold">Status</TableCell>
+              <TableCell className="text-white font-semibold">Action</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {data?.data?.map((a, i) => (
+              <TableRow
+                key={i}
+                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+              >
+                <TableCell>{a.date}</TableCell>
+                <TableCell className="uppercase">{a.status}</TableCell>
+                <TableCell>
+                  <Button
+                    onClick={() => handleClickOpen(i)}
+                    size="small"
+                    variant="contained"
+                    color="secondary"
+                  >
+                    Details
+                  </Button>
+                  <Dialog
+                    open={selectedRowIndex === i}
+                    TransitionComponent={Transition}
+                    keepMounted
+                    onClose={handleClose}
+                    aria-describedby="alert-dialog-slide-description"
+                    fullWidth={true}
+                    maxWidth={"md"}
+                  >
+                    <DialogTitle>Details</DialogTitle>
+                    <DialogContent>
+                      <Table className="rounded shadow">
+                        <TableHead className="bg-navy">
+                          <TableRow>
+                            <TableCell className="text-white">
+                              In Time
+                            </TableCell>
+                            <TableCell className="text-white">
+                              Out Time
+                            </TableCell>
+                          </TableRow>
+                        </TableHead>
+                        <TableBody>
+                          {a.details.map((ad, i) => (
+                            <TableRow key={i}>
+                              <TableCell>{ad.in_time}</TableCell>
+                              <TableCell>{ad.out_time}</TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </DialogContent>
+                    <DialogActions>
+                      <Button
+                        onClick={handleClose}
+                        size="small"
+                        variant="contained"
+                        color="error"
+                      >
+                        Close
+                      </Button>
+                    </DialogActions>
+                  </Dialog>
                 </TableCell>
               </TableRow>
-            </TableHead>
-            <TableBody>
-              {data?.data?.map((a, i) => (
-                <TableRow
-                  key={i}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell>{a.date}</TableCell>
-                  <TableCell className="uppercase">{a.status}</TableCell>
-                  <TableCell>
-                    <Button
-                      onClick={()=> handleClickOpen(i)}
-                      size="small"
-                      variant="contained"
-                      color="secondary"
-                    >
-                      Details
-                    </Button>
-                    <Dialog
-                      open={selectedRowIndex === i}
-                      TransitionComponent={Transition}
-                      keepMounted
-                      onClose={handleClose}
-                      aria-describedby="alert-dialog-slide-description"
-                      fullWidth={true}
-                      maxWidth={"md"}
-                    >
-                      <DialogTitle>Details</DialogTitle>
-                      <DialogContent>
-                        <Table className="rounded shadow">
-                          <TableHead className="bg-navy">
-                            <TableRow>
-                              <TableCell className="text-white">
-                                In Time
-                              </TableCell>
-                              <TableCell className="text-white">
-                                Out Time
-                              </TableCell>
-                            </TableRow>
-                          </TableHead>
-                          <TableBody>
-                            {a.details.map((ad, i) => (
-                              <TableRow key={i}>
-                                <TableCell>{ad.in_time}</TableCell>
-                                <TableCell>{ad.out_time}</TableCell>
-                              </TableRow>
-                            ))}
-                          </TableBody>
-                        </Table>
-                      </DialogContent>
-                      <DialogActions>
-                        <Button
-                          onClick={handleClose}
-                          size="small"
-                          variant="contained"
-                          color="error"
-                        >
-                          Close
-                        </Button>
-                      </DialogActions>
-                    </Dialog>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Button, Paper } from "@mui/material";
+import { Button, Divider, Paper } from "@mui/material";
 import React, { useState } from "react";
 import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
 import Loader from "src/components/Loader";
@@ -11,7 +11,6 @@ import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 export default function Notification() {
-  const [loader, setLoader] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
 
   //manage dialoge
@@ -78,7 +77,7 @@ export default function Notification() {
     return console.error(isError.message);
   }
 
-  // console.log(data);
+  console.log(data);
 
   //mark all notifiation as read
   const maskAsRead = () => {
@@ -122,14 +121,21 @@ export default function Notification() {
           <div
             onClick={() => handleClickOpen(item)}
             key={i}
-            className="cursor-pointer relative flex gap-6 items-center border hover:shadow-xl duration-300 ease-linear rounded p-12 bg-white"
+            className="cursor-pointer relative flex gap-12 items-center border hover:shadow-xl duration-300 ease-linear rounded p-12 bg-white"
           >
             <div>
               <NotificationsActiveIcon className="text-navy" />
             </div>
             <div>
-              <p className="text-sm font-semibold">{item?.data?.title}</p>
-              <p className="text-sm">{item?.data?.description}</p>
+              <p className="text-sm font-semibold p-4 bg-blue w-fit text-white rounded-xl">
+                {item?.data?.type}
+              </p>
+              <p className="font-semibold my-4">{item?.data?.title}</p>
+              <div className="flex items-center gap-4">
+                <p className="text-sm">{item?.data?.action_by?.name}</p>
+                <div className="h-12 w-2 bg-navy"></div>
+                <p className="text-sm">{item?.data?.action_at}</p>
+              </div>
             </div>
             {item?.read_at === null && (
               <div className="absolute -top-4 -right-4 h-12 w-12 bg-navy rounded-full"></div>
@@ -143,17 +149,19 @@ export default function Notification() {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle id="alert-dialog-title">{"Details"}</DialogTitle>
         <DialogContent>
           <div>
-            <p>
-              <span className="font-semibold">Title:</span>{" "}
-              {dialoge?.data?.title}
-            </p>
+            <p className="text-xl font-semibold">{dialoge?.data?.title}</p>
+            <div className="flex items-center gap-4 my-8">
+              <p className="text-sm">{dialoge?.data?.action_by?.name}</p>
+              <div className="h-12 w-2 bg-navy"></div>
+              <p className="text-sm">{dialoge?.data?.action_at}</p>
+            </div>
             <p>
               <span className="font-semibold">Description:</span>{" "}
               {dialoge?.data?.description}
             </p>
+            <div className="my-8 h-2 bg-navy w-full" />
             <p className="font-semibold">Action By:</p>
             <p>
               <span className="font-semibold"> Name: </span>{" "}
@@ -163,14 +171,23 @@ export default function Notification() {
               <span className="font-semibold">Email: </span>{" "}
               {dialoge?.data?.action_by?.email}
             </p>
-            <p>
-              <span className="font-semibold">Phone: </span>{" "}
-              {dialoge?.data?.action_by?.phone}
-            </p>
+            {dialoge?.data?.action_by?.phone && (
+              <p>
+                <span className="font-semibold">Phone: </span>{" "}
+                {dialoge?.data?.action_by?.phone}
+              </p>
+            )}
           </div>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>Close</Button>
+          <Button
+            onClick={handleClose}
+            variant="contained"
+            size="small"
+            color="error"
+          >
+            Close
+          </Button>
         </DialogActions>
       </Dialog>
     </Paper>
