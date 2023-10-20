@@ -1,0 +1,159 @@
+import React, { useEffect, useState } from "react";
+import { Button, Paper, TextField, Typography } from "@mui/material";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
+import { toast } from "react-toastify";
+
+export default function StaffInteraction() {
+  const accessToken = localStorage.getItem("accessToken");
+  const [employees, setEmployees] = useState([]);
+  const [roles, setRoles] = useState([]);
+  const [employee, setEmployee] = React.useState("");
+  const [role, setRole] = React.useState("");
+  const [password, setPassword] = useState("");
+  console.log(employee, role, password);
+
+  //get employees
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/user?is_activated=2",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setEmployees(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get roles
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/roles", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setRoles(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //active user
+  const handleActiveUser = () => {
+    const formData = new FormData();
+    formData.append("user_id", employee);
+    formData.append("role_id", role);
+    formData.append("password", password);
+    
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+    fetch(`https://tellpe.com/api/v1/activate-user`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  return (
+    <section className="p-12 sm:p-24 flex flex-col gap-16 items-center justify-center">
+      <Paper className="p-24 sm:w-1/2 flex flex-col gap-8">
+        <Typography variant="h6" className="font-semibold">
+          Create Staff Panel
+        </Typography>
+
+        <FormControl fullWidth>
+          <InputLabel id="demo-simple-select-label">Select Employee</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={employee}
+            label="Select Employee"
+            onChange={(e) => setEmployee(e.target.value)}
+          >
+            {employees?.map((e) => (
+              <MenuItem key={e.id} value={e.id}>
+                {e.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+
+        <FormControl fullWidth>
+          <InputLabel id="demo-simple-select-label">Select Role</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={role}
+            label="Select Role"
+            onChange={(e) => setRole(e.target.value)}
+          >
+            {roles?.map((r) => (
+              <MenuItem key={r.id} value={r.id}>
+                {r.name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+
+        <TextField
+          label="Password"
+          fullWidth
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <div className="flex justify-between">
+          <Button variant="contained" color="error">
+            Cancel
+          </Button>
+          <Button onClick={handleActiveUser} variant="contained" color="secondary">
+            Save
+          </Button>
+        </div>
+      </Paper>
+      <p className="text-justify sm:w-1/2">
+        *Here you can create unique employee dashboard for dedicated staff
+        security access to receive, view and print payslip. View holiday time
+        management and email admin.*
+      </p>
+    </section>
+  );
+}

@@ -32,6 +32,8 @@ import EmployeProfile from "../main/employee/EmployeProfile";
 import FrenchPayslip from "../main/payroll/FrenchPayslip";
 import Notification from "../notification/Notification";
 import AttendanceManagement from "../attendance/AttendanceManagement";
+import StaffInteraction from "../main/staffInteraction/StaffInteraction";
+import ViewStaff from "../main/staffInteraction/ViewStaff";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -248,6 +250,24 @@ const routes = [
       <PrivateRoute>
         {" "}
         <Notification />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/staffpanel/create",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <StaffInteraction />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/staffpanel/view",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ViewStaff />{" "}
       </PrivateRoute>
     ),
   },

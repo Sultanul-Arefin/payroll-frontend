@@ -64,6 +64,29 @@ const navigationConfig = [
     ],
   },
   {
+    id: "StaffIneraction",
+    title: "Staff Ineraction",
+    type: "collapse",
+    icon: "heroicons-outline:cursor-click",
+    translate: "Staff Ineraction",
+    children: [
+      {
+        id: "CreateStaffPanel",
+        title: "Create Staff Panel",
+        type: "item",
+        url: "/staffpanel/create",
+        end: true,
+      },
+      {
+        id: "ViewStaffPanel",
+        title: "View Staff Panel",
+        type: "item",
+        url: "/staffpanel/view",
+        end: true,
+      },
+    ],
+  },
+  {
     id: "payroll",
     title: "Payroll",
     type: "collapse",
@@ -129,7 +152,7 @@ const navigationConfig = [
     id: "leave",
     title: "Leave",
     type: "collapse",
-    icon: "heroicons-outline:finger-print",
+    icon: "heroicons-outline:login",
     translate: "Leave",
     children: [
       {
