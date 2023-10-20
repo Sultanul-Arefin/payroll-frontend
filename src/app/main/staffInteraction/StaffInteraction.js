@@ -5,8 +5,10 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 export default function StaffInteraction() {
+  const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
   const [employees, setEmployees] = useState([]);
   const [roles, setRoles] = useState([]);
@@ -70,7 +72,7 @@ export default function StaffInteraction() {
     formData.append("user_id", employee);
     formData.append("role_id", role);
     formData.append("password", password);
-    
+
     const requestOptions = {
       method: "POST",
       headers: {
@@ -83,6 +85,7 @@ export default function StaffInteraction() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          navigate("/staffpanel/view");
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -144,12 +147,16 @@ export default function StaffInteraction() {
           <Button variant="contained" color="error">
             Cancel
           </Button>
-          <Button onClick={handleActiveUser} variant="contained" color="secondary">
+          <Button
+            onClick={handleActiveUser}
+            variant="contained"
+            color="secondary"
+          >
             Save
           </Button>
         </div>
       </Paper>
-      <p className="text-justify sm:w-1/2">
+      <p className="text-justify font-semibold text-navy sm:w-1/2">
         *Here you can create unique employee dashboard for dedicated staff
         security access to receive, view and print payslip. View holiday time
         management and email admin.*

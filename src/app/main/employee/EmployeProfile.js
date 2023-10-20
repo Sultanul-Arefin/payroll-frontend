@@ -148,7 +148,7 @@ export default function EmployeProfile() {
               </p>
               <p>
                 <span className="font-semibold">Payment type:</span>
-                {/* {user_details?.payment_type} */} Mounthly
+                {/* {user_details?.payment_type} */} Monthly
               </p>
             </div>
           </div>

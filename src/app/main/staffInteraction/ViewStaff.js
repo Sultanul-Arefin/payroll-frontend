@@ -76,8 +76,8 @@ export default function ViewStaff() {
                     {d.email}
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Button variant="contained" color="error">
-                      Deactive
+                    <Button variant="contained" color="secondary">
+                      Action
                     </Button>
                   </TableCell>
                 </TableRow>

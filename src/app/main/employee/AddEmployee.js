@@ -175,7 +175,7 @@ export default function AddEmployee() {
     formData.append("nid", userNidNumber);
     formData.append("tin", userTinNumber);
     // company information
-    formData.append("company_id", companyId);
+    // formData.append("company_id", companyId);
     formData.append("joining_date", joiningDate);
     formData.append("department_id", department);
     formData.append("designation_id", designation);
@@ -184,7 +184,7 @@ export default function AddEmployee() {
     formData.append("attendance_type", attendanceType);
     // account information
     formData.append("email", accountEmail);
-    formData.append("password", accountPassword);
+    // formData.append("password", accountPassword);
     // bank information
     formData.append("bank_name", bankName);
     formData.append("bank_bic_or_swift_code", swiftCode);
@@ -394,6 +394,14 @@ export default function AddEmployee() {
                 />
                 <TextField
                   required
+                  label={t("EnterEmail")}
+                  name="email"
+                  type="text"
+                  defaultValue={accountEmail}
+                  onChange={(e) => setAccountEmail(e.target.value)}
+                />
+                <TextField
+                  required
                   name="date_of_birth"
                   type="date"
                   label={t("EnterDOB")}
@@ -494,12 +502,12 @@ export default function AddEmployee() {
               {t("CompanyInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
-              <TextField
+              {/* <TextField
                 label={t("EnterCompanyId")}
                 name="company_id"
                 defaultValue={companyId}
                 onChange={(e) => setCompanyId(e.target.value)}
-              />
+              /> */}
               <TextField
                 name="joining_date"
                 type="date"
@@ -593,18 +601,12 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
             </div>
-            <div>
+            {/* <div>
               <Typography variant="h6" className="font-semibold my-16">
                 {t("AccountInformation")}
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
-                <TextField
-                  label={t("EnterEmail")}
-                  name="email"
-                  type="text"
-                  defaultValue={accountEmail}
-                  onChange={(e) => setAccountEmail(e.target.value)}
-                />
+                
                 <TextField
                   label={t("EnterPassword")}
                   name="password"
@@ -613,7 +615,7 @@ export default function AddEmployee() {
                   onChange={(e) => setAccountPassword(e.target.value)}
                 />
               </div>
-            </div>
+            </div> */}
             <div>
               <Typography variant="h6" className="font-semibold my-16">
                 {t("BankInformation")}
@@ -670,7 +672,9 @@ export default function AddEmployee() {
                   label={t("Ordinary")}
                   name="MATERNITY LEAVE RATE (PER HR)"
                   // defaultValue={ordinaryTimeRate}
-                  value={ordinaryTimeRate !== null ? ordinaryTimeRate.toString() : ''}
+                  value={
+                    ordinaryTimeRate !== null ? ordinaryTimeRate.toString() : ""
+                  }
                   onChange={(e) => setOrdinaryTimeRate(e.target.value)}
                   type="number"
                 />
@@ -678,91 +682,91 @@ export default function AddEmployee() {
                   label={t("Maternity")}
                   name="MATERNITY LEAVE RATE (PER HR)"
                   // defaultValue={maternityLeaveRate}
-                  value={maternityLeaveRate !== null ? maternityLeaveRate.toString() : ''}
-                  type="number"
-                  inputProps={
-                    { readOnly: true, }
+                  value={
+                    maternityLeaveRate !== null
+                      ? maternityLeaveRate.toString()
+                      : ""
                   }
+                  type="number"
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("PaidSick")}
                   name="PAID SICK LEAVE RATE (PER HR)"
                   // defaultValue={paidSickLeaveRate}
-                  value={paidSickLeaveRate !== null ? paidSickLeaveRate.toString() : ''}
-                  type="number"
-                  inputProps={
-                    { readOnly: true, }
+                  value={
+                    paidSickLeaveRate !== null
+                      ? paidSickLeaveRate.toString()
+                      : ""
                   }
+                  type="number"
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("UnPaidSick")}
                   name="UNPAID SICK LEAVE RATE (PER HR)"
                   // defaultValue={unPaidSickLeaveRate}
-                  value={unPaidSickLeaveRate !== null ? unPaidSickLeaveRate.toString() : ''}
-                  type="number"
-                  inputProps={
-                    { readOnly: true, }
+                  value={
+                    unPaidSickLeaveRate !== null
+                      ? unPaidSickLeaveRate.toString()
+                      : ""
                   }
+                  type="number"
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("Absent")}
                   name="ABSENT"
                   // defaultValue={absent}
-                  value={absent !== null ? absent.toString() : ''}
+                  value={absent !== null ? absent.toString() : ""}
                   type="number"
-                  inputProps={
-                    { readOnly: true, }
-                  }
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("DoubleOvertime")}
                   name="DOUBLE OVERTIME RATE (PER HR)"
                   // defaultValue={doubleOverTimeRate}
-                  value={doubleOverTimeRate !== null ? doubleOverTimeRate.toString() : ''}
-                  type="number"
-                  inputProps={
-                    { readOnly: true, }
+                  value={
+                    doubleOverTimeRate !== null
+                      ? doubleOverTimeRate.toString()
+                      : ""
                   }
+                  type="number"
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("RecuperatedHours")}
                   name="RECUPERATED HOURS (PER HR)"
                   // defaultValue={recuperatedHours}
-                  value={recuperatedHours !== null ? recuperatedHours.toString() : ''}
-                  type="number"
-                  inputProps={
-                    { readOnly: true, }
+                  value={
+                    recuperatedHours !== null ? recuperatedHours.toString() : ""
                   }
+                  type="number"
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("Bonus")}
                   name="BONUS (PER HR)"
                   // defaultValue={bonus}
-                  value={bonus !== null ? bonus.toString() : ''}
+                  value={bonus !== null ? bonus.toString() : ""}
                   type="number"
-                  inputProps={
-                    { readOnly: true, }
-                  }
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("Overtime")}
                   name="OVERTIME RATE (PER HR)"
                   // defaultValue={overTimeRate}
-                  value={overTimeRate !== null ? overTimeRate.toString() : ''}
+                  value={overTimeRate !== null ? overTimeRate.toString() : ""}
                   type="number"
-                  inputProps={
-                    { readOnly: true, }
-                  }
+                  inputProps={{ readOnly: true }}
                 />
                 <TextField
                   label={t("HolidayRate")}
                   name="HOLIDAY RATE (PER HR)"
                   // defaultValue={holidayRate}
-                  value={holidayRate !== null ? holidayRate.toString() : ''}
+                  value={holidayRate !== null ? holidayRate.toString() : ""}
                   type="number"
-                  inputProps={
-                    { readOnly: true, }
-                  }
+                  inputProps={{ readOnly: true }}
                 />
               </div>
             </div>
