@@ -12,6 +12,7 @@ import {
 import { Link } from "react-router-dom";
 
 export default function HomeEmployeeAction() {
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   return (
     <TableContainer component={Paper} className="mt-24">
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -26,8 +27,12 @@ export default function HomeEmployeeAction() {
         </TableHead>
         <TableBody>
           <TableRow>
-            <TableCell className="border-r-4">Mr X</TableCell>
-            <TableCell className="border-r-4">Mr Y</TableCell>
+            <TableCell className="border-r-4">
+              {
+                userInfo?.user_name
+              }
+            </TableCell>
+            <TableCell className="border-r-4"></TableCell>
             <TableCell className="flex gap-4 justify-center">
               <Link to='/profile'>
                 <Button variant="contained" color="info">
