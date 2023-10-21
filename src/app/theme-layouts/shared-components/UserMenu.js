@@ -12,6 +12,7 @@ import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import { selectUser } from "app/store/userSlice";
 import { toast } from "react-toastify";
 import { AuthContext } from "src/app/context/AuthProvider";
+import logo from "../../../images/company_logo.jpg"
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
@@ -70,15 +71,20 @@ function UserMenu(props) {
           </Typography>
         </div>
 
-        {user?.data.photoURL ? (
+        {/* {user?.data.photoURL ? (
           <Avatar
             className="md:mx-4"
             alt="user photo"
-            src={user?.data.photoURL}
+            src={logo}
           />
         ) : (
           <Avatar className="md:mx-4">{user?.data.displayName[0]}</Avatar>
-        )}
+        )} */}
+        <Avatar
+            className="md:mx-4"
+            alt="user photo"
+            src="https://bfin.technology/wp-content/uploads/2022/12/cropped-favicon-1-180x180.png"
+          />
       </Button>
 
       <Popover

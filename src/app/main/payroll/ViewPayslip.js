@@ -81,10 +81,10 @@ export default function ViewPayslip() {
               {" "}
               <span className="font-semibold">Name:</span> {user_info?.name}
             </p>
-            <p>
+            {/* <p>
               {" "}
               <span className="font-semibold">Id:</span> {user_info?.id}
-            </p>
+            </p> */}
             <p>
               {" "}
               <span className="font-semibold">Email:</span> {user_info?.email}
@@ -100,12 +100,12 @@ export default function ViewPayslip() {
             <p>
               {" "}
               <span className="font-semibold">Designation:</span>{" "}
-              {user_info?.designation_id}
+              {user_info?.designation}
             </p>
             <p>
               {" "}
               <span className="font-semibold">Department:</span>{" "}
-              {user_info?.department_id}
+              {user_info?.department}
             </p>
             {/* <p>
               {" "}
@@ -709,7 +709,7 @@ export default function ViewPayslip() {
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-xl font-semibold" colSpan={4}>
-                      Net Pay:
+                      Net Pay:{payslip_info?.total_net_pay}
                     </TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
@@ -749,10 +749,14 @@ export default function ViewPayslip() {
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-normal text-center"></TableCell>
+                    {/* <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-normal text-center"></TableCell>
                     <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
+                    <TableCell className="text-normal text-center"></TableCell> */}
+                    <TableCell className="text-normal" colSpan={4}>
+                      <span className="font-semibold">Payment Date:</span>{" "}
+                      {payslip_info?.payment_date}
+                    </TableCell>
                   </TableRow>
                 </TableBody>
               </Table>

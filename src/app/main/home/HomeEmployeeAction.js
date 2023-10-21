@@ -29,22 +29,22 @@ export default function HomeEmployeeAction() {
             <TableCell className="border-r-4">Mr X</TableCell>
             <TableCell className="border-r-4">Mr Y</TableCell>
             <TableCell className="flex gap-4 justify-center">
-              <Link>
+              <Link to='/profile'>
                 <Button variant="contained" color="info">
                   Information
                 </Button>
               </Link>
-              <Link>
+              {/* <Link>
                 <Button variant="contained" color="primary">
                   Documents
                 </Button>
-              </Link>
+              </Link> */}
               <Link to="/attandance">
                 <Button variant="contained" color="success">
                   Attendance
                 </Button>
               </Link>
-              <Link to={'/projects'}>
+              <Link to='/projects'>
                 <Button variant="contained" color="warning">
                   Task
                 </Button>

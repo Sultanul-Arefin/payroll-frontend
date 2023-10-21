@@ -73,7 +73,7 @@ export default function UpdateEmployee() {
     user_details,
   } = employee;
 
-  // console.log(employee);
+  console.log(employee);
 
   // attachments array
   const [contractDocs, setContractDocs] = useState([]);
@@ -125,6 +125,7 @@ export default function UpdateEmployee() {
   const [assign, setAssign] = useState("");
   const [payslipType, setPayslipType] = useState("");
   const [attendanceType, setAttendanceType] = useState("");
+  const [employeeType, setEmployeeType] = useState("");
   // bank information
   const [paymentType, setPaymentType] = useState("");
   const [bankName, setBankName] = useState("");
@@ -221,9 +222,9 @@ export default function UpdateEmployee() {
     assign && formData.append("assign_to", assign);
     payslipType && formData.append("payslip_type", payslipType);
     attendanceType && formData.append("attendance_type", attendanceType);
+    employeeType && formData.append("employee_type", employeeType);
 
     //bank information
-    // paymentType && formData.append("payment_type", paymentType);
     bankName && formData.append("bank_name", bankName);
     swiftCode && formData.append("bank_bic_or_swift_code", swiftCode);
     accountNumber && formData.append("bank_iban_or_account_no", accountNumber);
@@ -562,12 +563,6 @@ export default function UpdateEmployee() {
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
-                  label={t("EnterCompanyId")}
-                  name="company_id"
-                  defaultValue={companyId ? companyId : company_id}
-                  onChange={(e) => setCompanyId(e.target.value)}
-                />
-                <TextField
                   name="joining_date"
                   type="date"
                   label={t("EnterJoiningDate")}
@@ -592,6 +587,27 @@ export default function UpdateEmployee() {
                         {e.department_name}
                       </MenuItem>
                     ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="department-label">
+                    {"Select Payslip Type"}
+                  </InputLabel>
+                  <Select
+                    labelId="department-label"
+                    id="department_id"
+                    label={"Select Payslip Type"}
+                    defaultValue={
+                      employee?.employee_type
+                        ? employee?.employee_type
+                        : employeeType
+                    }
+                    onChange={(e) => setEmployeeType(e.target.value)}
+                  >
+                    <MenuItem value={"1"}>Full Time</MenuItem>
+                    <MenuItem value={"2"}>Part Time</MenuItem>
+                    <MenuItem value={"3"}>Flexible Time</MenuItem>
+                    <MenuItem value={"4"}>Contractual</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
@@ -649,7 +665,11 @@ export default function UpdateEmployee() {
                 <FormControl fullWidth>
                   <InputLabel id="attendance-label">Attendance Type</InputLabel>
                   <Select
-                    defaultValue={attendanceType ? attendanceType : user_details?.attendance_type}
+                    defaultValue={
+                      attendanceType
+                        ? attendanceType
+                        : user_details?.attendance_type
+                    }
                     onChange={(e) => setAttendanceType(e.target.value)}
                     labelId="attendance-label"
                     name="attendance"

@@ -71,16 +71,17 @@ export default function AddEmployee() {
   const [userNidNumber, setUserNidNumber] = useState("");
   const [userTinNumber, setUserTinNumber] = useState("");
   // ofiice information states
-  const [companyId, setCompanyId] = useState("");
+  // const [companyId, setCompanyId] = useState("");
   const [joiningDate, setJoiningDate] = useState("");
   const [department, setDepartment] = useState("");
   const [designation, setDesignation] = useState("");
   const [assign, setAssign] = useState("");
+  const [employeeType, setEmployeeType] = useState("");
   const [payslipType, setPayslipType] = useState("");
   const [attendanceType, setAttendanceType] = useState("");
   // account information
   const [accountEmail, setAccountEmail] = useState("");
-  const [accountPassword, setAccountPassword] = useState("");
+  // const [accountPassword, setAccountPassword] = useState("");
   // bank information
   const [bankName, setBankName] = useState("");
   const [swiftCode, setSwiftCode] = useState("");
@@ -181,6 +182,7 @@ export default function AddEmployee() {
     formData.append("designation_id", designation);
     formData.append("assign_to", assign);
     formData.append("payslip_type", payslipType);
+    formData.append("employee_type", employeeType);
     formData.append("attendance_type", attendanceType);
     // account information
     formData.append("email", accountEmail);
@@ -251,21 +253,25 @@ export default function AddEmployee() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/user`, requestOptions)
-      .then((response) => response.json())
-      .then((jsonResponse) => {
-        if (jsonResponse.status === "success") {
-          toast.success(jsonResponse.message);
-          navigate("/company/employee");
-        } else if (jsonResponse.status === "error") {
-          if (jsonResponse.message === "Unauthenticated Request!") {
-            navigate("/sign-in");
-          } else {
-            toast.error(jsonResponse.message);
+    if (wages === null || ordinaryTimeRate === null) {
+      toast.error("Please Fill the wages field!");
+    } else {
+      fetch(`https://tellpe.com/api/v1/user`, requestOptions)
+        .then((response) => response.json())
+        .then((jsonResponse) => {
+          if (jsonResponse.status === "success") {
+            toast.success(jsonResponse.message);
+            navigate("/company/employee");
+          } else if (jsonResponse.status === "error") {
+            if (jsonResponse.message === "Unauthenticated Request!") {
+              navigate("/sign-in");
+            } else {
+              toast.error(jsonResponse.message);
+            }
           }
-        }
-      })
-      .catch((error) => console.error(error));
+        })
+        .catch((error) => console.error(error));
+    }
   };
   //get employees
   useEffect(() => {
@@ -552,6 +558,23 @@ export default function AddEmployee() {
                       {e.name}
                     </MenuItem>
                   ))}
+                </Select>
+              </FormControl>
+              <FormControl fullWidth>
+                <InputLabel id="designation-label">
+                  {"Employee Type"}
+                </InputLabel>
+                <Select
+                  defaultValue={employeeType}
+                  labelId="designation-label"
+                  id="designation_id"
+                  label={"Employee Type"}
+                  onChange={(e) => setEmployeeType(e.target.value)}
+                >
+                  <MenuItem value={"1"}>Full Time</MenuItem>
+                  <MenuItem value={"2"}>Part Time</MenuItem>
+                  <MenuItem value={"3"}>Flexible Time</MenuItem>
+                  <MenuItem value={"4"}>Contractual</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>

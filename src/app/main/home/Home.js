@@ -26,7 +26,7 @@ export default function Home() {
   }, [shouldReload]);
   return (
     <section className="p-24">
-      {userInfo.user_role === "employee" ? (
+      {userInfo.user_role === "EMPLOYEE" ? (
         <>
           <HomeEmployeeAction />
           <div className="md:w-2/3">

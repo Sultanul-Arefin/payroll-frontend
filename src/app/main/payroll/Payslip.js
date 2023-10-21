@@ -196,9 +196,16 @@ export default function Payslip() {
         <p className="text-xl font-bold dark:text-white">
           {t("GeneralPayslipList")}
         </p>
-        <Button variant="contained" color="secondary" onClick={handleClickOpen}>
-          {t("CreateNewPayslip")}
-        </Button>
+        {userInfo.user_role !== "EMPLOYEE" && (
+          <Button
+            variant="contained"
+            color="secondary"
+            onClick={handleClickOpen}
+          >
+            {t("CreateNewPayslip")}
+          </Button>
+        )}
+
         {/* create new payslip modal */}
         <Dialog
           open={open}

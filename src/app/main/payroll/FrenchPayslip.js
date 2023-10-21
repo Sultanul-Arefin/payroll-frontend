@@ -102,12 +102,12 @@ export default function FrenchPayslip() {
             <p>
               {" "}
               <span className="font-semibold">Designation:</span>{" "}
-              {user_info?.designation_id}
+              {user_info?.designation}
             </p>
             <p>
               {" "}
               <span className="font-semibold">Department:</span>{" "}
-              {user_info?.department_id}
+              {user_info?.department}
             </p>
             {/* <p>
               {" "}

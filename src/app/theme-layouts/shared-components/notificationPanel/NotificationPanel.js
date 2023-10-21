@@ -18,7 +18,7 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import { Button } from "@mui/material";
+import { Button, CircularProgress } from "@mui/material";
 
 import {
   addNotification,
@@ -124,9 +124,9 @@ function NotificationPanel(props) {
     return response.json();
   }
 
-  if (isLoading) {
-    return <Loader />;
-  }
+  // if (isLoading) {
+  //   return <CircularProgress />;
+  // }
 
   if (isError) {
     return console.error(isError.message);
