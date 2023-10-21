@@ -15,28 +15,6 @@ import Loader from "src/components/Loader";
 export default function ViewPayslip() {
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
-  // const employee = {
-  //   name: "Nashed",
-  //   id: "EMP-63",
-  //   email: "nashed@gmail.com",
-  //   contact: "+8801318214398",
-  //   address: "ECB Chattar, Dhaka 1206",
-  //   designation: "React Js Developer",
-  //   type: "Full Time",
-  //   entry_date: "14-05-23",
-  //   month: "July",
-  //   pay_period: "01-07-23 to 31-07-23",
-  //   social_no: "No NID",
-  //   tax_no: "No Tax No",
-  // };
-  // const company = {
-  //   name: "BFIN IT PVT LTD",
-  //   address: "2/23 Rajia Sultana road,mohammadpur,Dhaka.",
-  //   website: " https://www.bfin.company",
-  //   email: "finbco@gmail.com",
-  //   registration_no: "C-150397/2019",
-  //   government_no: "53521773100012",
-  // };
   const [viewsData, setViewsData] = useState({});
   const { payslip_info, user_info, company_info } = viewsData;
   console.log(viewsData);

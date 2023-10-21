@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 export default function CompanyDetails() {
   const { t } = useTranslation();
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -76,11 +77,19 @@ export default function CompanyDetails() {
               />
             )}
 
-            <Link to="/company/update">
+            {userInfo.user_role !== "EMPLOYEE" && (
+              <Link to="/company/update">
+                <Button variant="contained" color="secondary">
+                  {t("CompanyUpdateButton")}
+                </Button>
+              </Link>
+            )}
+
+            {/* <Link to="/company/update">
               <Button variant="contained" color="secondary">
                 {t("CompanyUpdateButton")}
               </Button>
-            </Link>
+            </Link> */}
           </div>
           <Typography variant="h6" className="font-semibold my-24">
             {t("CompanyInformation")}
