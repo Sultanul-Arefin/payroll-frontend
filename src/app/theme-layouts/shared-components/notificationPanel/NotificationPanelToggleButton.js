@@ -6,11 +6,39 @@ import FuseSvgIcon from '@fuse/core/FuseSvgIcon';
 import reducer from './store';
 import { selectNotifications } from './store/dataSlice';
 import { toggleNotificationPanel } from './store/stateSlice';
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 
 function NotificationPanelToggleButton(props) {
-  const notifications = useSelector(selectNotifications);
+  // const notifications = useSelector(selectNotifications);
 
   const dispatch = useDispatch();
+
+  const { isError, data } = useQuery(
+    ["notifications"],
+    fetchGetData
+  );
+  async function fetchGetData() {
+    const response = await fetch(
+      `https://tellpe.com/api/v1/notifications/un-read`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        },
+      }
+    );
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    if (response.status === 401) {
+      navigate("/sign-in");
+    }
+    return response.json();
+  }
+
+  if (isError) {
+    return console.error(isError.message);
+  }
 
   return (
     <IconButton
@@ -18,7 +46,7 @@ function NotificationPanelToggleButton(props) {
       onClick={(ev) => dispatch(toggleNotificationPanel())}
       size="large"
     >
-      <Badge color="secondary" variant="dot" invisible={notifications.length === 0}>
+      <Badge color="secondary" variant={data?.data?.notifications?.length > 0 ? "dot" : ""} invisible={data?.data?.notifications?.length === 0}>
         {props.children}
       </Badge>
     </IconButton>

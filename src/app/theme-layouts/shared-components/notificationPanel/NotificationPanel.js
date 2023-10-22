@@ -53,8 +53,6 @@ function NotificationPanel(props) {
   const [open, setOpen] = React.useState(false);
   const [dialoge, setDialoge] = React.useState({});
 
-  
-
   const handleClose = () => {
     setOpen(false);
     setDialoge({});
@@ -188,7 +186,7 @@ function NotificationPanel(props) {
                 key={i}
                 onClick={() => handleClickOpen(item)}
                 className="relative cursor-pointer mb-16 flex gap-6 items-center shadow hover:shadow-xl rounded p-12 bg-white duration-300 ease-linear"
-              > 
+              >
                 <div>
                   <NotificationsActiveIcon className="text-navy" />
                 </div>
@@ -235,17 +233,19 @@ function NotificationPanel(props) {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle id="alert-dialog-title">{"Details"}</DialogTitle>
         <DialogContent>
           <div>
-            <p>
-              <span className="font-semibold">Title:</span>{" "}
-              {dialoge?.data?.title}
-            </p>
+            <p className="text-xl font-semibold">{dialoge?.data?.title}</p>
+            <div className="flex items-center gap-4 my-8">
+              <p className="text-sm">{dialoge?.data?.action_by?.name}</p>
+              <div className="h-12 w-2 bg-navy"></div>
+              <p className="text-sm">{dialoge?.data?.action_at}</p>
+            </div>
             <p>
               <span className="font-semibold">Description:</span>{" "}
               {dialoge?.data?.description}
             </p>
+            <div className="my-8 h-2 bg-navy w-full" />
             <p className="font-semibold">Action By:</p>
             <p>
               <span className="font-semibold"> Name: </span>{" "}
@@ -255,14 +255,23 @@ function NotificationPanel(props) {
               <span className="font-semibold">Email: </span>{" "}
               {dialoge?.data?.action_by?.email}
             </p>
-            <p>
-              <span className="font-semibold">Phone: </span>{" "}
-              {dialoge?.data?.action_by?.phone}
-            </p>
+            {dialoge?.data?.action_by?.phone && (
+              <p>
+                <span className="font-semibold">Phone: </span>{" "}
+                {dialoge?.data?.action_by?.phone}
+              </p>
+            )}
           </div>
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose}>Close</Button>
+          <Button
+            onClick={handleClose}
+            variant="contained"
+            size="small"
+            color="error"
+          >
+            Close
+          </Button>
         </DialogActions>
       </Dialog>
     </StyledSwipeableDrawer>
