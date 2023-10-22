@@ -9,6 +9,8 @@ export default function HomeCompanyOverview() {
   const [loading, setLoading] = useState(false);
   const [employessCount, setEmployessCount] = useState({});
   const [departmentsCount, setDepartmentsCount] = useState({});
+  const [paidSalary, setPaidSalary] = useState({});
+  const [staffCost, setStaffCost] = useState({});
   // get employees count
   useEffect(() => {
     const fetchData = async () => {
@@ -65,6 +67,62 @@ export default function HomeCompanyOverview() {
 
     fetchData();
   }, []);
+  // get paid salary
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/dashboard/total-paid-salary",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+
+        if (response.status === 401) {
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setPaidSalary(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+      setLoading(false);
+    };
+
+    fetchData();
+  }, []);
+  // get staff cost
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/dashboard/total-staff-cost",
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+
+        if (response.status === 401) {
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setStaffCost(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+      setLoading(false);
+    };
+
+    fetchData();
+  }, []);
   return (
     <>
       {loading ? (
@@ -72,7 +130,7 @@ export default function HomeCompanyOverview() {
       ) : (
         <div>
           <p className="font-semibold text-[24px]">{t('HomeCompany')}</p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-24 mt-24">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-24 mt-24">
             <Paper className="p-12 text-center">
               <p className="text-[64px] font-bold text-navy">
                 {employessCount?.count}
@@ -86,12 +144,16 @@ export default function HomeCompanyOverview() {
               <p className="text-[14px] font-semibold">{t('HomeDepartments')}</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[64px] font-bold text-navy">16</p>
-              <p className="text-[14px] font-semibold">{t('HomeRequests')}</p>
+              <p className="text-[64px] font-bold text-navy">
+                {paidSalary?.total_paid_salary}
+              </p>
+              <p className="text-[14px] font-semibold">Total Paid Salary</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[64px] font-bold text-navy">16</p>
-              <p className="text-[14px] font-semibold">{t('HomeRequests')}</p>
+              <p className="text-[64px] font-bold text-navy">
+                {staffCost?.total_staff_cost}
+              </p>
+              <p className="text-[14px] font-semibold">Total Staff Cost</p>
             </Paper>
           </div>
         </div>

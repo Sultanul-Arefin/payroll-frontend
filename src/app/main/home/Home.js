@@ -37,7 +37,7 @@ export default function Home() {
       ) : (
         <>
           <HomeCompanyOverview />
-          <HomeFinanceDashboard />
+          {/* <HomeFinanceDashboard /> */}
           <HomeChart />
           <div className="md:w-2/3">
             <HomeAgenda />
