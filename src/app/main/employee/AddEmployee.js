@@ -19,6 +19,7 @@ import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { t } from "i18next";
+import { MoonLoader } from "react-spinners";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -159,8 +160,10 @@ export default function AddEmployee() {
   const [departments, setDepartments] = useState([]);
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
+  const [loader, setLoader] = useState(false);
   //add a employee
   const handleAddEmployee = () => {
+    setLoader(true);
     const formData = new FormData();
     // personal information
     formData.append("user_image", userImage);
@@ -253,20 +256,23 @@ export default function AddEmployee() {
       },
       body: formData,
     };
-    if (wages === null || ordinaryTimeRate === null) {
+    if (wages === null && ordinaryTimeRate === null) {
       toast.error("Please Fill the wages field!");
+      setLoader(false);
     } else {
       fetch(`https://tellpe.com/api/v1/user`, requestOptions)
         .then((response) => response.json())
         .then((jsonResponse) => {
           if (jsonResponse.status === "success") {
             toast.success(jsonResponse.message);
+            setLoader(false);
             navigate("/company/employee");
           } else if (jsonResponse.status === "error") {
             if (jsonResponse.message === "Unauthenticated Request!") {
               navigate("/sign-in");
             } else {
               toast.error(jsonResponse.message);
+              setLoader(false);
             }
           }
         })
@@ -346,7 +352,7 @@ export default function AddEmployee() {
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <Tabs
             value={value}
-            onChange={handleChange}
+            // onChange={handleChange}
             textColor="secondary"
             indicatorColor="secondary"
             aria-label="basic tabs example"
@@ -489,11 +495,29 @@ export default function AddEmployee() {
                   onChange={(e) => setUserTinNumber(e.target.value)}
                 />
               </div>
-              <div className="flex justify-center mt-24">
+              <p className="mt-24 mb-12 text-center font-semibold text-navy">
+                Please update all fields to continue.
+              </p>
+              <div className="flex justify-center">
                 <Button
                   variant="contained"
                   color="secondary"
                   onClick={() => setValue(1)}
+                  disabled={
+                    userImage === null ||
+                    userName === "" ||
+                    accountEmail === "" ||
+                    dob === "" ||
+                    gender === "" ||
+                    userPhone === "" ||
+                    userArea === "" ||
+                    userCity === "" ||
+                    userZipCide === "" ||
+                    userCountry === "" ||
+                    userPassportNumber === "" ||
+                    userNidNumber === "" ||
+                    userTinNumber === ""
+                  }
                 >
                   {t("Next")}
                 </Button>
@@ -508,12 +532,6 @@ export default function AddEmployee() {
               {t("CompanyInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
-              {/* <TextField
-                label={t("EnterCompanyId")}
-                name="company_id"
-                defaultValue={companyId}
-                onChange={(e) => setCompanyId(e.target.value)}
-              /> */}
               <TextField
                 name="joining_date"
                 type="date"
@@ -624,21 +642,6 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
             </div>
-            {/* <div>
-              <Typography variant="h6" className="font-semibold my-16">
-                {t("AccountInformation")}
-              </Typography>
-              <div className="grid sm:grid-cols-2 gap-16">
-                
-                <TextField
-                  label={t("EnterPassword")}
-                  name="password"
-                  type="password"
-                  defaultValue={accountPassword}
-                  onChange={(e) => setAccountPassword(e.target.value)}
-                />
-              </div>
-            </div> */}
             <div>
               <Typography variant="h6" className="font-semibold my-16">
                 {t("BankInformation")}
@@ -694,7 +697,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("Ordinary")}
                   name="MATERNITY LEAVE RATE (PER HR)"
-                  // defaultValue={ordinaryTimeRate}
                   value={
                     ordinaryTimeRate !== null ? ordinaryTimeRate.toString() : ""
                   }
@@ -704,7 +706,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("Maternity")}
                   name="MATERNITY LEAVE RATE (PER HR)"
-                  // defaultValue={maternityLeaveRate}
                   value={
                     maternityLeaveRate !== null
                       ? maternityLeaveRate.toString()
@@ -716,7 +717,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("PaidSick")}
                   name="PAID SICK LEAVE RATE (PER HR)"
-                  // defaultValue={paidSickLeaveRate}
                   value={
                     paidSickLeaveRate !== null
                       ? paidSickLeaveRate.toString()
@@ -728,7 +728,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("UnPaidSick")}
                   name="UNPAID SICK LEAVE RATE (PER HR)"
-                  // defaultValue={unPaidSickLeaveRate}
                   value={
                     unPaidSickLeaveRate !== null
                       ? unPaidSickLeaveRate.toString()
@@ -740,7 +739,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("Absent")}
                   name="ABSENT"
-                  // defaultValue={absent}
                   value={absent !== null ? absent.toString() : ""}
                   type="number"
                   inputProps={{ readOnly: true }}
@@ -748,7 +746,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("DoubleOvertime")}
                   name="DOUBLE OVERTIME RATE (PER HR)"
-                  // defaultValue={doubleOverTimeRate}
                   value={
                     doubleOverTimeRate !== null
                       ? doubleOverTimeRate.toString()
@@ -760,7 +757,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("RecuperatedHours")}
                   name="RECUPERATED HOURS (PER HR)"
-                  // defaultValue={recuperatedHours}
                   value={
                     recuperatedHours !== null ? recuperatedHours.toString() : ""
                   }
@@ -770,7 +766,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("Bonus")}
                   name="BONUS (PER HR)"
-                  // defaultValue={bonus}
                   value={bonus !== null ? bonus.toString() : ""}
                   type="number"
                   inputProps={{ readOnly: true }}
@@ -778,7 +773,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("Overtime")}
                   name="OVERTIME RATE (PER HR)"
-                  // defaultValue={overTimeRate}
                   value={overTimeRate !== null ? overTimeRate.toString() : ""}
                   type="number"
                   inputProps={{ readOnly: true }}
@@ -786,7 +780,6 @@ export default function AddEmployee() {
                 <TextField
                   label={t("HolidayRate")}
                   name="HOLIDAY RATE (PER HR)"
-                  // defaultValue={holidayRate}
                   value={holidayRate !== null ? holidayRate.toString() : ""}
                   type="number"
                   inputProps={{ readOnly: true }}
@@ -805,17 +798,55 @@ export default function AddEmployee() {
                 variant="contained"
                 color="secondary"
                 onClick={() => setValue(2)}
+                disabled={
+                  joiningDate === "" ||
+                  department === "" ||
+                  designation === "" ||
+                  employeeType === "" ||
+                  assign === "" ||
+                  payslipType === "" ||
+                  attendanceType === "" ||
+                  bankName === "" ||
+                  swiftCode === "" ||
+                  accountNumber === "" ||
+                  ordinaryTimeRate === null
+                }
               >
                 {t("Next")}
               </Button>
             </div>
-            <div className="flex justify-end">
+            <div className="flex justify-between">
+              <p className="font-semibold text-navy">
+                Please update all fields to save or continue.
+              </p>
               <Button
                 variant="contained"
                 color="success"
                 onClick={handleAddEmployee}
+                className="flex items-center gap-4"
+                disabled={
+                  joiningDate === "" ||
+                  department === "" ||
+                  designation === "" ||
+                  employeeType === "" ||
+                  assign === "" ||
+                  payslipType === "" ||
+                  attendanceType === "" ||
+                  bankName === "" ||
+                  swiftCode === "" ||
+                  accountNumber === "" ||
+                  ordinaryTimeRate === null
+                }
               >
                 {t("Save")}
+                {loader && (
+                  <MoonLoader
+                    color={"#ffffff"}
+                    size={15}
+                    aria-label="Loading Spinner"
+                    data-testid="loader"
+                  />
+                )}
               </Button>
             </div>
           </div>
@@ -901,8 +932,17 @@ export default function AddEmployee() {
               variant="contained"
               color="success"
               onClick={handleAddEmployee}
+              className="flex items-center gap-4"
             >
               {t("Save")}
+              {loader && (
+                <MoonLoader
+                  color={"#ffffff"}
+                  size={15}
+                  aria-label="Loading Spinner"
+                  data-testid="loader"
+                />
+              )}
             </Button>
           </div>
         </CustomTabPanel>
@@ -983,8 +1023,17 @@ export default function AddEmployee() {
               variant="contained"
               color="success"
               onClick={handleAddEmployee}
+              className="flex items-center gap-4"
             >
               {t("Save")}
+              {loader && (
+                <MoonLoader
+                  color={"#ffffff"}
+                  size={15}
+                  aria-label="Loading Spinner"
+                  data-testid="loader"
+                />
+              )}
             </Button>
           </div>
         </CustomTabPanel>
@@ -1078,8 +1127,17 @@ export default function AddEmployee() {
               variant="contained"
               color="success"
               onClick={handleAddEmployee}
+              className="flex items-center gap-4"
             >
               {t("Save")}
+              {loader && (
+                <MoonLoader
+                  color={"#ffffff"}
+                  size={15}
+                  aria-label="Loading Spinner"
+                  data-testid="loader"
+                />
+              )}
             </Button>
           </div>
         </CustomTabPanel>
