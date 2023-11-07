@@ -50,7 +50,7 @@ export default function ViewPayslip() {
   }, []);
   return (
     <section className="p-24 sm:container sm:mx-auto">
-      <p className="text-xl font-bold dark:text-white">EMPLOYEE PAYSLIP</p>
+      <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
       <div className="mt-24 grid md:grid-cols-2 gap-16">
         <Paper className="p-24">
           <p className="font-semibold">Employee Details</p>
@@ -146,7 +146,7 @@ export default function ViewPayslip() {
         </Paper>
       </div>
       <div>
-        <p className="font-semibold mt-24 text-xl">
+        <p className="font-semibold mt-24">
           Government Employment Convention Regulation References:
         </p>
         {loader ? (
@@ -157,49 +157,49 @@ export default function ViewPayslip() {
               <Table sx={{ minWidth: 650 }} aria-label="simple table">
                 <TableHead className="bg-navy">
                   <TableRow>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Pay Details
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Base Amount / Hours
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Rate
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Fixed Pay Details
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Additional Pay
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Wage Deductions
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Fixed Pay
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Taxable Allowances
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Non-Taxable Allowances
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Gross Pay
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Taxable Gross Pay
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Tax Ammount
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Pay due before deductions
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Staff Social Charges
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Net Pay
                     </TableCell>
                   </TableRow>
@@ -272,49 +272,49 @@ export default function ViewPayslip() {
                     </TableRow>
                   ))}
                   <TableRow className="bg-blue-gray-A700">
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       0
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       0
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       0
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       0
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       0
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       0
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.taxable_allowance}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.non_taxable_allowance}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.total_gross_pay}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.taxable_gross_pay}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.tax_amount}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.pay_due_before_deduction}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.staff_social_charges}
                     </TableCell>
-                    <TableCell className="text-white text-normal text-center border-l-4">
+                    <TableCell className="text-white text-sm text-center border-l-4">
                       {payslip_info?.total_net_pay}
                     </TableCell>
                   </TableRow>
@@ -325,17 +325,17 @@ export default function ViewPayslip() {
               <Table sx={{ minWidth: 650 }} aria-label="simple table">
                 <TableHead className="bg-navy">
                   <TableRow>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       OTHERS DEDUCTIONS
                     </TableCell>
                     <TableCell
-                      className="text-white text-normal text-center"
+                      className="text-white text-sm text-center"
                       colSpan={3}
                     >
                       Employee (Staff) Social Charges
                     </TableCell>
                     <TableCell
-                      className="text-white text-normal text-center"
+                      className="text-white text-sm text-center"
                       colSpan={3}
                     >
                       Company Contribution
@@ -345,43 +345,43 @@ export default function ViewPayslip() {
                 <TableBody>
                   <TableRow className="border-b-4">
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Base
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Rate/Percentage
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Amount
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Base
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Rate/Percentage
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Amount
                     </TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="text-normal text-center">
+                    <TableCell className="text-sm text-center">
                       Total
                     </TableCell>
                     <TableCell></TableCell>
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-center border-l-4 border-r-4">
+                    <TableCell className="text-sm text-center border-l-4 border-r-4">
                       0
                     </TableCell>
                     <TableCell></TableCell>
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       0
                     </TableCell>
                   </TableRow>
                   <TableRow className="bg-blue-gray-A700">
                     <TableCell
-                      className="text-white text-normal text-center"
+                      className="text-white text-sm text-center"
                       colSpan={4}
                     >
                       Total Employee (Staff) Contributions & Deductibles:
@@ -397,17 +397,17 @@ export default function ViewPayslip() {
               <Table sx={{ minWidth: 650 }} aria-label="simple table">
                 <TableHead className="bg-navy">
                   <TableRow>
-                    <TableCell className="text-white text-normal text-center">
+                    <TableCell className="text-white text-sm text-center">
                       SOCIAL DEDUCTIONS
                     </TableCell>
                     <TableCell
-                      className="text-white text-normal text-center"
+                      className="text-white text-sm text-center"
                       colSpan={3}
                     >
                       Employee (Staff) Social Charges
                     </TableCell>
                     <TableCell
-                      className="text-white text-normal text-center"
+                      className="text-white text-sm text-center"
                       colSpan={3}
                     >
                       Company Contribution
@@ -417,43 +417,43 @@ export default function ViewPayslip() {
                 <TableBody>
                   <TableRow className="border-b-4">
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Base
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Rate/Percentage
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Amount
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Base
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Rate/Percentage
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       Amount
                     </TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="text-normal text-center">
+                    <TableCell className="text-sm text-center">
                       Total
                     </TableCell>
                     <TableCell></TableCell>
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-center border-l-4 border-r-4">
+                    <TableCell className="text-sm text-center border-l-4 border-r-4">
                       0
                     </TableCell>
                     <TableCell></TableCell>
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       0
                     </TableCell>
                   </TableRow>
                   <TableRow className="bg-blue-gray-A700">
                     <TableCell
-                      className="text-white text-normal text-center"
+                      className="text-white text-sm text-center"
                       colSpan={4}
                     >
                       Total Employee (Staff) Contributions & Deductibles:
@@ -470,111 +470,111 @@ export default function ViewPayslip() {
                 <TableHead className="bg-navy">
                   <TableRow>
                     <TableCell></TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Hours
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Overtime Hours
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Fixed Pay
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Taxable Allowances
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Non Taxable Allowances
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Gross Pay
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Taxable Gross Pay
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Y.T.D Tax Paid
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Staff Contribution
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Company Contribution
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Staff Cost
                     </TableCell>
-                    <TableCell className="text-white text-center">
+                    <TableCell className="text-white text-sm text-center">
                       Total Net Pay
                     </TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   <TableRow className="border-b-4">
-                    <TableCell>Monthly</TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm">Monthly</TableCell>
+                    <TableCell className="text-sm text-center border-l-4">
                       {payslip_info?.overall_calculation?.monthly[0]?.hours}
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.overtime_hours
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.total_fixed_pay
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.taxable_allowances
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.non_taxable_allowances
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.total_gross_pay
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.taxable_gross_pay
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.ytd_tax_paid
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.total_staff_contribution
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.total_company_contribution
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.total_staff_cost
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.monthly[0]
                           ?.total_net_pay
@@ -582,71 +582,71 @@ export default function ViewPayslip() {
                     </TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
-                    <TableCell>Yearly</TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm">Yearly</TableCell>
+                    <TableCell className="text-sm text-center border-l-4">
                       {payslip_info?.overall_calculation?.yearly[0]?.hours}
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.overtime_hours
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.total_fixed_pay
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.taxable_allowances
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.non_taxable_allowances
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.total_gross_pay
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.taxable_gross_pay
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.ytd_tax_paid
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.total_staff_contribution
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.total_company_contribution
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.total_staff_cost
                       }
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       {
                         payslip_info?.overall_calculation?.yearly[0]
                           ?.total_net_pay
@@ -655,83 +655,83 @@ export default function ViewPayslip() {
                   </TableRow>
                   <TableRow className="border-b-4 bg-blue-gray-A700">
                     <TableCell></TableCell>
-                    <TableCell className="text-normal text-white text-center">
+                    <TableCell className="text-sm text-white text-center">
                       HOLIDAY N-1
                     </TableCell>
-                    <TableCell className="text-normal text-white text-center">
+                    <TableCell className="text-sm text-white text-center">
                       HOLIDAY N
                     </TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
-                    <TableCell className="text-normal text-center">
+                    <TableCell className="text-sm text-center">
                       Holiday Due
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4"></TableCell>
-                    <TableCell className="text-normal text-center border-l-4 border-r-4">
+                    <TableCell className="text-sm text-center border-l-4"></TableCell>
+                    <TableCell className="text-sm text-center border-l-4 border-r-4">
                       9
                     </TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-xl font-semibold" colSpan={4}>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm font-semibold" colSpan={4}>
                       Net Pay:{payslip_info?.total_net_pay}
                     </TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
-                    <TableCell className="text-normal text-center">
+                    <TableCell className="text-sm text-center">
                       Taken
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       1
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4 border-r-4">
+                    <TableCell className="text-sm text-center border-l-4 border-r-4">
                       0
                     </TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
                   </TableRow>
                   <TableRow className="border-b-4">
-                    <TableCell className="text-normal text-center">
+                    <TableCell className="text-sm text-center">
                       Balance
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4">
+                    <TableCell className="text-sm text-center border-l-4">
                       9
                     </TableCell>
-                    <TableCell className="text-normal text-center border-l-4 border-r-4">
+                    <TableCell className="text-sm text-center border-l-4 border-r-4">
                       10
                     </TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    {/* <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell>
-                    <TableCell className="text-normal text-center"></TableCell> */}
-                    <TableCell className="text-normal" colSpan={4}>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    {/* <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell>
+                    <TableCell className="text-sm text-center"></TableCell> */}
+                    <TableCell className="text-sm" colSpan={4}>
                       <span className="font-semibold">Payment Date:</span>{" "}
                       {payslip_info?.payment_date}
                     </TableCell>

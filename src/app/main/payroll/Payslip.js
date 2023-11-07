@@ -31,7 +31,6 @@ export default function Payslip() {
   const [employees, setEmployees] = useState([]);
   const [employeeId, setEmployeeId] = useState("");
   const [payslips, setPayslips] = useState([]);
-  console.log(payslips);
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();

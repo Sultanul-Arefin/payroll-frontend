@@ -11,10 +11,14 @@ import {
 } from "@mui/material";
 import { Box } from "@mui/system";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { MoonLoader } from "react-spinners";
 
 export default function SignUp() {
   const [packages, setPackages] = useState([]);
+  const [loader, setLoader] = useState(false);
   const [err, setErr] = useState("");
+  const navigate = useNavigate();
   // get package list
   useEffect(() => {
     const fetchData = async () => {
@@ -31,6 +35,7 @@ export default function SignUp() {
   }, []);
   //handle registration
   const handleRegistration = (e) => {
+    setLoader(true);
     e.preventDefault();
     setErr("");
     const form = e.target;
@@ -72,10 +77,13 @@ export default function SignUp() {
         .then((data) => {
           if (data.status === "success") {
             toast.success(data.message);
+            navigate("/sign-in");
             form.reset();
+            setLoader(false);
           }
           if (data.status === "error") {
             toast.error(data.message);
+            setLoader(false);
           }
         })
         .catch((e) => console.error(e));
@@ -218,11 +226,19 @@ export default function SignUp() {
             <Button
               variant="contained"
               color="secondary"
-              className="w-full mt-24"
+              className="flex gap-4 items-center w-full mt-16"
               type="submit"
               size="large"
             >
               Create account
+              {loader && (
+                <MoonLoader
+                  color={"#ffffff"}
+                  size={20}
+                  aria-label="Loading Spinner"
+                  data-testid="loader"
+                />
+              )}
             </Button>
           </form>
         </div>

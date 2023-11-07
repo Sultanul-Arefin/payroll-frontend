@@ -5,18 +5,47 @@ import ListItemText from "@mui/material/ListItemText";
 import MenuItem from "@mui/material/MenuItem";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import { selectUser } from "app/store/userSlice";
 import { toast } from "react-toastify";
 import { AuthContext } from "src/app/context/AuthProvider";
-import logo from "../../../images/company_logo.jpg"
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
   const [userMenu, setUserMenu] = useState(null);
+
+  const [userImage, setUserImage] = useState("");
+  console.log(userImage);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/user-information",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        console.log(jsonData);
+        setUserImage(jsonData?.data?.user_image);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   const userMenuClick = (event) => {
     setUserMenu(event.currentTarget);
@@ -70,20 +99,10 @@ function UserMenu(props) {
             {signedUser?.user_role}
           </Typography>
         </div>
-
-        {/* {user?.data.photoURL ? (
-          <Avatar
-            className="md:mx-4"
-            alt="user photo"
-            src={logo}
-          />
-        ) : (
-          <Avatar className="md:mx-4">{user?.data.displayName[0]}</Avatar>
-        )} */}
         <Avatar
             className="md:mx-4"
             alt="user photo"
-            src="https://bfin.technology/wp-content/uploads/2022/12/cropped-favicon-1-180x180.png"
+            src={userImage}
           />
       </Button>
 

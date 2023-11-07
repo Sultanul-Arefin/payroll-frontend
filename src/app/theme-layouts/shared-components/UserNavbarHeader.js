@@ -1,10 +1,9 @@
 import { styled } from '@mui/material/styles';
 import Avatar from '@mui/material/Avatar';
 import Typography from '@mui/material/Typography';
-import { useSelector } from 'react-redux';
-import { selectUser } from 'app/store/userSlice';
 import { AuthContext } from 'src/app/context/AuthProvider';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const Root = styled('div')(({ theme }) => ({
   '& .username, & .email': {
@@ -27,9 +26,36 @@ const Root = styled('div')(({ theme }) => ({
   },
 }));
 
-function UserNavbarHeader(props) {
-  const user = useSelector(selectUser);
-  const {packageInfo, signedUser} = useContext(AuthContext)
+function UserNavbarHeader() {
+  const [companyImage, setCompanyImage] = useState("");
+  const navigate = useNavigate();
+  const {packageInfo, signedUser} = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/user-information",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        setCompanyImage(jsonData?.data?.company_image);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
     <Root className="user relative flex flex-col items-center justify-center p-16 pb-14 shadow-0">
       <div className="flex items-center justify-center mb-24">
@@ -39,11 +65,9 @@ function UserNavbarHeader(props) {
             color: 'text.secondary',
           }}
           className="avatar text-32 font-bold w-96 h-96"
-          src="https://bfin.technology/wp-content/uploads/2022/12/cropped-favicon-1-180x180.png"
-          alt={user?.data.displayName}
-        >
-          {user.data.displayName.charAt(0)}
-        </Avatar>
+          src={companyImage}
+          alt="CI"
+        />
       </div>
       <Typography className="username text-14 whitespace-nowrap font-medium">
         {packageInfo?.package_name}
