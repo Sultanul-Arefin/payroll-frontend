@@ -1,7 +1,6 @@
 import { createEntityAdapter, createSelector, createSlice } from '@reduxjs/toolkit';
 import navigationConfig from 'app/configs/navigationConfig';
 import FuseUtils from '@fuse/utils';
-import i18next from 'i18next';
 import _ from '@lodash';
 
 const navigationAdapter = createEntityAdapter();

@@ -1,0 +1,102 @@
+export const PayrollClassicAdmin = [
+    {
+      id: "home",
+      title: "Home",
+      translate: "HOME",
+      type: "item",
+      icon: "heroicons-outline:home",
+      url: "/home",
+    },
+    {
+      id: "configuration",
+      title: "Configuration",
+      type: "collapse",
+      icon: "heroicons-outline:adjustments",
+      translate: "CONFIGURATION",
+      children: [
+        {
+          id: "company_details",
+          title: "Company Details",
+          type: "item",
+          url: "/company/details",
+          end: true,
+        },
+        {
+          id: "add_department",
+          title: "Add Department",
+          type: "item",
+          url: "/company/add-department",
+          end: true,
+        },
+        {
+          id: "add_designation",
+          title: "Add Designation",
+          type: "item",
+          url: "/company/add-designation",
+          end: true,
+        },
+      ],
+    },
+    {
+      id: "employee",
+      title: "Employee",
+      type: "collapse",
+      icon: "heroicons-outline:user",
+      translate: "EMPLOYEE",
+      children: [
+        {
+          id: "employee_list",
+          title: "Employee List",
+          type: "item",
+          url: "/company/employee",
+          end: true,
+        },
+      ],
+    },
+    {
+      id: "StaffIneraction",
+      title: "Staff Ineraction",
+      type: "collapse",
+      icon: "heroicons-outline:cursor-click",
+      translate: "Staff Ineraction",
+      children: [
+        {
+          id: "CreateStaffPanel",
+          title: "Create Staff Panel",
+          type: "item",
+          url: "/staffpanel/create",
+          end: true,
+        },
+        {
+          id: "ViewStaffPanel",
+          title: "View Staff Panel",
+          type: "item",
+          url: "/staffpanel/view",
+          end: true,
+        },
+      ],
+    },
+    {
+      id: "payroll",
+      title: "Payroll",
+      type: "collapse",
+      icon: "heroicons-outline:credit-card",
+      translate: "PAYROLL",
+      children: [
+        {
+          id: "employee_list",
+          title: "Salary Items",
+          type: "item",
+          url: "/payroll/categorey-list",
+          end: true,
+        },
+        {
+          id: "payslip",
+          title: "Create Payslip",
+          type: "item",
+          url: "/payroll/payslip",
+          end: true,
+        },
+      ],
+    },
+  ];

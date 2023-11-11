@@ -18,7 +18,6 @@ function UserMenu(props) {
   const [userMenu, setUserMenu] = useState(null);
 
   const [userImage, setUserImage] = useState("");
-  console.log(userImage);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -37,7 +36,8 @@ function UserMenu(props) {
         }
 
         const jsonData = await response.json();
-        console.log(jsonData);
+        localStorage.setItem("packageId", jsonData?.data?.packageId);
+        localStorage.setItem("role", jsonData?.data?.role);
         setUserImage(jsonData?.data?.user_image);
       } catch (error) {
         console.error(error);

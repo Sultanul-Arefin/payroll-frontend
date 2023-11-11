@@ -34,6 +34,15 @@ import Notification from "../notification/Notification";
 import AttendanceManagement from "../attendance/AttendanceManagement";
 import StaffInteraction from "../main/staffInteraction/StaffInteraction";
 import ViewStaff from "../main/staffInteraction/ViewStaff";
+import ComingSoon from "app/shared-components/ComingSoon";
+import EmployeeObjective from "../staffObjective/EmployeeObjective";
+import CreateStaffObjective from "../staffObjective/CreateStaffObjective";
+import DedicatedTaxReport from "../digitalTaxReport/DedicatedTaxReport";
+import CreateTaxReport from "../digitalTaxReport/CreateTaxReport";
+import CreateSocialReport from "../digitalSocialReport/CreateSocialReport";
+import DedicatedSocialReport from "../digitalSocialReport/DedicatedSocialReport";
+import DepartmentWiseReport from "../report/DepartmentWiseReport";
+import InternalReport from "../report/InternalReport";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -268,6 +277,87 @@ const routes = [
       <PrivateRoute>
         {" "}
         <ViewStaff />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/coming_soon",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ComingSoon />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/employee_objective",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EmployeeObjective />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create_employee_objective",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateStaffObjective />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/dedicated_tax_report",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <DedicatedTaxReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create_tax_report",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateTaxReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create_social_report",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateSocialReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/dedicated_social_report",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <DedicatedSocialReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/department_wise_report",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <DepartmentWiseReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/internal_report",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <InternalReport />{" "}
       </PrivateRoute>
     ),
   },
