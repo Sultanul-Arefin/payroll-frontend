@@ -42,6 +42,8 @@ function SignInPage() {
             JSON.stringify(data.data.package_info)
           );
           localStorage.setItem("userId", data.data.id);
+          localStorage.setItem("packageId", data.data.packageId);
+          localStorage.setItem("role", data.data.role);
           // Additional API Call
           fetch("https://tellpe.com/api/v1/permissions/users", {
             headers: {

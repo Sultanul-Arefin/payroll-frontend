@@ -8,26 +8,21 @@ import { ProjectManagementEmployee } from "./navConfigFiles/ProjectManagementEmp
 import { ProjectManagementPayrollAdmin } from "./navConfigFiles/ProjectManagementPayrollAdmin";
 import { ProjectManagementPayrollDeptManager } from "./navConfigFiles/ProjectManagementPayrollDeptManager";
 
-
 let navigationConfig = [];
 
 const packageId = localStorage.getItem("packageId");
 const role = localStorage.getItem("role");
 
 
-
 // classic package payroll
 if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 1) {
   navigationConfig = PayrollClassicAdmin;
-  console.log("First",packageId, role);
 } 
 else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 2) {
   navigationConfig = PayrollClassicDeptManager;
-  console.log("Second", packageId, role);
 }
 else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 3) {
   navigationConfig = PayrollClassicEmployee;
-  console.log( "Third" ,packageId, role);
 }
 
 //hr package payroll

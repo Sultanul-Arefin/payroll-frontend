@@ -129,6 +129,7 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
+  console.log(data);
   return (
     <div className="p-24">
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
@@ -193,15 +194,6 @@ export default function Attendance() {
         </div>
         {data?.meta?.attendance_type_key === 1 ? (
           <div>
-            <p className="font-semibold">Web Attendance</p>
-            <div className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow list-decimal text-red font-semibold text-justify">
-              <p>* You're assigned to give attendance from machine.</p>
-              <p>* Please, give machine attendance.</p>
-              <p>* If you don't have machine access, please contact with HR - HR will change your attendance to regular/web attendance.</p>
-            </div>
-          </div>
-        ) : (
-          <div>
             <p className="font-semibold">{t("Action")}</p>
             <form
               onSubmit={handleAddAttendance}
@@ -221,6 +213,18 @@ export default function Attendance() {
                 </Button>
               </div>
             </form>
+          </div>
+        ) : (
+          <div>
+            <p className="font-semibold">Machine Attendance</p>
+            <div className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow list-decimal text-red font-semibold text-justify">
+              <p>* You're assigned to give attendance from machine.</p>
+              <p>* Please, give machine attendance.</p>
+              <p>
+                * If you don't have machine access, please contact with HR - HR
+                will change your attendance to regular/web attendance.
+              </p>
+            </div>
           </div>
         )}
       </div>

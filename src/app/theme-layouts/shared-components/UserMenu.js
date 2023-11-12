@@ -36,8 +36,8 @@ function UserMenu(props) {
         }
 
         const jsonData = await response.json();
-        localStorage.setItem("packageId", jsonData?.data?.packageId);
-        localStorage.setItem("role", jsonData?.data?.role);
+        // localStorage.setItem("packageId", jsonData?.data?.packageId);
+        // localStorage.setItem("role", jsonData?.data?.role);
         setUserImage(jsonData?.data?.user_image);
       } catch (error) {
         console.error(error);

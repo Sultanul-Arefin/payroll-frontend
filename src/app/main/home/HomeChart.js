@@ -99,7 +99,7 @@ const HomeChart = () => {
   
   return (
     <>
-      <p className="font-semibold text-[24px] my-16">{t("HomeMounthly")}</p>
+      <p className="font-semibold text-[24px] my-[40px]">{t("HomeMounthly")}</p>
       <div className="flex justify-center items-center w-full h-[32rem] lg:h-[40rem]">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
