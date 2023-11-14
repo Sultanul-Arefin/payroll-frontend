@@ -12,18 +12,21 @@ import {
   TextField,
   Button,
 } from "@mui/material";
+import { toast } from "react-toastify";
 
 export default function HomeAgenda() {
   const [dialogOpen, setDialogOpen] = useState(false);
-  const events = [];
+  // const events = [];
   const [eventDetails, setEventDetails] = useState({
     title: "",
+    desc: "",
     start: null,
     end: null,
   });
   const openDialog = (date) => {
     setEventDetails({
       title: "",
+      desc: "",
       start: date,
       end: date,
     });
@@ -43,15 +46,59 @@ export default function HomeAgenda() {
   };
 
   const saveEvent = () => {
-    const newEvent = {
-      title: eventDetails.title,
-      start: eventDetails.start,
-      end: eventDetails.end,
+    // Format date and time
+    const formatDateTime = (dateTime) => {
+      return new Date(dateTime).toISOString().slice(0, 19).replace("T", " ");
     };
 
-    // Update your events array or data source with the newEvent
-    events.push(newEvent);
-    closeDialog();
+    const formatTime = (dateTime) => {
+      return new Date(dateTime).toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false,
+      });
+    };
+
+    const newEvent = {
+      start: formatDateTime(eventDetails.start),
+      end: formatDateTime(eventDetails.end),
+      title: eventDetails.title,
+      desc: eventDetails.desc,
+    };
+    console.log(newEvent);
+    // events.push(newEvent);
+    const formData = new FormData();
+    //wages setup states
+    formData.append("title", newEvent.title);
+    formData.append("description", newEvent.desc);
+    formData.append("start_date", newEvent.start);
+    formData.append("end_date", newEvent.end);
+
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formData,
+    };
+    fetch(`https://tellpe.com/api/v1/agenda`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          // setLoader(false);
+          closeDialog();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+            // setLoader(false);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
   };
 
   return (
@@ -59,26 +106,18 @@ export default function HomeAgenda() {
       <Fullcalendar
         plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
         headerToolbar={{
-          start: "today prev,next", // will normally be on the left. if RTL, will be on the right
+          start: "today prev,next",
           center: "title",
-          end: "dayGridMonth,timeGridDay", // will normally be on the right. if RTL, will be on the left
+          end: "dayGridMonth,timeGridDay",
         }}
-        events={events}
+        // events={events}
         height={"80vh"}
         initialView={"dayGridMonth"}
-        dateClick={(info) => openDialog(info.dateStr)}
+        dateClick={(info) => openDialog(info.date)}
       />
       <Dialog open={dialogOpen} onClose={closeDialog}>
         <DialogTitle>Add Event</DialogTitle>
         <DialogContent>
-          <TextField
-            label="Title"
-            name="title"
-            value={eventDetails.title}
-            onChange={handleInputChange}
-            fullWidth
-            margin="dense"
-          />
           <TextField
             label="Start"
             type="datetime-local"
@@ -97,12 +136,40 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
+          <TextField
+            label="Title"
+            name="title"
+            value={eventDetails.title}
+            onChange={handleInputChange}
+            fullWidth
+            margin="dense"
+          />
+          <TextField
+            label="Description"
+            name="desc"
+            value={eventDetails.desc}
+            onChange={handleInputChange}
+            fullWidth
+            multiline
+            minRows={8}
+            margin="dense"
+          />
         </DialogContent>
         <DialogActions>
-          <Button onClick={closeDialog} color="primary">
+          <Button
+            onClick={closeDialog}
+            size="small"
+            variant="contained"
+            color="error"
+          >
             Cancel
           </Button>
-          <Button onClick={saveEvent} color="primary">
+          <Button
+            onClick={saveEvent}
+            size="small"
+            variant="contained"
+            color="secondary"
+          >
             Save
           </Button>
         </DialogActions>
