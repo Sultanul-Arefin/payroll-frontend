@@ -56,7 +56,7 @@ function UserMenu(props) {
   };
 
   const navigate = useNavigate();
-  
+
   const { signedUser } = useContext(AuthContext);
   //logout user
   const handleLogOut = () => {
@@ -71,7 +71,7 @@ function UserMenu(props) {
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "success") {
-          localStorage.clear()
+          localStorage.clear();
           navigate("/sign-in");
           toast.error(data.message);
         } else if (data.status === "error") {
@@ -99,11 +99,7 @@ function UserMenu(props) {
             {signedUser?.user_role}
           </Typography>
         </div>
-        <Avatar
-            className="md:mx-4"
-            alt="user photo"
-            src={userImage}
-          />
+        <Avatar className="md:mx-4" alt="user photo" src={userImage} />
       </Button>
 
       <Popover
@@ -124,24 +120,18 @@ function UserMenu(props) {
       >
         {!user.role || user.role.length === 0 ? (
           <>
-            {/* <MenuItem component={Link} to="/sign-in" role="button">
+            <MenuItem component={Link} to="/profile" role="button">
               <ListItemIcon className="min-w-40">
-                <FuseSvgIcon>heroicons-outline:lock-closed</FuseSvgIcon>
+                <FuseSvgIcon>heroicons-outline:user </FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Sign In" />
-            </MenuItem> */}
+              <ListItemText primary="My Profile" />
+            </MenuItem>
             <MenuItem onClick={handleLogOut} role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:lock-open</FuseSvgIcon>
               </ListItemIcon>
               <ListItemText primary="Sign Out" />
             </MenuItem>
-            {/* <MenuItem component={Link} to="/sign-up" role="button">
-              <ListItemIcon className="min-w-40">
-                <FuseSvgIcon>heroicons-outline:user-add </FuseSvgIcon>
-              </ListItemIcon>
-              <ListItemText primary="Sign up" />
-            </MenuItem> */}
           </>
         ) : (
           <>

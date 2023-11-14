@@ -16,7 +16,18 @@ import { toast } from "react-toastify";
 
 export default function HomeAgenda() {
   const [dialogOpen, setDialogOpen] = useState(false);
-  // const events = [];
+  const events = [
+    {
+      title: "Event 1",
+      start: "2023-11-14T10:00:00",
+      end: "2023-11-14T12:00:00",
+    },
+    {
+      title: "Event 2",
+      start: "2023-11-14T14:00:00",
+      end: "2023-11-14T16:00:00",
+    },
+  ];
   const [eventDetails, setEventDetails] = useState({
     title: "",
     desc: "",
@@ -51,15 +62,6 @@ export default function HomeAgenda() {
       return new Date(dateTime).toISOString().slice(0, 19).replace("T", " ");
     };
 
-    const formatTime = (dateTime) => {
-      return new Date(dateTime).toLocaleTimeString("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      });
-    };
-
     const newEvent = {
       start: formatDateTime(eventDetails.start),
       end: formatDateTime(eventDetails.end),
@@ -67,7 +69,6 @@ export default function HomeAgenda() {
       desc: eventDetails.desc,
     };
     console.log(newEvent);
-    // events.push(newEvent);
     const formData = new FormData();
     //wages setup states
     formData.append("title", newEvent.title);
@@ -87,14 +88,12 @@ export default function HomeAgenda() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          // setLoader(false);
           closeDialog();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
-            // setLoader(false);
           }
         }
       })
@@ -110,7 +109,7 @@ export default function HomeAgenda() {
           center: "title",
           end: "dayGridMonth,timeGridDay",
         }}
-        // events={events}
+        events={events}
         height={"80vh"}
         initialView={"dayGridMonth"}
         dateClick={(info) => openDialog(info.date)}
