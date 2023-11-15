@@ -41,16 +41,28 @@ export default function Home() {
         <>
           <HomeCompanyOverview />
           {/* <HomeFinanceDashboard /> */}
-          <div className="my-24 flex gap-6">
-            <Button onClick={()=> setChartFormat(2)} className={`${chartFormat === 2 && 'bg-navy text-white hover:bg-navy'}`}>Line Chart</Button>
-            <Button onClick={()=> setChartFormat(1)} className={`${chartFormat === 1 && 'bg-navy text-white hover:bg-navy'}`}>Bar Chart</Button>
+          <div className="mt-[80px] flex gap-6">
+            <Button
+              onClick={() => setChartFormat(2)}
+              className={`${
+                chartFormat === 2 && "bg-navy text-white hover:bg-navy"
+              }`}
+            >
+              Line Chart
+            </Button>
+            <Button
+              onClick={() => setChartFormat(1)}
+              className={`${
+                chartFormat === 1 && "bg-navy text-white hover:bg-navy"
+              }`}
+            >
+              Bar Chart
+            </Button>
           </div>
           {chartFormat === 1 ? <HomeChart /> : <HomeLineChart />}
 
-          <div className="md:w-2/3">
-            <HomeAgenda />
-            {/* <HomeCalendar /> */}
-          </div>
+          <HomeAgenda />
+          {/* <HomeCalendar /> */}
         </>
       )}
     </section>

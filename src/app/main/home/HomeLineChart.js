@@ -1,3 +1,4 @@
+import { Paper } from "@mui/material";
 import React from "react";
 import {
   LineChart,
@@ -122,7 +123,7 @@ export default function HomeLineChart() {
   };
 
   return (
-    <div className="flex justify-center items-center w-full h-[32rem] lg:h-[40rem]">
+    <Paper className="pt-16 flex justify-center items-center w-full h-[32rem] lg:h-[40rem] mt-24">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
           width={500}
@@ -154,6 +155,6 @@ export default function HomeLineChart() {
           />
         </LineChart>
       </ResponsiveContainer>
-    </div>
+    </Paper>
   );
 }

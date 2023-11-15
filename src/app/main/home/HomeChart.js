@@ -1,3 +1,4 @@
+import { Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -63,7 +64,7 @@ const HomeChart = () => {
   }, []);
 
   return (
-    <div className="flex justify-center items-center w-full h-[32rem] lg:h-[40rem]">
+    <Paper className="pt-16 flex justify-center items-center w-full h-[32rem] lg:h-[40rem] mt-24">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           width={500}
@@ -93,7 +94,7 @@ const HomeChart = () => {
           />
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </Paper>
   );
 };
 

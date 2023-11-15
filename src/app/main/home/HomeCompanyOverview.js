@@ -132,25 +132,25 @@ export default function HomeCompanyOverview() {
           <p className="font-semibold text-[24px]">{t('HomeCompany')}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-24 mt-24">
             <Paper className="p-12 text-center">
-              <p className="text-[64px] font-bold text-navy">
+              <p className="text-[48px] font-bold text-navy">
                 {employessCount?.count}
               </p>
               <p className="text-[14px] font-semibold">{t('HomeEmployees')}</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[64px] font-bold text-navy">
+              <p className="text-[48px] font-bold text-navy">
                 {departmentsCount?.count}
               </p>
               <p className="text-[14px] font-semibold">{t('HomeDepartments')}</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[64px] font-bold text-navy">
+              <p className="text-[48px] font-bold text-navy">
                 {paidSalary?.total_paid_salary}
               </p>
               <p className="text-[14px] font-semibold">Total Paid Salary</p>
             </Paper>
             <Paper className="p-12 text-center">
-              <p className="text-[64px] font-bold text-navy">
+              <p className="text-[48px] font-bold text-navy">
                 {staffCost?.total_staff_cost}
               </p>
               <p className="text-[14px] font-semibold">Total Staff Cost</p>
