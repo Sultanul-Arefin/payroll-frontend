@@ -42,7 +42,7 @@ export default function HomeAgenda() {
   });
 
   const [agendaDetails, setAgendaDetails] = useState({});
-  // console.log(agendaDetails);
+  console.log(agendaDetails);
 
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -270,6 +270,7 @@ export default function HomeAgenda() {
 
   //delete agenda
   async function deleteDataWithToken(dataId) {
+    console.log(dataId);
     const url = `https://tellpe.com/api/v1/agenda/${dataId}`;
     try {
       const response = await fetch(url, {
@@ -341,6 +342,8 @@ export default function HomeAgenda() {
                     onClick={(e) => handleClick(e, a)}
                     className="h-[24px] text-blue-800 cursor-pointer"
                   />
+
+                  
                   <Popover
                     id={popid}
                     open={open}
@@ -360,7 +363,7 @@ export default function HomeAgenda() {
                     </MenuItem>
                     <MenuItem
                       className="p-8"
-                      onClick={() => deleteDataWithToken(a?.id)}
+                      onClick={() => deleteDataWithToken(agendaDetails?.id)}
                     >
                       <DeleteIcon className="text-red-500 mr-5" />
                       Delete
