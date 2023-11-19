@@ -10,6 +10,8 @@ import {
   MenuItem,
   Typography,
   Button,
+  Stack,
+  Autocomplete,
 } from "@mui/material";
 import PropTypes from "prop-types";
 import React, { useEffect, useState } from "react";
@@ -67,10 +69,18 @@ export default function AddEmployee() {
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
   const [userZipCide, setUserZipCide] = useState("");
-  const [userCountry, setUserCountry] = useState("");
+  // const [userCountry, setUserCountry] = useState("");
   const [userPassportNumber, setUserPassportNumber] = useState("");
   const [userNidNumber, setUserNidNumber] = useState("");
   const [userTinNumber, setUserTinNumber] = useState("");
+  const [coutnries, setCountries] = useState([]);
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const handleCountryChange = (event, newValue) => {
+    const selectedCountry = coutnries.find(
+      (country) => country.name === newValue
+    );
+    setSelectedCountry(selectedCountry ? selectedCountry.id : null);
+  };
   // ofiice information states
   // const [companyId, setCompanyId] = useState("");
   const [joiningDate, setJoiningDate] = useState("");
@@ -100,6 +110,21 @@ export default function AddEmployee() {
   const [bonus, setBonus] = useState(null);
   const [overTimeRate, setOverTimeRate] = useState(null);
   const [holidayRate, setHolidayRate] = useState(null);
+
+  // get country list
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/country-list");
+        const jsonData = await response.json();
+        setCountries(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
 
   useEffect(() => {
     // Check if wages is updated and fixed is true
@@ -174,7 +199,7 @@ export default function AddEmployee() {
     formData.append("user_area", userArea);
     formData.append("user_city", userCity);
     formData.append("zip_code", userZipCide);
-    formData.append("country_id", userCountry);
+    formData.append("country_id", selectedCountry);
     formData.append("passport", userPassportNumber);
     formData.append("nid", userNidNumber);
     formData.append("tin", userTinNumber);
@@ -445,6 +470,26 @@ export default function AddEmployee() {
                   defaultValue={userPhone}
                   onChange={(e) => setUserPhone(e.target.value)}
                 />
+                <Stack spacing={2}>
+                  <Autocomplete
+                    freeSolo
+                    id="free-solo-2-demo"
+                    disableClearable
+                    required
+                    options={coutnries.map((option) => option.name)}
+                    onChange={handleCountryChange}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Select Country"
+                        InputProps={{
+                          ...params.InputProps,
+                          type: "search",
+                        }}
+                      />
+                    )}
+                  />
+                </Stack>
                 <TextField
                   required
                   label={t("EnterArea")}
@@ -466,13 +511,13 @@ export default function AddEmployee() {
                   defaultValue={userZipCide}
                   onChange={(e) => setUserZipCide(e.target.value)}
                 />
-                <TextField
+                {/* <TextField
                   required
                   label={t("EnterCountry")}
                   name="country_id"
                   defaultValue={userCountry}
                   onChange={(e) => setUserCountry(e.target.value)}
-                />
+                /> */}
                 <TextField
                   required
                   label={t("EnterPassportNumber")}
@@ -513,7 +558,7 @@ export default function AddEmployee() {
                     userArea === "" ||
                     userCity === "" ||
                     userZipCide === "" ||
-                    userCountry === "" ||
+                    selectedCountry === "" ||
                     userPassportNumber === "" ||
                     userNidNumber === "" ||
                     userTinNumber === ""

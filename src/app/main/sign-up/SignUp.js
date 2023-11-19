@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import {
+  Autocomplete,
   Button,
   FormControl,
   InputLabel,
   MenuItem,
   Paper,
   Select,
+  Stack,
   TextField,
   Typography,
 } from "@mui/material";
@@ -16,6 +18,13 @@ import { MoonLoader } from "react-spinners";
 
 export default function SignUp() {
   const [packages, setPackages] = useState([]);
+  const [coutnries, setCountries] = useState([]);
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  const handleCountryChange = (event, newValue) => {
+    const selectedCountry = coutnries.find(country => country.name === newValue);
+    setSelectedCountry(selectedCountry ? selectedCountry.id : null);
+  };
+
   const [loader, setLoader] = useState(false);
   const [err, setErr] = useState("");
   const navigate = useNavigate();
@@ -26,6 +35,20 @@ export default function SignUp() {
         const response = await fetch("https://tellpe.com/api/v1/package-list");
         const jsonData = await response.json();
         setPackages(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  // get country list
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/country-list");
+        const jsonData = await response.json();
+        setCountries(jsonData.data);
       } catch (error) {
         console.error(error);
       }
@@ -65,7 +88,9 @@ export default function SignUp() {
         user_phone,
         user_area,
         user_city,
+        country_id:selectedCountry,
       };
+      console.log(registerationData);
       fetch("https://tellpe.com/api/v1/register", {
         method: "POST",
         headers: {
@@ -222,6 +247,26 @@ export default function SignUp() {
                 required
                 fullWidth
               />
+              <Stack spacing={2}>
+                <Autocomplete
+                  freeSolo
+                  id="free-solo-2-demo"
+                  disableClearable
+                  required
+                  options={coutnries.map((option) => option.name)}
+                  onChange={handleCountryChange}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Select Country"
+                      InputProps={{
+                        ...params.InputProps,
+                        type: "search",
+                      }}
+                    />
+                  )}
+                />
+              </Stack>
             </div>
             <Button
               variant="contained"

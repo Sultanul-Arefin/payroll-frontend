@@ -17,6 +17,8 @@ import {
   MenuItem,
   Typography,
   Button,
+  Stack,
+  Autocomplete,
 } from "@mui/material";
 import PropTypes from "prop-types";
 import Loader from "src/components/Loader";
@@ -64,16 +66,32 @@ export default function UpdateEmployee() {
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
   const [salaryItems, setSalaryItems] = useState([]);
-  const {
-    assign_to,
-    company_id,
-    department_id,
-    designation_id,
-    name,
-    user_details,
-  } = employee;
+  const { assign_to, department_id, designation_id, name, user_details } =
+    employee;
 
-  console.log(employee);
+  // console.log(user_details?.country_id);
+  const [coutnries, setCountries] = useState([]);
+  const country = coutnries.find(
+    (country) => country.id === user_details?.country_id
+  );
+  const [selectedCountry, setSelectedCountry] = useState(null);
+  console.log(selectedCountry);
+  // useEffect(() => {
+  //   // If user_details.country_id exists, set the selected country
+  //   if (user_details?.country_id) {
+  //     const selectedCountry = coutnries.find(
+  //       (country) => country.id === user_details?.country_id
+  //     );
+  //     setSelectedCountry(selectedCountry);
+  //   }
+  // }, [coutnries, user_details?.country_id]);
+
+  const handleCountryChange = (event, newValue) => {
+    const selectedCountry = coutnries.find(
+      (country) => country.name === newValue
+    );
+    setSelectedCountry(selectedCountry ? selectedCountry.id : null);
+  };
 
   // attachments array
   const [contractDocs, setContractDocs] = useState([]);
@@ -209,7 +227,7 @@ export default function UpdateEmployee() {
     userArea && formData.append("user_area", userArea);
     userCity && formData.append("user_city", userCity);
     userZipCode && formData.append("zip_code", userZipCode);
-    userCountry && formData.append("country_id", userCountry);
+    selectedCountry && formData.append("country_id", selectedCountry);
     userPassportNumber && formData.append("passport", userPassportNumber);
     userNidNumber && formData.append("nid", userNidNumber);
     userTinNumber && formData.append("tin", userTinNumber);
@@ -283,6 +301,21 @@ export default function UpdateEmployee() {
       })
       .catch((error) => console.error(error));
   };
+
+  // get country list
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/country-list");
+        const jsonData = await response.json();
+        setCountries(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   //get individual employee data
   useEffect(() => {
     const fetchData = async () => {
@@ -481,6 +514,27 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setUserPhone(e.target.value)}
                   />
+                  <Stack spacing={2}>
+                    <Autocomplete
+                      freeSolo
+                      id="free-solo-2-demo"
+                      disableClearable
+                      required
+                      value={selectedCountry ? selectedCountry.name : country?.name }
+                      options={coutnries?.map((option) => option.name)}
+                      onChange={handleCountryChange}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Select Country"
+                          InputProps={{
+                            ...params.InputProps,
+                            type: "search",
+                          }}
+                        />
+                      )}
+                    />
+                  </Stack>
                   <TextField
                     required
                     label={t("EnterArea")}
@@ -504,7 +558,7 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setUserZipCide(e.target.value)}
                   />
-                  <TextField
+                  {/* <TextField
                     required
                     label={t("EnterCountry")}
                     name="country_id"
@@ -512,7 +566,7 @@ export default function UpdateEmployee() {
                       userCountry ? userCountry : user_details?.country_id
                     }
                     onChange={(e) => setUserCountry(e.target.value)}
-                  />
+                  /> */}
                   <TextField
                     required
                     label={t("EnterPassportNumber")}
