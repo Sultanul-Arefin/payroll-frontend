@@ -1,9 +1,12 @@
 import { Button, Paper, TextField, Typography } from "@mui/material";
-import React from "react";
+import React, { useState } from "react";
+import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function ForgetPassword() {
+  const [loader, setLoader] = useState(false);
   const handleForgetPassword = (e) => {
+    setLoader(true);
     e.preventDefault();
     const email = e.target.email.value;
     fetch("https://tellpe.com/api/v1/forgot-password", {
@@ -17,8 +20,10 @@ export default function ForgetPassword() {
       .then((data) => {
         if (data.status === "success") {
             toast.success(data.message);
+            setLoader(false);
           } else if (data.status === "error") {
             toast.error(data.message);
+            setLoader(false);
           }
       })
       .catch((e) => console.error(e));
@@ -27,7 +32,7 @@ export default function ForgetPassword() {
     <div className="flex flex-col sm:flex-row items-center sm:justify-center flex-1 min-w-0">
       <Paper className="h-full sm:h-auto w-full sm:w-auto py-8 px-16 sm:p-48 sm:rounded-2xl sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
-          <img className="w-48" src="assets/images/logo/logo.svg" alt="logo" />
+          <img src="https://tellpe.com/storage/uploads/company/logo/omada-logo.jpeg" alt="logo" />
 
           <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
             Forget Password?
@@ -57,7 +62,16 @@ export default function ForgetPassword() {
               type="submit"
               size="large"
             >
-              Submit
+              {loader ? (
+                <MoonLoader
+                  color={"#ffffff"}
+                  size={20}
+                  aria-label="Loading Spinner"
+                  data-testid="loader"
+                />
+              ) : (
+                "Submit"
+              )}
             </Button>
           </form>
         </div>

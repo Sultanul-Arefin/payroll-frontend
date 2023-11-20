@@ -43,6 +43,7 @@ import CreateSocialReport from "../digitalSocialReport/CreateSocialReport";
 import DedicatedSocialReport from "../digitalSocialReport/DedicatedSocialReport";
 import DepartmentWiseReport from "../report/DepartmentWiseReport";
 import InternalReport from "../report/InternalReport";
+import QuickpayslipSettings from "../main/configuration/QuickpayslipSettings";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -123,6 +124,15 @@ const routes = [
       </PrivateRoute>
     ),
   },
+  {
+    path: "/company/company_payslip_settings",
+    element: (
+      <PrivateRoute>
+        <QuickpayslipSettings />
+      </PrivateRoute>
+    ),
+  },
+  
   {
     path: "/company/update-employee/:id",
     element: (

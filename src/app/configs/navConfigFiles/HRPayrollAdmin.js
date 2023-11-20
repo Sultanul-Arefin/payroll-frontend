@@ -35,6 +35,13 @@ export const HRPayrollAdmin = [
         url: "/company/add-designation",
         end: true,
       },
+      {
+        id: "company_payslip_settings",
+        title: "Company Payslip Settings",
+        type: "item",
+        url: "/company/company_payslip_settings",
+        end: true,
+      },
     ],
   },
   {
@@ -107,14 +114,14 @@ export const HRPayrollAdmin = [
     url: "/projects",
     translate: "PROJECTS",
   },
-  {
-    id: "profile",
-    title: "Profile",
-    type: "item",
-    icon: "heroicons-outline:document-text",
-    url: "/profile",
-    translate: "PROFILE",
-  },
+  // {
+  //   id: "profile",
+  //   title: "Profile",
+  //   type: "item",
+  //   icon: "heroicons-outline:document-text",
+  //   url: "/profile",
+  //   translate: "PROFILE",
+  // },
   {
     id: "attendance",
     title: "Attendance",

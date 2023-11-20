@@ -211,7 +211,8 @@ export default function Employee() {
                               onClick={() => handleUserStatus(0)}
                             >
                               <UnpublishedIcon className="mr-5 text-red-500" />
-                              {t("Deactive")}
+                              {/* {t("Deactive")} */}
+                              Archived
                             </MenuItem>
                           </>
                         ) : (

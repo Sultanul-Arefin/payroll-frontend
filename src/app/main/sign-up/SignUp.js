@@ -21,7 +21,9 @@ export default function SignUp() {
   const [coutnries, setCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(null);
   const handleCountryChange = (event, newValue) => {
-    const selectedCountry = coutnries.find(country => country.name === newValue);
+    const selectedCountry = coutnries.find(
+      (country) => country.name === newValue
+    );
     setSelectedCountry(selectedCountry ? selectedCountry.id : null);
   };
 
@@ -88,7 +90,7 @@ export default function SignUp() {
         user_phone,
         user_area,
         user_city,
-        country_id:selectedCountry,
+        country_id: selectedCountry,
       };
       console.log(registerationData);
       fetch("https://tellpe.com/api/v1/register", {
@@ -118,7 +120,7 @@ export default function SignUp() {
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
       <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-360 sm:w-360 mx-auto sm:mx-0">
-          <img className="w-48" src="assets/images/logo/logo.svg" alt="logo" />
+          <img src="https://tellpe.com/storage/uploads/company/logo/omada-logo.jpeg" alt="logo" />
 
           <Typography className="mt-32 text-4xl font-extrabold tracking-tight leading-tight">
             Sign up
@@ -275,14 +277,15 @@ export default function SignUp() {
               type="submit"
               size="large"
             >
-              Create account
-              {loader && (
+              {loader ? (
                 <MoonLoader
                   color={"#ffffff"}
                   size={20}
                   aria-label="Loading Spinner"
                   data-testid="loader"
                 />
+              ) : (
+                "Create account"
               )}
             </Button>
           </form>

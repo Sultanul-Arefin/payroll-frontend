@@ -31,15 +31,15 @@ const SignInConfig = {
   auth: authRoles.onlyGuest,
   routes: [
     {
-      path: 'sign-in',
+      path: '/sign-in',
       element: <SignIn />,
     },
     {
-      path: 'forget-password',
+      path: '/forget-password',
       element: <ForgetPassword />,
     },
     {
-      path: 'reset-password',
+      path: '/password-reset/:token',
       element: <ResetPassword />,
     },
     {
