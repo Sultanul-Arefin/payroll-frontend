@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Button, Paper, TextField, Typography } from "@mui/material";
+import { Button, IconButton, InputAdornment, Paper, TextField, Typography } from "@mui/material";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 export default function StaffInteraction() {
   const navigate = useNavigate();
@@ -16,6 +17,15 @@ export default function StaffInteraction() {
   const [role, setRole] = React.useState("");
   const [password, setPassword] = useState("");
   console.log(employee, role, password);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleClickShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
 
   //get employees
   useEffect(() => {
@@ -140,8 +150,25 @@ export default function StaffInteraction() {
 
         <TextField
           label="Password"
+          name="password"
           fullWidth
           onChange={(e) => setPassword(e.target.value)}
+          type={showPassword ? "text" : "password"}
+          variant="outlined"
+          InputProps={{
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton
+                  aria-label="toggle password visibility"
+                  onClick={handleClickShowPassword}
+                  onMouseDown={handleMouseDownPassword}
+                  edge="end"
+                >
+                  {showPassword ? <Visibility /> : <VisibilityOff />}
+                </IconButton>
+              </InputAdornment>
+            ),
+          }}
         />
         <div className="flex justify-between">
           <Button variant="contained" color="error">

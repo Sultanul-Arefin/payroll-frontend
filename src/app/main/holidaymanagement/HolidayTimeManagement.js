@@ -69,7 +69,7 @@ export default function HolidayTimeManagement() {
     return console.error(isError.message);
   }
   return (
-    <div className="p-24">
+    <div>
       <p className="text-xl font-semibold">{t("HolidayManagement")}</p>
       <div className="my-8 flex flex-col sm:flex-row sm:justify-between sm:items-center">
         <div className="flex justify-between sm:justify-normal gap-4">

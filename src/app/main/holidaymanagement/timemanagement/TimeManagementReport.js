@@ -1,0 +1,175 @@
+import {
+    Button,
+    FormControl,
+    InputLabel,
+    MenuItem,
+    Paper,
+    Select,
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    TextField,
+  } from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { MoonLoader } from "react-spinners";
+
+export default function TimeManagementReport() {
+  const accessToken = localStorage.getItem("accessToken");
+  const [departments, setDepartments] = useState([]);
+  const [loader, setLoader] = useState(false);
+  const [data, setData] = useState([]);
+  console.log(data);
+
+  const [department, setDepartment] = useState("");
+  const [year, setYear] = useState("");
+
+
+  const years = Array.from({ length: 10 }, (_, index) => 2023 - index);
+
+  const handleYearChange = (event) => {
+    setYear(event.target.value);
+  };
+  								
+  const tableHeads = [
+    "YEAR",
+    "NAME",
+    "EMPLOYEE ID",
+    "DEPARTMENT",
+    "ANNUAL LEAVE QUOTA(DAY)",
+    "ANNUAL LEAVE TAKEN(DAY)",
+    "REMAINING ANNUAL LEAVE(DAY)",
+    "UNPAID LEAVE TAKEN(ABSENT)",
+    "SICK LEAVE TAKEN(DAY)",
+    "UNPAID SICK LEAVE TAKEN(DAY)",
+    "MATERNITY LEAVE TAKEN (DAY)",
+  ];
+
+  //get department
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/departments", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setDepartments(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get data
+  const handleGetData = () => {
+    setLoader(true);
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://tellpe.com/api/v1/time-management-report?department_id=${department}&year=${year}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setData(jsonData.data);
+        setLoader(false);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  };
+  return (
+    <section>
+      <div className="md:w-1/3 mx-auto flex flex-col gap-16">
+        <FormControl fullWidth>
+          <InputLabel id="department-label">Select Department</InputLabel>
+          <Select
+            defaultValue={department}
+            labelId="department-label"
+            id="department_id"
+            label="Select Department"
+            onChange={(e) => setDepartment(e.target.value)}
+          >
+            {departments?.map((e, i) => (
+              <MenuItem key={i} value={e.id}>
+                {e.department_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        <TextField
+          select
+          label="Select Year"
+          value={year}
+          onChange={handleYearChange}
+          fullWidth
+        >
+          {years.map((option) => (
+            <MenuItem key={option} value={option}>
+              {option}
+            </MenuItem>
+          ))}
+        </TextField>
+        <Button onClick={handleGetData} variant="contained" color="secondary">
+          {loader ? (
+            <MoonLoader
+              color={"#ffffff"}
+              size={18}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+          ) : (
+            "Submit"
+          )}
+        </Button>
+      </div>
+      <TableContainer component={Paper} className="mt-24">
+        <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <TableHead className="bg-navy">
+            <TableRow>
+              {tableHeads.map((t, i) => (
+                <TableCell key={i} className="text-white">
+                  {t}{" "}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {data?.map((d, i) => (
+              <TableRow key={i}>
+                <TableCell>{d?.year}</TableCell>
+                <TableCell>{d?.name}</TableCell>
+                <TableCell>{d?.employee_id}</TableCell>
+                <TableCell>{d?.department}</TableCell>
+                <TableCell>{d?.annual_leave_quota}</TableCell>
+                <TableCell>{d?.annual_leave_taken}</TableCell>
+                <TableCell>{d?.unpaid_sick_leave}</TableCell>
+                <TableCell>{d?.sick_leave_taken}</TableCell>
+                <TableCell>{d?.unpaid_sick_leave}</TableCell>
+                <TableCell>{d?.maternity_leave}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </section>
+  );
+}

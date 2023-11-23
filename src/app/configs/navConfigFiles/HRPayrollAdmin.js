@@ -169,6 +169,14 @@ export const HRPayrollAdmin = [
     ],
   },
   {
+    id: "time_management",
+    title: "Time Management",
+    translate: "Time Management",
+    type: "item",
+    icon: "heroicons-outline:clock",
+    url: "/time_management",
+  },
+  {
     id: "StaffObjecttive",
     title: "Staff Objecttive",
     type: "collapse",

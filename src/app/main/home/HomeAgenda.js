@@ -42,7 +42,6 @@ export default function HomeAgenda() {
   });
 
   const [agendaDetails, setAgendaDetails] = useState({});
-  console.log(agendaDetails);
 
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);

@@ -10,11 +10,20 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 export default function QuickpayslipSettings() {
   const [editCompany, setEditCompany] = useState(true);
-  const [editRegulated, setEditRegulated ] = useState(true);
+  const [editLeave, setEditLeave] = useState(true);
+  const [editRegulated, setEditRegulated] = useState(true);
+
+  const [loader, setLoader] = useState(false);
+
+  const [viewPayslipSettings, setViewPayslipSettings] = useState({});
+  const [viewLeaveSettings, setViewLeaveSettings] = useState([]);
+  console.log(viewLeaveSettings);
+
   const columns = [
     "ORDINARY TIME",
     "MATERNITY LEAVE",
@@ -32,12 +41,10 @@ export default function QuickpayslipSettings() {
     "PAID SICK LEAVE RATE": 80,
     "DOUBLE OVERTIME RATE": 160,
     "RECUPERATED HOURS": 80,
-    "BONUS": 80,
+    BONUS: 80,
     "HOLIDAY RATE": 80,
     "OVERTIME RATE": 80,
   });
-
-  console.log(values);
 
   const handleChange = (columnName, value) => {
     setValues((prevValues) => ({
@@ -45,6 +52,178 @@ export default function QuickpayslipSettings() {
       [columnName]: value,
     }));
   };
+
+  const [workingDayPerWeek, setWorkingDayPerWeek] = useState(
+    viewPayslipSettings?.no_of_working_days_per_week
+      ? viewPayslipSettings?.no_of_working_days_per_week
+      : ""
+  );
+  const [workingHoursPerDay, setWorkingHoursPerDay] = useState(
+    viewPayslipSettings?.working_hours_per_day
+      ? viewPayslipSettings?.working_hours_per_day
+      : ""
+  );
+  const [lunchHoursPerDay, setLunchHoursPerDay] = useState(
+    viewPayslipSettings?.lunch_and_others_per_day
+      ? viewPayslipSettings?.lunch_and_others_per_day
+      : ""
+  );
+  const [workingHoursPerWeek, setWorkingHoursPerWeek] = useState(
+    viewPayslipSettings?.working_hours_per_week
+      ? viewPayslipSettings?.working_hours_per_week
+      : workingDayPerWeek * workingHoursPerDay
+  );
+
+  const [sickLeave, setSickLeave] = useState(
+    viewLeaveSettings[0]?.count
+      ? viewLeaveSettings[0]?.count
+      : ""
+  );
+  const [annualLeave, setAnnualLeave] = useState(
+    viewLeaveSettings[1]?.count
+      ? viewLeaveSettings[1]?.count
+      : ""
+  );
+
+  useEffect(() => {
+    if (workingDayPerWeek !== "" && workingHoursPerDay !== "") {
+      setWorkingHoursPerWeek(workingDayPerWeek * workingHoursPerDay);
+    }
+  }, [workingDayPerWeek, workingHoursPerDay]);
+
+  //handleAddPaySlipSettings
+  const handleAddPaySlipSettings = () => {
+    const formData = new FormData();
+    formData.append("no_of_working_days_per_week", workingDayPerWeek);
+    formData.append("working_hours_per_day", workingHoursPerDay);
+    formData.append("lunch_and_others_per_day", lunchHoursPerDay);
+    formData.append("working_hours_per_week", workingHoursPerWeek);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formData,
+    };
+    fetch(`https://tellpe.com/api/v1/add-payslip-settings`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        } else if (jsonResponse.status === "warning") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  //handleLeaveSettings
+  const handleLeaveSettings = () => {
+    const formData = new FormData();
+    formData.append("no_of_sick_leaves", sickLeave);
+    formData.append("no_of_annual_leaves", annualLeave);
+
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formData,
+    };
+    fetch(`https://tellpe.com/api/v1/add-leave-days`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        } else if (jsonResponse.status === "warning") {
+          toast.error(jsonResponse.message);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  //get payslip settings data
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoader(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/view-payslip-settings",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        setViewPayslipSettings(jsonData?.data);
+        setWorkingDayPerWeek(
+          jsonData?.data?.no_of_working_days_per_week || workingDayPerWeek || ""
+        );
+        setWorkingHoursPerDay(
+          jsonData?.data?.working_hours_per_day || workingHoursPerDay || ""
+        );
+        setLunchHoursPerDay(
+          jsonData?.data?.lunch_and_others_per_day || lunchHoursPerDay || ""
+        );
+        setWorkingHoursPerWeek(
+          jsonData?.data?.working_hours_per_week ||
+            workingDayPerWeek * workingHoursPerDay ||
+            ""
+        );
+        setLoader(false);
+      } catch (error) {
+        console.error(error);
+        setLoader(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+  //get leave days data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/view-leave-days",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        const jsonData = await response.json();
+        setViewLeaveSettings(jsonData?.data);
+        setSickLeave(jsonData?.data[0]?.count || sickLeave || "")
+        setAnnualLeave(jsonData?.data[1]?.count || annualLeave || "")
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <Paper className="m-24 p-24">
       <section>
@@ -64,32 +243,82 @@ export default function QuickpayslipSettings() {
         <div className="mt-24 grid sm:grid-cols-2 gap-24">
           <TextField
             label="NUMBER OF WORKING DAYS (PER WEEK)"
-            defaultValue={"5"}
+            value={workingDayPerWeek}
             fullWidth
             disabled={editCompany}
+            onChange={(e) => setWorkingDayPerWeek(e.target.value)}
           />
           <TextField
             label="WORKING HOURS PER DAY"
-            defaultValue={"5"}
+            value={workingHoursPerDay}
             fullWidth
             disabled={editCompany}
+            onChange={(e) => setWorkingHoursPerDay(e.target.value)}
           />
           <TextField
             label="LUNCH & OTHERS PER DAY"
-            defaultValue={"5"}
+            value={lunchHoursPerDay}
             fullWidth
             disabled={editCompany}
+            onChange={(e) => setLunchHoursPerDay(e.target.value)}
           />
           <TextField
             label="WORKING HOURS PER WEEK"
-            defaultValue={"5"}
+            value={workingHoursPerWeek}
             fullWidth
-            disabled={editCompany}
+            disabled
           />
         </div>
         {!editCompany && (
           <Button
-            onClick={() => setEditCompany(!editCompany)}
+            onClick={handleAddPaySlipSettings}
+            variant="contained"
+            color="secondary"
+            className="mt-16"
+            disabled={
+              workingDayPerWeek === "" ||
+              workingHoursPerDay === "" ||
+              lunchHoursPerDay === "" ||
+              workingHoursPerWeek === ""
+            }
+          >
+            Update
+          </Button>
+        )}
+      </section>
+      <section className="mt-48">
+        <div className="flex justify-between items-center">
+          <Typography variant="h6" className="font-semibold mb-16">
+            Leave Settings
+          </Typography>
+          <Button
+            onClick={() => setEditLeave(!editLeave)}
+            variant="contained"
+            color="secondary"
+            size="small"
+          >
+            {editLeave ? "Edit" : "Cancel"}
+          </Button>
+        </div>
+        <div className="mt-24 grid sm:grid-cols-2 gap-24">
+          <TextField
+            label="NUMBER OF SICK LEAVES"
+            value={sickLeave}
+            fullWidth
+            disabled={editLeave}
+            onChange={e => setSickLeave(e.target.value)}
+          />
+          <TextField
+            label="NUMBER OF ANNUAL LEAVES"
+            value={annualLeave}
+            fullWidth
+            disabled={editLeave}
+            onChange={e => setAnnualLeave(e.target.value)}
+          />
+        </div>
+        {!editLeave && (
+          <Button
+            onClick={handleLeaveSettings}
             variant="contained"
             color="secondary"
             className="mt-16"
@@ -98,7 +327,7 @@ export default function QuickpayslipSettings() {
           </Button>
         )}
       </section>
-      <section className="mt-48">
+      {/* <section className="mt-48">
         <div className="flex justify-between items-center">
           <Typography variant="h6" className="font-semibold mb-16">
             REGULATED MINIMUM BASE RATE
@@ -151,7 +380,7 @@ export default function QuickpayslipSettings() {
             Update
           </Button>
         )}
-      </section>
+      </section> */}
     </Paper>
   );
 }

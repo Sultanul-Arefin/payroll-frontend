@@ -1,10 +1,12 @@
-import { Button, Paper, TextField, Typography } from "@mui/material";
+import { Email } from "@mui/icons-material";
+import { Button, IconButton, InputAdornment, Paper, TextField, Typography } from "@mui/material";
 import React, { useState } from "react";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function ForgetPassword() {
   const [loader, setLoader] = useState(false);
+  
   const handleForgetPassword = (e) => {
     setLoader(true);
     e.preventDefault();
@@ -52,6 +54,18 @@ export default function ForgetPassword() {
               variant="outlined"
               required
               fullWidth
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label="toggle password visibility"
+                      edge="end"
+                    >
+                      <Email />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
             />
 
             <Button

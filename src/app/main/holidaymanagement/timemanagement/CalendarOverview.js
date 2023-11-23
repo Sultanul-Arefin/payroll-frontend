@@ -1,0 +1,209 @@
+import {
+  Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { MoonLoader } from "react-spinners";
+
+export default function CalendarOverview() {
+  const accessToken = localStorage.getItem("accessToken");
+  const [departments, setDepartments] = useState([]);
+  const [employees, setEmployees] = useState([]);
+  const [data, setData] = useState([]);
+  const [loader, setLoader] = useState(false);
+
+  const [department, setDepartment] = useState("");
+  const [employee, setEmployee] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+
+  const tableHeads = [
+    "DATE",
+    "ENTRY",
+    "EXIT",
+    "DETAILS",
+    "OFFICE HOUR",
+    "HOURS WORKED",
+    "LUNCH HOUR",
+    "DESCRIPTION",
+    "OVERTIME",
+    "DOUBLE OVERTIME",
+    "RECUPERATED",
+    "EARLY DEPARTURE",
+    "ATTENDANCE STATUS",
+  ];
+  //get department
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/departments", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setDepartments(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  //get employees
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://tellpe.com/api/v1/user?department_id=${department}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setEmployees(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  }, [department]);
+  //get data
+  const handleGetData = () => {
+    setLoader(true);
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `https://tellpe.com/api/v1/attendance-calendar-overview-per-person?department_id=${department}&user_id=${employee}&from_date=${from}&to_date=${to}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setData(jsonData.data);
+        setLoader(false);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    fetchData();
+  };
+  return (
+    <section>
+      <div className="md:w-1/3 mx-auto flex flex-col gap-16">
+        <FormControl fullWidth>
+          <InputLabel id="department-label">Select Department</InputLabel>
+          <Select
+            defaultValue={department}
+            labelId="department-label"
+            id="department_id"
+            label="Select Department"
+            onChange={(e) => setDepartment(e.target.value)}
+          >
+            {departments?.map((e, i) => (
+              <MenuItem key={i} value={e.id}>
+                {e.department_name}
+              </MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+        {department !== "" && (
+          <>
+            <FormControl fullWidth>
+              <InputLabel id="department-label">Select Employee</InputLabel>
+              <Select
+                defaultValue={employee}
+                labelId="department-label"
+                id="department_id"
+                label="Select Employee"
+                onChange={(e) => setEmployee(e.target.value)}
+              >
+                {employees?.map((e, i) => (
+                  <MenuItem key={i} value={e.id}>
+                    {e.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </>
+        )}
+        <p>From Date</p>
+        <TextField onChange={(e) => setFrom(e.target.value)} type="date" />
+        <p>To Date</p>
+        <TextField onChange={(e) => setTo(e.target.value)} type="date" />
+        <Button onClick={handleGetData} variant="contained" color="secondary">
+          {loader ? (
+            <MoonLoader
+              color={"#ffffff"}
+              size={18}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+          ) : (
+            "Submit"
+          )}
+        </Button>
+      </div>
+
+      <TableContainer component={Paper} className="mt-24">
+        <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <TableHead className="bg-navy">
+            <TableRow>
+              {tableHeads.map((t, i) => (
+                <TableCell key={i} className="text-white">
+                  {t}{" "}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {data?.map((d, i) => (
+              <TableRow key={i}>
+                <TableCell>{d?.date}</TableCell>
+                <TableCell>{d?.entry_time}</TableCell>
+                <TableCell>{d?.exit_time}</TableCell>
+                <TableCell>{d?.details}</TableCell>
+                <TableCell>{d?.total_office_hours}</TableCell>
+                <TableCell>{d?.hours_worked}</TableCell>
+                <TableCell>{d?.lunch_and_other_hour}</TableCell>
+                <TableCell>{d?.description}</TableCell>
+                <TableCell>{d?.overtime}</TableCell>
+                <TableCell>{d?.double_overtime}</TableCell>
+                <TableCell>{d?.recuperated}</TableCell>
+                <TableCell>{d?.early_day_departure}</TableCell>
+                <TableCell>{d?.status}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    </section>
+  );
+}

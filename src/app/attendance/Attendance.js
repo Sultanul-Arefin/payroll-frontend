@@ -19,12 +19,14 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
 import { useQuery } from "@tanstack/react-query";
+import { MoonLoader } from "react-spinners";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
 export default function Attendance() {
+  const [loader, setLoader] = useState(false);
   const { t } = useTranslation();
   const navigate = useNavigate();
   //progress bar
@@ -97,6 +99,7 @@ export default function Attendance() {
 
   //add attendance
   const handleAddAttendance = (e) => {
+    setLoader(true);
     e.preventDefault();
     const dates = currentDate;
     const in_time = e.target.in_time.value;
@@ -117,14 +120,17 @@ export default function Attendance() {
           e.target.reset();
           refetch();
           toast.success(jsonResponse.message);
+          setLoader(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
+            setLoader(false);
           }
         } else if (jsonResponse.status === "warning") {
           toast.error(jsonResponse.message);
+          setLoader(false);
         }
       })
       .catch((error) => console.error(error));
@@ -209,7 +215,16 @@ export default function Attendance() {
                   <TextField type="time" fullWidth name="out_time" />
                 </div>
                 <Button type="submit" variant="contained" color="secondary">
-                  {t("AddAttendance")}
+                  {loader ? (
+                    <MoonLoader
+                      color={"#ffffff"}
+                      size={18}
+                      aria-label="Loading Spinner"
+                      data-testid="loader"
+                    />
+                  ) : (
+                    "Add Attendance"
+                  )}
                 </Button>
               </div>
             </form>

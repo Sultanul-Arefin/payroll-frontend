@@ -9,10 +9,21 @@ import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
 import { useState } from "react";
 import { MoonLoader } from "react-spinners";
+import { IconButton, InputAdornment } from "@mui/material";
+import { Email, Visibility, VisibilityOff } from "@mui/icons-material";
 
 function SignInPage() {
   const navigate = useNavigate();
   const [loader, setLoader] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleClickShowPassword = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
   //handle sign in
   const handleSubmit = (e) => {
     setLoader(true);
@@ -102,16 +113,42 @@ function SignInPage() {
               variant="outlined"
               required
               fullWidth
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label="toggle password visibility"
+                      edge="end"
+                    >
+                      <Email />
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
             />
 
             <TextField
               className="mb-24"
               label="Password"
               name="password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               variant="outlined"
               required
               fullWidth
+              InputProps={{
+                endAdornment: (
+                  <InputAdornment position="end">
+                    <IconButton
+                      aria-label="toggle password visibility"
+                      onClick={handleClickShowPassword}
+                      onMouseDown={handleMouseDownPassword}
+                      edge="end"
+                    >
+                      {showPassword ? <Visibility /> : <VisibilityOff />}
+                    </IconButton>
+                  </InputAdornment>
+                ),
+              }}
             />
 
             <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-between">
@@ -131,7 +168,7 @@ function SignInPage() {
               {loader ? (
                 <MoonLoader
                   color={"#ffffff"}
-                  size={20}
+                  size={18}
                   aria-label="Loading Spinner"
                   data-testid="loader"
                 />

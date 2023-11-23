@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -15,9 +15,28 @@ import { Button } from "@mui/material";
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "src/components/Loader";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import Slide from "@mui/material/Slide";
+
+
+const Transition = React.forwardRef(function Transition(props, ref) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
 
 export default function AttendanceManagement() {
   const accessToken = localStorage.getItem("accessToken");
+  const [selectedRowIndex, setSelectedRowIndex] = useState(null);
+
+  const handleClickOpen = (index) => {
+    setSelectedRowIndex(index);
+  };
+
+  const handleClose = () => {
+    setSelectedRowIndex(null);
+  };
   const { isLoading, isError, data, refetch } = useQuery(
     ["requestedAttendance"],
     fetchGetData
@@ -50,7 +69,7 @@ export default function AttendanceManagement() {
     return console.error(isError.message);
   }
 
-//   console.log(data);
+    console.log(data);
 
   //accept all request
   const handleAcceptAttendance = (date) => {
@@ -103,8 +122,13 @@ export default function AttendanceManagement() {
                     <TableRow>
                       <TableCell className="text-white">Name</TableCell>
                       <TableCell className="text-white">Email</TableCell>
-                      <TableCell className="text-white">In Time</TableCell>
-                      <TableCell className="text-white">Out Time</TableCell>
+                      <TableCell className="text-white">
+                        First In Time
+                      </TableCell>
+                      <TableCell className="text-white">
+                        Last Out Time
+                      </TableCell>
+                      <TableCell className="text-white">Details</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -126,6 +150,59 @@ export default function AttendanceManagement() {
                         </TableCell>
                         <TableCell component="th" scope="row">
                           {row?.attendance_details[0]?.out_time}
+                        </TableCell>
+                        <TableCell component="th" scope="row">
+                          <Button
+                            onClick={() => handleClickOpen(i)}
+                            size="small"
+                            variant="contained"
+                            color="secondary"
+                          >
+                            Details
+                          </Button>
+                          <Dialog
+                            open={selectedRowIndex === i}
+                            TransitionComponent={Transition}
+                            keepMounted
+                            onClose={handleClose}
+                            aria-describedby="alert-dialog-slide-description"
+                            fullWidth={true}
+                            maxWidth={"md"}
+                          >
+                            <DialogTitle>Details</DialogTitle>
+                            <DialogContent>
+                              <Table className="rounded shadow">
+                                <TableHead className="bg-navy">
+                                  <TableRow>
+                                    <TableCell className="text-white">
+                                      In Time
+                                    </TableCell>
+                                    <TableCell className="text-white">
+                                      Out Time
+                                    </TableCell>
+                                  </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                  {row?.attendance_details?.map((ad, i) => (
+                                    <TableRow key={i}>
+                                      <TableCell>{ad.in_time}</TableCell>
+                                      <TableCell>{ad.out_time}</TableCell>
+                                    </TableRow>
+                                  ))}
+                                </TableBody>
+                              </Table>
+                            </DialogContent>
+                            <DialogActions>
+                              <Button
+                                onClick={handleClose}
+                                size="small"
+                                variant="contained"
+                                color="error"
+                              >
+                                Close
+                              </Button>
+                            </DialogActions>
+                          </Dialog>
                         </TableCell>
                       </TableRow>
                     ))}

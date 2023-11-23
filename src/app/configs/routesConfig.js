@@ -44,6 +44,7 @@ import DedicatedSocialReport from "../digitalSocialReport/DedicatedSocialReport"
 import DepartmentWiseReport from "../report/DepartmentWiseReport";
 import InternalReport from "../report/InternalReport";
 import QuickpayslipSettings from "../main/configuration/QuickpayslipSettings";
+import HolidayManagement from "../main/holidaymanagement/HolidayManagement";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -132,7 +133,7 @@ const routes = [
       </PrivateRoute>
     ),
   },
-  
+
   {
     path: "/company/update-employee/:id",
     element: (
@@ -250,7 +251,18 @@ const routes = [
     element: (
       <PrivateRoute>
         {" "}
-        <HolidayTimeManagement />{" "}
+        <div className="p-24">
+          <HolidayTimeManagement />{" "}
+        </div>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/time_management",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <HolidayManagement />{" "}
       </PrivateRoute>
     ),
   },

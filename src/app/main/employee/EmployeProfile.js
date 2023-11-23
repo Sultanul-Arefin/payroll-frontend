@@ -143,7 +143,7 @@ export default function EmployeProfile() {
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <p>
-                <span className="font-semibold">Email</span>
+                <span className="font-semibold">Email:</span>
                 {email}
               </p>
               <p>
