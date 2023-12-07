@@ -10,6 +10,8 @@ import { Button } from "@mui/material";
 
 export default function Home() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  const [chartData, setChartData] = useState([]);
+  // console.log(chartData);
 
   const [chartFormat, setChartFormat] = useState(2);
   //reload site for get permission
@@ -27,6 +29,35 @@ export default function Home() {
       }
     }
   }, [shouldReload]);
+
+  // get home chart
+  useEffect(() => {
+    const fetchData = async () => {
+      // setLoading(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/dashboard/last-12-months-data",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
+        );
+
+        if (response.status === 401) {
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setChartData(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+      // setLoading(false);
+    };
+
+    fetchData();
+  }, []);
   return (
     <section className="p-24">
       {userInfo.user_role === "EMPLOYEE" ? (
@@ -59,7 +90,7 @@ export default function Home() {
               Bar Chart
             </Button>
           </div>
-          {chartFormat === 1 ? <HomeChart /> : <HomeLineChart />}
+          {chartFormat === 1 ? <HomeChart chartData={chartData} /> : <HomeLineChart chartData={chartData} />}
 
           <HomeAgenda />
           {/* <HomeCalendar /> */}

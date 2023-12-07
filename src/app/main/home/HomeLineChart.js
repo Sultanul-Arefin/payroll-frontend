@@ -11,87 +11,22 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
-export default function HomeLineChart() {
-  const data = [
-    {
-      name: "January",
-      uv: 4000,
-      pv: 2400,
-      amt: 2400,
-    },
-    {
-      name: "February",
-      uv: 3000,
-      pv: 1398,
-      amt: 2210,
-    },
-    {
-      name: "March",
-      uv: 2000,
-      pv: 9800,
-      amt: 2290,
-    },
-    {
-      name: "April",
-      uv: 2780,
-      pv: 3908,
-      amt: 2000,
-    },
-    {
-      name: "March",
-      uv: 1890,
-      pv: 4800,
-      amt: 2181,
-    },
-    {
-      name: "May",
-      uv: 2390,
-      pv: 3800,
-      amt: 2500,
-    },
-    {
-      name: "June",
-      uv: 3490,
-      pv: 4300,
-      amt: 2100,
-    },
-    {
-      name: "July",
-      uv: 3490,
-      pv: 4300,
-      amt: 2100,
-    },
-    {
-      name: "Augost",
-      uv: 3490,
-      pv: 4300,
-      amt: 2100,
-    },
-    {
-      name: "September",
-      uv: 2000,
-      pv: 9800,
-      amt: 2290,
-    },
-    {
-      name: "October",
-      uv: 2000,
-      pv: 9800,
-      amt: 2290,
-    },
-    {
-      name: "November",
-      uv: 3490,
-      pv: 4300,
-      amt: 2100,
-    },
-    {
-      name: "December",
-      uv: 4000,
-      pv: 2400,
-      amt: 2400,
-    },
-  ];
+export default function HomeLineChart({chartData}) {
+  
+  // const data = [
+  //   { name: "Jan", Staff_Cost: 3000, Gross_Pay: 5500 },
+  //   { name: "Feb", Staff_Cost: 2500, Gross_Pay: 6000 },
+  //   { name: "Mar", Staff_Cost: 4000, Gross_Pay: 4500 },
+  //   { name: "Apr", Staff_Cost: 2500, Gross_Pay: 7000 },
+  //   { name: "May", Staff_Cost: 3000, Gross_Pay: 4000 },
+  //   { name: "Jun", Staff_Cost: 4500, Gross_Pay: 6000 },
+  //   { name: "Jul", Staff_Cost: 5500, Gross_Pay: 6500 },
+  //   { name: "Aug", Staff_Cost: 2500, Gross_Pay: 6700 },
+  //   { name: "Sep", Staff_Cost: 4500, Gross_Pay: 7000 },
+  //   { name: "Oct", Staff_Cost: 1500, Gross_Pay: 8000 },
+  //   { name: "Nov", Staff_Cost: 2000, Gross_Pay: 9000 },
+  //   { name: "Dec", Staff_Cost: 2500, Gross_Pay: 3000 },
+  // ];
 
   const CustomizedLabel = (props) => {
     const { x, y, stroke, value } = props;
@@ -128,7 +63,7 @@ export default function HomeLineChart() {
         <LineChart
           width={500}
           height={300}
-          data={data}
+          data={chartData}
           margin={{
             top: 20,
             right: 30,
@@ -137,19 +72,19 @@ export default function HomeLineChart() {
           }}
         >
           <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey="name" height={60} tick={<CustomizedAxisTick />} />
+          <XAxis dataKey="month_name" height={60} tick={<CustomizedAxisTick />} />
           <YAxis />
           <Tooltip />
           <Legend />
           <Line
             type="monotone"
-            dataKey="pv"
+            dataKey="total_staff_cost"
             stroke="#3730A3"
             label={<CustomizedLabel />}
           />
           <Line
             type="monotone"
-            dataKey="uv"
+            dataKey="total_gross_pay"
             stroke="#FF0000"
             label={<CustomizedLabel />}
           />
