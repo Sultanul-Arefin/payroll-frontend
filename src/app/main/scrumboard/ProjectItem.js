@@ -42,7 +42,7 @@ function ProjectItem({ board, setStatus }) {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           setAnchorEl(null);
-          setStatus(statusId)
+          setStatus(statusId);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -55,7 +55,7 @@ function ProjectItem({ board, setStatus }) {
   };
 
   return (
-    <Card className="flex flex-col items-start w-full h-full p-24 hover:shadow-lg">
+    <Card className="w-full h-full p-24 hover:shadow-lg">
       <div className="flex justify-between items-center w-full">
         <Box
           sx={{
@@ -122,15 +122,24 @@ function ProjectItem({ board, setStatus }) {
         role="button"
         className="shadow-none flex flex-col flex-auto justify-end w-full"
       >
-        <Typography className="mt-20 text-lg font-medium leading-5">
+        <Typography className="mt-10 text-lg font-medium leading-5">
           {board.project_title}
         </Typography>
+        <Divider className="w-48 my-24 h-2" />
 
-        <Typography className="mt-2 line-clamp-2 text-secondary">
+        {/* <Typography className="mt-2 line-clamp-2 text-secondary">
           {board.project_description}
-        </Typography>
+        </Typography> */}
+        {board?.project_data?.map((pd,i) => (
+          <div key={i}>
+            <p>{pd?.column}: {pd?.total_task}</p>
+          </div>
+        ))}
 
-        <Divider className="w-48 mt-24 h-2" />
+        <p className="mt-12">Total Task: {board?.total_task}</p>
+
+        <Divider className="w-48 my-24 h-2" />
+
         {Boolean(board.assigned_employees) && (
           <>
             <div className="flex items-center mt-24 -space-x-6">
