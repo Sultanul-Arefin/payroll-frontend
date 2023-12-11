@@ -11,7 +11,6 @@ import { Avatar, AvatarGroup, Button, Popover } from "@mui/material";
 import { toast } from "react-toastify";
 
 function ProjectItem({ board, setStatus }) {
-  console.log(board);
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const handleClick = (event) => {
@@ -25,6 +24,7 @@ function ProjectItem({ board, setStatus }) {
   const open = Boolean(anchorEl);
   const id = open ? "simple-popover" : undefined;
 
+  //handle update status
   const handleUpdateStatus = (statusId) => {
     const formData = new FormData();
     formData.append("status", statusId);
@@ -125,18 +125,16 @@ function ProjectItem({ board, setStatus }) {
         <Typography className="mt-10 text-lg font-medium leading-5">
           {board.project_title}
         </Typography>
-        <Divider className="w-48 my-24 h-2" />
-
-        {/* <Typography className="mt-2 line-clamp-2 text-secondary">
-          {board.project_description}
-        </Typography> */}
-        {board?.project_data?.map((pd,i) => (
+        {/* <Divider className="w-48 my-24 h-2" />
+        {board?.project_data?.map((pd, i) => (
           <div key={i}>
-            <p>{pd?.column}: {pd?.total_task}</p>
+            <p>
+              {pd?.column}: {pd?.total_task}
+            </p>
           </div>
-        ))}
+        ))} */}
 
-        <p className="mt-12">Total Task: {board?.total_task}</p>
+        {/* <p className="mt-12">Total Task: {board?.total_task}</p> */}
 
         <Divider className="w-48 my-24 h-2" />
 

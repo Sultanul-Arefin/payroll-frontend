@@ -1,20 +1,33 @@
 import React, { useState } from "react";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import AttachmentIcon from "@mui/icons-material/Attachment";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckIcon from "@mui/icons-material/Check";
 import EditIcon from "@mui/icons-material/Edit";
-import { Card, TextField, Button, Popover, MenuItem } from "@mui/material"
+import {
+  Card,
+  TextField,
+  Button,
+  Popover,
+  MenuItem,
+  Modal,
+  Box,
+  FormControl,
+  InputLabel,
+  Select,
+} from "@mui/material";
 import { toast } from "react-toastify";
 import TaskDetailsModal from "./TaskDetailsModal";
 import { Draggable, Droppable } from "react-beautiful-dnd";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import AccessTimeIcon from "@mui/icons-material/AccessTime";
+import CommentIcon from "@mui/icons-material/Comment";
+import ChangeCircleIcon from "@mui/icons-material/ChangeCircle";
 
-export default function TaskItem({ d, i, id, refetch }) {
-  const {t} = useTranslation();
+export default function TaskItem({ d, i, id, refetch, data }) {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   //task details modal
   const [taskDetails, setTaskDetails] = useState({});
@@ -23,6 +36,7 @@ export default function TaskItem({ d, i, id, refetch }) {
     target_id: null,
     status: false,
   });
+  const [updatedColumnName, setUpdatedColumnName] = useState("");
   const handleAddTaskArea = (target_id) => {
     setAddTaskTitle({
       ...addTaskTitle,
@@ -36,6 +50,7 @@ export default function TaskItem({ d, i, id, refetch }) {
     status: false,
   });
   const handleColumnArea = (target_id) => {
+    setAnchorEl(null);
     setAddColumnTitle({
       ...addColumnTitle,
       target_id: target_id,
@@ -101,11 +116,96 @@ export default function TaskItem({ d, i, id, refetch }) {
       })
       .catch((error) => console.error(error));
   };
+  //rename task list
+  const handleRenameTask = () => {
+    const formData = new FormData();
+    formData.append("project_column_name", updatedColumnName);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formData,
+    };
+
+    fetch(
+      `https://tellpe.com/api/v1/update-project-column/${d.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   const columnColors = ["violet", "blue", "green", "red", "orange"];
+
+  // change column
+  const [columnId, setColumnId] = useState("");
+  const [targetColumnId, setTargetColumnId] = useState("");
+  const style = {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    width: 400,
+    bgcolor: "background.paper",
+    boxShadow: 24,
+    p: 2,
+    borderRadius: 2,
+  };
+  const [openChangePosition, setOpenChangePosition] = React.useState(false);
+  const handleOpenChangePosition = (id) => {
+    setOpenChangePosition(true);
+    setColumnId(id);
+    setAnchorEl(null);
+  };
+  const handleCloseChangePosition = () => setOpenChangePosition(false);
+
+  //handle change column
+  const handleChangeColumn = () => {
+    const formData = new FormData();
+    formData.append("current_column_id", columnId);
+    formData.append("target_column_id", targetColumnId);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formData,
+    };
+
+    fetch(`https://tellpe.com/api/v1/change-column-index`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          handleCloseChangePosition();
+          refetch();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
   return (
     <Card key={i} className="h-fit bg-gray-50 min-w-[300px]">
       <Droppable droppableId={`${d.id}`}>
-        {(droppableProvided, droppableSnapshot) => (
+        {(droppableProvided) => (
           <section
             ref={droppableProvided.innerRef}
             {...droppableProvided.droppableProps}
@@ -119,6 +219,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                   <div className="mix-w-[300px] flex items-center justify-between bg-white rounded-lg">
                     <input
                       defaultValue={d.column}
+                      onChange={(e) => setUpdatedColumnName(e.target.value)}
                       className="w-3/4 p-4 rounded-lg focus:outline-none text-black"
                     />
                     <div className="w-1/4 flex gap-2 justify-end mr-2">
@@ -131,7 +232,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                       </button>
                       <button
                         className="bg-navy rounded-full"
-                        onClick={() => setAddColumnTitle(false)}
+                        onClick={handleRenameTask}
                       >
                         <CheckIcon />
                       </button>
@@ -162,27 +263,59 @@ export default function TaskItem({ d, i, id, refetch }) {
                     {t("RenameList")}
                   </p>
                 </MenuItem>
+                <MenuItem className="p-8">
+                  <p onClick={() => handleOpenChangePosition(d.id)}>
+                    <ChangeCircleIcon className="mr-5 text-gray-500" />
+                    Change Position
+                  </p>
+                </MenuItem>
               </Popover>
             </div>
             {d.tasks.length > 0 && (
               <div className="p-8">
                 {d.tasks.map((t, i) => (
                   <Draggable key={t.id} draggableId={`${t.id}`} index={i}>
-                    {(draggableProvided, draggableSnapshot) => (
+                    {(draggableProvided) => (
                       <Card
-                        className="p-8 mt-8"
+                        className="p-8 mt-8 flex flex-col gap-8"
                         ref={draggableProvided.innerRef}
                         {...draggableProvided.draggableProps}
                         {...draggableProvided.dragHandleProps}
                       >
-                        <p>{t.task_title}</p>
-                        <div className="flex gap-2 mt-8">
-                          <VisibilityIcon
-                            className="text-gray-400 cursor-pointer"
-                            onClick={() => handleDialogueOpen(t)}
-                          />
-                          <AttachmentIcon className="text-gray-400 cursor-pointer" />
+                        <div className="flex justify-between">
+                          <p className="p-8 bg-gray-200 rounded w-fit">
+                            #{t.id}
+                          </p>
+                          <p className="p-8 bg-navy text-white rounded w-fit">
+                            {t.status === 0 && "Backlog"}
+                            {t.status === 1 && "Completed"}
+                            {t.status === 2 && "In Progress"}
+                            {t.status === 3 && "Cancelled"}
+                          </p>
                         </div>
+                        <p className="font-semibold">Title: {t.task_title}</p>
+                        <p>End Time: {t.end_date_time}</p>
+                        <div className="flex gap-8 items-center">
+                          <p>
+                            {" "}
+                            <AccessTimeIcon className="text-red-500" />{" "}
+                            {t.estimation_hour} Hours
+                          </p>
+                          <p>
+                            {" "}
+                            <CommentIcon className="text-navy" />{" "}
+                            {t.total_comments} Comments
+                          </p>
+                        </div>
+                        <Button
+                          className="flex gap-2 mt-8"
+                          variant="contained"
+                          size="small"
+                          onClick={() => handleDialogueOpen(t)}
+                        >
+                          <VisibilityIcon className="text-gray-400 cursor-pointer" />
+                          Details
+                        </Button>
                         <TaskDetailsModal
                           taskDetails={taskDetails}
                           openDialogue={openDialogue}
@@ -217,7 +350,7 @@ export default function TaskItem({ d, i, id, refetch }) {
                       size="small"
                       type="submit"
                     >
-                      {t('Add')}
+                      {t("Add")}
                     </Button>
                     <Button
                       color="error"
@@ -236,15 +369,61 @@ export default function TaskItem({ d, i, id, refetch }) {
                   className="mt-8 w-full flex text-gray-400"
                 >
                   <AddCircleOutlineIcon className="mr-8" />
-                  <span>
-                    {t("AddAnotherTask")}
-                  </span>
+                  <span>{t("AddAnotherTask")}</span>
                 </Button>
               )}
             </div>
           </section>
         )}
       </Droppable>
+
+      {/* modal dialogue */}
+      <Modal
+        open={openChangePosition}
+        onClose={handleCloseChangePosition}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box sx={style}>
+          <p className="text-xl font-semibold mb-12">Change column position</p>
+          <FormControl fullWidth>
+            <InputLabel id="demo-simple-select-label">
+              Select Position
+            </InputLabel>
+            <Select
+              labelId="demo-simple-select-label"
+              id="demo-simple-select"
+              value={targetColumnId}
+              label="Select Position"
+              onChange={(e) => setTargetColumnId(e.target.value)}
+            >
+              {data?.data
+                ?.filter((d) => d.id !== columnId)
+                .map((d) => (
+                  <MenuItem key={d?.id} value={d?.id}>
+                    {d?.column}
+                  </MenuItem>
+                ))}
+            </Select>
+          </FormControl>
+          <div className="mt-12 flex gap-4">
+            <Button
+              onClick={handleChangeColumn}
+              variant="contained"
+              color="secondary"
+            >
+              Save
+            </Button>
+            <Button
+              onClick={handleCloseChangePosition}
+              variant="contained"
+              color="error"
+            >
+              Close
+            </Button>
+          </div>
+        </Box>
+      </Modal>
     </Card>
   );
 }

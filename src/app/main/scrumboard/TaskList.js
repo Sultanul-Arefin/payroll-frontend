@@ -1,5 +1,5 @@
-import { Button, Card, TextField } from "@mui/material";
-import React, { useState } from "react";
+import { Button, Card, Divider, TextField } from "@mui/material";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
@@ -9,15 +9,51 @@ import { useQuery } from "@tanstack/react-query";
 import TaskItem from "./TaskItem";
 import { DragDropContext } from "react-beautiful-dnd";
 import { useTranslation } from "react-i18next";
+import ProjectOverview from "./ProjectOverview";
 
 export default function TaskList() {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams();
   const [addColumn, setAddColumn] = useState(false);
   const token = localStorage.getItem("accessToken");
+
+  const [overviews, setOverviews] = useState([]);
+  const [activities, setActivities] = useState([]);
+  const [totalTask, setTotalTask] = useState("");
+
+  //get overviews
+  useEffect(() => {
+    const fetchData = async () => {
+      // setLoading(true);
+      try {
+        const response = await fetch(
+          `https://tellpe.com/api/v1/project-overview/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        const jsonData = await response.json();
+        setOverviews(jsonData.data.project_data);
+        setActivities(jsonData.data.activity);
+        setTotalTask(jsonData.data.total_task)
+      } catch (error) {
+        console.error(error);
+      }
+      // setLoading(false);
+    };
+
+    fetchData();
+  }, []);
+
   //get tasks information
-  const { isLoading, isError, data, error, refetch } = useQuery(
+  const { isLoading, isError, data, refetch } = useQuery(
     ["tasks"],
     fetchGetData
   );
@@ -30,7 +66,7 @@ export default function TaskList() {
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
-    if(response.status === 401){
+    if (response.status === 401) {
       navigate("/sign-in");
     }
     return response.json();
@@ -134,49 +170,63 @@ export default function TaskList() {
         {isLoading ? (
           <Loader />
         ) : (
-          <div className="relative h-full flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
-            {data.data.map((d, i) => (
-              <TaskItem d={d} i={i} key={i} id={id} refetch={refetch} />
-            ))}
-            {addColumn ? (
-              <Card className="p-16 h-fit min-w-[250px]">
-                <form onSubmit={handleAddColumn}>
-                  <TextField label={t("ColumnName")} name="project_column_name" />
-                  <div className="flex gap-2">
-                    <Button
-                      color="secondary"
-                      variant="contained"
-                      className="mt-8"
-                      size="small"
-                      type="submit"
-                    >
-                      {t("Add")}
-                    </Button>
-                    <Button
-                      color="error"
-                      variant="contained"
-                      className="mt-8"
-                      onClick={() => setAddColumn(false)}
-                      size="small"
-                    >
-                      <CloseIcon />
-                    </Button>
-                  </div>
-                </form>
-              </Card>
-            ) : (
-              <Button
-                variant="contained"
-                onClick={() => setAddColumn(true)}
-                className="min-w-[250px]"
-              >
-                <AddCircleOutlineIcon className="mr-8" />
-                <span>
-                  {t("AddAnotherColumn")}
-                </span>
-              </Button>
-            )}
-          </div>
+          <section className="flex gap-8">
+            <ProjectOverview overviews={overviews} activities={activities} totalTask={totalTask} />
+
+            <div className="relative min-h-[80vh] flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
+              {/* dynamic task item  */}
+              {data.data.map((d, i) => (
+                <TaskItem
+                  d={d}
+                  i={i}
+                  key={i}
+                  id={id}
+                  refetch={refetch}
+                  data={data}
+                />
+              ))}
+              {/* add new task item  */}
+              {addColumn ? (
+                <Card className="p-16 h-fit min-w-[250px]">
+                  <form onSubmit={handleAddColumn}>
+                    <TextField
+                      label={t("ColumnName")}
+                      name="project_column_name"
+                    />
+                    <div className="flex gap-2">
+                      <Button
+                        color="secondary"
+                        variant="contained"
+                        className="mt-8"
+                        size="small"
+                        type="submit"
+                      >
+                        {t("Add")}
+                      </Button>
+                      <Button
+                        color="error"
+                        variant="contained"
+                        className="mt-8"
+                        onClick={() => setAddColumn(false)}
+                        size="small"
+                      >
+                        <CloseIcon />
+                      </Button>
+                    </div>
+                  </form>
+                </Card>
+              ) : (
+                <Button
+                  variant="contained"
+                  onClick={() => setAddColumn(true)}
+                  className="min-w-[250px]"
+                >
+                  <AddCircleOutlineIcon className="mr-8" />
+                  <span>{t("AddAnotherColumn")}</span>
+                </Button>
+              )}
+            </div>
+          </section>
         )}
       </div>
     </DragDropContext>

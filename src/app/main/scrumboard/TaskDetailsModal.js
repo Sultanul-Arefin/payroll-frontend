@@ -8,17 +8,18 @@ import {
   Typography,
   Button,
   ListItem,
+  FormControl,
+  Select,
+  MenuItem,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import CloseIcon from "@mui/icons-material/Close";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import LabelIcon from "@mui/icons-material/Label";
-import GroupAddIcon from "@mui/icons-material/GroupAdd";
-import AttachmentIcon from "@mui/icons-material/Attachment";
-import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
+import TextsmsIcon from "@mui/icons-material/Textsms";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import FitbitIcon from "@mui/icons-material/Fitbit";
 
 export default function TaskDetailsModal({
   taskDetails,
@@ -29,6 +30,7 @@ export default function TaskDetailsModal({
   const [selectedIDs, setSelectedIDs] = useState([]);
   const [selectedUsers, setSelectedUsers] = useState(taskDetails.users || []);
   const navigate = useNavigate();
+  const [comment, setComment] = useState("");
   //handle assigned members to projects
   const handleSelect = (event, values) => {
     const selectedIDs = values.map((value) => value.id);
@@ -62,20 +64,20 @@ export default function TaskDetailsModal({
 
     fetchData();
   }, []);
-  const labels = [
-    {
-      name: "Design",
-    },
-    {
-      name: "Develope",
-    },
-    {
-      name: "Marketting",
-    },
-    {
-      name: "SEO",
-    },
-  ];
+  // const labels = [
+  //   {
+  //     name: "Design",
+  //   },
+  //   {
+  //     name: "Develope",
+  //   },
+  //   {
+  //     name: "Marketting",
+  //   },
+  //   {
+  //     name: "SEO",
+  //   },
+  // ];
   //handle update task
   const handleUpdateTask = (e) => {
     e.preventDefault();
@@ -98,7 +100,7 @@ export default function TaskDetailsModal({
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem('accessToken')}`,
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
       },
       body: JSON.stringify(postData),
     };
@@ -122,6 +124,97 @@ export default function TaskDetailsModal({
       })
       .catch((error) => console.error(error));
   };
+  //add comments
+  const addComment = () => {
+    const formdata = new FormData();
+    formdata.append("comments", comment);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formdata,
+    };
+    fetch(
+      `https://tellpe.com/api/v1/add-comment/${taskDetails.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          handleDialogueClose();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  //manage status change
+  const stausArray = [
+    {
+      value: 0,
+      name: "Backlog",
+    },
+    {
+      value: 1,
+      name: "Completed",
+    },
+    {
+      value: 2,
+      name: "In Progress",
+    },
+    {
+      value: 3,
+      name: "Cancelled",
+    },
+  ];
+  const [status, setStatus] = useState("");
+  const handleStatusChange = (e) => {
+    setStatus(e.target.value);
+  };
+  useEffect(() => {
+    if (status !== "") {
+      updateStatus();
+    }
+  }, [status]);
+  const updateStatus = () => {
+    console.log(status);
+    const formdata = new FormData();
+    formdata.append("status", status);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formdata,
+    };
+    fetch(
+      `https://tellpe.com/api/v1/update-task-status/${taskDetails.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          handleDialogueClose();
+          window.location.reload();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   return (
     <React.Fragment>
       <Dialog
@@ -135,9 +228,31 @@ export default function TaskDetailsModal({
             className="flex flex-1 flex-col gap-16"
             onSubmit={handleUpdateTask}
           >
-            <Typography className="font-bold text-16 mx-8">
-              {taskDetails.task_title} Details
-            </Typography>
+            <div className="flex justify-between items-center">
+              <Typography className="font-semibold text-xl mx-8">
+                {taskDetails.task_title} Details
+              </Typography>
+              <div className="flex items-center gap-6">
+                <p className="flex font-semibold gap-2 items-center">
+                  <FitbitIcon className="text-navy" />
+                  Status
+                </p>
+                <FormControl fullWidth>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    onChange={handleStatusChange}
+                    defaultValue={taskDetails.status}
+                  >
+                    {stausArray.map((sa, i) => (
+                      <MenuItem key={i} value={sa.value}>
+                        {sa.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </div>
+            </div>
             <TextField
               name="task_title"
               label="Title"
@@ -152,7 +267,7 @@ export default function TaskDetailsModal({
               rows={4}
               fullWidth
             />
-            <div className="flex items-center">
+            {/* <div className="flex items-center">
               <FuseSvgIcon size={20}>heroicons-outline:tag</FuseSvgIcon>
               <Typography className="font-semibold text-16 mx-8">
                 Labels
@@ -170,7 +285,7 @@ export default function TaskDetailsModal({
                   placeholder="Select Labels"
                 />
               )}
-            />
+            /> */}
             <div className="flex items-center">
               <FuseSvgIcon size={20}>heroicons-outline:users</FuseSvgIcon>
               <Typography className="font-semibold text-16 mx-8">
@@ -226,7 +341,7 @@ export default function TaskDetailsModal({
                 />
               </div>
               <div className="w-full">
-                <p className="mb-4">Estimated Time</p>
+                <p className="mb-4">Estimated Time (Hour)</p>
                 <TextField
                   type="number"
                   name="estimation_hour"
@@ -236,9 +351,15 @@ export default function TaskDetailsModal({
                 />
               </div>
             </div>
-            <Button variant="contained" color="secondary" type="submit">
+            <Button
+              variant="contained"
+              color="secondary"
+              type="submit"
+              className="w-fit"
+            >
               Update
             </Button>
+            {/* add comment  */}
             <div>
               <div className="flex items-center">
                 <FuseSvgIcon size={20}>heroicons-outline:chat-alt</FuseSvgIcon>
@@ -246,33 +367,26 @@ export default function TaskDetailsModal({
                   Comment
                 </Typography>
               </div>
-              <div className="flex gap-2 mt-16">
-                <Avatar
-                  className="w-32 h-32 mx-8"
-                  alt="user_avatar"
-                  src={
-                    "https://images.theconversation.com/files/304864/original/file-20191203-67028-qfiw3k.jpeg?ixlib=rb-1.1.0&rect=638%2C2%2C795%2C745&q=20&auto=format&w=320&fit=clip&dpr=2&usm=12&cs=strip"
-                  }
+              <div className="flex flex-col items-start flex-1 mt-16">
+                <TextField
+                  className="flex flex-1"
+                  fullWidth
+                  onChange={(e) => setComment(e.target.value)}
+                  row={3}
+                  variant="outlined"
+                  label="Add comment"
+                  placeholder="Write a comment..."
                 />
-                <div className="flex flex-col items-start flex-1">
-                  <TextField
-                    className="flex flex-1"
-                    fullWidth
-                    row={3}
-                    variant="outlined"
-                    label="Add comment"
-                    placeholder="Write a comment..."
-                  />
 
-                  <Button
-                    className="mt-16"
-                    variant="contained"
-                    color="secondary"
-                    size="small"
-                  >
-                    Save
-                  </Button>
-                </div>
+                <Button
+                  className="mt-16"
+                  variant="contained"
+                  color="secondary"
+                  size="small"
+                  onClick={addComment}
+                >
+                  Save
+                </Button>
               </div>
             </div>
             <div>
@@ -284,39 +398,28 @@ export default function TaskDetailsModal({
                   Activity
                 </Typography>
               </div>
-              <ListItem dense className="flex flex-1 gap-8 px-0 mt-16">
-                <Avatar
-                  alt={"user_name"}
-                  src={
-                    "https://images.theconversation.com/files/304864/original/file-20191203-67028-qfiw3k.jpeg?ixlib=rb-1.1.0&rect=638%2C2%2C795%2C745&q=20&auto=format&w=320&fit=clip&dpr=2&usm=12&cs=strip"
-                  }
-                  className="w-32 h-32"
-                />
-                <div className="border p-8 w-full">
-                  <Typography>User Name</Typography>
-                  <Typography>User Comments</Typography>
-                  {/* <Typography className="text-12" color="text.secondary">
-              {formatDistanceToNow(fromUnixTime(props.item.time), { addSuffix: true })}
-            </Typography> */}
-                </div>
-              </ListItem>
+              {taskDetails.task_comment?.map((tc, i) => (
+                <ListItem key={i} dense className="mt-16">
+                  <div className="border p-8 w-full">
+                    <Typography className="flex gap-4 items-center">
+                      <TextsmsIcon /> {tc?.comment}
+                    </Typography>
+                    <Typography className="flex gap-4 items-center">
+                      <AccountCircleIcon /> {tc?.comment_by}
+                    </Typography>
+                  </div>
+                </ListItem>
+              ))}
             </div>
           </form>
-          <div className="flex flex-col h-fit gap-8 rounded-xl p-16 bg-gray-100 text-gray-500">
+          <div className="flex flex-col h-fit gap-8 rounded-xl p-8 bg-gray-100 text-gray-500">
             <CloseIcon
               onClick={handleDialogueClose}
               className="cursor-pointer"
             />
-            <CalendarMonthIcon />
-            <LabelIcon />
-            <GroupAddIcon />
-            <AttachmentIcon />
-            <MoreHorizIcon />
           </div>
         </DialogContent>
-        <DialogActions>
-          {/* <Button color="error" variant="contained">Close</Button> */}
-        </DialogActions>
+        <DialogActions></DialogActions>
       </Dialog>
     </React.Fragment>
   );
