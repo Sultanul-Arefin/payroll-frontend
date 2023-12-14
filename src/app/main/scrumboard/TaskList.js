@@ -19,7 +19,7 @@ export default function TaskList() {
   const token = localStorage.getItem("accessToken");
 
   const [overviews, setOverviews] = useState([]);
-  const [activities, setActivities] = useState([]);
+  const [taskOverViews, setTaskOverViews] = useState([]);
   const [totalTask, setTotalTask] = useState("");
 
   //get overviews
@@ -41,7 +41,7 @@ export default function TaskList() {
         }
         const jsonData = await response.json();
         setOverviews(jsonData.data.project_data);
-        setActivities(jsonData.data.activity);
+        setTaskOverViews(jsonData.data.task_overview);
         setTotalTask(jsonData.data.total_task)
       } catch (error) {
         console.error(error);
@@ -171,7 +171,7 @@ export default function TaskList() {
           <Loader />
         ) : (
           <section className="flex gap-8">
-            <ProjectOverview overviews={overviews} activities={activities} totalTask={totalTask} />
+            <ProjectOverview overviews={overviews} taskOverViews={taskOverViews} totalTask={totalTask} />
 
             <div className="relative min-h-[80vh] flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
               {/* dynamic task item  */}

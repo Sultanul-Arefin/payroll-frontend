@@ -114,6 +114,7 @@ export default function TaskDetailsModal({
           toast.success(jsonResponse.message);
           refetch();
           handleDialogueClose();
+          window.location.reload();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -174,6 +175,7 @@ export default function TaskDetailsModal({
       name: "Cancelled",
     },
   ];
+  //status management
   const [status, setStatus] = useState("");
   const handleStatusChange = (e) => {
     setStatus(e.target.value);
@@ -183,8 +185,8 @@ export default function TaskDetailsModal({
       updateStatus();
     }
   }, [status]);
+  //update status
   const updateStatus = () => {
-    console.log(status);
     const formdata = new FormData();
     formdata.append("status", status);
     const requestOptions = {
@@ -215,6 +217,64 @@ export default function TaskDetailsModal({
       })
       .catch((error) => console.error(error));
   };
+
+  const [percentage, setPercentage] = useState("");
+  const handlePercentageStatusChange =(e)=>{
+    setPercentage(e.target.value);
+  }
+  useEffect(() => {
+    if (percentage !== "") {
+      updatePercentage();
+    }
+  }, [percentage]);
+
+  //update status
+  const updatePercentage = () => {
+    const formdata = new FormData();
+    formdata.append("percentage", percentage);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formdata,
+    };
+    fetch(
+      `https://tellpe.com/api/v1/update-task-percentage/${taskDetails.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          handleDialogueClose();
+          window.location.reload();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  //percentages value
+  const percentages = [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+  ]
   return (
     <React.Fragment>
       <Dialog
@@ -247,6 +307,27 @@ export default function TaskDetailsModal({
                     {stausArray.map((sa, i) => (
                       <MenuItem key={i} value={sa.value}>
                         {sa.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </div>
+            </div>
+            <div className="flex justify-end">
+              <div className="flex items-center gap-6">
+                <p className="flex font-semibold gap-2 items-center">
+                  Percentage
+                </p>
+                <FormControl fullWidth>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    onChange={handlePercentageStatusChange}
+                    defaultValue={taskDetails.percentage}
+                  >
+                    {percentages.map((p, i) => (
+                      <MenuItem key={i} value={p}>
+                        {p}
                       </MenuItem>
                     ))}
                   </Select>
