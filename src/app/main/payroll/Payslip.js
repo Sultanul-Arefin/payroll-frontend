@@ -21,6 +21,7 @@ import {
 import Loader from "src/components/Loader";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 export default function Payslip() {
   const { t } = useTranslation();
@@ -56,6 +57,7 @@ export default function Payslip() {
   };
   //handle modal
   const [open, setOpen] = React.useState(false);
+  const [open2, setOpen2] = React.useState(false);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -63,6 +65,14 @@ export default function Payslip() {
 
   const handleClose = () => {
     setOpen(false);
+  };
+
+  const handleClickOpen2 = () => {
+    setOpen2(true);
+  };
+
+  const handleClose2 = () => {
+    setOpen2(false);
   };
 
   // get departments data
@@ -189,6 +199,42 @@ export default function Payslip() {
         }
       });
   };
+  //handle Run Department Payslip
+  const handleRunDepartmentPayslip = (e) => {
+    e.preventDefault();
+    const department_id = departmentId
+    const from_date = fromDate;
+    const to_date = toDate;
+    const payment_date = e.target.payment_date.value;
+    const postData = {
+      department_id,
+      from_date,
+      to_date,
+      payment_date,
+    };
+    fetch(`https://tellpe.com/api/v1/run-department-wise-payslip`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(postData),
+    })
+      .then((res) => res.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          setOpen2(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            console.error(jsonResponse.message);
+          }
+        }
+      });
+  };
+
   return (
     <div className="p-24 min-h-screen">
       <div className="flex justify-between items-center mt-10">
@@ -196,13 +242,22 @@ export default function Payslip() {
           {t("GeneralPayslipList")}
         </p>
         {userInfo.user_role !== "EMPLOYEE" && (
-          <Button
-            variant="contained"
-            color="secondary"
-            onClick={handleClickOpen}
-          >
-            {t("CreateNewPayslip")}
-          </Button>
+          <div className="flex gap-6">
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={handleClickOpen2}
+            >
+              Auto Payslip
+            </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={handleClickOpen}
+            >
+              {t("CreateNewPayslip")}
+            </Button>
+          </div>
         )}
 
         {/* create new payslip modal */}
@@ -296,6 +351,82 @@ export default function Payslip() {
             <DialogActions>
               <Button type="submit" variant="contained" color="secondary">
                 {t("ViewPayslip")}
+              </Button>
+            </DialogActions>
+          </form>
+        </Dialog>
+        {/* run auto payslip modal */}
+        <Dialog
+          open={open2}
+          onClose={handleClose2}
+          maxWidth="md"
+          fullWidth={true}
+        >
+          <form onSubmit={handleRunDepartmentPayslip}>
+            <DialogContent>
+              <div className="flex justify-between">
+                <p className="text-[18px] font-bold">{t("CreateNewPayslip")}</p>
+                <Button
+                  onClick={handleClose2}
+                  variant="contained"
+                  color="error"
+                  size="small"
+                >
+                  <CloseIcon />
+                </Button>
+              </div>
+              <FormControl fullWidth className="mt-16">
+                <InputLabel id="select-department-label">
+                  {t("SelectDepartment")}
+                </InputLabel>
+                <Select
+                  labelId="select-department-label"
+                  id="select-department"
+                  label={t("SelectDepartment")}
+                  defaultValue=""
+                  onChange={(e) => setDepartmentId(e.target.value)}
+                >
+                  {departments.map((d, i) => (
+                    <MenuItem key={i} value={d.id}>
+                      {d.department_name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+              <div className="flex mt-16 gap-8">
+                <div className="w-1/2">
+                  <p>{t("From")}</p>
+                  <TextField
+                    type="date"
+                    fullWidth
+                    className="mt-4"
+                    value={fromDate}
+                    onChange={handleFromDateChange}
+                  />
+                </div>
+                <div className="w-1/2">
+                  <p>{t("To")}</p>
+                  <TextField
+                    type="date"
+                    fullWidth
+                    className="mt-4"
+                    value={toDate}
+                    onChange={handleToDateChange}
+                  />
+                </div>
+              </div>
+              <div className="mt-16">
+                <p>{t("PaymentDate")}</p>
+                <TextField
+                  type="date"
+                  name="payment_date"
+                  className="w-1/2 mt-4"
+                />
+              </div>
+            </DialogContent>
+            <DialogActions>
+              <Button type="submit" variant="contained" color="secondary">
+                Run Payslip
               </Button>
             </DialogActions>
           </form>
