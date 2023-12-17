@@ -12,7 +12,7 @@ import { toast } from "react-toastify";
 
 function ProjectItem({ board, setStatus }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
-
+  console.log(board);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -68,9 +68,9 @@ function ProjectItem({ board, setStatus }) {
         </Box>
 
         <div>
-          <Button aria-describedby={id} onClick={handleClick}>
+          <button aria-describedby={id} onClick={handleClick}>
             <MoreVertIcon />
-          </Button>
+          </button>
           <Popover
             id={id}
             open={open}
@@ -116,31 +116,42 @@ function ProjectItem({ board, setStatus }) {
           </Popover>
         </div>
       </div>
-      <Card
-        component={Link}
+      <Link
         to={`/tasklist/${board.id}`}
         role="button"
-        className="shadow-none flex flex-col flex-auto justify-end w-full"
+        className="mt-16 flex flex-col justify-end w-full"
       >
         <Typography className="mt-10 text-lg font-medium leading-5">
           {board.project_title}
         </Typography>
-        {/* <Divider className="w-48 my-24 h-2" />
-        {board?.project_data?.map((pd, i) => (
-          <div key={i}>
-            <p>
-              {pd?.column}: {pd?.total_task}
-            </p>
-          </div>
-        ))} */}
 
-        {/* <p className="mt-12">Total Task: {board?.total_task}</p> */}
+        <Divider className="w-48 my-10 h-2" />
 
-        <Divider className="w-48 my-24 h-2" />
+        <div className="flex flex-col gap-8">
+          {board?.project_data?.map((ov, i) => (
+            <div key={i}>
+              <div className="flex justify-between">
+                <p>{ov?.column}</p>
+                <p>{ov?.percentage} %</p>
+              </div>
+              <div className="h-12 w-full bg-gray-300 rounded relative mt-8">
+                <div
+                  className={`h-12 rounded absolute`}
+                  style={{
+                    width: `${ov.percentage}%`,
+                    backgroundColor: `${ov.color}`,
+                  }}
+                ></div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <Divider className="w-48 my-10 h-2" />
 
         {Boolean(board.assigned_employees) && (
           <>
-            <div className="flex items-center mt-24 -space-x-6">
+            <div className="flex items-center mt-10 -space-x-6">
               <AvatarGroup max={4}>
                 {board.assigned_employees.map((member, index) => (
                   <Avatar key={index} alt="member" src={member.user_image} />
@@ -154,7 +165,7 @@ function ProjectItem({ board, setStatus }) {
           <Typography color="text.secondary">Edited:</Typography>
           <Typography className="mx-4 truncate">{board.last_update}</Typography>
         </div>
-      </Card>
+      </Link>
     </Card>
   );
 }
