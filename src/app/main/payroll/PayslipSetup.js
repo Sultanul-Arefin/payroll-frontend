@@ -111,17 +111,9 @@ export default function PayslipSetup() {
     <div className="p-24 min-h-screen">
       <p className="text-3xl font-bold text-center">{t("PayslipSetup")}</p>
       <div className="md:flex gap-16">
-        <div className="mt-20 md:w-2/5">
-          <div className="flex justify-between">
-            <p className="text-xl font-semibold">{t("PayItems")}</p>
-            <Button
-              variant="contained"
-              color="secondary"
-              onClick={handleRunPayslip}
-            >
-              {t("RunPayslip")}
-            </Button>
-          </div>
+        <div className="mt-20 md:w-1/2">
+          <p className="text-xl font-semibold">{t("PayItems")}</p>
+
           <ul className="list-decimal text-red p-12 font-semibold">
             <li>{t("PayslipNote1")}</li>
             <li>{t("PayslipNote2")}</li>
@@ -138,7 +130,13 @@ export default function PayslipSetup() {
                       {t("Name")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      {t("Value")}
+                      Hours/Days
+                    </TableCell>
+                    <TableCell className="font-semibold text-white">
+                      Rate
+                    </TableCell>
+                    <TableCell className="font-semibold text-white">
+                      Amount
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -152,7 +150,13 @@ export default function PayslipSetup() {
                         {item.name}
                       </TableCell>
                       <TableCell component="th" scope="row">
-                        {item.value}
+                        {item.hours_days}
+                      </TableCell>
+                      <TableCell component="th" scope="row">
+                        {item.rate}
+                      </TableCell>
+                      <TableCell component="th" scope="row">
+                        {item.amount}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -162,8 +166,18 @@ export default function PayslipSetup() {
           )}
         </div>
 
-        <div className="mt-20 md:w-3/5">
-          <p className="text-xl font-semibold">{t("PayCalculation")}</p>
+        <div className="mt-20 md:w-1/2">
+          <div className="flex justify-between">
+            <p className="text-xl font-semibold">{t("PayCalculation")}</p>
+            <Button
+              variant="contained"
+              color="secondary"
+              onClick={handleRunPayslip}
+            >
+              {t("RunPayslip")}
+            </Button>
+          </div>
+
           {loading ? (
             <Loader />
           ) : (
@@ -247,7 +261,7 @@ export default function PayslipSetup() {
                   Total Company Government contribution
                 </p>
                 <p className="font-semibold">
-                {calculations[7]?.amount?.company_governemnt_contribution}
+                  {calculations[7]?.amount?.company_governemnt_contribution}
                 </p>
               </div>
               <div className="flex justify-between">
@@ -255,13 +269,16 @@ export default function PayslipSetup() {
                   Total Company Other Complimentary contribution
                 </p>
                 <p className="font-semibold">
-                {calculations[7]?.amount?.company_other_complimentary_contribution}
+                  {
+                    calculations[7]?.amount
+                      ?.company_other_complimentary_contribution
+                  }
                 </p>
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">Total Company contribution</p>
                 <p className="font-semibold">
-                {calculations[7]?.amount?.company_contribution}
+                  {calculations[7]?.amount?.company_contribution}
                 </p>
               </div>
             </Paper>
