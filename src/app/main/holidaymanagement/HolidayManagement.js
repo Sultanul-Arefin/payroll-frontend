@@ -70,7 +70,7 @@ export default function HolidayManagement() {
             aria-label="basic tabs example"
             variant="fullWidth"
           >
-            <Tab label="Leave Request" {...a11yProps(0)} />
+            <Tab label="Add Leave Request" {...a11yProps(0)} />
             <Tab label="Individual Request" {...a11yProps(1)} />
             <Tab label="Management Reports" {...a11yProps(2)} />
             <Tab label="Attendance Reports" {...a11yProps(3)} />

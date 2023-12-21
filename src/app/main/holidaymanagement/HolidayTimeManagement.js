@@ -111,7 +111,7 @@ export default function HolidayTimeManagement() {
         </div>
       </div>
       <TableContainer component={Paper} className="mt-10">
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
+        <Table aria-label="simple table">
           <TableHead className="bg-navy">
             <TableRow>
               <TableCell className="text-white">{t("Name")}</TableCell>

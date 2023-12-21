@@ -21,6 +21,7 @@ export default function CalendarOverview() {
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [data, setData] = useState([]);
+  console.log(data);
   const [loader, setLoader] = useState(false);
 
   const [department, setDepartment] = useState("");

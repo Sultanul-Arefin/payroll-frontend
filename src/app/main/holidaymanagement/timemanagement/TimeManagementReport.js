@@ -41,9 +41,10 @@ export default function TimeManagementReport() {
     "ANNUAL LEAVE QUOTA(DAY)",
     "ANNUAL LEAVE TAKEN(DAY)",
     "REMAINING ANNUAL LEAVE(DAY)",
-    "UNPAID LEAVE TAKEN(ABSENT)",
+    "SICK LEAVE QUOTA(DAY)",
     "SICK LEAVE TAKEN(DAY)",
-    "UNPAID SICK LEAVE TAKEN(DAY)",
+    "REMAINING SICK LEAVE(DAY)",
+    "UNPAID LEAVE TAKEN(ABSENT)",
     "MATERNITY LEAVE TAKEN (DAY)",
   ];
 
@@ -161,9 +162,11 @@ export default function TimeManagementReport() {
                 <TableCell>{d?.department}</TableCell>
                 <TableCell>{d?.annual_leave_quota}</TableCell>
                 <TableCell>{d?.annual_leave_taken}</TableCell>
-                <TableCell>{d?.unpaid_sick_leave}</TableCell>
+                <TableCell>{d?.remaining_annual_leave}</TableCell>
+                <TableCell>{d?.sick_leave_quota}</TableCell>
                 <TableCell>{d?.sick_leave_taken}</TableCell>
-                <TableCell>{d?.unpaid_sick_leave}</TableCell>
+                <TableCell>{d?.remaining_sick_leave}</TableCell>
+                <TableCell>{d?.unpaid_sick_leave_absent}</TableCell>
                 <TableCell>{d?.maternity_leave}</TableCell>
               </TableRow>
             ))}

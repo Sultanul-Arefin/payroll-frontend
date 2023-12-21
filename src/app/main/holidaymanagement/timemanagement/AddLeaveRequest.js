@@ -192,7 +192,7 @@ export default function AddLeaveRequest() {
               <p className="mb-16">Select Dates</p>
               <DatePicker
                 value={dates}
-                minDate={new Date()}
+                // minDate={new Date()}
                 onChange={handleDateChange}
                 multiple
                 sort

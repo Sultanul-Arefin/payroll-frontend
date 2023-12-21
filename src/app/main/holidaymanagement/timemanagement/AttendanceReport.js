@@ -21,7 +21,6 @@ export default function AttendanceReport() {
     "ANNUAL LEAVE",
     "SICK LEAVE",
     "UNPAID SICK LEAVE",
-    "ABSENT",
     "RECUPERATED HOUR",
   ];
 
@@ -95,7 +94,8 @@ export default function AttendanceReport() {
                 <TableCell>{d?.double_overtime}</TableCell>
                 <TableCell>{d?.annual_leave}</TableCell>
                 <TableCell>{d?.sick_leave}</TableCell>
-                <TableCell>{d?.unpaid_sick_leave}</TableCell>
+                <TableCell>{d?.unpaid_sick_leave_absent}</TableCell>
+                <TableCell>{d?.recuperated_hour}</TableCell>
               </TableRow>
             ))}
           </TableBody>
