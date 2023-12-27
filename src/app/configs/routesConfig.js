@@ -45,6 +45,7 @@ import DepartmentWiseReport from "../report/DepartmentWiseReport";
 import InternalReport from "../report/InternalReport";
 import QuickpayslipSettings from "../main/configuration/QuickpayslipSettings";
 import HolidayManagement from "../main/holidaymanagement/HolidayManagement";
+import TerminateEmployee from "../main/employee/TerminateEmployee";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -139,6 +140,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <UpdateEmployee />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/company/terminate-employee/:id",
+    element: (
+      <PrivateRoute>
+        <TerminateEmployee />
       </PrivateRoute>
     ),
   },

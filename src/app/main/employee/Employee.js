@@ -17,6 +17,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { Popover, MenuItem } from "@mui/material";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import DeleteIcon from '@mui/icons-material/Delete';
 
 export default function Employee() {
   const { t } = useTranslation();
@@ -27,6 +28,7 @@ export default function Employee() {
   const [searchInput, setSearchInput] = useState(null);
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
+  
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event, id) => {
@@ -72,6 +74,7 @@ export default function Employee() {
 
     fetchData();
   }, [isActive, searchInput]);
+
   //handle Active & Deactive User
   const handleUserStatus = (status) => {
     const formData = new FormData();
@@ -210,9 +213,16 @@ export default function Employee() {
                               className="p-8"
                               onClick={() => handleUserStatus(0)}
                             >
-                              <UnpublishedIcon className="mr-5 text-red-500" />
-                              {/* {t("Deactive")} */}
+                              <UnpublishedIcon className="mr-5 text-green-500" />
                               Archived
+                            </MenuItem>
+                            <MenuItem
+                              className="p-8"
+                              component={Link}
+                              to={`/company/terminate-employee/${selectedId}`}
+                            >
+                              <DeleteIcon className="mr-5 text-red-500" />
+                              Terminate
                             </MenuItem>
                           </>
                         ) : (
