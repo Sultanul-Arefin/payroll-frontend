@@ -126,29 +126,35 @@ export default function AddEmployee() {
     fetchData();
   }, []);
 
+  //get calculation values
+  const companyInfoLS = JSON.parse(localStorage.getItem("companyInfo"));
+  const workDays = companyInfoLS.no_of_working_days_per_week;
+  const workHours = companyInfoLS.working_hours_per_day;
+
+  let payHour = (((workDays * workHours)*52)/12).toFixed(0);
+
   useEffect(() => {
     // Check if wages is updated and fixed is true
     if (wages !== null && fixed) {
       // Update other states based on 10% of wages
-      setOrdinaryTimeRate((wages * 0.0058).toFixed(2));
-      setMaternityLeaveRate((wages * 0.0058).toFixed(2));
-      setPaidSickLeaveRate((wages * 0.0058).toFixed(2));
-      setUnPaidSickLeaveRate((wages * 0.0058).toFixed(2));
-      setAbsent((wages * 0.0058).toFixed(2));
-      setDoubleOverTimeRate((wages * 0.0115).toFixed(2));
-      setRecuperatedHours((wages * 0.0058).toFixed(2));
-      setBonus((wages * 0.0058).toFixed(2));
-      setOverTimeRate((wages * 0.0087).toFixed(2));
-      setHolidayRate((wages * 0.0058).toFixed(2));
+      setOrdinaryTimeRate((wages / payHour).toFixed(2));
+      setMaternityLeaveRate((wages / payHour).toFixed(2));
+      setPaidSickLeaveRate((wages / payHour).toFixed(2));
+      setUnPaidSickLeaveRate((wages / payHour).toFixed(2));
+      setAbsent((wages / payHour).toFixed(2));
+      setDoubleOverTimeRate(((wages / payHour)*2).toFixed(2));
+      setRecuperatedHours((wages / payHour).toFixed(2));
+      setBonus((wages / payHour).toFixed(2));
+      setOverTimeRate(((wages / payHour)*1.5).toFixed(2));
+      setHolidayRate((wages / payHour).toFixed(2));
     }
     // Check if fixed is default and user updated the value of ordinary time rate
     else if (!fixed && ordinaryTimeRate !== null) {
       // Update other states based on 10 times more the ordinary time rate
-      // setWages(ordinaryTimeRate * 10);
       setMaternityLeaveRate(ordinaryTimeRate * 1);
       setPaidSickLeaveRate(ordinaryTimeRate * 1);
       setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
-      setAbsent(ordinaryTimeRate * 10);
+      setAbsent(ordinaryTimeRate * 1);
       setDoubleOverTimeRate(ordinaryTimeRate * 2);
       setRecuperatedHours(ordinaryTimeRate * 1);
       setBonus(ordinaryTimeRate * 1);
