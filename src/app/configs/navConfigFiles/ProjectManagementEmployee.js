@@ -24,14 +24,6 @@ export const ProjectManagementEmployee = [
       url: "/profile",
     },
     {
-      id: "payroll",
-      title: "Payroll",
-      type: "item",
-      icon: "heroicons-outline:credit-card",
-      url: "/payroll/payslip",
-      translate: "PAYROLL",
-    },
-    {
       id: "projects",
       title: "Projects",
       type: "item",

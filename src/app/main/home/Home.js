@@ -63,7 +63,7 @@ export default function Home() {
       {userInfo.user_role === "EMPLOYEE" ? (
         <>
           <HomeEmployeeAction />
-          <div className="md:w-2/3">
+          <div className="">
             <HomeAgenda />
             {/* <HomeCalendar /> */}
           </div>

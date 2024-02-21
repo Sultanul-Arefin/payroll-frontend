@@ -31,4 +31,27 @@ export const PayrollClassicDeptManager = [
       url: "/payroll/payslip",
       translate: "PAYROLL",
     },
+    {
+      id: "leave",
+      title: "Leave",
+      type: "collapse",
+      icon: "heroicons-outline:login",
+      translate: "Leave",
+      children: [
+        {
+          id: "leave",
+          title: "Leave",
+          type: "item",
+          url: "/leave",
+          end: true,
+        },
+        {
+          id: "leave-management",
+          title: "Leave Management",
+          type: "item",
+          url: "/holiday_time_management",
+          end: true,
+        },
+      ],
+    },
   ];

@@ -13,6 +13,7 @@ import { Link } from "react-router-dom";
 
 export default function HomeEmployeeAction() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  const packageId = localStorage.getItem("packageId");
   return (
     <TableContainer component={Paper} className="mt-24">
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
@@ -27,39 +28,55 @@ export default function HomeEmployeeAction() {
         </TableHead>
         <TableBody>
           <TableRow>
-            <TableCell className="border-r-4">
-              {
-                userInfo?.user_name
-              }
-            </TableCell>
+            <TableCell className="border-r-4">{userInfo?.user_name}</TableCell>
             <TableCell className="border-r-4"></TableCell>
             <TableCell className="flex gap-4 justify-center">
-              <Link to='/profile'>
+              <Link to="/profile">
                 <Button variant="contained" color="info">
                   Information
                 </Button>
               </Link>
-              {/* <Link>
-                <Button variant="contained" color="primary">
-                  Documents
-                </Button>
-              </Link> */}
-              <Link to="/attandance">
-                <Button variant="contained" color="success">
-                  Attendance
-                </Button>
-              </Link>
-              <Link to='/projects'>
-                <Button variant="contained" color="warning">
-                  Task
-                </Button>
-              </Link>
-              <Link to='/payroll/payslip'>
-                <Button variant="contained" color="secondary">
-                  Payslip
-                </Button>
-              </Link>
-              <Link to='/leave'>
+              {!(
+                packageId === "1" ||
+                packageId === "2" ||
+                packageId === "3" ||
+                packageId === "16" ||
+                packageId === "17" ||
+                packageId === "18" ||
+                packageId === "19" ||
+                packageId === "20" ||
+                packageId === "21" ||
+                packageId === "22"
+              ) && (
+                <>
+                  <Link to="/attandance">
+                    <Button variant="contained" color="success">
+                      Attendance
+                    </Button>
+                  </Link>
+                  <Link to="/projects">
+                    <Button variant="contained" color="warning">
+                      Task
+                    </Button>
+                  </Link>
+                </>
+              )}
+
+              {!(
+                packageId === "23" ||
+                packageId === "24" ||
+                packageId === "25" ||
+                packageId === "26" ||
+                packageId === "27"
+              ) && (
+                <Link to="/payroll/payslip">
+                  <Button variant="contained" color="secondary">
+                    Payslip
+                  </Button>
+                </Link>
+              )}
+
+              <Link to="/leave">
                 <Button variant="contained" color="error">
                   Leave
                 </Button>

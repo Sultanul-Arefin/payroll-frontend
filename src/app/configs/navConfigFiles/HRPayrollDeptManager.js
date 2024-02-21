@@ -24,14 +24,6 @@ export const HRPayrollDeptManager = [
       url: "/company/employee",
     },
     {
-      id: "StaffIneraction",
-      title: "Staff Ineraction",
-      type: "item",
-      icon: "heroicons-outline:cursor-click",
-      translate: "Staff Ineraction",
-      url: "/staffpanel/view",
-    },
-    {
       id: "payroll",
       title: "Payroll",
       type: "item",
@@ -61,13 +53,6 @@ export const HRPayrollDeptManager = [
           url: "/attandance",
           end: true,
         },
-        {
-          id: "attendance-management",
-          title: "Attendance Management",
-          type: "item",
-          url: "/attandance_management",
-          end: true,
-        },
       ],
     },
     {
@@ -82,13 +67,6 @@ export const HRPayrollDeptManager = [
           title: "Leave",
           type: "item",
           url: "/leave",
-          end: true,
-        },
-        {
-          id: "leave-management",
-          title: "Leave Management",
-          type: "item",
-          url: "/holiday_time_management",
           end: true,
         },
       ],

@@ -104,7 +104,7 @@ function NavbarStyle3Content(props) {
 
   return (
     <ClickAwayListener onClickAway={() => setPanelOpen(false)}>
-      <Root className={clsx('flex flex-auto flex h-full', props.className)}>
+      <Root className={clsx('flex flex-auto h-full', props.className)}>
         <div id="fuse-navbar-side-panel" className="flex shrink-0 flex-col items-center">
           <img className="w-44 my-32" src="assets/images/logo/logo.svg" alt="logo" />
 

@@ -130,4 +130,12 @@ export const ProjectManagementPayrollAdmin = [
         },
       ],
     },
+    {
+      id: "time_management",
+      title: "Time Management",
+      translate: "Time Management",
+      type: "item",
+      icon: "heroicons-outline:clock",
+      url: "/time_management",
+    },
   ];

@@ -99,4 +99,35 @@ export const PayrollClassicAdmin = [
         },
       ],
     },
+    {
+      id: "leave",
+      title: "Leave",
+      type: "collapse",
+      icon: "heroicons-outline:login",
+      translate: "Leave",
+      children: [
+        {
+          id: "leave",
+          title: "Leave",
+          type: "item",
+          url: "/leave",
+          end: true,
+        },
+        {
+          id: "leave-management",
+          title: "Leave Management",
+          type: "item",
+          url: "/holiday_time_management",
+          end: true,
+        },
+      ],
+    },
+    {
+      id: "time_management",
+      title: "Time Management",
+      translate: "Time Management",
+      type: "item",
+      icon: "heroicons-outline:clock",
+      url: "/time_management",
+    },
   ];

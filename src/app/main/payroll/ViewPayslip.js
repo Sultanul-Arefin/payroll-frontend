@@ -1,12 +1,6 @@
 import {
   Button,
   Paper,
-  table,
-  tbody,
-  td,
-  TableContainer,
-  thead,
-  tr,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -171,11 +165,13 @@ export default function ViewPayslip() {
                     className="border-b-2 p-12"
                   >
                     <td component="th" scope="row" className="border-l-2 p-12">
-                      {row.id}
+                      {row?.id}
                     </td>
-                    <td align="right" className="border-l-2 p-12"></td>
                     <td align="right" className="border-l-2 p-12">
-                      {row.amount}
+                      {row?.salary_item_name}
+                    </td>
+                    <td align="right" className="border-l-2 p-12">
+                      {row?.amount}
                     </td>
                     <td align="right" className="border-l-2 p-12"></td>
                     <td align="right" className="border-l-2 p-12"></td>

@@ -24,22 +24,6 @@ export const ProjectManagementPayrollDeptManager = [
       url: "/company/employee",
     },
     {
-      id: "StaffIneraction",
-      title: "Staff Ineraction",
-      type: "item",
-      icon: "heroicons-outline:cursor-click",
-      translate: "Staff Ineraction",
-      url: "/staffpanel/view",
-    },
-    {
-      id: "payroll",
-      title: "Payroll",
-      type: "item",
-      icon: "heroicons-outline:credit-card",
-      url: "/payroll/payslip",
-      translate: "PAYROLL",
-    },
-    {
       id: "projects",
       title: "Projects",
       type: "item",

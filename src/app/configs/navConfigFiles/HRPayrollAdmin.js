@@ -114,14 +114,6 @@ export const HRPayrollAdmin = [
     url: "/projects",
     translate: "PROJECTS",
   },
-  // {
-  //   id: "profile",
-  //   title: "Profile",
-  //   type: "item",
-  //   icon: "heroicons-outline:document-text",
-  //   url: "/profile",
-  //   translate: "PROFILE",
-  // },
   {
     id: "attendance",
     title: "Attendance",
