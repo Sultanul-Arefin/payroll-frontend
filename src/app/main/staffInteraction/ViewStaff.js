@@ -22,7 +22,7 @@ export default function ViewStaff() {
       setLoader(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/user?is_activated=1",
+          "https://tellpe.com/api/v1/user?is_staff_panel_given=1",
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
