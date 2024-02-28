@@ -31,7 +31,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${id}`,
+          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -43,6 +43,7 @@ export default function PayslipSetup() {
           navigate("/sign-in");
         } else {
           const jsonData = await response.json();
+          console.log(jsonData);
           setItems(jsonData.data);
         }
       } catch (error) {
@@ -59,7 +60,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${id}`,
+          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -97,6 +98,7 @@ export default function PayslipSetup() {
         console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          localStorage.removeItem("payslipUser");
           navigate(`/payroll/payslip`);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -109,7 +111,16 @@ export default function PayslipSetup() {
   };
   return (
     <div className="p-24 min-h-screen">
-      <p className="text-3xl font-bold text-center">{t("PayslipSetup")}</p>
+      <div className="flex justify-between">
+        <p className="text-3xl font-bold text-center">{t("PayslipSetup")}</p>
+        <Button
+          variant="contained"
+          color="secondary"
+          onClick={handleRunPayslip}
+        >
+          {t("RunPayslip")}
+        </Button>
+      </div>
       <div className="md:flex gap-16">
         <div className="mt-20 md:w-1/2">
           <p className="text-xl font-semibold">{t("PayItems")}</p>
@@ -167,16 +178,7 @@ export default function PayslipSetup() {
         </div>
 
         <div className="mt-20 md:w-1/2">
-          <div className="flex justify-between">
-            <p className="text-xl font-semibold">{t("PayCalculation")}</p>
-            <Button
-              variant="contained"
-              color="secondary"
-              onClick={handleRunPayslip}
-            >
-              {t("RunPayslip")}
-            </Button>
-          </div>
+          <p className="text-xl font-semibold">{t("PayCalculation")}</p>
 
           {loading ? (
             <Loader />

@@ -40,15 +40,26 @@ export default function Payslip() {
   const [toDate, setToDate] = useState("");
 
   const handleFromDateChange = (event) => {
+    setFromDate(event.target.value);
     const selectedFromDate = event.target.value;
-    setFromDate(selectedFromDate);
 
-    // Calculate 1 month later from the selected from date
+    // Parse the selected from date to ensure consistent format
     const fromDateObject = new Date(selectedFromDate);
-    const toMonthLater = new Date(
-      fromDateObject.setMonth(fromDateObject.getMonth() + 1)
-    );
-    const toDateString = toMonthLater.toISOString().slice(0, 10);
+    const year = fromDateObject.getFullYear();
+    const month = fromDateObject.getMonth() + 1;
+
+    // Calculate the last day of the month for the selected from date
+    const lastDayOfMonth = new Date(year, month, 0);
+
+    // Format the last day of the month as YYYY-MM-DD
+    const toDateString = `${year}-${month
+      .toString()
+      .padStart(2, "0")}-${lastDayOfMonth
+      .getDate()
+      .toString()
+      .padStart(2, "0")}`;
+
+    // Update the toDate state with the calculated last day of the month
     setToDate(toDateString);
   };
 
@@ -187,7 +198,6 @@ export default function Payslip() {
       .then((res) => res.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          console.log(jsonResponse.message);
           navigate(`/payroll/payslip-setup/${employeeId}`);
           localStorage.setItem("payslipUser", JSON.stringify(postData));
         } else if (jsonResponse.status === "error") {
@@ -202,7 +212,7 @@ export default function Payslip() {
   //handle Run Department Payslip
   const handleRunDepartmentPayslip = (e) => {
     e.preventDefault();
-    const department_id = departmentId
+    const department_id = departmentId;
     const from_date = fromDate;
     const to_date = toDate;
     const payment_date = e.target.payment_date.value;
