@@ -30,12 +30,21 @@ function UserMenu(props) {
             },
           }
         );
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         // localStorage.setItem("packageId", jsonData?.data?.packageId);
         // localStorage.setItem("role", jsonData?.data?.role);
         setUserImage(jsonData?.data?.user_image);

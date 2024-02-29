@@ -1,6 +1,7 @@
 import { Card } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function TerminateEmployee() {
@@ -24,12 +25,21 @@ export default function TerminateEmployee() {
             },
           }
         );
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setAttestationLetter(jsonData?.data?.attestation_letter);
         setTerminationLetter(jsonData?.data?.termination_letter);
       } catch (error) {

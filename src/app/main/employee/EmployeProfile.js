@@ -10,6 +10,7 @@ import {
   Typography,
 } from "@mui/material";
 import Loader from "src/components/Loader";
+import { toast } from "react-toastify";
 
 export default function EmployeProfile() {
   const id = localStorage.getItem("userId");
@@ -35,17 +36,22 @@ export default function EmployeProfile() {
             Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setEmployee(jsonData.data);
-        // setDepartment(jsonData.data.department_id);
-        // setDesignation(jsonData.data.designation_id);
-        // setAssign(jsonData.data.assign_to);
-        // setUpdatedGender(jsonData.data.user_details.gender);
       } catch (error) {
         console.error(error);
       }

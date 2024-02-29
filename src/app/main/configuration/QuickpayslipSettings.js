@@ -75,14 +75,10 @@ export default function QuickpayslipSettings() {
   );
 
   const [sickLeave, setSickLeave] = useState(
-    viewLeaveSettings[0]?.count
-      ? viewLeaveSettings[0]?.count
-      : ""
+    viewLeaveSettings[0]?.count ? viewLeaveSettings[0]?.count : ""
   );
   const [annualLeave, setAnnualLeave] = useState(
-    viewLeaveSettings[1]?.count
-      ? viewLeaveSettings[1]?.count
-      : ""
+    viewLeaveSettings[1]?.count ? viewLeaveSettings[1]?.count : ""
   );
 
   useEffect(() => {
@@ -165,12 +161,22 @@ export default function QuickpayslipSettings() {
             },
           }
         );
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
 
-        const jsonData = await response.json();
         setViewPayslipSettings(jsonData?.data);
         setWorkingDayPerWeek(
           jsonData?.data?.no_of_working_days_per_week || workingDayPerWeek || ""
@@ -207,15 +213,24 @@ export default function QuickpayslipSettings() {
             },
           }
         );
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        // if (response.status === 409) {
+        //   navigate("/company/company_payslip_settings");
+        //   toast.error(jsonData.message);
+        //   return;
+        // }
         setViewLeaveSettings(jsonData?.data);
-        setSickLeave(jsonData?.data[0]?.count || sickLeave || "")
-        setAnnualLeave(jsonData?.data[1]?.count || annualLeave || "")
+        setSickLeave(jsonData?.data[0]?.count || sickLeave || "");
+        setAnnualLeave(jsonData?.data[1]?.count || annualLeave || "");
       } catch (error) {
         console.error(error);
       }
@@ -306,14 +321,14 @@ export default function QuickpayslipSettings() {
             value={sickLeave}
             fullWidth
             disabled={editLeave}
-            onChange={e => setSickLeave(e.target.value)}
+            onChange={(e) => setSickLeave(e.target.value)}
           />
           <TextField
             label="NUMBER OF ANNUAL LEAVES"
             value={annualLeave}
             fullWidth
             disabled={editLeave}
-            onChange={e => setAnnualLeave(e.target.value)}
+            onChange={(e) => setAnnualLeave(e.target.value)}
           />
         </div>
         {!editLeave && (

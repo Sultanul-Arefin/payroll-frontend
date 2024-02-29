@@ -29,11 +29,21 @@ export default function ViewStaff() {
             },
           }
         );
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setStaffs(jsonData.data);
         setLoader(false);
       } catch (error) {

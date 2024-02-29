@@ -17,7 +17,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { Popover, MenuItem } from "@mui/material";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
-import DeleteIcon from '@mui/icons-material/Delete';
+import DeleteIcon from "@mui/icons-material/Delete";
 
 export default function Employee() {
   const { t } = useTranslation();
@@ -28,7 +28,7 @@ export default function Employee() {
   const [searchInput, setSearchInput] = useState(null);
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
-  
+
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event, id) => {
@@ -59,12 +59,21 @@ export default function Employee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setEmployees(jsonData.data);
       } catch (error) {
         console.error(error);

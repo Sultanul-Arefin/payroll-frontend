@@ -255,6 +255,16 @@ export default function HomeAgenda() {
           navigate("/sign-in");
           return;
         }
+        // if (response.status === 403) {
+        //   navigate("/company/details");
+        //   toast.error(response.message);
+        //   return;
+        // }
+        // if (response.status === 409) {
+        //   navigate("/company/company_payslip_settings");
+        //   toast.error(response.message);
+        //   return;
+        // }
 
         const jsonData = await response.json();
         setEvents(jsonData?.data);

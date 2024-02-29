@@ -50,11 +50,21 @@ export default function AddLeaveRequest() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setDepartments(jsonData.data);
       } catch (error) {
         console.error(error);
@@ -75,11 +85,21 @@ export default function AddLeaveRequest() {
             },
           }
         );
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setEmployees(jsonData.data);
       } catch (error) {
         console.error(error);

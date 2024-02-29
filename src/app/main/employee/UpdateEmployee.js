@@ -332,12 +332,23 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
 
-        const jsonData = await response.json();
+        
         setEmployee(jsonData.data);
         setDepartment(jsonData.data.department_id);
         setDesignation(jsonData.data.designation_id);
@@ -361,11 +372,21 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setEmployees(jsonData.data);
       } catch (error) {
         console.error(error);
@@ -383,11 +404,21 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setDesignations(jsonData.data);
       } catch (error) {
         console.error(error);
@@ -405,11 +436,21 @@ export default function UpdateEmployee() {
             Authorization: `Bearer ${accessToken}`,
           },
         });
+        const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
           return;
         }
-        const jsonData = await response.json();
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
         setDepartments(jsonData.data);
       } catch (error) {
         console.error(error);
