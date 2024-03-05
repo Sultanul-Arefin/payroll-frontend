@@ -1,9 +1,6 @@
-import {
-  Button,
-  Paper,
-} from "@mui/material";
+import { Button, Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 
 export default function ViewPayslip() {
@@ -11,7 +8,6 @@ export default function ViewPayslip() {
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
   const { payslip_info, user_info, company_info } = viewsData;
-  console.log(viewsData);
   // get views data
   useEffect(() => {
     setLoader(true);
@@ -44,71 +40,72 @@ export default function ViewPayslip() {
   }, []);
   return (
     <section className="p-24 mx-auto max-w-[70%]">
-      <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
-      <div className="mt-24 grid md:grid-cols-2 gap-16">
-        <Paper className="p-24">
-          <p className="font-semibold">Employee Details</p>
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            <p>
-              {" "}
-              <span className="font-semibold">Name:</span> {user_info?.name}
-            </p>
+      {loader ? (
+        <Loader />
+      ) : (
+        <>
+          <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
+          <div className="mt-24 grid md:grid-cols-2 gap-16">
+            <Paper className="p-24">
+              <p className="font-semibold">Employee Details</p>
+              <div className="mt-8 grid grid-cols-2 gap-4">
+                <p>
+                  {" "}
+                  <span className="font-semibold">Name:</span> {user_info?.name}
+                </p>
 
-            <p>
-              {" "}
-              <span className="font-semibold">Email:</span> {user_info?.email}
-            </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Email:</span>{" "}
+                  {user_info?.email}
+                </p>
 
-            <p>
-              {" "}
-              <span className="font-semibold">Designation:</span>{" "}
-              {user_info?.designation}
-            </p>
-            <p>
-              {" "}
-              <span className="font-semibold">Department:</span>{" "}
-              {user_info?.department}
-            </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Designation:</span>{" "}
+                  {user_info?.designation}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Department:</span>{" "}
+                  {user_info?.department}
+                </p>
+              </div>
+            </Paper>
+            <Paper className="p-24">
+              <p className="font-semibold">Company Details</p>
+              <div className="mt-8 grid grid-cols-2 gap-4">
+                <p>
+                  <span className="font-semibold">Name:</span>{" "}
+                  {company_info?.company_name}
+                </p>
+                <p>
+                  <span className="font-semibold">Email:</span>{" "}
+                  {company_info?.company_email}
+                </p>
+                <p>
+                  <span className="font-semibold">Registration No:</span>{" "}
+                  {company_info?.company_registration_no}
+                </p>
+                <p>
+                  <span className="font-semibold">Government No:</span>{" "}
+                  {company_info?.government_employee_no}
+                </p>
+                <p>
+                  <span className="font-semibold">Website:</span>{" "}
+                  {company_info?.company_website}
+                </p>
+                <p>
+                  <span className="font-semibold">Address:</span>{" "}
+                  {company_info?.company_address}
+                </p>
+              </div>
+            </Paper>
           </div>
-        </Paper>
-        <Paper className="p-24">
-          <p className="font-semibold">Company Details</p>
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            <p>
-              <span className="font-semibold">Name:</span>{" "}
-              {company_info?.company_name}
+          <div>
+            <p className="font-semibold mt-24">
+              Government Employment Convention Regulation References:
             </p>
-            <p>
-              <span className="font-semibold">Email:</span>{" "}
-              {company_info?.company_email}
-            </p>
-            <p>
-              <span className="font-semibold">Registration No:</span>{" "}
-              {company_info?.company_registration_no}
-            </p>
-            <p>
-              <span className="font-semibold">Government No:</span>{" "}
-              {company_info?.government_employee_no}
-            </p>
-            <p>
-              <span className="font-semibold">Website:</span>{" "}
-              {company_info?.company_website}
-            </p>
-            <p>
-              <span className="font-semibold">Address:</span>{" "}
-              {company_info?.company_address}
-            </p>
-          </div>
-        </Paper>
-      </div>
-      <div>
-        <p className="font-semibold mt-24">
-          Government Employment Convention Regulation References:
-        </p>
-        {loader ? (
-          <Loader />
-        ) : (
-          <>
             <table className="mt-12">
               <thead className="bg-blue-gray-A700">
                 <tr>
@@ -240,10 +237,16 @@ export default function ViewPayslip() {
                   <td className="p-12 text-white text-sm text-center">
                     OTHERS DEDUCTIONS
                   </td>
-                  <td className="p-12 text-white text-sm text-center" colSpan={3}>
+                  <td
+                    className="p-12 text-white text-sm text-center"
+                    colSpan={3}
+                  >
                     Employee (Staff) Social Charges
                   </td>
-                  <td className="p-12 text-white text-sm text-center" colSpan={3}>
+                  <td
+                    className="p-12 text-white text-sm text-center"
+                    colSpan={3}
+                  >
                     Company Contribution
                   </td>
                 </tr>
@@ -255,12 +258,16 @@ export default function ViewPayslip() {
                   <td className="p-12 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">Amount</td>
+                  <td className="p-12 text-sm text-center border-l-2">
+                    Amount
+                  </td>
                   <td className="p-12 text-sm text-center border-l-2">Base</td>
                   <td className="p-12 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">Amount</td>
+                  <td className="p-12 text-sm text-center border-l-2">
+                    Amount
+                  </td>
                 </tr>
                 <tr>
                   <td className="p-12 text-sm text-center">Total</td>
@@ -274,7 +281,10 @@ export default function ViewPayslip() {
                   <td className="p-12 text-sm text-center border-l-2">0</td>
                 </tr>
                 <tr className="bg-blue-gray-A700">
-                  <td className="p-12 text-white text-sm text-center" colSpan={4}>
+                  <td
+                    className="p-12 text-white text-sm text-center"
+                    colSpan={4}
+                  >
                     Total Employee (Staff) Contributions & Deductibles:
                   </td>
                   <td className="p-12 text-white text-center" colSpan={3}>
@@ -289,10 +299,16 @@ export default function ViewPayslip() {
                   <td className="p-12 text-white text-sm text-center">
                     SOCIAL DEDUCTIONS
                   </td>
-                  <td className="p-12 text-white text-sm text-center" colSpan={3}>
+                  <td
+                    className="p-12 text-white text-sm text-center"
+                    colSpan={3}
+                  >
                     Employee (Staff) Social Charges
                   </td>
-                  <td className="p-12 text-white text-sm text-center" colSpan={3}>
+                  <td
+                    className="p-12 text-white text-sm text-center"
+                    colSpan={3}
+                  >
                     Company Contribution
                   </td>
                 </tr>
@@ -304,12 +320,16 @@ export default function ViewPayslip() {
                   <td className="p-12 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">Amount</td>
+                  <td className="p-12 text-sm text-center border-l-2">
+                    Amount
+                  </td>
                   <td className="p-12 text-sm text-center border-l-2">Base</td>
                   <td className="p-12 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">Amount</td>
+                  <td className="p-12 text-sm text-center border-l-2">
+                    Amount
+                  </td>
                 </tr>
                 <tr>
                   <td className="p-12 text-sm text-center">Total</td>
@@ -323,7 +343,10 @@ export default function ViewPayslip() {
                   <td className="p-12 text-sm text-center border-l-2">0</td>
                 </tr>
                 <tr className="bg-blue-gray-A700">
-                  <td className="p-12 text-white text-sm text-center" colSpan={4}>
+                  <td
+                    className="p-12 text-white text-sm text-center"
+                    colSpan={4}
+                  >
                     Total Employee (Staff) Contributions & Deductibles:
                   </td>
                   <td className="p-12 text-white text-center" colSpan={3}>
@@ -519,7 +542,9 @@ export default function ViewPayslip() {
                   <td className="text-sm p-12 text-white text-center">
                     HOLIDAY N-1
                   </td>
-                  <td className="text-sm p-12 text-white text-center">HOLIDAY N</td>
+                  <td className="text-sm p-12 text-white text-center">
+                    HOLIDAY N
+                  </td>
                   <td className="text-sm text-center"></td>
                   <td className="text-sm text-center"></td>
                   <td className="text-sm text-center"></td>
@@ -588,10 +613,12 @@ export default function ViewPayslip() {
               </tbody>
             </table>
             <div className="mt-16 flex justify-center gap-8">
-              <Button color="error" variant="contained" size="small">
-                Back
-              </Button>
-              <Button color="success" variant="contained" size="small">
+              <Link to={"/payroll/payslip"}>
+                <Button color="error" variant="contained" size="small">
+                  Back
+                </Button>
+              </Link>
+              <Button onClick={()=> window.print()} color="success" variant="contained" size="small">
                 Print
               </Button>
               <Button color="secondary" variant="contained" size="small">
@@ -601,9 +628,9 @@ export default function ViewPayslip() {
                 Email Staff Payslip in Dashboard
               </Button>
             </div>
-          </>
-        )}
-      </div>
+          </div>
+        </>
+      )}
     </section>
   );
 }

@@ -62,6 +62,8 @@ export default function AddEmployee() {
   };
   // personal information states
   const [userImage, setUserImage] = useState(null);
+  const [userId, setUserId] = useState("");
+  console.log(userId);
   const [userName, setUserName] = useState("");
   const [dob, setDob] = useState("");
   const [gender, setGender] = useState("");
@@ -210,7 +212,7 @@ export default function AddEmployee() {
     formData.append("nid", userNidNumber);
     formData.append("tin", userTinNumber);
     // company information
-    // formData.append("company_id", companyId);
+    formData.append("customer_id", userId);
     formData.append("joining_date", joiningDate);
     formData.append("department_id", department);
     formData.append("designation_id", designation);
@@ -375,6 +377,39 @@ export default function AddEmployee() {
 
     fetchData();
   }, []);
+  //get employee id
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/get-customer-id", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        
+        setUserId(jsonData?.data?.customer_id);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   //get department
   useEffect(() => {
     const fetchData = async () => {
@@ -464,6 +499,11 @@ export default function AddEmployee() {
                   name="name"
                   defaultValue={userName}
                   onChange={(e) => setUserName(e.target.value)}
+                />
+                <TextField
+                  required
+                  value={userId}
+                  disabled
                 />
                 <TextField
                   required

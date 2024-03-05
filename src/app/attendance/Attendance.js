@@ -251,6 +251,7 @@ export default function Attendance() {
               <TableCell className="text-white font-semibold">
                 {t("Date")}
               </TableCell>
+              <TableCell className="text-white font-semibold">Time</TableCell>
               <TableCell className="text-white font-semibold">Status</TableCell>
               <TableCell className="text-white font-semibold">Action</TableCell>
             </TableRow>
@@ -261,7 +262,10 @@ export default function Attendance() {
                 key={i}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
-                <TableCell>{a.date}</TableCell>
+                <TableCell>{a?.date}</TableCell>
+                <TableCell>
+                  {a?.created_at}
+                </TableCell>
                 <TableCell className="uppercase">{a.status}</TableCell>
                 <TableCell>
                   <Button

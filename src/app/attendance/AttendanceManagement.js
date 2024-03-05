@@ -21,7 +21,6 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
 
-
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
@@ -69,7 +68,7 @@ export default function AttendanceManagement() {
     return console.error(isError.message);
   }
 
-    console.log(data);
+  console.log(data);
 
   //accept all request
   const handleAcceptAttendance = (date) => {
@@ -123,6 +122,9 @@ export default function AttendanceManagement() {
                       <TableCell className="text-white">Name</TableCell>
                       <TableCell className="text-white">Email</TableCell>
                       <TableCell className="text-white">
+                        Attendance Time
+                      </TableCell>
+                      <TableCell className="text-white">
                         First In Time
                       </TableCell>
                       <TableCell className="text-white">
@@ -144,6 +146,9 @@ export default function AttendanceManagement() {
                         </TableCell>
                         <TableCell component="th" scope="row">
                           {row?.user_email}
+                        </TableCell>
+                        <TableCell component="th" scope="row">
+                          {row?.created_at}
                         </TableCell>
                         <TableCell component="th" scope="row">
                           {row?.attendance_details[0]?.in_time}

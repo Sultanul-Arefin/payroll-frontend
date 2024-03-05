@@ -167,7 +167,7 @@ export default function UpdateEmployee() {
   const workDays = companyInfoLS.no_of_working_days_per_week;
   const workHours = companyInfoLS.working_hours_per_day;
 
-  let payHour = (((workDays * workHours)*52)/12).toFixed(0);
+  let payHour = ((workDays * workHours * 52) / 12).toFixed(0);
 
   useEffect(() => {
     // Check if wages is updated and fixed is true
@@ -178,10 +178,10 @@ export default function UpdateEmployee() {
       setPaidSickLeaveRate((wages / payHour).toFixed(2));
       setUnPaidSickLeaveRate((wages / payHour).toFixed(2));
       setAbsent((wages / payHour).toFixed(2));
-      setDoubleOverTimeRate(((wages / payHour)*2).toFixed(2));
+      setDoubleOverTimeRate(((wages / payHour) * 2).toFixed(2));
       setRecuperatedHours((wages / payHour).toFixed(2));
       setBonus((wages / payHour).toFixed(2));
-      setOverTimeRate(((wages / payHour)*1.5).toFixed(2));
+      setOverTimeRate(((wages / payHour) * 1.5).toFixed(2));
       setHolidayRate((wages / payHour).toFixed(2));
     }
     // Check if fixed is default and user updated the value of ordinary time rate
@@ -348,7 +348,6 @@ export default function UpdateEmployee() {
           return;
         }
 
-        
         setEmployee(jsonData.data);
         setDepartment(jsonData.data.department_id);
         setDesignation(jsonData.data.designation_id);
@@ -525,6 +524,7 @@ export default function UpdateEmployee() {
                     defaultValue={userName ? userName : name}
                     onChange={(e) => setUserName(e.target.value)}
                   />
+                  <TextField required value={employee?.customer_id} disabled />
                   <TextField
                     required
                     name="date_of_birth"
@@ -567,7 +567,9 @@ export default function UpdateEmployee() {
                       id="free-solo-2-demo"
                       disableClearable
                       required
-                      value={selectedCountry ? selectedCountry.name : country?.name }
+                      value={
+                        selectedCountry ? selectedCountry.name : country?.name
+                      }
                       options={coutnries?.map((option) => option.name)}
                       onChange={handleCountryChange}
                       renderInput={(params) => (

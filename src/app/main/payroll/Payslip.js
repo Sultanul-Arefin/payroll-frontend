@@ -13,6 +13,7 @@ import Paper from "@mui/material/Paper";
 import CloseIcon from "@mui/icons-material/Close";
 import {
   Button,
+  Card,
   FormControl,
   InputLabel,
   MenuItem,
@@ -148,7 +149,6 @@ export default function Payslip() {
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
-
       try {
         const response = await fetch(url, {
           headers: {
@@ -162,11 +162,11 @@ export default function Payslip() {
         } else {
           const jsonData = await response.json();
           setPayslips(jsonData.data);
+          setLoading(false);
         }
       } catch (error) {
         console.error(error);
       }
-      setLoading(false);
     };
 
     fetchData();
@@ -243,6 +243,36 @@ export default function Payslip() {
           }
         }
       });
+  };
+
+  //delete payslip
+  const handlePayslipDelete = (id) => {
+    const payload = { _method: "DELETE" };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+
+    fetch(`https://tellpe.com/api/v1/delete-payslip/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          setPayslips(payslips.filter((p) => p.id !== id));
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
   };
 
   return (
@@ -445,71 +475,87 @@ export default function Payslip() {
       {loading ? (
         <Loader />
       ) : (
-        <TableContainer component={Paper} className="mt-20">
-          <Table aria-label="simple table">
-            <TableHead className="bg-navy">
-              <TableRow>
-                <TableCell className="font-semibold text-white">
-                  {t("Name")}
-                </TableCell>
-                <TableCell className="font-semibold text-white">
-                  {t("Email")}
-                </TableCell>
-                <TableCell className="font-semibold text-white">
-                  {t("Month")}
-                </TableCell>
-                <TableCell className="font-semibold text-white">
-                  {t("Date")}
-                </TableCell>
-                <TableCell className="font-semibold text-white">
-                  {t("Action")}
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {payslips.map((p) => (
-                <TableRow
-                  key={p.id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    {p.employee.name}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    {p.employee.email}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    {p.month}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    {p.payment_date.slice(0, 10)}
-                  </TableCell>
-                  <TableCell component="th" scope="row" className="flex gap-4">
-                    {p.employee_payslip_type === 2 ? (
-                      <Link to={`/payroll/french-payslip/${p.id}`}>
-                        <Button variant="contained" color="info">
-                          {t("View")}
+        <>
+          {payslips.length === 0 ? (
+            <Card className="flex justify-center items-center min-h-[40vh] mt-20">
+              <p className="text-center text-red text-3xl">No Data Found</p>
+            </Card>
+          ) : (
+            <TableContainer component={Paper} className="mt-20">
+              <Table aria-label="simple table">
+                <TableHead className="bg-navy">
+                  <TableRow>
+                    <TableCell className="font-semibold text-white">
+                      {t("Name")}
+                    </TableCell>
+                    <TableCell className="font-semibold text-white">
+                      {t("Email")}
+                    </TableCell>
+                    <TableCell className="font-semibold text-white">
+                      {t("Month")}
+                    </TableCell>
+                    <TableCell className="font-semibold text-white">
+                      {t("Date")}
+                    </TableCell>
+                    <TableCell className="font-semibold text-white">
+                      {t("Action")}
+                    </TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {payslips.map((p) => (
+                    <TableRow
+                      key={p.id}
+                      sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                    >
+                      <TableCell component="th" scope="row">
+                        {p.employee.name}
+                      </TableCell>
+                      <TableCell component="th" scope="row">
+                        {p.employee.email}
+                      </TableCell>
+                      <TableCell component="th" scope="row">
+                        {p.month}
+                      </TableCell>
+                      <TableCell component="th" scope="row">
+                        {p.payment_date.slice(0, 10)}
+                      </TableCell>
+                      <TableCell
+                        component="th"
+                        scope="row"
+                        className="flex gap-4"
+                      >
+                        {p.employee_payslip_type === 2 ? (
+                          <Link to={`/payroll/french-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        ) : (
+                          <Link to={`/payroll/view-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+                        <Button variant="contained" color="secondary">
+                          {t("Return")}
                         </Button>
-                      </Link>
-                    ) : (
-                      <Link to={`/payroll/view-payslip/${p.id}`}>
-                        <Button variant="contained" color="info">
-                          {t("View")}
+                        <Button
+                          variant="contained"
+                          color="error"
+                          onClick={() => handlePayslipDelete(p.id)}
+                        >
+                          {t("Delete")}
                         </Button>
-                      </Link>
-                    )}
-                    <Button variant="contained" color="secondary">
-                      {t("Return")}
-                    </Button>
-                    <Button variant="contained" color="error">
-                      {t("Delete")}
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+          )}
+        </>
       )}
     </div>
   );

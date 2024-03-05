@@ -229,8 +229,8 @@ export default function QuickpayslipSettings() {
         //   return;
         // }
         setViewLeaveSettings(jsonData?.data);
-        setSickLeave(jsonData?.data[0]?.count || sickLeave || "");
-        setAnnualLeave(jsonData?.data[1]?.count || annualLeave || "");
+        setAnnualLeave(jsonData?.data[0]?.count || annualLeave || "");
+        setSickLeave(jsonData?.data[1]?.count || sickLeave || "");
       } catch (error) {
         console.error(error);
       }
