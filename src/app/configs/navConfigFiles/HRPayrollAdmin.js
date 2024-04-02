@@ -237,27 +237,27 @@ export const HRPayrollAdmin = [
   //     },
   //   ],
   // },
-  // {
-  //   id: "Report",
-  //   title: "Report",
-  //   type: "collapse",
-  //   icon: "heroicons-outline:document-report",
-  //   translate: "REPORT",
-  //   children: [
-  //     {
-  //       id: "DepartmentWiseReport",
-  //       title: "Department Wise Report",
-  //       type: "item",
-  //       url: "/department_wise_report",
-  //       end: true,
-  //     },
-  //     {
-  //       id: "InternalReport",
-  //       title: "Internal Report",
-  //       type: "item",
-  //       url: "/internal_report",
-  //       end: true,
-  //     },
-  //   ],
-  // },
+  {
+    id: "Report",
+    title: "Report",
+    type: "collapse",
+    icon: "heroicons-outline:document-report",
+    translate: "REPORT",
+    children: [
+      {
+        id: "DepartmentWiseReport",
+        title: "Department Wise Report",
+        type: "item",
+        url: "/department_wise_report",
+        end: true,
+      },
+      {
+        id: "InternalReport",
+        title: "Internal Report",
+        type: "item",
+        url: "/internal_report",
+        end: true,
+      },
+    ],
+  },
 ];

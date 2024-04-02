@@ -242,34 +242,38 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                   <p className="p-4">{d.column}</p>
                 )}
               </div>
-              <MoreVertIcon
-                aria-describedby={popid}
-                onClick={handleClick}
-                className="cursor-pointer"
-              />
-              <Popover
-                id={popid}
-                open={open}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{
-                  vertical: "bottom",
-                  horizontal: "left",
-                }}
-              >
-                <MenuItem className="p-8">
-                  <p onClick={() => handleColumnArea(d.id)}>
-                    <EditIcon className="mr-5 text-gray-500" />
-                    {t("RenameList")}
-                  </p>
-                </MenuItem>
-                <MenuItem className="p-8">
-                  <p onClick={() => handleOpenChangePosition(d.id)}>
-                    <ChangeCircleIcon className="mr-5 text-gray-500" />
-                    Change Position
-                  </p>
-                </MenuItem>
-              </Popover>
+              {d.is_editable === true && (
+                <>
+                  <MoreVertIcon
+                    aria-describedby={popid}
+                    onClick={handleClick}
+                    className="cursor-pointer"
+                  />
+                  <Popover
+                    id={popid}
+                    open={open}
+                    anchorEl={anchorEl}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
+                  >
+                    <MenuItem className="p-8">
+                      <p onClick={() => handleColumnArea(d.id)}>
+                        <EditIcon className="mr-5 text-gray-500" />
+                        {t("RenameList")}
+                      </p>
+                    </MenuItem>
+                    <MenuItem className="p-8">
+                      <p onClick={() => handleOpenChangePosition(d.id)}>
+                        <ChangeCircleIcon className="mr-5 text-gray-500" />
+                        Change Position
+                      </p>
+                    </MenuItem>
+                  </Popover>
+                </>
+              )}
             </div>
             {d.tasks.length > 0 && (
               <div className="p-8">

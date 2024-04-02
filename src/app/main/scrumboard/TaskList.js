@@ -18,50 +18,6 @@ export default function TaskList() {
   const [addColumn, setAddColumn] = useState(false);
   const token = localStorage.getItem("accessToken");
 
-  const [overviews, setOverviews] = useState([]);
-  const [taskOverViews, setTaskOverViews] = useState([]);
-  const [totalTask, setTotalTask] = useState("");
-
-  //get overviews
-  useEffect(() => {
-    const fetchData = async () => {
-      // setLoading(true);
-      try {
-        const response = await fetch(
-          `https://tellpe.com/api/v1/project-overview/${id}`,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-        const jsonData = await response.json();
-        if (response.status === 401) {
-          navigate("/sign-in");
-          return;
-        }
-        if (response.status === 403) {
-          navigate("/company/details");
-          toast.error(jsonData.message);
-          return;
-        }
-        if (response.status === 409) {
-          navigate("/company/company_payslip_settings");
-          toast.error(jsonData.message);
-          return;
-        }
-        setOverviews(jsonData.data.project_data);
-        setTaskOverViews(jsonData.data.task_overview);
-        setTotalTask(jsonData.data.total_task)
-      } catch (error) {
-        console.error(error);
-      }
-      // setLoading(false);
-    };
-
-    fetchData();
-  }, []);
-
   //get tasks information
   const { isLoading, isError, data, refetch } = useQuery(
     ["tasks"],
@@ -181,7 +137,7 @@ export default function TaskList() {
           <Loader />
         ) : (
           <section className="flex gap-8">
-            <ProjectOverview overviews={overviews} taskOverViews={taskOverViews} totalTask={totalTask} />
+            <ProjectOverview id={id} />
 
             <div className="relative min-h-[80vh] flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
               {/* dynamic task item  */}

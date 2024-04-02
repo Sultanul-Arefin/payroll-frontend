@@ -53,11 +53,26 @@ export default function ViewPayslip() {
                   {" "}
                   <span className="font-semibold">Name:</span> {user_info?.name}
                 </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Id:</span>{" "}
+                  {user_info?.customer_id}
+                </p>
 
                 <p>
                   {" "}
                   <span className="font-semibold">Email:</span>{" "}
                   {user_info?.email}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Phone:</span>{" "}
+                  {user_info?.user_phone}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">City:</span>{" "}
+                  {user_info?.user_city}
                 </p>
 
                 <p>
@@ -162,20 +177,28 @@ export default function ViewPayslip() {
                     className="border-b-2 p-12"
                   >
                     <td component="th" scope="row" className="border-l-2 p-12">
-                      {row?.id}
+                      {row?.pay_details}
                     </td>
                     <td align="right" className="border-l-2 p-12">
-                      {row?.salary_item_name}
+                      {row?.base_amount_or_hours}
                     </td>
                     <td align="right" className="border-l-2 p-12">
-                      {row?.amount}
+                      {row?.rate}
+                    </td>
+                    <td align="right" className="border-l-2 p-12">
+                      {row?.category_id === 1 ? row?.rate : 0}
                     </td>
                     <td align="right" className="border-l-2 p-12"></td>
+                    <td align="right" className="border-l-2 p-12">
+                      {row?.category_id === 2 ? row?.rate : 0}
+                    </td>
                     <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
+                    <td align="right" className="border-l-2 p-12">
+                      {row?.category_id === 3 ? row?.rate : 0}
+                    </td>
+                    <td align="right" className="border-l-2 p-12">
+                      {row?.category_id === 4 ? row?.rate : 0}
+                    </td>
                     <td align="right" className="border-l-2 p-12"></td>
                     <td align="right" className="border-l-2 p-12"></td>
                     <td align="right" className="border-l-2 p-12"></td>
@@ -186,23 +209,19 @@ export default function ViewPayslip() {
                 ))}
                 <tr className="bg-blue-gray-A700">
                   <td className="p-12 text-white text-sm text-center">Total</td>
+                  <td className="p-12 text-white text-sm text-center border-l-2"></td>
+                  <td className="p-12 text-white text-sm text-center border-l-2"></td>
                   <td className="p-12 text-white text-sm text-center border-l-2">
-                    0
+                    {payslip_info?.fixed_pay_details}
                   </td>
                   <td className="p-12 text-white text-sm text-center border-l-2">
                     0
                   </td>
                   <td className="p-12 text-white text-sm text-center border-l-2">
-                    0
+                    {payslip_info?.wage_deduction}
                   </td>
                   <td className="p-12 text-white text-sm text-center border-l-2">
-                    0
-                  </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
-                    0
-                  </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
-                    0
+                    {payslip_info?.total_fixed_pay}
                   </td>
                   <td className="p-12 text-white text-sm text-center border-l-2">
                     {payslip_info?.taxable_allowance}
@@ -618,7 +637,12 @@ export default function ViewPayslip() {
                   Back
                 </Button>
               </Link>
-              <Button onClick={()=> window.print()} color="success" variant="contained" size="small">
+              <Button
+                onClick={() => window.print()}
+                color="success"
+                variant="contained"
+                size="small"
+              >
                 Print
               </Button>
               <Button color="secondary" variant="contained" size="small">

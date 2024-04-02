@@ -13,6 +13,7 @@ import { toast } from "react-toastify";
 function ProjectItem({ board, setStatus }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log(board);
+  // console.log(board);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
@@ -67,54 +68,56 @@ function ProjectItem({ board, setStatus }) {
           <AssignmentIcon></AssignmentIcon>
         </Box>
 
-        <div>
-          <button aria-describedby={id} onClick={handleClick}>
-            <MoreVertIcon />
-          </button>
-          <Popover
-            id={id}
-            open={open}
-            anchorEl={anchorEl}
-            onClose={handleClose}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "left",
-            }}
-          >
-            <div className="flex flex-col gap-4">
-              {board?.status === "processing" && (
-                <>
-                  <Button onClick={() => handleUpdateStatus(1)}>
-                    Completed
-                  </Button>
-                  <Button onClick={() => handleUpdateStatus(0)}>
-                    Cancelled
-                  </Button>
-                </>
-              )}
-              {board?.status === "completed" && (
-                <>
-                  <Button onClick={() => handleUpdateStatus(2)}>
-                    Processing
-                  </Button>
-                  <Button onClick={() => handleUpdateStatus(0)}>
-                    Cancelled
-                  </Button>
-                </>
-              )}
-              {board?.status === "cancelled" && (
-                <>
-                  <Button onClick={() => handleUpdateStatus(2)}>
-                    Processing
-                  </Button>
-                  <Button onClick={() => handleUpdateStatus(1)}>
-                    Completed
-                  </Button>
-                </>
-              )}
-            </div>
-          </Popover>
-        </div>
+        {board.is_editable && (
+          <div>
+            <button aria-describedby={id} onClick={handleClick}>
+              <MoreVertIcon />
+            </button>
+            <Popover
+              id={id}
+              open={open}
+              anchorEl={anchorEl}
+              onClose={handleClose}
+              anchorOrigin={{
+                vertical: "bottom",
+                horizontal: "left",
+              }}
+            >
+              <div className="flex flex-col gap-4">
+                {board?.status === "processing" && (
+                  <>
+                    <Button onClick={() => handleUpdateStatus(1)}>
+                      Completed
+                    </Button>
+                    <Button onClick={() => handleUpdateStatus(0)}>
+                      Cancelled
+                    </Button>
+                  </>
+                )}
+                {board?.status === "completed" && (
+                  <>
+                    <Button onClick={() => handleUpdateStatus(2)}>
+                      Processing
+                    </Button>
+                    <Button onClick={() => handleUpdateStatus(0)}>
+                      Cancelled
+                    </Button>
+                  </>
+                )}
+                {board?.status === "cancelled" && (
+                  <>
+                    <Button onClick={() => handleUpdateStatus(2)}>
+                      Processing
+                    </Button>
+                    <Button onClick={() => handleUpdateStatus(1)}>
+                      Completed
+                    </Button>
+                  </>
+                )}
+              </div>
+            </Popover>
+          </div>
+        )}
       </div>
       <Link
         to={`/tasklist/${board.id}`}
