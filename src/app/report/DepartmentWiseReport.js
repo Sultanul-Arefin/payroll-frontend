@@ -114,7 +114,7 @@ export default function DepartmentWiseReport() {
     <section className="m-24 p-24">
       <div className="flex flex-col items-center gap-12">
         <h2 className="text-xl font-semibold text-navy">Department</h2>
-        <FormControl fullWidth className="md:w-1/2">
+        <FormControl fullWidth className="md:w-1/3 mt-24">
           <InputLabel id="demo-simple-select-label">
             Select Department
           </InputLabel>
@@ -131,7 +131,7 @@ export default function DepartmentWiseReport() {
             ))}
           </Select>
         </FormControl>
-        <FormControl fullWidth className="md:w-1/2">
+        <FormControl fullWidth className="md:w-1/3">
           <InputLabel id="month-label">Select Month</InputLabel>
           <Select
             labelId="month-label"
