@@ -1,5 +1,6 @@
+import React, { useEffect, useState, useRef } from "react";
+import { useReactToPrint } from 'react-to-print';
 import { Button, Paper } from "@mui/material";
-import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 
@@ -8,6 +9,11 @@ export default function ViewPayslip() {
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
   const { payslip_info, user_info, company_info } = viewsData;
+  const componentRef = useRef();
+  const handlePrint = useReactToPrint({
+    content: () => componentRef.current,
+  });
+  
   // get views data
   useEffect(() => {
     setLoader(true);
@@ -43,7 +49,7 @@ export default function ViewPayslip() {
       {loader ? (
         <Loader />
       ) : (
-        <>
+        <div ref={componentRef}>
           <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
           <div className="mt-24 grid md:grid-cols-2 gap-16">
             <Paper className="p-24">
@@ -124,47 +130,47 @@ export default function ViewPayslip() {
             <table className="mt-12">
               <thead className="bg-blue-gray-A700">
                 <tr>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Pay Details
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Base Amount / Hours
                   </td>
-                  <td className="text-white text-sm text-center p-12">Rate</td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">Rate</td>
+                  <td className="text-white text-sm text-center p-6">
                     Fixed Pay Details
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Additional Pay
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Wage Deductions
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Total Fixed Pay
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Taxable Allowances
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Non-Taxable Allowances
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Total Gross Pay
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Taxable Gross Pay
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Tax Ammount
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Pay due before deductions
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Staff Social Charges
                   </td>
-                  <td className="text-white text-sm text-center p-12">
+                  <td className="text-white text-sm text-center p-6">
                     Total Net Pay
                   </td>
                 </tr>
@@ -174,77 +180,77 @@ export default function ViewPayslip() {
                   <tr
                     key={row.id}
                     sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                    className="border-b-2 p-12"
+                    className="border-b-2 p-6"
                   >
-                    <td component="th" scope="row" className="border-l-2 p-12">
+                    <td component="th" scope="row" className="border-l-2 p-6">
                       {row?.pay_details}
                     </td>
-                    <td align="right" className="border-l-2 p-12">
+                    <td align="right" className="border-l-2 p-6">
                       {row?.base_amount_or_hours}
                     </td>
-                    <td align="right" className="border-l-2 p-12">
+                    <td align="right" className="border-l-2 p-6">
                       {row?.rate}
                     </td>
-                    <td align="right" className="border-l-2 p-12">
+                    <td align="right" className="border-l-2 p-6">
                       {row?.category_id === 1 ? row?.rate : 0}
                     </td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12">
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6">
                       {row?.category_id === 2 ? row?.rate : 0}
                     </td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12">
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6">
                       {row?.category_id === 3 ? row?.rate : 0}
                     </td>
-                    <td align="right" className="border-l-2 p-12">
+                    <td align="right" className="border-l-2 p-6">
                       {row?.category_id === 4 ? row?.rate : 0}
                     </td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
-                    <td align="right" className="border-l-2 p-12"></td>
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6"></td>
+                    <td align="right" className="border-l-2 p-6"></td>
                   </tr>
                 ))}
                 <tr className="bg-blue-gray-A700">
-                  <td className="p-12 text-white text-sm text-center">Total</td>
-                  <td className="p-12 text-white text-sm text-center border-l-2"></td>
-                  <td className="p-12 text-white text-sm text-center border-l-2"></td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center">Total</td>
+                  <td className="p-6 text-white text-sm text-center border-l-2"></td>
+                  <td className="p-6 text-white text-sm text-center border-l-2"></td>
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.fixed_pay_details}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     0
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.wage_deduction}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.total_fixed_pay}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.taxable_allowance}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.non_taxable_allowance}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.total_gross_pay}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.taxable_gross_pay}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.tax_amount}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.pay_due_before_deduction}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.staff_social_charges}
                   </td>
-                  <td className="p-12 text-white text-sm text-center border-l-2">
+                  <td className="p-6 text-white text-sm text-center border-l-2">
                     {payslip_info?.total_net_pay}
                   </td>
                 </tr>
@@ -253,17 +259,17 @@ export default function ViewPayslip() {
             <table className="min-w-full mt-12">
               <thead className="bg-blue-gray-A700">
                 <tr>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     OTHERS DEDUCTIONS
                   </td>
                   <td
-                    className="p-12 text-white text-sm text-center"
+                    className="p-6 text-white text-sm text-center"
                     colSpan={3}
                   >
                     Employee (Staff) Social Charges
                   </td>
                   <td
-                    className="p-12 text-white text-sm text-center"
+                    className="p-6 text-white text-sm text-center"
                     colSpan={3}
                   >
                     Company Contribution
@@ -273,40 +279,40 @@ export default function ViewPayslip() {
               <tbody>
                 <tr className="border-b-2">
                   <td></td>
-                  <td className="p-12 text-sm text-center border-l-2">Base</td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">Base</td>
+                  <td className="p-6 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">
                     Amount
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">Base</td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">Base</td>
+                  <td className="p-6 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">
                     Amount
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-12 text-sm text-center">Total</td>
+                  <td className="p-6 text-sm text-center">Total</td>
                   <td></td>
                   <td></td>
-                  <td className="p-12 text-sm text-center border-l-2 border-r-4">
+                  <td className="p-6 text-sm text-center border-l-2 border-r-4">
                     0
                   </td>
                   <td></td>
                   <td></td>
-                  <td className="p-12 text-sm text-center border-l-2">0</td>
+                  <td className="p-6 text-sm text-center border-l-2">0</td>
                 </tr>
                 <tr className="bg-blue-gray-A700">
                   <td
-                    className="p-12 text-white text-sm text-center"
+                    className="p-6 text-white text-sm text-center"
                     colSpan={4}
                   >
                     Total Employee (Staff) Contributions & Deductibles:
                   </td>
-                  <td className="p-12 text-white text-center" colSpan={3}>
+                  <td className="p-6 text-white text-center" colSpan={3}>
                     0
                   </td>
                 </tr>
@@ -315,17 +321,17 @@ export default function ViewPayslip() {
             <table className="min-w-full mt-12">
               <thead className="bg-blue-gray-A700">
                 <tr>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     SOCIAL DEDUCTIONS
                   </td>
                   <td
-                    className="p-12 text-white text-sm text-center"
+                    className="p-6 text-white text-sm text-center"
                     colSpan={3}
                   >
                     Employee (Staff) Social Charges
                   </td>
                   <td
-                    className="p-12 text-white text-sm text-center"
+                    className="p-6 text-white text-sm text-center"
                     colSpan={3}
                   >
                     Company Contribution
@@ -335,40 +341,40 @@ export default function ViewPayslip() {
               <tbody>
                 <tr className="border-b-2">
                   <td></td>
-                  <td className="p-12 text-sm text-center border-l-2">Base</td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">Base</td>
+                  <td className="p-6 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">
                     Amount
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">Base</td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">Base</td>
+                  <td className="p-6 text-sm text-center border-l-2">
                     Rate/Percentage
                   </td>
-                  <td className="p-12 text-sm text-center border-l-2">
+                  <td className="p-6 text-sm text-center border-l-2">
                     Amount
                   </td>
                 </tr>
                 <tr>
-                  <td className="p-12 text-sm text-center">Total</td>
+                  <td className="p-6 text-sm text-center">Total</td>
                   <td></td>
                   <td></td>
-                  <td className="p-12 text-sm text-center border-l-2 border-r-4">
+                  <td className="p-6 text-sm text-center border-l-2 border-r-4">
                     0
                   </td>
                   <td></td>
                   <td></td>
-                  <td className="p-12 text-sm text-center border-l-2">0</td>
+                  <td className="p-6 text-sm text-center border-l-2">0</td>
                 </tr>
                 <tr className="bg-blue-gray-A700">
                   <td
-                    className="p-12 text-white text-sm text-center"
+                    className="p-6 text-white text-sm text-center"
                     colSpan={4}
                   >
                     Total Employee (Staff) Contributions & Deductibles:
                   </td>
-                  <td className="p-12 text-white text-center" colSpan={3}>
+                  <td className="p-6 text-white text-center" colSpan={3}>
                     0
                   </td>
                 </tr>
@@ -378,109 +384,109 @@ export default function ViewPayslip() {
               <thead className="bg-blue-gray-A700">
                 <tr>
                   <td></td>
-                  <td className="p-12 text-white text-sm text-center">Hours</td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">Hours</td>
+                  <td className="p-6 text-white text-sm text-center">
                     Overtime Hours
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Total Fixed Pay
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Taxable Allowances
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Non Taxable Allowances
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Total Gross Pay
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Taxable Gross Pay
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Y.T.D Tax Paid
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Total Staff Contribution
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Total Company Contribution
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Total Staff Cost
                   </td>
-                  <td className="p-12 text-white text-sm text-center">
+                  <td className="p-6 text-white text-sm text-center">
                     Total Net Pay
                   </td>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b-2">
-                  <td className="text-sm p-12">Monthly</td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6">Monthly</td>
+                  <td className="text-sm p-6 text-center border-l-2">
                     {payslip_info?.overall_calculation?.monthly[0]?.hours}
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.overtime_hours
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.total_fixed_pay
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.taxable_allowances
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.non_taxable_allowances
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.total_gross_pay
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.taxable_gross_pay
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.ytd_tax_paid
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.total_staff_contribution
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.total_company_contribution
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.total_staff_cost
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.monthly[0]
                         ?.total_net_pay
@@ -488,68 +494,68 @@ export default function ViewPayslip() {
                   </td>
                 </tr>
                 <tr className="border-b-2">
-                  <td className="text-sm p-12">Yearly</td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6">Yearly</td>
+                  <td className="text-sm p-6 text-center border-l-2">
                     {payslip_info?.overall_calculation?.yearly[0]?.hours}
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.overtime_hours
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.total_fixed_pay
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.taxable_allowances
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.non_taxable_allowances
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.total_gross_pay
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.taxable_gross_pay
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {payslip_info?.overall_calculation?.yearly[0]?.ytd_tax_paid}
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.total_staff_contribution
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.total_company_contribution
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.total_staff_cost
                     }
                   </td>
-                  <td className="text-sm p-12 text-center border-l-2">
+                  <td className="text-sm p-6 text-center border-l-2">
                     {
                       payslip_info?.overall_calculation?.yearly[0]
                         ?.total_net_pay
@@ -558,10 +564,10 @@ export default function ViewPayslip() {
                 </tr>
                 <tr className="border-b-2 bg-blue-gray-A700">
                   <td></td>
-                  <td className="text-sm p-12 text-white text-center">
+                  <td className="text-sm p-6 text-white text-center">
                     HOLIDAY N-1
                   </td>
-                  <td className="text-sm p-12 text-white text-center">
+                  <td className="text-sm p-6 text-white text-center">
                     HOLIDAY N
                   </td>
                   <td className="text-sm text-center"></td>
@@ -576,9 +582,9 @@ export default function ViewPayslip() {
                   <td className="text-sm text-center"></td>
                 </tr>
                 <tr className="border-b-2">
-                  <td className="text-sm p-12 text-center">Holiday Due</td>
+                  <td className="text-sm p-6 text-center">Holiday Due</td>
                   <td className="text-sm text-center border-l-2"></td>
-                  <td className="text-sm p-12 text-center border-l-2 border-r-4">
+                  <td className="text-sm p-6 text-center border-l-2 border-r-4">
                     9
                   </td>
                   <td className="text-sm text-center"></td>
@@ -592,9 +598,9 @@ export default function ViewPayslip() {
                   </td>
                 </tr>
                 <tr className="border-b-2">
-                  <td className="text-sm p-12 text-center">Taken</td>
-                  <td className="text-sm p-12 text-center border-l-2">1</td>
-                  <td className="text-sm p-12 text-center border-l-2 border-r-4">
+                  <td className="text-sm p-6 text-center">Taken</td>
+                  <td className="text-sm p-6 text-center border-l-2">1</td>
+                  <td className="text-sm p-6 text-center border-l-2 border-r-4">
                     0
                   </td>
                   <td className="text-sm text-center"></td>
@@ -609,9 +615,9 @@ export default function ViewPayslip() {
                   <td className="text-sm text-center"></td>
                 </tr>
                 <tr className="border-b-2">
-                  <td className="text-sm p-12 text-center">Balance</td>
-                  <td className="text-sm p-12 text-center border-l-2">9</td>
-                  <td className="text-sm p-12 text-center border-l-2 border-r-4">
+                  <td className="text-sm p-6 text-center">Balance</td>
+                  <td className="text-sm p-6 text-center border-l-2">9</td>
+                  <td className="text-sm p-6 text-center border-l-2 border-r-4">
                     10
                   </td>
                   <td className="text-sm text-center"></td>
@@ -638,7 +644,8 @@ export default function ViewPayslip() {
                 </Button>
               </Link>
               <Button
-                onClick={() => window.print()}
+                // onClick={() => window.print()}
+                onClick={handlePrint}
                 color="success"
                 variant="contained"
                 size="small"
@@ -653,7 +660,7 @@ export default function ViewPayslip() {
               </Button>
             </div>
           </div>
-        </>
+        </div>
       )}
     </section>
   );
