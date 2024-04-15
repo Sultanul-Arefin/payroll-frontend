@@ -146,6 +146,8 @@ export default function Notification() {
       <Dialog
         open={open}
         onClose={handleClose}
+        fullWidth={true}
+        maxWidth={"md"}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
@@ -157,10 +159,10 @@ export default function Notification() {
               <div className="h-12 w-2 bg-navy"></div>
               <p className="text-sm">{dialoge?.data?.action_at}</p>
             </div>
-            <p>
-              <span className="font-semibold">Description:</span>{" "}
-              {dialoge?.data?.description}
-            </p>
+            <p className="font-semibold">Description:</p>{" "}
+            <div
+              dangerouslySetInnerHTML={{ __html: dialoge?.data?.description }}
+            />
             <div className="my-8 h-2 bg-navy w-full" />
             <p className="font-semibold">Action By:</p>
             <p>
