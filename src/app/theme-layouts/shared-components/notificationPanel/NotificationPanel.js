@@ -190,9 +190,15 @@ function NotificationPanel(props) {
                 <div>
                   <NotificationsActiveIcon className="text-navy" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <p className="text-sm font-semibold">{item?.data?.title}</p>
-                  <p className="text-sm">{item?.data?.description}</p>
+                  <div className="my-4 h-2 bg-navy w-full" />
+                  <div
+                    className="text-sm"
+                    dangerouslySetInnerHTML={{
+                      __html: item?.data?.description,
+                    }}
+                  />
                 </div>
                 {item?.read_at === null && (
                   <div className="absolute -top-4 -right-4 h-12 w-12 bg-navy rounded-full"></div>

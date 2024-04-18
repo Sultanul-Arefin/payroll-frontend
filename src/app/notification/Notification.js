@@ -77,7 +77,7 @@ export default function Notification() {
     return console.error(isError.message);
   }
 
-  console.log(data);
+  // console.log(data);
 
   //mark all notifiation as read
   const maskAsRead = () => {
