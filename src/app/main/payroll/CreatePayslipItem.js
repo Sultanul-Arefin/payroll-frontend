@@ -118,7 +118,7 @@ export default function CreatePayslipItems() {
     let postData = {};
     if (isGeneral === true) {
       postData = {
-        is_general: 1,
+        is_general,
         salary_item_id: salary_item_id,
         amount,
         is_percentage: 0,
@@ -128,7 +128,7 @@ export default function CreatePayslipItems() {
       };
     } else {
       postData = {
-        is_general: is_general,
+        is_general,
         salary_item_id: salary_item_id,
         amount,
         employee_id: parseInt(e.target.employee_id.value),
@@ -175,7 +175,7 @@ export default function CreatePayslipItems() {
         onSubmit={handleAddSalary}
         className="mt-5 rounded-md bg-white p-24 shadow-md"
       >
-        <div className="flex gap-4 text-[14px] mb-16">
+        {/* <div className="flex gap-4 text-[14px] mb-16">
           <p>{t("IssuedTo")}</p>
           <div className="flex items-center gap-4">
             <input
@@ -187,7 +187,7 @@ export default function CreatePayslipItems() {
             />
             <p>{t("GeneralorIndividual")}</p>
           </div>
-        </div>
+        </div> */}
         <div>
           {serviceId === 7 || serviceId === 8 ? null : (
             <TextField name="amount" onChange={e => setAmount(e.target.value)} label={t("EnterAmount")} fullWidth />

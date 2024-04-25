@@ -263,7 +263,7 @@ export default function PayslipSetup() {
                   Total Company Government contribution
                 </p>
                 <p className="font-semibold">
-                  {calculations[7]?.amount?.company_governemnt_contribution}
+                  {calculations[7]?.amount?.company_government_contribution}
                 </p>
               </div>
               <div className="flex justify-between">

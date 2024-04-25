@@ -36,6 +36,27 @@ export default function Payslip() {
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  const [month, setMonth] = React.useState("");
+  const months = [
+    { key: "January", value: "January" },
+    { key: "February", value: "February" },
+    { key: "March", value: "March" },
+    { key: "April", value: "April" },
+    { key: "May", value: "May" },
+    { key: "June", value: "June" },
+    { key: "July", value: "July" },
+    { key: "August", value: "August" },
+    { key: "September", value: "September" },
+    { key: "October", value: "October" },
+    { key: "November", value: "November" },
+    { key: "December", value: "December" },
+  ];
+
+  const handleChange = (event) => {
+    setMonth(event.target.value);
+  };
+
   //handle from and to date for create payslip modal
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -277,7 +298,7 @@ export default function Payslip() {
 
   return (
     <div className="p-24 min-h-screen">
-      <div className="flex justify-between items-center mt-10">
+      <div className="flex justify-between items-center">
         <p className="text-xl font-bold dark:text-white">
           {t("GeneralPayslipList")}
         </p>
@@ -472,12 +493,38 @@ export default function Payslip() {
           </form>
         </Dialog>
       </div>
+      <p className="font-semibold text-navy my-16">
+        The software payslip is adaptive to all country payroll compliance.
+        Scroll down the language bar for other dedicated payslips (option on
+        request).
+      </p>
+      <div className="flex justify-between items-center">
+        <p className="font-semibold text-red-500 my-16">
+          By selecting the month an automatic email will be sent to all stuff
+          advising them that the payslip is available for selected month in
+          their dashboard for viewing
+        </p>
+        <FormControl className="md:w-1/6">
+          <InputLabel id="demo-simple-select-label">Select Month</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={month}
+            label="Select Month"
+            onChange={handleChange}
+          >
+            {months.map((m) => (
+              <MenuItem value={m.key} key={m.key}>{m.value}</MenuItem>
+            ))}
+          </Select>
+        </FormControl>
+      </div>
       {loading ? (
         <Loader />
       ) : (
         <>
           {payslips.length === 0 ? (
-            <Card className="flex justify-center items-center min-h-[40vh] mt-20">
+            <Card className="flex justify-center items-center min-h-[40vh]">
               <p className="text-center text-red text-3xl">No Data Found</p>
             </Card>
           ) : (
