@@ -46,6 +46,8 @@ import InternalReport from "../report/InternalReport";
 import QuickpayslipSettings from "../main/configuration/QuickpayslipSettings";
 import HolidayManagement from "../main/holidaymanagement/HolidayManagement";
 import TerminateEmployee from "../main/employee/TerminateEmployee";
+import SupportTicket from "../main/supportticket/SupportTicket";
+import SubmitTicket from "../main/supportticket/SubmitTicket";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -75,6 +77,22 @@ const routes = [
     element: (
       <PrivateRoute>
         <Home />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/support_ticket",
+    element: (
+      <PrivateRoute>
+        <SupportTicket/>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/submit_ticket",
+    element: (
+      <PrivateRoute>
+        <SubmitTicket/>
       </PrivateRoute>
     ),
   },

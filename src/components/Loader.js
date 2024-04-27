@@ -6,7 +6,7 @@ export default function Loader() {
     <div className='min-h-[80vh] w-full flex justify-center items-center'>
     <BeatLoader
         color="#000080"
-        size={30}
+        size={20}
         aria-label="Loading Spinner"
         data-testid="loader"
       />

@@ -1,0 +1,112 @@
+import {
+  Button,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify";
+import Loader from "src/components/Loader";
+
+export default function SupportTicket() {
+  const [data, setData] = useState([]);
+  const [loader, setLoader] = useState(false);
+  // console.log(data);
+  //get modules
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoader(true);
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/support-tickets",
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
+        );
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        setData(jsonData.data);
+        setLoader(false);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  return (
+    <section className="p-24 m-24">
+      <div className="flex justify-between">
+        <p className="text-xl font-bold">Support Tickets</p>
+        <Link to="/submit_ticket">
+          <Button variant="contained" color="secondary">
+            Submit a ticket
+          </Button>
+        </Link>
+      </div>
+      {loader ? (
+        <Loader />
+      ) : (
+        <TableContainer component={Paper} className="mt-10">
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHead className="bg-navy">
+              <TableRow>
+                <TableCell className="text-white"> Ticket Date</TableCell>
+                <TableCell className="text-white"> Subject</TableCell>
+                <TableCell className="text-white"> Page Name</TableCell>
+                <TableCell className="text-white"> Status</TableCell>
+                <TableCell className="text-white"> Action</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {data?.map((c) => (
+                <TableRow
+                  key={c.id}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                >
+                  <TableCell component="th" scope="row">
+                    {c?.created_at}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {c?.subject}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {c?.page_name}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {c?.status}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    <Button variant="contained" color="secondary" size="small">
+                      Details
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
+    </section>
+  );
+}

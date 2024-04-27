@@ -135,6 +135,12 @@ function UserMenu(props) {
               </ListItemIcon>
               <ListItemText primary="My Profile" />
             </MenuItem>
+            <MenuItem component={Link} to="/support_ticket" role="button">
+              <ListItemIcon className="min-w-40">
+                <FuseSvgIcon>heroicons-outline:chat-alt </FuseSvgIcon>
+              </ListItemIcon>
+              <ListItemText primary="Message" />
+            </MenuItem>
             <MenuItem onClick={handleLogOut} role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:lock-open</FuseSvgIcon>
