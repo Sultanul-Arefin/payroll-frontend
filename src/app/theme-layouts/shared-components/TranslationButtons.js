@@ -38,8 +38,8 @@ export default function TranslationButtons() {
       <PopupState variant="popover" popupId="demo-popup-popover">
         {(popupState) => (
           <div>
-            <Button {...bindTrigger(popupState)} className="flex items-center gap-4">
-              <img src={flag} className="h-[15px] w-[30px]" />
+            <Button {...bindTrigger(popupState)} className="flex items-center gap-8">
+              <img src={flag} className="h-[15px] w-[20px]" />
               <span className="uppercase">{lang}</span>
             </Button>
             <Popover
@@ -57,129 +57,129 @@ export default function TranslationButtons() {
                 <div className="flex flex-col gap-6 justify-start items-start">
                   <button
                     onClick={() => handleLanguageChange("en",ukflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={ukflag} className="h-[15px] w-[30px]" />
-                    <span>Eng</span>
+                    <img src={ukflag} className="h-[15px] w-[20px]" />
+                    <span>EN</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("es",spainflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={spainflag} className="h-[15px] w-[30px]" />
-                    <span>Spa</span>
+                    <img src={spainflag} className="h-[15px] w-[20px]" />
+                    <span>ES</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("fr",franceflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={franceflag} className="h-[15px] w-[30px]" />
-                    <span>Fra</span>
+                    <img src={franceflag} className="h-[15px] w-[20px]" />
+                    <span>FR</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("ge",germanflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={germanflag} className="h-[15px] w-[30px]" />
-                    <span>Ger</span>
+                    <img src={germanflag} className="h-[15px] w-[20px]" />
+                    <span>DE</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("sw",swedenflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={swedenflag} className="h-[15px] w-[30px]" />
-                    <span>Swe</span>
+                    <img src={swedenflag} className="h-[15px] w-[20px]" />
+                    <span>SW</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("po",portugalflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={portugalflag} className="h-[15px] w-[30px]" />
-                    <span>Por</span>
+                    <img src={portugalflag} className="h-[15px] w-[20px]" />
+                    <span>PO</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("ar",arabicflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={arabicflag} className="h-[15px] w-[30px]" />
-                    <span>Ara</span>
+                    <img src={arabicflag} className="h-[15px] w-[20px]" />
+                    <span>AR</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("de",denmarkflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={denmarkflag} className="h-[15px] w-[30px]" />
-                    <span>Den</span>
+                    <img src={denmarkflag} className="h-[15px] w-[20px]" />
+                    <span>DA</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("au",australiaflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={australiaflag} className="h-[15px] w-[30px]" />
-                    <span>Aus</span>
+                    <img src={australiaflag} className="h-[15px] w-[20px]" />
+                    <span>AU</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("no",norwayflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={norwayflag} className="h-[15px] w-[30px]" />
-                    <span>Nor</span>
+                    <img src={norwayflag} className="h-[15px] w-[20px]" />
+                    <span>NO</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("ru",russiaflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={russiaflag} className="h-[15px] w-[30px]" />
-                    <span>Rus</span>
+                    <img src={russiaflag} className="h-[15px] w-[20px]" />
+                    <span>RU</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("ja",japanflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={japanflag} className="h-[15px] w-[30px]" />
-                    <span>Jap</span>
+                    <img src={japanflag} className="h-[15px] w-[20px]" />
+                    <span>JA</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("ch",chinaflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={chinaflag} className="h-[15px] w-[30px]" />
-                    <span>Chi</span>
+                    <img src={chinaflag} className="h-[15px] w-[20px]" />
+                    <span>CH</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("it",italyflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={italyflag} className="h-[15px] w-[30px]" />
-                    <span>Ita</span>
+                    <img src={italyflag} className="h-[15px] w-[20px]" />
+                    <span>IT</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("tu",turkeyflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={turkeyflag} className="h-[15px] w-[30px]" />
-                    <span>Tur</span>
+                    <img src={turkeyflag} className="h-[15px] w-[20px]" />
+                    <span>TU</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("in",indiaflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={indiaflag} className="h-[15px] w-[30px]" />
-                    <span>Ind</span>
+                    <img src={indiaflag} className="h-[15px] w-[20px]" />
+                    <span>IN</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("ur",urdoflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={urdoflag} className="h-[15px] w-[30px]" />
-                    <span>Urd</span>
+                    <img src={urdoflag} className="h-[15px] w-[20px]" />
+                    <span>UR</span>
                   </button>
                   <button
                     onClick={() => handleLanguageChange("bn",bangladeshflag, popupState)}
-                    className="flex items-center gap-4"
+                    className="flex items-center gap-8"
                   >
-                    <img src={bangladeshflag} className="h-[15px] w-[30px]" />
-                    <span>Ban</span>
+                    <img src={bangladeshflag} className="h-[15px] w-[20px]" />
+                    <span>BN</span>
                   </button>
                 </div>
               </Typography>

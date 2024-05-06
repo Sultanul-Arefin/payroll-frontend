@@ -2,6 +2,7 @@ import { Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Loader from "src/components/Loader";
+import PeopleIcon from "@mui/icons-material/People";
 
 export default function HomeCompanyOverview() {
   const { t } = useTranslation();
@@ -129,31 +130,71 @@ export default function HomeCompanyOverview() {
         <Loader />
       ) : (
         <div>
-          <p className="font-semibold text-[24px]">{t('HomeCompany')}</p>
+          <p className="font-semibold text-[24px]">{t("HomeCompany")}</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-24 mt-24">
-            <Paper className="p-12 text-center">
-              <p className="text-[48px] font-bold text-navy">
-                {employessCount?.count}
-              </p>
-              <p className="text-[14px] font-semibold">{t('HomeEmployees')}</p>
+            <Paper className="p-16 rounded-[5px] flex justify-between">
+              <div>
+                <p className="text-[36px] font-bold text-navy">
+                  {employessCount?.count}
+                </p>
+                <p className="text-[16px] font-semibold">
+                  {t("HomeEmployees")}
+                </p>
+              </div>
+
+              <img
+                width="50"
+                height="50"
+                src="https://img.icons8.com/ios/50/conference-call--v1.png"
+                alt="conference-call--v1"
+              />
             </Paper>
-            <Paper className="p-12 text-center">
-              <p className="text-[48px] font-bold text-navy">
-                {departmentsCount?.count}
-              </p>
-              <p className="text-[14px] font-semibold">{t('HomeDepartments')}</p>
+            <Paper className="p-16 rounded-[5px] flex justify-between">
+              <div>
+                <p className="text-[36px] font-bold text-navy">
+                  {departmentsCount?.count}
+                </p>
+                <p className="text-[16px] font-semibold">
+                  {t("HomeDepartments")}
+                </p>
+              </div>
+
+              <img
+                width="64"
+                height="64"
+                src="https://img.icons8.com/dotty/80/department.png"
+                alt="department"
+              />
             </Paper>
-            <Paper className="p-12 text-center">
-              <p className="text-[48px] font-bold text-navy">
-                {paidSalary?.total_paid_salary}
-              </p>
-              <p className="text-[14px] font-semibold">Total Paid Salary</p>
+            <Paper className="p-16 rounded-[5px] flex justify-between">
+              <div>
+                <p className="text-[36px] font-bold text-navy">
+                  {paidSalary?.total_paid_salary}
+                </p>
+                <p className="text-[16px] font-semibold">Total Paid Salary</p>
+              </div>
+
+              <img
+                width="64"
+                height="64"
+                src="https://img.icons8.com/dotty/64/money-transfer.png"
+                alt="money-transfer"
+              />
             </Paper>
-            <Paper className="p-12 text-center">
-              <p className="text-[48px] font-bold text-navy">
-                {staffCost?.total_staff_cost}
-              </p>
-              <p className="text-[14px] font-semibold">Total Staff Cost</p>
+            <Paper className="p-16 rounded-[5px] flex justify-between">
+              <div>
+                <p className="text-[36px] font-bold text-navy">
+                  {staffCost?.total_staff_cost}
+                </p>
+                <p className="text-[16px] font-semibold">Total Staff Cost</p>
+              </div>
+              
+              <img
+                width="64"
+                height="64"
+                src="https://img.icons8.com/ios/64/cost.png"
+                alt="cost"
+              />
             </Paper>
           </div>
         </div>

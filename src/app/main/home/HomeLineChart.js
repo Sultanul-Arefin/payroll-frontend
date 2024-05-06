@@ -58,7 +58,7 @@ export default function HomeLineChart({chartData}) {
   };
 
   return (
-    <Paper className="pt-16 flex justify-center items-center w-full h-[32rem] lg:h-[40rem] mt-24">
+    <Paper className="pt-16 flex justify-center items-center w-full h-[32rem] lg:h-[40rem] mt-24 rounded-[5px]">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
           width={500}
