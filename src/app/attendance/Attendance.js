@@ -6,7 +6,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button, TextField } from "@mui/material";
+import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from "@mui/material";
 import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
@@ -35,6 +35,14 @@ export default function Attendance() {
   const [currentDate, setCurrentDate] = useState("");
   const [currentTime, setCurrentTime] = useState("");
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
+
+  const [officeType, setOfficeType] = React.useState("");
+
+  // console.log(officeType);
+
+  const handleChange = (event) => {
+    setOfficeType(event.target.value);
+  };
 
   const handleClickOpen = (index) => {
     setSelectedRowIndex(index);
@@ -104,7 +112,7 @@ export default function Attendance() {
     const dates = currentDate;
     const in_time = e.target.in_time.value;
     const out_time = e.target.out_time.value;
-    const postData = { dates: dates, in_time: in_time, out_time: out_time };
+    const postData = { dates: dates, in_time: in_time, out_time: out_time, office_type: officeType };
     const requestOptions = {
       method: "POST",
       headers: {
@@ -135,7 +143,6 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
-  console.log(data);
   return (
     <div className="p-24">
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
@@ -209,10 +216,29 @@ export default function Attendance() {
                 <p className="text-xl font-semibold text-navy">{currentTime}</p>
                 <p className="text-xl font-semibold text-navy">{currentDate}</p>
               </div>
-              <div className="mt-8">
-                <div className="flex gap-8 mb-8">
-                  <TextField type="time" fullWidth name="in_time" />
-                  <TextField type="time" fullWidth name="out_time" />
+              <div className="mt-16">
+                <FormControl fullWidth required>
+                  <InputLabel id="office-type">Select Office Type</InputLabel>
+                  <Select
+                    labelId="office-type"
+                    id="demo-simple-select"
+                    value={officeType}
+                    label="Select Office Type"
+                    onChange={handleChange}
+                  >
+                    <MenuItem value={1}>From Office</MenuItem>
+                    <MenuItem value={2}>From Home</MenuItem>
+                  </Select>
+                </FormControl>
+                <div className="flex gap-8 my-16">
+                  <div className="w-full">
+                    <TextField type="time" fullWidth name="in_time" required />
+                    <p className="mt-4 ml-4 font-semibold">In Time</p>
+                  </div>
+                  <div className="w-full">
+                    <TextField type="time" fullWidth name="out_time" required />
+                    <p className="mt-4 ml-4 font-semibold">Out Time</p>
+                  </div>
                 </div>
                 <Button type="submit" variant="contained" color="secondary">
                   {loader ? (
@@ -263,9 +289,7 @@ export default function Attendance() {
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
                 <TableCell>{a?.date}</TableCell>
-                <TableCell>
-                  {a?.created_at}
-                </TableCell>
+                <TableCell>{a?.created_at}</TableCell>
                 <TableCell className="uppercase">{a.status}</TableCell>
                 <TableCell>
                   <Button
@@ -291,6 +315,9 @@ export default function Attendance() {
                         <TableHead className="bg-navy">
                           <TableRow>
                             <TableCell className="text-white">
+                              Office Type
+                            </TableCell>
+                            <TableCell className="text-white">
                               In Time
                             </TableCell>
                             <TableCell className="text-white">
@@ -301,6 +328,7 @@ export default function Attendance() {
                         <TableBody>
                           {a.details.map((ad, i) => (
                             <TableRow key={i}>
+                              <TableCell>{ad.office_type}</TableCell>
                               <TableCell>{ad.in_time}</TableCell>
                               <TableCell>{ad.out_time}</TableCell>
                             </TableRow>

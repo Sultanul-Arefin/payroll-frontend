@@ -165,50 +165,54 @@ export default function AttendanceManagement() {
                           >
                             Details
                           </Button>
-                          <Dialog
-                            open={selectedRowIndex === i}
-                            TransitionComponent={Transition}
-                            keepMounted
-                            onClose={handleClose}
-                            aria-describedby="alert-dialog-slide-description"
-                            fullWidth={true}
-                            maxWidth={"md"}
-                          >
-                            <DialogTitle>Details</DialogTitle>
-                            <DialogContent>
-                              <Table className="rounded shadow">
-                                <TableHead className="bg-navy">
-                                  <TableRow>
-                                    <TableCell className="text-white">
-                                      In Time
-                                    </TableCell>
-                                    <TableCell className="text-white">
-                                      Out Time
-                                    </TableCell>
-                                  </TableRow>
-                                </TableHead>
-                                <TableBody>
-                                  {row?.attendance_details?.map((ad, i) => (
-                                    <TableRow key={i}>
-                                      <TableCell>{ad.in_time}</TableCell>
-                                      <TableCell>{ad.out_time}</TableCell>
-                                    </TableRow>
-                                  ))}
-                                </TableBody>
-                              </Table>
-                            </DialogContent>
-                            <DialogActions>
-                              <Button
-                                onClick={handleClose}
-                                size="small"
-                                variant="contained"
-                                color="error"
-                              >
-                                Close
-                              </Button>
-                            </DialogActions>
-                          </Dialog>
                         </TableCell>
+                        <Dialog
+                          open={selectedRowIndex === i}
+                          TransitionComponent={Transition}
+                          keepMounted
+                          onClose={handleClose}
+                          aria-describedby="alert-dialog-slide-description"
+                          fullWidth={true}
+                          maxWidth={"md"}
+                        >
+                          <DialogTitle>Details</DialogTitle>
+                          <DialogContent>
+                            <Table className="rounded shadow">
+                              <TableHead className="bg-navy">
+                                <TableRow>
+                                  <TableCell className="text-white">
+                                    Office Type
+                                  </TableCell>
+                                  <TableCell className="text-white">
+                                    In Time
+                                  </TableCell>
+                                  <TableCell className="text-white">
+                                    Out Time
+                                  </TableCell>
+                                </TableRow>
+                              </TableHead>
+                              <TableBody>
+                                {row?.attendance_details?.map((ad, i) => (
+                                  <TableRow key={i}>
+                                    <TableCell>{ad.office_type}</TableCell>
+                                    <TableCell>{ad.in_time}</TableCell>
+                                    <TableCell>{ad.out_time}</TableCell>
+                                  </TableRow>
+                                ))}
+                              </TableBody>
+                            </Table>
+                          </DialogContent>
+                          <DialogActions>
+                            <Button
+                              onClick={handleClose}
+                              size="small"
+                              variant="contained"
+                              color="error"
+                            >
+                              Close
+                            </Button>
+                          </DialogActions>
+                        </Dialog>
                       </TableRow>
                     ))}
                   </TableBody>
