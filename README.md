@@ -1,0 +1,2 @@
+Issues in wages setup:
+=====================

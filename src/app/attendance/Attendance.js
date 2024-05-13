@@ -6,7 +6,15 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button, FormControl, InputLabel, MenuItem, Select, TextField } from "@mui/material";
+import {
+  Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Popover,
+  Select,
+  TextField,
+} from "@mui/material";
 import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
@@ -20,6 +28,9 @@ import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
 import { useQuery } from "@tanstack/react-query";
 import { MoonLoader } from "react-spinners";
+import DeleteIcon from "@mui/icons-material/Delete";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import { MoreVert } from "@mui/icons-material";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -27,8 +38,21 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 export default function Attendance() {
   const [loader, setLoader] = useState(false);
+  const accessToken = localStorage.getItem("accessToken");
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  console.log(userInfo);
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [modalData, setModalData] = useState({});
+  const [departments, setDepartments] = useState([]);
+  const [departmentId, setDepartmentId] = useState("");
+  const [employees, setEmployees] = useState([]);
+  const [employeeId, setEmployeeId] = useState("");
+  const [fromDate, setFromDate] = useState("");
+
+  const handleFromDateChange = (event) => {
+    setFromDate(event.target.value);
+  };
   //progress bar
   const percentage = 50;
   //update current date and time
@@ -38,7 +62,20 @@ export default function Attendance() {
 
   const [officeType, setOfficeType] = React.useState("");
 
-  // console.log(officeType);
+  //manage popover
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handlePopoverClick = (event, data) => {
+    setAnchorEl(event.currentTarget);
+    setModalData(data);
+  };
+
+  const handlePopoverClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
 
   const handleChange = (event) => {
     setOfficeType(event.target.value);
@@ -46,11 +83,64 @@ export default function Attendance() {
 
   const handleClickOpen = (index) => {
     setSelectedRowIndex(index);
+    setAnchorEl(null);
   };
 
   const handleClose = () => {
     setSelectedRowIndex(null);
   };
+
+  // get departments data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/departments", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setDepartments(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // get employees data
+  useEffect(() => {
+    if (departmentId) {
+      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      })
+        .then((res) => {
+          if (res.status === 401) {
+            // Handle 401 Unauthorized
+            navigate("/sign-in");
+          } else {
+            return res.json();
+          }
+        })
+        .then((data) => {
+          if (data) {
+            setEmployees(data.data);
+          }
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    }
+  }, [departmentId]);
 
   //time schedule
   useEffect(() => {
@@ -85,7 +175,7 @@ export default function Attendance() {
   async function fetchGetData() {
     const response = await fetch(`https://tellpe.com/api/v1/attendance`, {
       headers: {
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
     });
     if (!response.ok) {
@@ -105,6 +195,8 @@ export default function Attendance() {
     return console.error(isError.message);
   }
 
+  // console.log(data);
+
   //add attendance
   const handleAddAttendance = (e) => {
     setLoader(true);
@@ -112,12 +204,17 @@ export default function Attendance() {
     const dates = currentDate;
     const in_time = e.target.in_time.value;
     const out_time = e.target.out_time.value;
-    const postData = { dates: dates, in_time: in_time, out_time: out_time, office_type: officeType };
+    const postData = {
+      dates: dates,
+      in_time: in_time,
+      out_time: out_time,
+      office_type: officeType,
+    };
     const requestOptions = {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify(postData),
     };
@@ -143,6 +240,84 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
+  //add attendance
+  const handleAddAdminAttendance = (e) => {
+    setLoader(true);
+    e.preventDefault();
+    const in_time = e.target.in_time.value;
+    const out_time = e.target.out_time.value;
+    const postData = {
+      dates: fromDate,
+      in_time: in_time,
+      out_time: out_time,
+      office_type: officeType,
+      user_id: employeeId,
+    };
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(postData),
+    };
+    fetch(
+      `https://tellpe.com/api/v1/manual-attendance-by-admin`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          e.target.reset();
+          refetch();
+          toast.success(jsonResponse.message);
+          setLoader(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+            setLoader(false);
+          }
+        } else if (jsonResponse.status === "warning") {
+          toast.error(jsonResponse.message);
+          setLoader(false);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  //delete attendance
+  const handleDeleteAttendance = (id) => {
+    const payload = { _method: "DELETE" };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+
+    fetch(`https://tellpe.com/api/v1/attendance/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          setAnchorEl(null);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
   return (
     <div className="p-24">
       <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
@@ -209,28 +384,81 @@ export default function Attendance() {
           <div>
             <p className="font-semibold">{t("Action")}</p>
             <form
-              onSubmit={handleAddAttendance}
+              onSubmit={
+                userInfo?.user_role === "ADMIN"
+                  ? handleAddAdminAttendance
+                  : handleAddAttendance
+              }
               className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
             >
               <div className="flex justify-between">
                 <p className="text-xl font-semibold text-navy">{currentTime}</p>
+                <p className="text-xl font-semibold text-navy">
+                  {userInfo?.user_role === "ADMIN" &&
+                    "Past Attendance by Admin"}
+                </p>
+
                 <p className="text-xl font-semibold text-navy">{currentDate}</p>
               </div>
-              <div className="mt-16">
-                <FormControl fullWidth required>
-                  <InputLabel id="office-type">Select Office Type</InputLabel>
-                  <Select
-                    labelId="office-type"
-                    id="demo-simple-select"
-                    value={officeType}
-                    label="Select Office Type"
-                    onChange={handleChange}
-                  >
-                    <MenuItem value={1}>From Office</MenuItem>
-                    <MenuItem value={2}>From Home</MenuItem>
-                  </Select>
-                </FormControl>
-                <div className="flex gap-8 my-16">
+
+              {userInfo?.user_role === "ADMIN" ? (
+                <div className="grid grid-cols-2 gap-8 my-16">
+                  <FormControl fullWidth>
+                    <InputLabel id="select-department-label">
+                      {t("SelectDepartment")}
+                    </InputLabel>
+                    <Select
+                      labelId="select-department-label"
+                      id="select-department"
+                      label={t("SelectDepartment")}
+                      defaultValue=""
+                      onChange={(e) => setDepartmentId(e.target.value)}
+                    >
+                      {departments.map((d, i) => (
+                        <MenuItem key={i} value={d.id}>
+                          {d.department_name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                  <FormControl fullWidth>
+                    <InputLabel id="select-employee-label">
+                      {t("SelectEmployee")}
+                    </InputLabel>
+                    <Select
+                      labelId="select-employee-label"
+                      id="select-employee"
+                      label={t("SelectEmployee")}
+                      defaultValue=""
+                      disabled={employees.length === 0}
+                      onChange={(e) => setEmployeeId(e.target.value)}
+                    >
+                      {employees.map((e, i) => (
+                        <MenuItem key={i} value={e.id}>
+                          {e.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                  <TextField
+                    type="date"
+                    fullWidth
+                    value={fromDate}
+                    onChange={handleFromDateChange}
+                  />
+                  <FormControl fullWidth>
+                    <InputLabel id="office-type">Select Office Type</InputLabel>
+                    <Select
+                      labelId="office-type"
+                      id="demo-simple-select"
+                      value={officeType}
+                      label="Select Office Type"
+                      onChange={handleChange}
+                    >
+                      <MenuItem value={1}>From Office</MenuItem>
+                      <MenuItem value={2}>From Home</MenuItem>
+                    </Select>
+                  </FormControl>
                   <div className="w-full">
                     <TextField type="time" fullWidth name="in_time" required />
                     <p className="mt-4 ml-4 font-semibold">In Time</p>
@@ -240,19 +468,60 @@ export default function Attendance() {
                     <p className="mt-4 ml-4 font-semibold">Out Time</p>
                   </div>
                 </div>
-                <Button type="submit" variant="contained" color="secondary">
-                  {loader ? (
-                    <MoonLoader
-                      color={"#ffffff"}
-                      size={18}
-                      aria-label="Loading Spinner"
-                      data-testid="loader"
-                    />
-                  ) : (
-                    "Add Attendance"
-                  )}
-                </Button>
-              </div>
+              ) : (
+                <>
+                  <div className="my-16">
+                    <FormControl fullWidth>
+                      <InputLabel id="office-type">
+                        Select Office Type
+                      </InputLabel>
+                      <Select
+                        labelId="office-type"
+                        id="demo-simple-select"
+                        value={officeType}
+                        label="Select Office Type"
+                        onChange={handleChange}
+                      >
+                        <MenuItem value={1}>From Office</MenuItem>
+                        <MenuItem value={2}>From Home</MenuItem>
+                      </Select>
+                    </FormControl>
+                  </div>
+                  <div className="flex gap-8 my-16">
+                    <div className="w-full">
+                      <TextField
+                        type="time"
+                        fullWidth
+                        name="in_time"
+                        required
+                      />
+                      <p className="mt-4 ml-4 font-semibold">In Time</p>
+                    </div>
+                    <div className="w-full">
+                      <TextField
+                        type="time"
+                        fullWidth
+                        name="out_time"
+                        required
+                      />
+                      <p className="mt-4 ml-4 font-semibold">Out Time</p>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              <Button type="submit" variant="contained" color="secondary">
+                {loader ? (
+                  <MoonLoader
+                    color={"#ffffff"}
+                    size={18}
+                    aria-label="Loading Spinner"
+                    data-testid="loader"
+                  />
+                ) : (
+                  "Add Attendance"
+                )}
+              </Button>
             </form>
           </div>
         ) : (
@@ -277,7 +546,9 @@ export default function Attendance() {
               <TableCell className="text-white font-semibold">
                 {t("Date")}
               </TableCell>
-              <TableCell className="text-white font-semibold">Time</TableCell>
+              <TableCell className="text-white font-semibold">
+                Given Time
+              </TableCell>
               <TableCell className="text-white font-semibold">Status</TableCell>
               <TableCell className="text-white font-semibold">Action</TableCell>
             </TableRow>
@@ -291,63 +562,81 @@ export default function Attendance() {
                 <TableCell>{a?.date}</TableCell>
                 <TableCell>{a?.created_at}</TableCell>
                 <TableCell className="uppercase">{a.status}</TableCell>
-                <TableCell>
-                  <Button
-                    onClick={() => handleClickOpen(i)}
-                    size="small"
+                <TableCell className="flex gap-4">
+                  <button
+                    aria-describedby={id}
                     variant="contained"
-                    color="secondary"
+                    onClick={(e) => handlePopoverClick(e, a)}
                   >
-                    Details
-                  </Button>
-                  <Dialog
-                    open={selectedRowIndex === i}
-                    TransitionComponent={Transition}
-                    keepMounted
-                    onClose={handleClose}
-                    aria-describedby="alert-dialog-slide-description"
-                    fullWidth={true}
-                    maxWidth={"md"}
+                    <MoreVert />
+                  </button>
+                  <Popover
+                    id={id}
+                    open={open}
+                    anchorEl={anchorEl}
+                    onClose={handlePopoverClose}
+                    anchorOrigin={{
+                      vertical: "bottom",
+                      horizontal: "left",
+                    }}
                   >
-                    <DialogTitle>Details</DialogTitle>
-                    <DialogContent>
-                      <Table className="rounded shadow">
-                        <TableHead className="bg-navy">
-                          <TableRow>
-                            <TableCell className="text-white">
-                              Office Type
-                            </TableCell>
-                            <TableCell className="text-white">
-                              In Time
-                            </TableCell>
-                            <TableCell className="text-white">
-                              Out Time
-                            </TableCell>
-                          </TableRow>
-                        </TableHead>
-                        <TableBody>
-                          {a.details.map((ad, i) => (
-                            <TableRow key={i}>
-                              <TableCell>{ad.office_type}</TableCell>
-                              <TableCell>{ad.in_time}</TableCell>
-                              <TableCell>{ad.out_time}</TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                      </Table>
-                    </DialogContent>
-                    <DialogActions>
-                      <Button
-                        onClick={handleClose}
-                        size="small"
-                        variant="contained"
-                        color="error"
-                      >
-                        Close
-                      </Button>
-                    </DialogActions>
-                  </Dialog>
+                    <>
+                      <MenuItem onClick={() => handleClickOpen(i)}>
+                        <VisibilityIcon className="text-navy mr-5" /> Details
+                      </MenuItem>
+                      {modalData?.is_deletable === 1 && (
+                        <MenuItem
+                          onClick={() => handleDeleteAttendance(modalData?.id)}
+                        >
+                          <DeleteIcon className="text-red-500 mr-5" /> Delete
+                        </MenuItem>
+                      )}
+                    </>
+                  </Popover>
                 </TableCell>
+                <Dialog
+                  open={selectedRowIndex === i}
+                  TransitionComponent={Transition}
+                  keepMounted
+                  onClose={handleClose}
+                  aria-describedby="alert-dialog-slide-description"
+                  fullWidth={true}
+                  maxWidth={"md"}
+                >
+                  <DialogTitle>Details</DialogTitle>
+                  <DialogContent>
+                    <Table className="rounded shadow">
+                      <TableHead className="bg-navy">
+                        <TableRow>
+                          <TableCell className="text-white">
+                            Office Type
+                          </TableCell>
+                          <TableCell className="text-white">In Time</TableCell>
+                          <TableCell className="text-white">Out Time</TableCell>
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {modalData?.details?.map((ad, i) => (
+                          <TableRow key={i}>
+                            <TableCell>{ad.office_type}</TableCell>
+                            <TableCell>{ad.in_time}</TableCell>
+                            <TableCell>{ad.out_time}</TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </DialogContent>
+                  <DialogActions>
+                    <Button
+                      onClick={handleClose}
+                      size="small"
+                      variant="contained"
+                      color="error"
+                    >
+                      Close
+                    </Button>
+                  </DialogActions>
+                </Dialog>
               </TableRow>
             ))}
           </TableBody>

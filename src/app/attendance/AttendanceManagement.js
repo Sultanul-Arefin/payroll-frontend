@@ -11,7 +11,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button } from "@mui/material";
+import { Button, MenuItem, Popover } from "@mui/material";
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "src/components/Loader";
@@ -20,6 +20,9 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
+import MoreVert from "@mui/icons-material/MoreVert";
+import { CheckBox, Visibility } from "@mui/icons-material";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -27,15 +30,34 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 export default function AttendanceManagement() {
   const accessToken = localStorage.getItem("accessToken");
+  const [modalData, setModalData] = useState([]);
+  // console.log(modalData);
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
 
   const handleClickOpen = (index) => {
     setSelectedRowIndex(index);
+    setAnchorEl(null);
   };
 
   const handleClose = () => {
     setSelectedRowIndex(null);
   };
+
+  //manage popover
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handlePopoverClick = (event, data) => {
+    setAnchorEl(event.currentTarget);
+    setModalData(data);
+  };
+
+  const handlePopoverClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
+
   const { isLoading, isError, data, refetch } = useQuery(
     ["requestedAttendance"],
     fetchGetData
@@ -68,7 +90,7 @@ export default function AttendanceManagement() {
     return console.error(isError.message);
   }
 
-  console.log(data);
+  // console.log(data);
 
   //accept all request
   const handleAcceptAttendance = (date) => {
@@ -90,6 +112,68 @@ export default function AttendanceManagement() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          refetch();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  //accept individual request
+  const handleAcceptAttendanceIndividual = (id) => {
+    const postData = { id };
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(postData),
+    };
+    fetch(
+      `https://tellpe.com/api/v1/approve-individual-attendance/${id} `,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          setAnchorEl(null)
+          refetch();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  //delete attendance
+  const handleDeleteAttendance = (id) => {
+    const payload = { _method: "DELETE" };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formData,
+    };
+
+    fetch(`https://tellpe.com/api/v1/attendance/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          setAnchorEl(null)
           refetch();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -157,14 +241,55 @@ export default function AttendanceManagement() {
                           {row?.attendance_details[0]?.out_time}
                         </TableCell>
                         <TableCell component="th" scope="row">
-                          <Button
-                            onClick={() => handleClickOpen(i)}
-                            size="small"
+                          <button
+                            aria-describedby={id}
                             variant="contained"
-                            color="secondary"
+                            onClick={(e) =>
+                              handlePopoverClick(e, row?.attendance_details)
+                            }
                           >
-                            Details
-                          </Button>
+                            <MoreVert />
+                          </button>
+                          <Popover
+                            id={id}
+                            open={open}
+                            anchorEl={anchorEl}
+                            onClose={handlePopoverClose}
+                            anchorOrigin={{
+                              vertical: "bottom",
+                              horizontal: "right",
+                            }}
+                          >
+                            <>
+                              <MenuItem
+                                onClick={() => handleClickOpen(i)}
+                                className="p-8"
+                              >
+                                <Visibility className="mr-5 text-navy" />{" "}
+                                Details
+                              </MenuItem>
+                              <MenuItem
+                                onClick={() =>
+                                  handleDeleteAttendance(
+                                    modalData[0]?.attendance_id
+                                  )
+                                }
+                                className="p-8"
+                              >
+                                <DeleteIcon className="mr-5 text-red-500" />{" "}
+                                Delete
+                              </MenuItem>
+                              <MenuItem
+                                onClick={() => handleAcceptAttendanceIndividual(
+                                  modalData[0]?.attendance_id
+                                )}
+                                className="p-8"
+                              >
+                                <CheckBox className="mr-5 text-green-500" />{" "}
+                                Approve
+                              </MenuItem>
+                            </>
+                          </Popover>
                         </TableCell>
                         <Dialog
                           open={selectedRowIndex === i}
@@ -192,11 +317,11 @@ export default function AttendanceManagement() {
                                 </TableRow>
                               </TableHead>
                               <TableBody>
-                                {row?.attendance_details?.map((ad, i) => (
+                                {modalData?.map((m, i) => (
                                   <TableRow key={i}>
-                                    <TableCell>{ad.office_type}</TableCell>
-                                    <TableCell>{ad.in_time}</TableCell>
-                                    <TableCell>{ad.out_time}</TableCell>
+                                    <TableCell>{m?.office_type}</TableCell>
+                                    <TableCell>{m?.in_time}</TableCell>
+                                    <TableCell>{m?.out_time}</TableCell>
                                   </TableRow>
                                 ))}
                               </TableBody>

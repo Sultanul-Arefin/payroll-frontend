@@ -31,6 +31,7 @@ export default function HolidayDetailsDialogue({
   const defaultEmployeeDepartment = leaveDetails.employee_department || "";
   const defaultEmployeeLeaveType = leaveDetails.leave_type_name || "";
   const defaultEmployeeLeaveMessage = leaveDetails.employee_leave_message || "";
+  const defaultAdminMessage = leaveDetails.admin_message || "";
   //handle leave approve or deny
   const handleAppproveDenyLeave = (statusId, leaveId) => {
     const user_leave_id = leaveId;
@@ -105,9 +106,15 @@ export default function HolidayDetailsDialogue({
                 {defaultEmployeeLeaveType}
               </p>
               <p>
-                <span className="font-semibold">Leave type:</span>{" "}
+                <span className="font-semibold">Employee Message:</span>{" "}
                 {defaultEmployeeLeaveMessage}
               </p>
+              {defaultAdminMessage !== "" && (
+                <p>
+                  <span className="font-semibold">Admin Message:</span>{" "}
+                  {defaultAdminMessage}
+                </p>
+              )}
             </div>
             <div className="mt-8">
               <p className="font-semibold mb-8">Leave Dates</p>
