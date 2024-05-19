@@ -5,11 +5,13 @@ import {
   DialogContent,
   DialogTitle,
   FormControl,
+  FormControlLabel,
   InputLabel,
   MenuItem,
   Paper,
   Popover,
   Select,
+  Switch,
   Table,
   TableBody,
   TableCell,
@@ -35,6 +37,7 @@ export default function ViewStaff() {
   const token = localStorage.getItem("accessToken");
   const [updatePassword, setUpdatePassword] = useState("");
   const [role, setRole] = useState("");
+  const [adminAccess, setAdminAccess] = useState(false);
 
   //manage dialogue
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -56,17 +59,18 @@ export default function ViewStaff() {
   const id = open ? "simple-popover" : undefined;
   //get staffs
   useEffect(() => {
+    let url = "https://tellpe.com/api/v1/user?is_staff_panel_given=1";
+    if (adminAccess) {
+      url += "&has_admin_access=1";
+    }
     const fetchData = async () => {
       setLoader(true);
       try {
-        const response = await fetch(
-          "https://tellpe.com/api/v1/user?is_staff_panel_given=1",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -91,7 +95,7 @@ export default function ViewStaff() {
     };
 
     fetchData();
-  }, [updateLoading]);
+  }, [updateLoading, adminAccess]);
   //get staffs
   useEffect(() => {
     const fetchData = async () => {
@@ -194,7 +198,14 @@ export default function ViewStaff() {
   };
   return (
     <div className="p-24">
-      <Typography variant="h6">Staff Panel</Typography>
+      <div className="flex justify-between items-center">
+        <Typography variant="h6">Staff Panel</Typography>
+        <FormControlLabel
+          onChange={() => setAdminAccess(!adminAccess)}
+          control={<Switch />}
+          label="Admin Access"
+        />
+      </div>
       {loader ? (
         <Loader />
       ) : (
@@ -318,7 +329,9 @@ export default function ViewStaff() {
           <DialogContent>
             <div className="py-5 flex flex-col gap-5">
               <FormControl fullWidth>
-                <InputLabel id="demo-simple-select-label">Update Role</InputLabel>
+                <InputLabel id="demo-simple-select-label">
+                  Update Role
+                </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"

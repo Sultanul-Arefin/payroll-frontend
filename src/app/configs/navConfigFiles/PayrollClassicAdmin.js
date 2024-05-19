@@ -55,10 +55,10 @@ export const PayrollClassicAdmin = [
     },
     {
       id: "StaffIneraction",
-      title: "Staff Ineraction",
+      title: "Staff Interaction",
       type: "collapse",
       icon: "heroicons-outline:cursor-click",
-      translate: "Staff Ineraction",
+      translate: "STAFF INTERACTION",
       children: [
         {
           id: "CreateStaffPanel",
@@ -125,7 +125,7 @@ export const PayrollClassicAdmin = [
     {
       id: "time_management",
       title: "Time Management",
-      translate: "Time Management",
+      translate: "TIME MANAGEMENT",
       type: "item",
       icon: "heroicons-outline:clock",
       url: "/time_management",

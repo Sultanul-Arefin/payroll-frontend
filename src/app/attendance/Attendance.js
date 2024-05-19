@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -31,6 +31,8 @@ import { MoonLoader } from "react-spinners";
 import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { MoreVert } from "@mui/icons-material";
+import Typography from "@mui/material/Typography";
+import { truncate } from "lodash";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -38,9 +40,12 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 
 export default function Attendance() {
   const [loader, setLoader] = useState(false);
+  const [edit, setEdit] = useState({
+    state: false,
+    id: null,
+  });
   const accessToken = localStorage.getItem("accessToken");
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-  console.log(userInfo);
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [modalData, setModalData] = useState({});
@@ -53,6 +58,10 @@ export default function Attendance() {
   const handleFromDateChange = (event) => {
     setFromDate(event.target.value);
   };
+  //manage updated time
+  const [updatedInTime, setUpdatedInTime] = useState("");
+  const [updatedOutTime, setUpdatedOutTime] = useState("");
+  console.log(updatedInTime, updatedOutTime);
   //progress bar
   const percentage = 50;
   //update current date and time
@@ -89,6 +98,16 @@ export default function Attendance() {
   const handleClose = () => {
     setSelectedRowIndex(null);
   };
+
+  // manage confirm modal
+  const [openModal, setOpenModal] = useState(false);
+  const [confirmBoxData, setConfirmBoxData] = useState({});
+  const handleOpenModal = (data) => {
+    setOpenModal(true);
+    setConfirmBoxData(data);
+    setAnchorEl(null);
+  };
+  const handleCloseModal = () => setOpenModal(false);
 
   // get departments data
   useEffect(() => {
@@ -195,8 +214,6 @@ export default function Attendance() {
     return console.error(isError.message);
   }
 
-  // console.log(data);
-
   //add attendance
   const handleAddAttendance = (e) => {
     setLoader(true);
@@ -240,7 +257,7 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
-  //add attendance
+  //add admin attendance
   const handleAddAdminAttendance = (e) => {
     setLoader(true);
     e.preventDefault();
@@ -287,6 +304,47 @@ export default function Attendance() {
       .catch((error) => console.error(error));
   };
 
+  //update attendance
+  const handleUpdateAttendance = () => {
+    setLoader(true);
+    const payload = {
+      in_time: updatedInTime,
+      out_time: updatedOutTime,
+    }
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(payload),
+    };
+    fetch(
+      `https://tellpe.com/api/v1/update-attendance-details/${edit.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          refetch();
+          setSelectedRowIndex(null);
+          toast.success(jsonResponse.message);
+          setLoader(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+            setLoader(false);
+          }
+        } else if (jsonResponse.status === "warning") {
+          toast.error(jsonResponse.message);
+          setLoader(false);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
   //delete attendance
   const handleDeleteAttendance = (id) => {
     const payload = { _method: "DELETE" };
@@ -306,7 +364,7 @@ export default function Attendance() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           refetch();
-          setAnchorEl(null);
+          handleCloseModal();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -391,9 +449,9 @@ export default function Attendance() {
               }
               className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
             >
-              <div className="flex justify-between">
+              <div className="flex justify-between items-center">
                 <p className="text-xl font-semibold text-navy">{currentTime}</p>
-                <p className="text-xl font-semibold text-navy">
+                <p className="font-semibold text-navy">
                   {userInfo?.user_role === "ADMIN" &&
                     "Past Attendance by Admin"}
                 </p>
@@ -586,7 +644,9 @@ export default function Attendance() {
                       </MenuItem>
                       {modalData?.is_deletable === 1 && (
                         <MenuItem
-                          onClick={() => handleDeleteAttendance(modalData?.id)}
+                          onClick={() => {
+                            handleOpenModal(modalData);
+                          }}
                         >
                           <DeleteIcon className="text-red-500 mr-5" /> Delete
                         </MenuItem>
@@ -613,14 +673,102 @@ export default function Attendance() {
                           </TableCell>
                           <TableCell className="text-white">In Time</TableCell>
                           <TableCell className="text-white">Out Time</TableCell>
+                          {modalData?.is_editable === 1 && (
+                            <TableCell className="text-white">Action</TableCell>
+                          )}
                         </TableRow>
                       </TableHead>
                       <TableBody>
                         {modalData?.details?.map((ad, i) => (
                           <TableRow key={i}>
                             <TableCell>{ad.office_type}</TableCell>
-                            <TableCell>{ad.in_time}</TableCell>
-                            <TableCell>{ad.out_time}</TableCell>
+                            <TableCell>
+                              {edit.state && edit.id === ad?.id ? (
+                                <TextField
+                                  type="time"
+                                  fullWidth
+                                  name="in_time"
+                                  onChange={(e) =>
+                                    setUpdatedInTime(e.target.value)
+                                  }
+                                  required
+                                />
+                              ) : (
+                                <>{ad.in_time}</>
+                              )}
+                            </TableCell>
+                            <TableCell>
+                              {edit.state && edit.id === ad?.id ? (
+                                <TextField
+                                  type="time"
+                                  fullWidth
+                                  name="out_time"
+                                  onChange={(e) =>
+                                    setUpdatedOutTime(e.target.value)
+                                  }
+                                  required
+                                />
+                              ) : (
+                                <>{ad.out_time}</>
+                              )}
+                            </TableCell>
+                            {modalData?.is_editable === 1 && (
+                              <TableCell>
+                                {edit.state && edit.id === ad?.id ? (
+                                  <div className="flex gap-4">
+                                    <Button
+                                      onClick={() =>
+                                        setEdit({
+                                          state: false,
+                                          id: null,
+                                        })
+                                      }
+                                      size="small"
+                                      variant="contained"
+                                      color="error"
+                                    >
+                                      Cancel
+                                    </Button>
+                                    <Button
+                                      onClick={handleUpdateAttendance}
+                                      size="small"
+                                      variant="contained"
+                                      color="secondary"
+                                      disabled={
+                                        updatedInTime === "" ||
+                                        updatedOutTime === ""
+                                      }
+                                    >
+                                      {loader ? (
+                                        <MoonLoader
+                                          color={"#ffffff"}
+                                          size={14}
+                                          aria-label="Loading Spinner"
+                                          data-testid="loader"
+                                        />
+                                      ) : (
+                                        "Update"
+                                      )}
+                                    </Button>
+                                  </div>
+                                ) : (
+                                  <Button
+                                    onClick={() =>
+                                      setEdit({
+                                        state: true,
+                                        id: ad?.id,
+                                      })
+                                    }
+                                    size="small"
+                                    variant="contained"
+                                    color="secondary"
+                                  >
+                                    {" "}
+                                    Edit
+                                  </Button>
+                                )}
+                              </TableCell>
+                            )}
                           </TableRow>
                         ))}
                       </TableBody>
@@ -636,6 +784,47 @@ export default function Attendance() {
                       Close
                     </Button>
                   </DialogActions>
+                </Dialog>
+                {/* confirm box  */}
+                <Dialog
+                  open={openModal}
+                  TransitionComponent={Transition}
+                  onClose={handleCloseModal}
+                  aria-labelledby="modal-modal-title"
+                  aria-describedby="modal-modal-description"
+                >
+                  <DialogContent>
+                    <Typography
+                      id="modal-modal-title"
+                      variant="h6"
+                      component="h2"
+                    >
+                      Are you sure?
+                    </Typography>
+                    <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+                      You want to delete attendance of {confirmBoxData?.date}
+                    </Typography>
+                    <div className="flex gap-4 mt-8">
+                      <Button
+                        onClick={() =>
+                          handleDeleteAttendance(confirmBoxData?.id)
+                        }
+                        size="small"
+                        variant="contained"
+                        color="secondary"
+                      >
+                        Confirm
+                      </Button>
+                      <Button
+                        onClick={handleCloseModal}
+                        size="small"
+                        variant="contained"
+                        color="error"
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  </DialogContent>
                 </Dialog>
               </TableRow>
             ))}

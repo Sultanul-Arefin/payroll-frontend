@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@mui/material";
+import { Button, FormControlLabel, Switch } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -27,6 +27,7 @@ export default function Employee() {
   const [isActive, setIsActive] = useState(1);
   const [searchInput, setSearchInput] = useState(null);
   const accessToken = localStorage.getItem("accessToken");
+  const [adminAccess, setAdminAccess] = useState(false);
   const navigate = useNavigate();
 
   //basic popover
@@ -44,12 +45,17 @@ export default function Employee() {
   //get employee data
   useEffect(() => {
     let url = "";
+
     if (searchInput) {
       url = `https://tellpe.com/api/v1/user?search=${searchInput}`;
     } else if (isActive === 0) {
       url = `https://tellpe.com/api/v1/user?is_activated=0`;
     } else {
-      url = "https://tellpe.com/api/v1/user?is_activated=1";
+      url = `https://tellpe.com/api/v1/user?is_activated=1`;
+    }
+    
+    if (adminAccess) {
+      url += "&has_admin_access=1";
     }
     const fetchData = async () => {
       setLoading(true);
@@ -82,7 +88,7 @@ export default function Employee() {
     };
 
     fetchData();
-  }, [isActive, searchInput]);
+  }, [isActive, searchInput, adminAccess]);
 
   //handle Active & Deactive User
   const handleUserStatus = (status) => {
@@ -144,6 +150,11 @@ export default function Employee() {
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
+          <FormControlLabel
+            onChange={() => setAdminAccess(!adminAccess)}
+            control={<Switch />}
+            label="Admin Access"
+          />
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />
             <input
