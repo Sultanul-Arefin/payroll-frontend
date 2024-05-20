@@ -58,6 +58,7 @@ function a11yProps(index) {
 
 export default function UpdateEmployee() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [value, setValue] = React.useState(0);
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -121,7 +122,6 @@ export default function UpdateEmployee() {
   const [designations, setDesignations] = useState([]);
   const [departments, setDepartments] = useState([]);
   //personal information states
-  const navigate = useNavigate();
   const [userImage, setUserImage] = useState(null);
   const [userName, setUserName] = useState("");
   const [dob, setDob] = useState("");

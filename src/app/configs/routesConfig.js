@@ -48,6 +48,7 @@ import HolidayManagement from "../main/holidaymanagement/HolidayManagement";
 import TerminateEmployee from "../main/employee/TerminateEmployee";
 import SupportTicket from "../main/supportticket/SupportTicket";
 import SubmitTicket from "../main/supportticket/SubmitTicket";
+import EmployeeDetails from "../main/employee/EmployeeDetails";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -153,6 +154,14 @@ const routes = [
     ),
   },
 
+  {
+    path: "/company/view-employee/:id",
+    element: (
+      <PrivateRoute>
+        <EmployeeDetails />
+      </PrivateRoute>
+    ),
+  },
   {
     path: "/company/update-employee/:id",
     element: (

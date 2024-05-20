@@ -18,6 +18,7 @@ import { Popover, MenuItem } from "@mui/material";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import DeleteIcon from "@mui/icons-material/Delete";
+import Visibility from "@mui/icons-material/Visibility";
 
 export default function Employee() {
   const { t } = useTranslation();
@@ -53,7 +54,7 @@ export default function Employee() {
     } else {
       url = `https://tellpe.com/api/v1/user?is_activated=1`;
     }
-    
+
     if (adminAccess) {
       url += "&has_admin_access=1";
     }
@@ -221,6 +222,14 @@ export default function Employee() {
                       >
                         {d.status === 1 ? (
                           <>
+                            <MenuItem
+                              className="p-8"
+                              component={Link}
+                              to={`/company/view-employee/${selectedId}`}
+                            >
+                              <Visibility className="mr-5 text-navy" />
+                              View
+                            </MenuItem>
                             <MenuItem
                               className="p-8"
                               component={Link}
