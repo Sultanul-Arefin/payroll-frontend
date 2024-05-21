@@ -7,16 +7,21 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MoonLoader } from "react-spinners";
 import { IconButton, InputAdornment } from "@mui/material";
 import { Email, Visibility, VisibilityOff } from "@mui/icons-material";
 
 function SignInPage() {
   const navigate = useNavigate();
+  useEffect(() => {
+    const accessToken = localStorage.getItem("accessToken");
+    if (accessToken) {
+      navigate("/home");
+    }
+  }, [navigate]);
   const [loader, setLoader] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-
   const handleClickShowPassword = () => {
     setShowPassword(!showPassword);
   };

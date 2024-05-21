@@ -10,7 +10,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import EditIcon from "@mui/icons-material/Edit";
+import BorderColorIcon from '@mui/icons-material/BorderColor';
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import UnpublishedIcon from "@mui/icons-material/Unpublished";
 import SearchIcon from "@mui/icons-material/Search";
@@ -235,7 +235,7 @@ export default function Employee() {
                               component={Link}
                               to={`/company/update-employee/${selectedId}`}
                             >
-                              <EditIcon className="mr-5 text-navy" />
+                              <BorderColorIcon className="mr-5 text-yellow-800" />
                               {t("Update")}
                             </MenuItem>
                             <MenuItem

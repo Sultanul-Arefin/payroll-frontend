@@ -309,7 +309,7 @@ export default function Attendance() {
     const payload = {
       in_time: updatedInTime,
       out_time: updatedOutTime,
-    }
+    };
     const requestOptions = {
       method: "POST",
       headers: {
@@ -773,7 +773,7 @@ export default function Attendance() {
                       </TableBody>
                     </Table>
                   </DialogContent>
-                  <DialogActions>
+                  <DialogActions className="p-24">
                     <Button
                       onClick={handleClose}
                       size="small"
@@ -792,18 +792,12 @@ export default function Attendance() {
                   aria-labelledby="modal-modal-title"
                   aria-describedby="modal-modal-description"
                 >
-                  <DialogContent>
-                    <Typography
-                      id="modal-modal-title"
-                      variant="h6"
-                      component="h2"
-                    >
-                      Are you sure?
-                    </Typography>
-                    <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-                      You want to delete attendance of {confirmBoxData?.date}
-                    </Typography>
-                    <div className="flex gap-4 mt-8">
+                  <DialogContent className="flex flex-col items-center gap-16">
+                    <p className="text-xl font-semibold">Are you sure?</p>
+                    <p>
+                      You want to delete attendance of <span className="font-semibold">{confirmBoxData?.date}</span>
+                    </p>
+                    <div className="flex gap-4">
                       <Button
                         onClick={() =>
                           handleDeleteAttendance(confirmBoxData?.id)

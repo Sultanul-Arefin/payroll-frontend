@@ -9,16 +9,54 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import { Button } from "@mui/material";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Slide,
+  TextField,
+} from "@mui/material";
+import BorderColorIcon from "@mui/icons-material/BorderColor";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { MoonLoader } from "react-spinners";
+
+const Transition = React.forwardRef(function Transition(props, ref) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
 
 export default function EmployeeDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
+  const [updatedAmount, setUpdatedAmount] = useState("");
+  //manage dialog
+  const [modalData, setModalData] = useState({});
+  const [open, setOpen] = useState(false);
 
-  //get employee data
+  const handleClickOpen = (data) => {
+    setOpen(true);
+    setModalData(data);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  //manage confirm box
+  const [openModal, setOpenModal] = useState(false);
+  const [confirmBoxData, setConfirmBoxData] = useState({});
+  const handleOpenModal = (data) => {
+    setOpenModal(true);
+    setConfirmBoxData(data);
+  };
+  const handleCloseModal = () => setOpenModal(false);
+
+  // get employee data
   useEffect(() => {
     setLoading(true);
     const fetchData = async () => {
@@ -51,7 +89,77 @@ export default function EmployeeDetails() {
     };
 
     fetchData();
-  }, []);
+  }, [updateLoading]);
+
+  // handle update
+  const handleUpdate = () => {
+    setUpdateLoading(true);
+    const payload = {
+      _method: "PATCH",
+      amount: updatedAmount,
+    };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+
+    fetch(
+      `https://tellpe.com/api/v1/salary-item-amount/${modalData?.employee_salary_item_id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          setUpdateLoading(false);
+          setOpen(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  // handle update
+  const handleDelete = (id) => {
+    const payload = {
+      _method: "DELETE",
+    };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+
+    fetch(`https://tellpe.com/api/v1/salary-item-amount/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          window.location.reload();
+          setOpenModal(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   return (
     <section className="p-24 min-h-screen">
       {loading ? (
@@ -173,7 +281,7 @@ export default function EmployeeDetails() {
                 </p>
               </Paper>
             </div>
-            <TableContainer component={Paper} className="p-12">
+            <TableContainer component={Paper} className="p-24">
               <p className="text-xl font-semibold">Salary Details</p>
               <Table
                 sx={{ minWidth: 650 }}
@@ -209,16 +317,14 @@ export default function EmployeeDetails() {
                         {row?.employee_amount}
                       </TableCell>
                       <TableCell className="border flex gap-4">
-                        <Button
-                          variant="contained"
-                          color="secondary"
-                          size="small"
-                        >
-                          Edit
+                        <Button onClick={() => handleClickOpen(row)}>
+                          <BorderColorIcon className="text-navy" />
                         </Button>
-                        <Button variant="contained" color="error" size="small">
-                          Delete
-                        </Button>
+                        {row?.is_deletable && (
+                          <Button onClick={() => handleOpenModal(row)}>
+                            <DeleteIcon className="text-red-500" />
+                          </Button>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -228,6 +334,117 @@ export default function EmployeeDetails() {
           </div>
         </div>
       )}
+      {/* update dialog box  */}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Update Salary Items</DialogTitle>
+        <DialogContent className="p-24 grid grid-cols-2 gap-8">
+          <div>
+            <p>Employee Name</p>
+            <TextField
+              fullWidth
+              disabled
+              defaultValue={modalData?.user?.name}
+              className="mt-8"
+            />
+          </div>
+          <div>
+            <p>Categorey Name</p>
+            <TextField
+              fullWidth
+              disabled
+              defaultValue={modalData?.category}
+              className="mt-8"
+            />
+          </div>
+          <div>
+            <p>Item Name</p>
+            <TextField
+              fullWidth
+              disabled
+              defaultValue={modalData?.name}
+              className="mt-8"
+            />
+          </div>
+
+          <div>
+            <p>Salary Amount</p>
+            <TextField
+              onChange={(e) => setUpdatedAmount(e.target.value)}
+              fullWidth
+              type="number"
+              defaultValue={modalData?.amount}
+              className="mt-8"
+            />
+          </div>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            variant="contained"
+            color="error"
+            size="small"
+            onClick={handleClose}
+          >
+            Close
+          </Button>
+          <Button
+            variant="contained"
+            color="secondary"
+            size="small"
+            onClick={handleUpdate}
+            autoFocus
+            className="flex gap-2"
+          >
+            Update
+            {updateLoading && (
+              <MoonLoader
+                color="#ffffff"
+                size={14}
+                aria-label="Loading Spinner"
+                data-testid="loader"
+              />
+            )}
+          </Button>
+        </DialogActions>
+      </Dialog>
+      {/* confirm box  */}
+      <Dialog
+        open={openModal}
+        TransitionComponent={Transition}
+        onClose={handleCloseModal}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <DialogContent className="flex flex-col items-center gap-16">
+          <p className="text-xl font-semibold">Are you sure?</p>
+          <p>
+            You want to delete salary item{" "}
+            <span className="font-semibold">{confirmBoxData?.name}</span>
+          </p>
+          <div className="flex gap-4">
+            <Button
+              onClick={() => handleDelete(confirmBoxData?.employee_salary_item_id)}
+              size="small"
+              variant="contained"
+              color="secondary"
+            >
+              Confirm
+            </Button>
+            <Button
+              onClick={handleCloseModal}
+              size="small"
+              variant="contained"
+              color="error"
+            >
+              Cancel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

@@ -8,9 +8,10 @@ import { useTranslation } from "react-i18next";
 
 export default function CreatePayslipItems() {
   const { t } = useTranslation();
-  // data state manage  ,
-  const [serviceId, setServiceId] = useState(null);
+  // data state manage  
+  const [loader, setLoader] = useState(false);
   const [isGeneral, setIsGeneral] = useState(false);
+  const [serviceId, setServiceId] = useState(null);
   const [amount, setAmount] = useState(null);
   const [companyDeduction, setCompanyDeduction] = useState(null);
   const [employeeDeduction, setEmployeeDeduction] = useState(null);
@@ -112,6 +113,7 @@ export default function CreatePayslipItems() {
   }, [departmentId]);
   //handle Add Salary
   const handleAddSalary = (e) => {
+    setLoader(true);
     e.preventDefault();
     const salary_item_id = parseInt(e.target.salary_item_id.value);
     let is_general = 0;
@@ -154,6 +156,7 @@ export default function CreatePayslipItems() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           navigate("/payroll/categorey-list");
+          setLoader(false);
           toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -311,8 +314,16 @@ export default function CreatePayslipItems() {
           )}
         </div>
         <div className="mt-16 flex gap-4">
-          <Button variant="contained" type="submit" color="secondary">
+          <Button variant="contained" type="submit" color="secondary" disabled={loader}>
             {t("Save")}
+            {loader && (
+              <MoonLoader
+                color="#ffffff"
+                size={14}
+                aria-label="Loading Spinner"
+                data-testid="loader"
+              />
+            )}
           </Button>
           <Link to="/payroll/categorey-list">
             <Button>{t("Cancel")}</Button>

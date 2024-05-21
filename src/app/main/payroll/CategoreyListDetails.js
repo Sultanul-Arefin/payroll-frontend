@@ -305,7 +305,7 @@ export default function CategoreyListDetails() {
             <DialogTitle id="alert-dialog-title">
               Update Salary Amount
             </DialogTitle>
-            <DialogContent className="p-12 grid md:grid-cols-2 gap-8">
+            <DialogContent className="p-24 grid md:grid-cols-2 gap-8">
               <div>
                 <p>Issued To</p>
                 <TextField
@@ -343,9 +343,9 @@ export default function CategoreyListDetails() {
                 />
               </div>
             </DialogContent>
-            <DialogActions>
-              <Button onClick={handleCloseModal}>Close</Button>
-              <Button onClick={handleUpdateSalaryItem} autoFocus>
+            <DialogActions className="p-24">
+              <Button variant="contained" color="error" size="small" onClick={handleCloseModal}>Close</Button>
+              <Button variant="contained" color="secondary" size="small" onClick={handleUpdateSalaryItem} autoFocus>
                 Update
               </Button>
             </DialogActions>
