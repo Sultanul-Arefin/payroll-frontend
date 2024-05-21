@@ -10,7 +10,6 @@ export default function AttendanceReport() {
 
   const [loader, setLoader] = useState(false);
   const [data, setData] = useState([]);
-  console.log(data);
 
   const tableHeads = [
     "NAME",

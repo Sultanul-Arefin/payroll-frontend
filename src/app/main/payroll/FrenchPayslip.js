@@ -17,7 +17,6 @@ export default function FrenchPayslip() {
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
   const { payslip_info, user_info, company_info } = viewsData;
-  console.log(viewsData);
   // get views data
   useEffect(() => {
     setLoader(true);

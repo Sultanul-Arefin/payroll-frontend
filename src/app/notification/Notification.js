@@ -77,8 +77,6 @@ export default function Notification() {
     return console.error(isError.message);
   }
 
-  // console.log(data);
-
   //mark all notifiation as read
   const maskAsRead = () => {
     fetch(`https://tellpe.com/api/v1/notifications/mark/read`, {
@@ -90,7 +88,6 @@ export default function Notification() {
     })
       .then((res) => res.json())
       .then((jsonResponse) => {
-        // console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           refetch();

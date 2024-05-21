@@ -43,7 +43,6 @@ export default function PayslipSetup() {
           navigate("/sign-in");
         } else {
           const jsonData = await response.json();
-          console.log(jsonData);
           setItems(jsonData.data);
         }
       } catch (error) {
@@ -95,7 +94,6 @@ export default function PayslipSetup() {
     })
       .then((res) => res.json())
       .then((jsonResponse) => {
-        console.log(jsonResponse);
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           localStorage.removeItem("payslipUser");

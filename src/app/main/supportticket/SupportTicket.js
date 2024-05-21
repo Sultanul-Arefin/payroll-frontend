@@ -16,7 +16,6 @@ import Loader from "src/components/Loader";
 export default function SupportTicket() {
   const [data, setData] = useState([]);
   const [loader, setLoader] = useState(false);
-  // console.log(data);
   //get modules
   useEffect(() => {
     const fetchData = async () => {

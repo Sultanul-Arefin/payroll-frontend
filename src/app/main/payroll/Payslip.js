@@ -193,7 +193,6 @@ export default function Payslip() {
     fetchData();
   }, [url]);
 
-  // console.log(payslips);
 
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {

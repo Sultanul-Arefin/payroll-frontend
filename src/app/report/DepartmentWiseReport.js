@@ -19,7 +19,6 @@ export default function DepartmentWiseReport() {
   const accessToken = localStorage.getItem("accessToken");
   const [loader, setLoader] = useState(false);
   const [reports, setReports] = useState([]);
-  // console.log(reports);
   const [departments, setDepartments] = useState([]);
   const [department, setDepartment] = useState("");
   const [month, setMonth] = useState("");

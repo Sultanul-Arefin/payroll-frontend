@@ -22,7 +22,6 @@ export default function TimeManagementReport() {
   const [departments, setDepartments] = useState([]);
   const [loader, setLoader] = useState(false);
   const [data, setData] = useState([]);
-  console.log(data);
 
   const [department, setDepartment] = useState("");
   const [year, setYear] = useState("");

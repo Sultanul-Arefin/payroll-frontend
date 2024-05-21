@@ -22,7 +22,6 @@ export default function QuickpayslipSettings() {
 
   const [viewPayslipSettings, setViewPayslipSettings] = useState({});
   const [viewLeaveSettings, setViewLeaveSettings] = useState([]);
-  console.log(viewLeaveSettings);
 
   const columns = [
     "ORDINARY TIME",

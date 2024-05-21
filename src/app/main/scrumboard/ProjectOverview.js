@@ -25,7 +25,6 @@ export default function ProjectOverview({ id }) {
   const [manager, setManager] = useState("");
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
-  // console.log(manager, title, desc);
   //get employee data
   useEffect(() => {
     let url = "https://tellpe.com/api/v1/user?is_activated=1";

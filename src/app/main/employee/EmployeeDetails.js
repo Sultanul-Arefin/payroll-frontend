@@ -17,7 +17,6 @@ export default function EmployeeDetails() {
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
-  console.log(employee);
 
   //get employee data
   useEffect(() => {
@@ -58,10 +57,25 @@ export default function EmployeeDetails() {
       {loading ? (
         <Loader />
       ) : (
-        <div className="flex flex-col-reverse md:flex-row gap-16">
-          <div className="flex flex-col gap-16 md:w-4/5">
-            <div className="grid md:grid-cols-2 gap-16">
-              <Paper className="p-12 flex flex-col gap-5">
+        <div className="flex flex-col gap-16">
+          <div className="flex flex-col gap-16">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
+              <Paper className="p-12 flex flex-col gap-5 justify-center items-center">
+                <img
+                  src={employee?.user_details?.user_image}
+                  alt="Employee_Image"
+                  className="rounded-full border h-[150px] w-[150px]"
+                />
+                <p className="font-semibold">{employee?.name}</p>
+                <p>{employee?.customer_id}</p>
+                <Link
+                  className="px-8 py-4 bg-navy rounded shadow"
+                  to={`/company/update-employee/${employee?.id}`}
+                >
+                  <span className="text-white">Update</span>
+                </Link>
+              </Paper>
+              <Paper className="p-24 flex flex-col gap-5">
                 <p className="text-xl font-semibold">Basic Information</p>
                 <hr />
                 <p>
@@ -119,7 +133,7 @@ export default function EmployeeDetails() {
                   {employee?.user_details?.user_area}
                 </p>
               </Paper>
-              <Paper className="p-12 flex flex-col gap-5">
+              <Paper className="p-24 flex flex-col gap-5">
                 <p className="text-xl font-semibold">Office Details</p>
                 <hr />
                 <p>
@@ -195,7 +209,11 @@ export default function EmployeeDetails() {
                         {row?.employee_amount}
                       </TableCell>
                       <TableCell className="border flex gap-4">
-                        <Button variant="contained" color="secondary" size="small">
+                        <Button
+                          variant="contained"
+                          color="secondary"
+                          size="small"
+                        >
                           Edit
                         </Button>
                         <Button variant="contained" color="error" size="small">
@@ -208,21 +226,6 @@ export default function EmployeeDetails() {
               </Table>
             </TableContainer>
           </div>
-          <Paper className="md:w-1/5 h-fit p-12 flex flex-col gap-8 items-center">
-            <img
-              src={employee?.user_details?.user_image}
-              alt="Employee_Image"
-              className="rounded-full border h-[150px] w-[150px]"
-            />
-            <p className="font-semibold">{employee?.name}</p>
-            <p>{employee?.customer_id}</p>
-            <Link
-              className="px-8 py-4 bg-navy rounded shadow"
-              to={`/company/update-employee/${employee?.id}`}
-            >
-              <span className="text-white">Update</span>
-            </Link>
-          </Paper>
         </div>
       )}
     </section>

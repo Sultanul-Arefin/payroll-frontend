@@ -138,7 +138,6 @@ export default function CreatePayslipItems() {
         employee_deduction: employeeDeduction,
       };
     }
-    // console.log(postData);
     const requestOptions = {
       method: "POST",
       headers: {

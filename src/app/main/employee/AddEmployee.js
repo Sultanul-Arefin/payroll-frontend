@@ -63,7 +63,6 @@ export default function AddEmployee() {
   // personal information states
   const [userImage, setUserImage] = useState(null);
   const [userId, setUserId] = useState("");
-  console.log(userId);
   const [userName, setUserName] = useState("");
   const [dob, setDob] = useState("");
   const [gender, setGender] = useState("");

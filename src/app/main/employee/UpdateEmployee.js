@@ -69,8 +69,6 @@ export default function UpdateEmployee() {
   const [salaryItems, setSalaryItems] = useState([]);
   const { assign_to, department_id, designation_id, name, user_details } =
     employee;
-
-  // console.log(user_details?.country_id);
   const [coutnries, setCountries] = useState([]);
   const country = coutnries.find(
     (country) => country.id === user_details?.country_id

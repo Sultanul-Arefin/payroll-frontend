@@ -71,7 +71,6 @@ export default function ResetPassword() {
         .then((response) => response.json())
         .then((jsonResponse) => {
           if (jsonResponse.status === "success") {
-            console.log(jsonResponse);
             toast.success(jsonResponse.message);
             setLoader(false);
             navigate("/sign-in");

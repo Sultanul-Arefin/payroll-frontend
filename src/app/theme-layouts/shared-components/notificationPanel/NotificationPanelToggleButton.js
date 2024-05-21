@@ -37,7 +37,6 @@ function NotificationPanelToggleButton(props) {
     return console.error(isError.message);
   }
 
-  // console.log(data);
 
   return (
     <div className="relative">

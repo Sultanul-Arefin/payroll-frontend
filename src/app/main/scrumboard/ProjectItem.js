@@ -12,8 +12,6 @@ import { toast } from "react-toastify";
 
 function ProjectItem({ board, setStatus }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
-  console.log(board);
-  // console.log(board);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };

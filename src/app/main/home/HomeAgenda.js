@@ -111,7 +111,6 @@ export default function HomeAgenda() {
     return response.json();
   }
 
-  // console.log(agendas);
 
   //add event or agenda
   const saveEvent = () => {
@@ -126,7 +125,6 @@ export default function HomeAgenda() {
       title: eventDetails.title,
       desc: eventDetails.desc,
     };
-    // console.log(newEvent);
     const formData = new FormData();
     //wages setup states
     formData.append("title", newEvent.title);
@@ -180,7 +178,6 @@ export default function HomeAgenda() {
         ? updatedEventDetails.desc
         : agendaDetails.description,
     };
-    // console.log(newEvent);
     const formData = new FormData();
     //wages setup states
     formData.append("title", newEvent.title);
@@ -279,7 +276,6 @@ export default function HomeAgenda() {
 
   //delete agenda
   async function deleteDataWithToken(dataId) {
-    console.log(dataId);
     const url = `https://tellpe.com/api/v1/agenda/${dataId}`;
     try {
       const response = await fetch(url, {

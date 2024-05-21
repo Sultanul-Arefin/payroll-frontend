@@ -8,7 +8,6 @@ export default function ViewPayslip() {
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
-  // console.log(viewsData);
   const { payslip_info, user_info, company_info } = viewsData;
   const componentRef = useRef();
   const handlePrint = useReactToPrint({

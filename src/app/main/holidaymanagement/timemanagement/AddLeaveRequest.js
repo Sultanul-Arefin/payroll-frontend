@@ -138,7 +138,6 @@ export default function AddLeaveRequest() {
     const leave_message = message;
     const dates = formattedDates;
     const postData = { department, user_id:employee, dates, leave_type, leave_message };
-    console.log(postData);
     const requestOptions = {
       method: "POST",
       headers: {

@@ -61,7 +61,6 @@ export default function Attendance() {
   //manage updated time
   const [updatedInTime, setUpdatedInTime] = useState("");
   const [updatedOutTime, setUpdatedOutTime] = useState("");
-  console.log(updatedInTime, updatedOutTime);
   //progress bar
   const percentage = 50;
   //update current date and time

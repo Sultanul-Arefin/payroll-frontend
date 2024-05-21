@@ -92,7 +92,6 @@ export default function SignUp() {
         user_city,
         country_id: selectedCountry,
       };
-      console.log(registerationData);
       fetch("https://tellpe.com/api/v1/register", {
         method: "POST",
         headers: {

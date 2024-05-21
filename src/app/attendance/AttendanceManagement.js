@@ -31,7 +31,6 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function AttendanceManagement() {
   const accessToken = localStorage.getItem("accessToken");
   const [modalData, setModalData] = useState([]);
-  // console.log(modalData);
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
 
   const handleClickOpen = (index) => {
@@ -89,8 +88,6 @@ export default function AttendanceManagement() {
   if (isError) {
     return console.error(isError.message);
   }
-
-  // console.log(data);
 
   //accept all request
   const handleAcceptAttendance = (date) => {

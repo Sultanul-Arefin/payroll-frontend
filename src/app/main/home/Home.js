@@ -11,7 +11,6 @@ import { Button } from "@mui/material";
 export default function Home() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [chartData, setChartData] = useState([]);
-  // console.log(chartData);
 
   const [chartFormat, setChartFormat] = useState(2);
   //reload site for get permission

@@ -27,7 +27,6 @@ export default function AddDepartment() {
   const [loading, setLoading] = useState(false);
   const [updateloading, setUpdateLoading] = useState(false);
   const [data, setData] = useState([]);
-  // console.log(data);
   const [updatedDepartment, setUpdatedDepartment] = useState("");
   const token = localStorage.getItem("accessToken");
   const navigate = useNavigate();

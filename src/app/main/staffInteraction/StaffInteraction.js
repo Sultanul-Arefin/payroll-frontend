@@ -16,7 +16,6 @@ export default function StaffInteraction() {
   const [employee, setEmployee] = React.useState("");
   const [role, setRole] = React.useState("");
   const [password, setPassword] = useState("");
-  console.log(employee, role, password);
   const [showPassword, setShowPassword] = useState(false);
 
   const handleClickShowPassword = () => {

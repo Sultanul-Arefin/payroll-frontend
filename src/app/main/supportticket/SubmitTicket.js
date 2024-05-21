@@ -87,7 +87,6 @@ export default function SubmitTicket() {
       help_article_id: pageId,
       message: message,
     };
-    // console.log(postData);
     const requestOptions = {
       method: "POST",
       headers: {
