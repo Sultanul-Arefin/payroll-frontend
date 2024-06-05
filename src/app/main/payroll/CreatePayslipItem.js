@@ -5,6 +5,7 @@ import Select from "@mui/material/Select";
 import { Button, FormControl, InputLabel, TextField } from "@mui/material";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import { MoonLoader } from "react-spinners";
 
 export default function CreatePayslipItems() {
   const { t } = useTranslation();
@@ -313,7 +314,7 @@ export default function CreatePayslipItems() {
             />
           )}
         </div>
-        <div className="mt-16 flex gap-4">
+        <div className="mt-16 flex gap-8 items-center">
           <Button variant="contained" type="submit" color="secondary" disabled={loader}>
             {t("Save")}
             {loader && (

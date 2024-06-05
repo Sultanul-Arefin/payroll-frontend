@@ -81,6 +81,10 @@ function UserMenu(props) {
       .then((data) => {
         if (data.status === "success") {
           localStorage.clear();
+          // Clear the cache
+          caches.keys().then((names) => {
+            for (let name of names) caches.delete(name);
+          });
           navigate("/sign-in");
           toast.error(data.message);
         } else if (data.status === "error") {

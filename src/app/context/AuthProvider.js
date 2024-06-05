@@ -1,6 +1,7 @@
 import React, { createContext } from "react";
 
 export const AuthContext = createContext();
+
 export default function AuthProvider({ children }) {
   const accessToken = localStorage.getItem("accessToken");
   const signedUser = JSON.parse(localStorage.getItem("userInfo"));

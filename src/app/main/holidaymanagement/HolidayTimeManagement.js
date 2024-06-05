@@ -13,7 +13,7 @@ import {
   TableRow,
 } from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Loader from "src/components/Loader";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import HolidayDetailsDialogue from "./HolidayDetailsDialogue";
@@ -21,11 +21,15 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 export default function HolidayTimeManagement() {
-  const {t} = useTranslation();
-  const [status, setStatus] = useState("Pending")
+  const { t } = useTranslation();
+  const [status, setStatus] = useState("Pending");
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [leaveMessage, setLeaveMessage] = useState("");
+  const [departments, setDepartments] = useState([]);
+  const [departmentId, setDepartmentId] = useState(null);
+  const [employees, setEmployees] = useState([]);
+  const [employeeId, setEmployeeId] = useState(null);
   //dialogue manage
   const [leaveDetails, setLeaveDetails] = useState("");
   const [open, setOpen] = React.useState(false);
@@ -39,13 +43,53 @@ export default function HolidayTimeManagement() {
     setOpen(false);
     setLeaveMessage("");
   };
+
+  // get departments data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch("https://tellpe.com/api/v1/departments", {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        });
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setDepartments(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get employees data
+  useEffect(() => {
+    if (departmentId) {
+      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => setEmployees(data.data));
+    }
+  }, [departmentId]);
+
   //get requested leave list
-  const { isLoading, isError, data, refetch } = useQuery(
-    ["leaves"],
-    fetchGetData
-  );
-  async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/leave-list`, {
+  let url = `https://tellpe.com/api/v1/leave-list`;
+  if (employeeId !== null) {
+    url = `https://tellpe.com/api/v1/leave-list?user_id=${employeeId}`;
+  }
+
+  const fetchGetData = async () => {
+    const response = await fetch(url, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -55,11 +99,20 @@ export default function HolidayTimeManagement() {
       throw new Error("Network response was not ok");
     }
 
-    if(response.status === 401){
+    if (response.status === 401) {
       navigate("/sign-in");
     }
     return response.json();
-  }
+  };
+
+  const { isLoading, isError, data, refetch } = useQuery(
+    ["leaves"],
+    fetchGetData
+  );
+
+  useEffect(() => {
+    refetch();
+  }, [departmentId, employeeId]);
 
   if (isLoading) {
     return <Loader />;
@@ -68,44 +121,78 @@ export default function HolidayTimeManagement() {
   if (isError) {
     return console.error(isError.message);
   }
+
   return (
     <div>
       <p className="text-xl font-semibold">{t("HolidayManagement")}</p>
       <div className="my-8 flex flex-col sm:flex-row sm:justify-between sm:items-center">
         <div className="flex justify-between sm:justify-normal gap-4">
-          <Button variant="contained" className={`${status === "Pending" && "bg-navy text-white"} hover:bg-navy hover:text-white duration-300 ease-linear`} onClick={()=> setStatus("Pending")}>
+          <Button
+            variant="contained"
+            className={`${
+              status === "Pending" && "bg-navy text-white"
+            } hover:bg-navy hover:text-white duration-300 ease-linear`}
+            onClick={() => setStatus("Pending")}
+          >
             Pending
           </Button>
-          <Button variant="contained" className={`${status === "Approved" && "bg-navy text-white"} hover:bg-navy hover:text-white duration-300 ease-linear`} onClick={()=> setStatus("Approved")}>
+          <Button
+            variant="contained"
+            className={`${
+              status === "Approved" && "bg-navy text-white"
+            } hover:bg-navy hover:text-white duration-300 ease-linear`}
+            onClick={() => setStatus("Approved")}
+          >
             Approved
           </Button>
-          <Button variant="contained" className={`${status === "Denied" && "bg-navy text-white"} hover:bg-navy hover:text-white duration-300 ease-linear`} onClick={()=> setStatus("Denied")}>
+          <Button
+            variant="contained"
+            className={`${
+              status === "Denied" && "bg-navy text-white"
+            } hover:bg-navy hover:text-white duration-300 ease-linear`}
+            onClick={() => setStatus("Denied")}
+          >
             Denied
           </Button>
         </div>
-        <div className="flex gap-4 justify-between sm:justify-normal">
-          <FormControl sx={{ m: 1, minWidth: 120 }} fullWidth>
-            <InputLabel id="demo-simple-select-label">Department</InputLabel>
+        <div className="flex gap-16 flex-1 justify-end">
+          <FormControl className="w-1/5">
+            <InputLabel id="department-name-label">
+              {t("SelectDepartmentName")}
+            </InputLabel>
             <Select
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              label="Department"
+              defaultValue=""
+              labelId="department-name-label"
+              id="department_name"
+              name="department_name"
+              label={t("SelectDepartmentName")}
+              onChange={(e) => setDepartmentId(e.target.value)}
             >
-              <MenuItem value={10}>IT</MenuItem>
-              <MenuItem value={20}>Network</MenuItem>
-              <MenuItem value={30}>Software</MenuItem>
+              {departments.map((d, i) => (
+                <MenuItem key={i} value={d.id}>
+                  {d.department_name}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
-          <FormControl sx={{ m: 1, minWidth: 120 }} fullWidth>
-            <InputLabel id="demo-simple-select-label">Employee</InputLabel>
+          <FormControl className="w-1/5">
+            <InputLabel id="employee-label">
+              {t("SelectEmployeeName")}
+            </InputLabel>
             <Select
-              labelId="demo-simple-select-label"
-              id="demo-simple-select"
-              label="Employee"
+              defaultValue=""
+              labelId="employee-label"
+              id="employee_name"
+              name="employee_id"
+              label="Select Employee Name"
+              onChange={(e) => setEmployeeId(e.target.value)}
+              disabled={employees.length === 0}
             >
-              <MenuItem value={10}>IT</MenuItem>
-              <MenuItem value={20}>Network</MenuItem>
-              <MenuItem value={30}>Software</MenuItem>
+              {employees.map((e, i) => (
+                <MenuItem key={i} value={e.id}>
+                  {e.name}
+                </MenuItem>
+              ))}
             </Select>
           </FormControl>
         </div>
@@ -123,43 +210,45 @@ export default function HolidayTimeManagement() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {data.data.filter(d => d.leave_status === status).map((d) => (
-              <TableRow
-                key={d.id}
-                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-              >
-                <TableCell component="th" scope="row">
-                  {d.employee_name}
-                </TableCell>
-                <TableCell component="th" scope="row">
-                  {d.employee_email}
-                </TableCell>
-                <TableCell component="th" scope="row">
-                  {d.employee_department ? d.employee_department : ""}
-                </TableCell>
-                <TableCell component="th" scope="row">
-                  {d.leave_status}
-                </TableCell>
-                <TableCell component="th" scope="row">
-                  {d.leave_type_name}
-                </TableCell>
-                <TableCell
-                  component="th"
-                  scope="row"
-                  className="flex gap-4 items-center"
+            {data.data
+              .filter((d) => d.leave_status === status)
+              .map((d) => (
+                <TableRow
+                  key={d.id}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  <Button
-                    variant="contained"
-                    color="secondary"
-                    startIcon={<VisibilityIcon />}
-                    onClick={() => handleClickOpen(d)}
-                    size="small"
+                  <TableCell component="th" scope="row">
+                    {d.employee_name}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {d.employee_email}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {d.employee_department ? d.employee_department : ""}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {d.leave_status}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {d.leave_type_name}
+                  </TableCell>
+                  <TableCell
+                    component="th"
+                    scope="row"
+                    className="flex gap-4 items-center"
                   >
-                    View
-                  </Button>
-                </TableCell>
-              </TableRow>
-            ))}
+                    <Button
+                      variant="contained"
+                      color="secondary"
+                      startIcon={<VisibilityIcon />}
+                      onClick={() => handleClickOpen(d)}
+                      size="small"
+                    >
+                      View
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
           </TableBody>
         </Table>
       </TableContainer>

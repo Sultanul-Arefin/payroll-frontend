@@ -36,6 +36,11 @@ export default function Payslip() {
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const [paginationMeta, setPaginationMeta] = useState({});
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(15);
+  const [cursor, setCursor] = useState("");
+  const [confirmBox, setConfirmBox] = useState({});
 
   const [month, setMonth] = React.useState("");
   const months = [
@@ -91,6 +96,7 @@ export default function Payslip() {
   //handle modal
   const [open, setOpen] = React.useState(false);
   const [open2, setOpen2] = React.useState(false);
+  const [open3, setOpen3] = React.useState(false);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -106,6 +112,14 @@ export default function Payslip() {
 
   const handleClose2 = () => {
     setOpen2(false);
+  };
+  const handleClickOpen3 = (data) => {
+    setOpen3(true);
+    setConfirmBox(data);
+  };
+
+  const handleClose3 = () => {
+    setOpen3(false);
   };
 
   // get departments data
@@ -162,10 +176,10 @@ export default function Payslip() {
 
   // get payslips data
   let url;
-  if (userInfo.user_role === "employee") {
+  if (userInfo?.user_role === "EMPLOYEE") {
     url = `https://tellpe.com/api/v1/payslips?employee_id=${userId}`;
   } else {
-    url = "https://tellpe.com/api/v1/payslips";
+    url = `https://tellpe.com/api/v1/payslips?rows=${perPage}&cursor=${cursor}`;
   }
   useEffect(() => {
     const fetchData = async () => {
@@ -183,6 +197,8 @@ export default function Payslip() {
         } else {
           const jsonData = await response.json();
           setPayslips(jsonData.data);
+          setPaginationMeta(jsonData?.meta);
+          setPerPage(jsonData?.meta?.per_page);
           setLoading(false);
         }
       } catch (error) {
@@ -191,8 +207,7 @@ export default function Payslip() {
     };
 
     fetchData();
-  }, [url]);
-
+  }, [userId, currentPage, perPage, cursor]);
 
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {
@@ -284,6 +299,7 @@ export default function Payslip() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           setPayslips(payslips.filter((p) => p.id !== id));
+          setOpen3(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -293,6 +309,17 @@ export default function Payslip() {
         }
       })
       .catch((error) => console.error(error));
+  };
+
+  // Handle previous and next page navigation
+  const handlePrevPage = (cursor) => {
+    setCurrentPage((prevPage) => prevPage - 1);
+    setCursor(cursor);
+  };
+
+  const handleNextPage = (cursor) => {
+    setCurrentPage((prevPage) => prevPage + 1);
+    setCursor(cursor);
   };
 
   return (
@@ -319,7 +346,6 @@ export default function Payslip() {
             </Button>
           </div>
         )}
-
         {/* create new payslip modal */}
         <Dialog
           open={open}
@@ -492,38 +518,46 @@ export default function Payslip() {
           </form>
         </Dialog>
       </div>
-      <p className="font-semibold text-navy my-16">
-        The software payslip is adaptive to all country payroll compliance.
-        Scroll down the language bar for other dedicated payslips (option on
-        request).
-      </p>
-      <div className="flex justify-between items-center">
-        <p className="font-semibold text-red-500 my-16">
-          By selecting the month an automatic email will be sent to all stuff
-          advising them that the payslip is available for selected month in
-          their dashboard for viewing
-        </p>
-        <FormControl className="md:w-1/6">
-          <InputLabel id="demo-simple-select-label">Select Month</InputLabel>
-          <Select
-            labelId="demo-simple-select-label"
-            id="demo-simple-select"
-            value={month}
-            label="Select Month"
-            onChange={handleChange}
-          >
-            {months.map((m) => (
-              <MenuItem value={m.key} key={m.key}>{m.value}</MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-      </div>
+      {userInfo.user_role !== "EMPLOYEE" && (
+        <>
+          <p className="font-semibold text-navy my-16">
+            The software payslip is adaptive to all country payroll compliance.
+            Scroll down the language bar for other dedicated payslips (option on
+            request).
+          </p>
+          <div className="flex justify-between items-center">
+            <p className="font-semibold text-red-500 my-16">
+              By selecting the month an automatic email will be sent to all
+              stuff advising them that the payslip is available for selected
+              month in their dashboard for viewing
+            </p>
+            <FormControl className="md:w-1/6">
+              <InputLabel id="demo-simple-select-label">
+                Select Month
+              </InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={month}
+                label="Select Month"
+                onChange={handleChange}
+              >
+                {months.map((m) => (
+                  <MenuItem value={m.key} key={m.key}>
+                    {m.value}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </div>
+        </>
+      )}
       {loading ? (
         <Loader />
       ) : (
         <>
           {payslips.length === 0 ? (
-            <Card className="flex justify-center items-center min-h-[40vh]">
+            <Card className="flex justify-center items-center min-h-[40vh] mt-20">
               <p className="text-center text-red text-3xl">No Data Found</p>
             </Card>
           ) : (
@@ -584,16 +618,20 @@ export default function Payslip() {
                             </Button>
                           </Link>
                         )}
-                        <Button variant="contained" color="secondary">
-                          {t("Return")}
-                        </Button>
-                        <Button
-                          variant="contained"
-                          color="error"
-                          onClick={() => handlePayslipDelete(p.id)}
-                        >
-                          {t("Delete")}
-                        </Button>
+                        {userInfo?.user_role !== "EMPLOYEE" && (
+                          <>
+                            <Button variant="contained" color="secondary">
+                              {t("Return")}
+                            </Button>
+                            <Button
+                              variant="contained"
+                              color="error"
+                              onClick={() => handleClickOpen3(p)}
+                            >
+                              {t("Delete")}
+                            </Button>
+                          </>
+                        )}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -603,6 +641,68 @@ export default function Payslip() {
           )}
         </>
       )}
+      {/* manage confirm box before delete  */}
+      <Dialog open={open3} onClose={handleClose3}>
+        <DialogContent>
+          Do you want to delete{" "}
+          <span className="font-semibold">{confirmBox?.employee?.name}</span>{" "}
+          payslip of <span className="font-semibold">{confirmBox?.month}</span>{" "}
+          ?
+        </DialogContent>
+        <DialogActions className="flex gap-6 items-center justify-center">
+          <Button
+            type="submit"
+            variant="contained"
+            color="secondary"
+            onClick={handleClose3}
+            size="small"
+          >
+            Cancel
+          </Button>
+          <Button onClick={()=> handlePayslipDelete(confirmBox?.id)} type="submit" variant="contained" color="error" size="small">
+            Delete
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <div
+        style={{ marginTop: "20px" }}
+        className="flex justify-center gap-5 items-center"
+      >
+        <Button
+          disabled={!paginationMeta.prev_cursor}
+          onClick={() => handlePrevPage(paginationMeta.prev_cursor)}
+          variant="contained"
+          className="bg-navy text-white hover:text-blue"
+        >
+          Prev
+        </Button>
+        {/* <span style={{ margin: "0 10px" }}>
+              Page {currentPage} of{" "}
+              {Math.ceil(categoreiersDetailsData.length / perPage)}
+            </span> */}
+        <Button
+          disabled={!paginationMeta.next_cursor}
+          onClick={() => handleNextPage(paginationMeta.next_cursor)}
+          variant="contained"
+          className="bg-navy text-white hover:text-blue"
+        >
+          Next
+        </Button>
+        <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+          <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={perPage}
+            label="Per Page"
+            onChange={(e) => setPerPage(e.target.value)}
+          >
+            <MenuItem value={5}>5</MenuItem>
+            <MenuItem value={10}>10</MenuItem>
+            <MenuItem value={15}>15</MenuItem>
+          </Select>
+        </FormControl>
+      </div>
     </div>
   );
 }

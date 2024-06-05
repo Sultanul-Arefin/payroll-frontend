@@ -315,7 +315,7 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/user", {
+        const response = await fetch("https://tellpe.com/api/v1/user?is_admin=1", {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },

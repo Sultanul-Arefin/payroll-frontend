@@ -14,12 +14,12 @@ import { Email, Visibility, VisibilityOff } from "@mui/icons-material";
 
 function SignInPage() {
   const navigate = useNavigate();
-  useEffect(() => {
-    const accessToken = localStorage.getItem("accessToken");
-    if (accessToken) {
-      navigate("/home");
-    }
-  }, [navigate]);
+  // useEffect(() => {
+  //   const accessToken = localStorage.getItem("accessToken");
+  //   if (accessToken) {
+  //     navigate("/home");
+  //   }
+  // }, []);
   const [loader, setLoader] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const handleClickShowPassword = () => {
