@@ -1,5 +1,6 @@
 import {
   Button,
+  CircularProgress,
   Paper,
   Table,
   TableBody,
@@ -12,6 +13,7 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import Loader from "src/components/Loader";
 
 export default function QuickpayslipSettings() {
   const [editCompany, setEditCompany] = useState(true);
@@ -19,6 +21,8 @@ export default function QuickpayslipSettings() {
   const [editRegulated, setEditRegulated] = useState(true);
 
   const [loader, setLoader] = useState(false);
+  const [updateCompanyLoader, setUpdateCompanyLoader] = useState(false);
+  const [updateLeaveLoader, setUpdateLeaveLoader] = useState(false);
 
   const [viewPayslipSettings, setViewPayslipSettings] = useState({});
   const [viewLeaveSettings, setViewLeaveSettings] = useState([]);
@@ -88,6 +92,7 @@ export default function QuickpayslipSettings() {
 
   //handleAddPaySlipSettings
   const handleAddPaySlipSettings = () => {
+    setUpdateCompanyLoader(true);
     const formData = new FormData();
     formData.append("no_of_working_days_per_week", workingDayPerWeek);
     formData.append("working_hours_per_day", workingHoursPerDay);
@@ -105,6 +110,7 @@ export default function QuickpayslipSettings() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          setUpdateCompanyLoader(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -119,6 +125,7 @@ export default function QuickpayslipSettings() {
   };
   //handleLeaveSettings
   const handleLeaveSettings = () => {
+    setUpdateLeaveLoader(true);
     const formData = new FormData();
     formData.append("no_of_sick_leaves", sickLeave);
     formData.append("no_of_annual_leaves", annualLeave);
@@ -135,6 +142,7 @@ export default function QuickpayslipSettings() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          setUpdateLeaveLoader(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -202,6 +210,7 @@ export default function QuickpayslipSettings() {
   }, []);
   //get leave days data
   useEffect(() => {
+    setLoader(true);
     const fetchData = async () => {
       try {
         const response = await fetch(
@@ -230,6 +239,7 @@ export default function QuickpayslipSettings() {
         setViewLeaveSettings(jsonData?.data);
         setAnnualLeave(jsonData?.data[0]?.count || annualLeave || "");
         setSickLeave(jsonData?.data[1]?.count || sickLeave || "");
+        setLoader(false);
       } catch (error) {
         console.error(error);
       }
@@ -239,109 +249,119 @@ export default function QuickpayslipSettings() {
   }, []);
 
   return (
-    <Paper className="m-24 p-24">
-      <section>
-        <div className="flex justify-between items-center">
-          <Typography variant="h6" className="font-semibold mb-16">
-            Company Payslip Settings
-          </Typography>
-          <Button
-            onClick={() => setEditCompany(!editCompany)}
-            variant="contained"
-            color="secondary"
-            size="small"
-          >
-            {editCompany ? "Edit" : "Cancel"}
-          </Button>
-        </div>
-        <div className="mt-24 grid sm:grid-cols-2 gap-24">
-          <TextField
-            label="NUMBER OF WORKING DAYS (PER WEEK)"
-            value={workingDayPerWeek}
-            fullWidth
-            disabled={editCompany}
-            onChange={(e) => setWorkingDayPerWeek(e.target.value)}
-          />
-          <TextField
-            label="WORKING HOURS PER DAY"
-            value={workingHoursPerDay}
-            fullWidth
-            disabled={editCompany}
-            onChange={(e) => setWorkingHoursPerDay(e.target.value)}
-          />
-          <TextField
-            label="LUNCH & OTHERS PER DAY"
-            value={lunchHoursPerDay}
-            fullWidth
-            disabled={editCompany}
-            onChange={(e) => setLunchHoursPerDay(e.target.value)}
-          />
-          <TextField
-            label="WORKING HOURS PER WEEK"
-            value={workingHoursPerWeek}
-            fullWidth
-            disabled
-          />
-        </div>
-        {!editCompany && (
-          <Button
-            onClick={handleAddPaySlipSettings}
-            variant="contained"
-            color="secondary"
-            className="mt-16"
-            disabled={
-              workingDayPerWeek === "" ||
-              workingHoursPerDay === "" ||
-              lunchHoursPerDay === "" ||
-              workingHoursPerWeek === ""
-            }
-          >
-            Update
-          </Button>
-        )}
-      </section>
-      <section className="mt-48">
-        <div className="flex justify-between items-center">
-          <Typography variant="h6" className="font-semibold mb-16">
-            Leave Settings
-          </Typography>
-          <Button
-            onClick={() => setEditLeave(!editLeave)}
-            variant="contained"
-            color="secondary"
-            size="small"
-          >
-            {editLeave ? "Edit" : "Cancel"}
-          </Button>
-        </div>
-        <div className="mt-24 grid sm:grid-cols-2 gap-24">
-          <TextField
-            label="NUMBER OF SICK LEAVES"
-            value={sickLeave}
-            fullWidth
-            disabled={editLeave}
-            onChange={(e) => setSickLeave(e.target.value)}
-          />
-          <TextField
-            label="NUMBER OF ANNUAL LEAVES"
-            value={annualLeave}
-            fullWidth
-            disabled={editLeave}
-            onChange={(e) => setAnnualLeave(e.target.value)}
-          />
-        </div>
-        {!editLeave && (
-          <Button
-            onClick={handleLeaveSettings}
-            variant="contained"
-            color="secondary"
-            className="mt-16"
-          >
-            Update
-          </Button>
-        )}
-      </section>
-      {/* <section className="mt-48">
+    <>
+      {loader ? (
+        <Loader />
+      ) : (
+        <Paper className="m-24 p-24">
+          <section>
+            <div className="flex justify-between items-center">
+              <Typography variant="h6" className="font-semibold mb-16">
+                Company Payslip Settings
+              </Typography>
+              <Button
+                onClick={() => setEditCompany(!editCompany)}
+                variant="contained"
+                color="secondary"
+                size="small"
+              >
+                {editCompany ? "Edit" : "Cancel"}
+              </Button>
+            </div>
+            <div className="mt-24 grid sm:grid-cols-2 gap-24">
+              <TextField
+                label="NUMBER OF WORKING DAYS (PER WEEK)"
+                value={workingDayPerWeek}
+                fullWidth
+                disabled={editCompany}
+                onChange={(e) => setWorkingDayPerWeek(e.target.value)}
+              />
+              <TextField
+                label="WORKING HOURS PER DAY"
+                value={workingHoursPerDay}
+                fullWidth
+                disabled={editCompany}
+                onChange={(e) => setWorkingHoursPerDay(e.target.value)}
+              />
+              <TextField
+                label="LUNCH & OTHERS PER DAY"
+                value={lunchHoursPerDay}
+                fullWidth
+                disabled={editCompany}
+                onChange={(e) => setLunchHoursPerDay(e.target.value)}
+              />
+              <TextField
+                label="WORKING HOURS PER WEEK"
+                value={workingHoursPerWeek}
+                fullWidth
+                disabled
+              />
+            </div>
+            {!editCompany && (
+              <Button
+                onClick={handleAddPaySlipSettings}
+                variant="contained"
+                color="secondary"
+                className="mt-16 flex items-center gap-8"
+                disabled={
+                  workingDayPerWeek === "" ||
+                  workingHoursPerDay === "" ||
+                  lunchHoursPerDay === "" ||
+                  workingHoursPerWeek === ""
+                }
+              >
+                Update
+                {updateCompanyLoader && (
+                  <CircularProgress size={16} color="inherit" />
+                )}
+              </Button>
+            )}
+          </section>
+          <section className="mt-48">
+            <div className="flex justify-between items-center">
+              <Typography variant="h6" className="font-semibold mb-16">
+                Leave Settings
+              </Typography>
+              <Button
+                onClick={() => setEditLeave(!editLeave)}
+                variant="contained"
+                color="secondary"
+                size="small"
+              >
+                {editLeave ? "Edit" : "Cancel"}
+              </Button>
+            </div>
+            <div className="mt-24 grid sm:grid-cols-2 gap-24">
+              <TextField
+                label="NUMBER OF SICK LEAVES"
+                value={sickLeave}
+                fullWidth
+                disabled={editLeave}
+                onChange={(e) => setSickLeave(e.target.value)}
+              />
+              <TextField
+                label="NUMBER OF ANNUAL LEAVES"
+                value={annualLeave}
+                fullWidth
+                disabled={editLeave}
+                onChange={(e) => setAnnualLeave(e.target.value)}
+              />
+            </div>
+            {!editLeave && (
+              <Button
+                onClick={handleLeaveSettings}
+                variant="contained"
+                color="secondary"
+                className="mt-16 flex items-center gap-8"
+              >
+                Update
+                {updateLeaveLoader && (
+                  <CircularProgress size={16} color="inherit" />
+                )}
+              </Button>
+            )}
+          </section>
+          {/* <section className="mt-48">
         <div className="flex justify-between items-center">
           <Typography variant="h6" className="font-semibold mb-16">
             REGULATED MINIMUM BASE RATE
@@ -395,6 +415,8 @@ export default function QuickpayslipSettings() {
           </Button>
         )}
       </section> */}
-    </Paper>
+        </Paper>
+      )}
+    </>
   );
 }

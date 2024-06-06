@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
 // import PostHeader from "src/helpers/PostHeader";
-import { Button, Card, TextField } from "@mui/material";
+import { Button, Card, CircularProgress, TextField } from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -19,6 +19,7 @@ import { useTranslation } from "react-i18next";
 export default function AddDesignation() {
   const { t } = useTranslation();
   const token = localStorage.getItem("accessToken");
+  const [postloading, setPostLoading] = useState(false);
   const navigate = useNavigate();
   const [updatedDesignation, setUpdatedDesignation] = useState("");
   //update name area
@@ -93,6 +94,7 @@ export default function AddDesignation() {
 
   //add department function
   const handleAddDesignation = (e) => {
+    setPostLoading(true);
     e.preventDefault();
     const name = e.target.designation_name.value;
     const postData = { name };
@@ -112,6 +114,7 @@ export default function AddDesignation() {
           e.target.reset();
           toast.success(jsonResponse.message);
           refetch();
+          setPostLoading(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -135,8 +138,9 @@ export default function AddDesignation() {
             name="designation_name"
             required
           />
-          <Button type="submit" color="secondary" variant="contained">
+          <Button type="submit" color="secondary" variant="contained" className="flex items-center gap-8">
             {t("Add")}
+            {postloading && <CircularProgress size={16} color="inherit" />}
           </Button>
         </form>
       </Card>

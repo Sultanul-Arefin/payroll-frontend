@@ -1,10 +1,198 @@
-import { Paper } from '@mui/material'
-import React from 'react'
+import {
+  Button,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import Loader from "src/components/Loader";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import { Link } from "react-router-dom";
+import adobe from "../../images/adobe.png";
 
 export default function EmployeeObjective() {
+  const token = localStorage.getItem("accessToken");
+  const [objectives, setObjectives] = useState([]);
+  const [loader, setLoader] = useState(false);
+  //manage modal
+  const [objective, setObjective] = useState(null);
+  // console.log(objective);
+  const [open, setOpen] = React.useState(false);
+
+  const handleClickOpen = (data) => {
+    setOpen(true);
+    setObjective(data);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+  //get objectives
+  useEffect(() => {
+    setLoader(true);
+    let url = "https://tellpe.com/api/v1/staff-objective";
+    const fetchData = async () => {
+      try {
+        const response = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        setObjectives(jsonData.data);
+        setLoader(false);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
-    <Paper className='m-24 min-h-[80vh] flex justify-center items-center'>
-        <h2 className='text-3xl font-semibold text-navy'>This feature is coming soon</h2>
-    </Paper>
-  )
+    <section className="p-24">
+      <div className="flex justify-between">
+        <Typography variant="h6">Employee Objectives</Typography>
+        <Link to="/create_employee_objective">
+          <Button variant="contained" color="secondary">
+            Create Objective
+          </Button>
+        </Link>
+      </div>
+      {loader ? (
+        <Loader />
+      ) : (
+        <TableContainer component={Paper} className="mt-10">
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHead className="bg-navy">
+              <TableRow>
+                <TableCell className="text-white">Date</TableCell>
+                <TableCell className="text-white">Employee</TableCell>
+                <TableCell className="text-white">Reviewer</TableCell>
+                <TableCell className="text-white">Document</TableCell>
+                <TableCell className="text-white">View</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {objectives?.map((d) => (
+                <TableRow
+                  key={d.id}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                >
+                  <TableCell component="th" scope="row">
+                    {d.review_data}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {d.employee_name}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {d.review_bye}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    <Link to={d?.review_document} target="_blank">
+                      <img src={adobe} className="h-[30px]" />
+                    </Link>
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    <Button
+                      variant="contained"
+                      size="small"
+                      color="secondary"
+                      onClick={() => handleClickOpen(d)}
+                    >
+                      View Details
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        fullWidth={true}
+        maxWidth="md"
+      >
+        <DialogTitle id="alert-dialog-title">
+          Review for{" "}
+          <span className="text-navy font-semibold">
+            {objective?.employee_name}
+          </span>
+        </DialogTitle>
+        <DialogContent className="flex flex-col gap-8">
+          <p className="text-xl">
+            {" "}
+            <span className="text-navy font-semibold">
+              Date of review:
+            </span>{" "}
+            {objective?.review_data}
+          </p>
+          <p className="text-xl">
+            {" "}
+            <span className="text-navy font-semibold">Reviewer:</span>{" "}
+            {objective?.review_bye}
+          </p>
+          <p className="text-xl">
+            <span className="text-navy font-semibold">Meeting details:</span>{" "}
+            {objective?.meeting_details}
+          </p>
+          <p className="text-xl">
+            {" "}
+            <span className="text-navy font-semibold">Notes:</span>{" "}
+            {objective?.official_review_notes}
+          </p>
+          <p className="text-xl">
+            {" "}
+            <span className="text-navy font-semibold">
+              Official review:
+            </span>{" "}
+            {objective?.review_notes}
+          </p>
+          <p className="text-xl text-navy font-semibold">Review document:</p>
+          <div className="flex gap-5 items-center">
+            <img src={adobe} className="h-[30px]" />
+            <Link to={objective?.review_document} target="_blank" className="px-8 py-4 rounded-full">
+              Click to view
+            </Link>
+          </div>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={handleClose}
+            autoFocus
+            variant="contained"
+            color="error"
+          >
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </section>
+  );
 }
