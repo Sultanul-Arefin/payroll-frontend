@@ -15,7 +15,7 @@ const role = localStorage.getItem("role");
 
 
 // classic package payroll
-if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 1) {
+if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && (role == 1 || role == 4)) {
   navigationConfig = PayrollClassicAdmin;
 } 
 else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 2) {
@@ -26,7 +26,7 @@ else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 
 }
 
 //hr package payroll
-else if ((packageId == 4 || packageId == 5 || packageId == 6 || packageId == 7 || packageId == 8 ) && role == 1) {
+else if ((packageId == 4 || packageId == 5 || packageId == 6 || packageId == 7 || packageId == 8 ) && (role == 1 || role == 4)) {
   navigationConfig = HRPayrollAdmin;
 }
 else if ((packageId == 4 || packageId == 5 || packageId == 6 || packageId == 7 || packageId == 8 ) && role == 2) {
@@ -36,7 +36,7 @@ else if ((packageId == 4 || packageId == 5 || packageId == 6 || packageId == 7 |
   navigationConfig = HRPayrollEmployee;
 }
 // project management payroll 
-else if ((packageId == 23 || packageId == 24 || packageId == 25 || packageId == 26 || packageId == 27 ) && role == 1) {
+else if ((packageId == 23 || packageId == 24 || packageId == 25 || packageId == 26 || packageId == 27 ) && (role == 1 || role == 4)) {
   navigationConfig = ProjectManagementPayrollAdmin;
 }
 else if ((packageId == 23 || packageId == 24 || packageId == 25 || packageId == 26 || packageId == 27 ) && role == 2) {

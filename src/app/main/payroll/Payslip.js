@@ -328,7 +328,7 @@ export default function Payslip() {
         <p className="text-xl font-bold dark:text-white">
           {t("GeneralPayslipList")}
         </p>
-        {userInfo.user_role !== "EMPLOYEE" && (
+        {( userInfo.user_role !== "EMPLOYEE" && userInfo.user_role !== "DEPARTMENT_MANAGER") && (
           <div className="flex gap-6">
             <Button
               variant="contained"
@@ -518,7 +518,7 @@ export default function Payslip() {
           </form>
         </Dialog>
       </div>
-      {userInfo.user_role !== "EMPLOYEE" && (
+      {( userInfo.user_role !== "EMPLOYEE" && userInfo.user_role !== "DEPARTMENT_MANAGER") && (
         <>
           <p className="font-semibold text-navy my-16">
             The software payslip is adaptive to all country payroll compliance.

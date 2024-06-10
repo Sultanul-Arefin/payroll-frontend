@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -23,6 +23,8 @@ import {
 import PropTypes from "prop-types";
 import Loader from "src/components/Loader";
 import { toast } from "react-toastify";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import { CircleLoader, MoonLoader } from "react-spinners";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -64,6 +66,7 @@ export default function UpdateEmployee() {
     setValue(newValue);
   };
   const [loading, setLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
   const [salaryItems, setSalaryItems] = useState([]);
@@ -95,6 +98,7 @@ export default function UpdateEmployee() {
   const [contractDocs, setContractDocs] = useState([]);
   const [officialDocs, setOfficialDocs] = useState([]);
   const [otherDocs, setOtherDocs] = useState([]);
+  // console.log(contractDocs, officialDocs, otherDocs);
 
   useEffect(() => {
     if (employee) {
@@ -122,6 +126,45 @@ export default function UpdateEmployee() {
   //personal information states
   const [userImage, setUserImage] = useState(null);
   const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailSuccessMsg, setEmailSuccessMsg] = useState("");
+  const [emailErrorMsg, setEmailErrorMsg] = useState("");
+  const [userEmail, setUserEmail] = useState("");
+
+  const handleBlur = async () => {
+    // if (email) {
+      try {
+        const response = await fetch(
+          "https://tellpe.com/api/v1/validate-employee-email",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ email }),
+          }
+        );
+        if (!response.ok) {
+          throw new Error("Network response was not ok");
+        }
+
+        const data = await response.json();
+        if (data.status === "success") {
+          setEmailSuccessMsg(data.message);
+          setEmailErrorMsg("");
+          setUserEmail(email);
+        }
+        else if(data.status === 'error'){
+          setEmailSuccessMsg("");
+          setEmailErrorMsg(data.message);
+          setUserEmail("");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      }
+    // }
+  };
   const [dob, setDob] = useState("");
   const [updatedGender, setUpdatedGender] = useState("");
   const [userPhone, setUserPhone] = useState("");
@@ -147,7 +190,7 @@ export default function UpdateEmployee() {
   const [swiftCode, setSwiftCode] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   //wages setup states
-  const [fixed, isFixed] = useState(false);
+  const [fixed, isFixed] = useState(true);
   const [wages, setWages] = useState(null);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
   const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
@@ -221,10 +264,12 @@ export default function UpdateEmployee() {
   };
   //update employee
   const handleUpdateEmployee = (e) => {
+    setUpdateLoading(true);
     const formData = new FormData();
     //user information
     userImage && formData.append("user_image", userImage);
     userName && formData.append("name", userName);
+    userEmail && formData.append("email", userEmail);
     dob && formData.append("date_of_birth", dob);
     updatedGender && formData.append("gender", updatedGender);
     userPhone && formData.append("user_phone", userPhone);
@@ -267,11 +312,11 @@ export default function UpdateEmployee() {
     //contarct docs
     contractLetter && formData.append("contract_letter", contractLetter);
     changeContractLetter &&
-      formData.append("change_contract-letter", changeContractLetter);
+      formData.append("change_contract_letter", changeContractLetter);
     nid && formData.append("national_id_card", nid);
     cv && formData.append("cv", cv);
     //official docs
-    passport && formData.append("passport", passport);
+    passport && formData.append("passport_file", passport);
     visa && formData.append("visa", visa);
     permit && formData.append("work_permit", permit);
     immigration && formData.append("immigration_application", immigration);
@@ -295,11 +340,13 @@ export default function UpdateEmployee() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           navigate("/company/employee");
+          setUpdateLoading(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
+            setUpdateLoading(false);
           }
         }
       })
@@ -559,6 +606,19 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setUserPhone(e.target.value)}
                   />
+                  <div>
+                    <TextField
+                      required
+                      label="Enter Email"
+                      name="user_email"
+                      defaultValue={email ? email : employee?.email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      onBlur={handleBlur}
+                      fullWidth
+                    />
+                    {emailSuccessMsg !== "" && <p className="mt-8 ml-8 text-navy font-semibold"> {emailSuccessMsg} </p>}
+                    {emailErrorMsg !== "" && <p className="mt-8 ml-8 text-red-500 font-semibold"> {emailErrorMsg} </p>}
+                  </div>
                   <Stack spacing={2}>
                     <Autocomplete
                       freeSolo
@@ -649,6 +709,7 @@ export default function UpdateEmployee() {
                     variant="contained"
                     color="secondary"
                     onClick={() => setValue(1)}
+                    disabled={emailErrorMsg !== ''}
                   >
                     {t("Next")}
                   </Button>
@@ -881,7 +942,8 @@ export default function UpdateEmployee() {
                         : salaryItems[2]?.amount
                     }
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setMaternityLeaveRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("PaidSick")}
@@ -892,7 +954,8 @@ export default function UpdateEmployee() {
                         : salaryItems[3]?.amount
                     }
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setPaidSickLeaveRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("UnPaidSick")}
@@ -903,14 +966,16 @@ export default function UpdateEmployee() {
                         : salaryItems[4]?.amount
                     }
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
                     value={absent ? absent : salaryItems[6]?.amount}
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setAbsent(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("DoubleOvertime")}
@@ -921,7 +986,8 @@ export default function UpdateEmployee() {
                         : salaryItems[9]?.amount
                     }
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setDoubleOverTimeRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("RecuperatedHours")}
@@ -932,28 +998,32 @@ export default function UpdateEmployee() {
                         : salaryItems[10]?.amount
                     }
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setRecuperatedHours(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
                     value={bonus ? bonus : salaryItems[7]?.amount}
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setBonus(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
                     value={overTimeRate ? overTimeRate : salaryItems[8]?.amount}
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setOverTimeRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
                     value={holidayRate ? holidayRate : salaryItems[5]?.amount}
                     type="number"
-                    inputProps={{ readOnly: true }}
+                    onChange={(e) => setHolidayRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
                   />
                 </div>
               </div>
@@ -978,8 +1048,10 @@ export default function UpdateEmployee() {
                   variant="contained"
                   color="success"
                   onClick={handleUpdateEmployee}
+                  className="flex gap-4 items-center"
                 >
-                  {t("Save")}
+                  {t("Update")}
+                  {updateLoading && <MoonLoader size={14} color="#ffffff" />}
                 </Button>
               </div>
             </div>
@@ -992,19 +1064,19 @@ export default function UpdateEmployee() {
                   state: nid,
                   setState: setNid,
                   label: t("NationalIDCard"),
-                  data: contractDocs?.find((c) => c.item_type === 1),
+                  data: contractDocs?.find((c) => c.item_type === 2),
                 },
                 {
                   state: cv,
                   setState: setCv,
                   label: t("CV/Resume"),
-                  data: contractDocs?.find((c) => c.item_type === 2),
+                  data: contractDocs?.find((c) => c.item_type === 3),
                 },
                 {
                   state: contractLetter,
                   setState: setContractLetter,
                   label: t("ContractLetter"),
-                  data: contractDocs?.find((c) => c.item_type === 3),
+                  data: contractDocs?.find((c) => c.item_type === 1),
                 },
                 {
                   state: changeContractLetter,
@@ -1019,19 +1091,48 @@ export default function UpdateEmployee() {
                 >
                   <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
                     {item.state ? (
-                      <img src={URL.createObjectURL(item.state)} />
+                      <>
+                        {!(
+                          item.state?.name?.endsWith(".pdf") ||
+                          item.state?.name?.endsWith(".doc") ||
+                          item.state?.name?.endsWith(".docx")
+                        ) && <img src={URL.createObjectURL(item.state)} />}
+                      </>
                     ) : (
-                      <img src={item.data?.file_name} />
+                      <>
+                        {!(
+                          item.data?.file_name?.endsWith(".pdf") ||
+                          item.data?.file_name?.endsWith(".doc") ||
+                          item.data?.file_name?.endsWith(".docx")
+                        ) && <img src={item.data?.file_name} />}
+                      </>
                     )}
                     <div className="absolute top-0 h-full w-full flex justify-center items-center">
-                      <div className="flex gap-2">
-                        <label htmlFor={`image_${index}`}>
-                          <UploadFileIcon className="text-white cursor-pointer" />
+                      <div className="flex gap-2 items-center">
+                        {item.data?.file_name && (
+                          <Link
+                            to={item.data?.file_name}
+                            target="_blank"
+                            className="p-4 rounded-full"
+                          >
+                            <VisibilityIcon className="text-navy" />
+                          </Link>
+                        )}
+
+                        <label
+                          htmlFor={`image_${index}`}
+                          className="p-4 rounded-full shadow bg-orange-200"
+                        >
+                          <UploadFileIcon className="cursor-pointer text-orange-500" />
                         </label>
-                        <DeleteIcon
-                          className="text-white cursor-pointer"
-                          onClick={() => handleImageDelete(item.setState)}
-                        />
+                        {!item.data?.file_name && (
+                          <button
+                            onClick={() => handleImageDelete(item.setState)}
+                            className="p-4 rounded-full shadow bg-red-200"
+                          >
+                            <DeleteIcon className="text-red-600" />
+                          </button>
+                        )}
                       </div>
                     </div>
                     <input
@@ -1045,6 +1146,7 @@ export default function UpdateEmployee() {
                       className="hidden"
                     />
                   </div>
+                  {item?.state?.name && <p>{item?.state?.name}</p>}
                   <p className="font-semibold">{item.label}</p>
                 </div>
               ))}
@@ -1070,8 +1172,10 @@ export default function UpdateEmployee() {
                 variant="contained"
                 color="success"
                 onClick={handleUpdateEmployee}
+                className="flex gap-4 items-center"
               >
-                {t("Save")}
+                {t("Update")}
+                {updateLoading && <MoonLoader size={14} color="#ffffff" />}
               </Button>
             </div>
           </CustomTabPanel>
@@ -1110,19 +1214,47 @@ export default function UpdateEmployee() {
                 >
                   <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
                     {item.state ? (
-                      <img src={URL.createObjectURL(item.state)} />
+                      <>
+                        {!(
+                          item.state?.name?.endsWith(".pdf") ||
+                          item.state?.name?.endsWith(".doc") ||
+                          item.state?.name?.endsWith(".docx")
+                        ) && <img src={URL.createObjectURL(item.state)} />}
+                      </>
                     ) : (
-                      <img src={item.data?.file_name} />
+                      <>
+                        {!(
+                          item.data?.file_name?.endsWith(".pdf") ||
+                          item.data?.file_name?.endsWith(".doc") ||
+                          item.data?.file_name?.endsWith(".docx")
+                        ) && <img src={item.data?.file_name} />}
+                      </>
                     )}
                     <div className="absolute top-0 h-full w-full flex justify-center items-center">
-                      <div className="flex gap-2">
-                        <label htmlFor={`image_${index}`}>
-                          <UploadFileIcon className="text-white cursor-pointer" />
+                      <div className="flex gap-2 items-center">
+                        {item.data?.file_name && (
+                          <Link
+                            to={item.data?.file_name}
+                            target="_blank"
+                            className="p-4 rounded-full"
+                          >
+                            <VisibilityIcon className="text-navy" />
+                          </Link>
+                        )}
+                        <label
+                          htmlFor={`image_${index}`}
+                          className="p-4 rounded-full shadow bg-orange-200"
+                        >
+                          <UploadFileIcon className="cursor-pointer text-orange-500" />
                         </label>
-                        <DeleteIcon
-                          className="text-white cursor-pointer"
-                          onClick={() => handleImageDelete(item.setState)}
-                        />
+                        {!item.data?.file_name && (
+                          <button
+                            onClick={() => handleImageDelete(item.setState)}
+                            className="p-4 rounded-full shadow bg-red-200"
+                          >
+                            <DeleteIcon className="text-red-600" />
+                          </button>
+                        )}
                       </div>
                     </div>
                     <input
@@ -1136,6 +1268,7 @@ export default function UpdateEmployee() {
                       className="hidden"
                     />
                   </div>
+                  {item?.state?.name && <p>{item?.state?.name}</p>}
                   <p className="font-semibold">{item.label}</p>
                 </div>
               ))}
@@ -1161,8 +1294,10 @@ export default function UpdateEmployee() {
                 variant="contained"
                 color="success"
                 onClick={handleUpdateEmployee}
+                className="flex gap-4 items-center"
               >
-                {t("Save")}
+                {t("Update")}
+                {updateLoading && <MoonLoader size={14} color="#ffffff" />}
               </Button>
             </div>
           </CustomTabPanel>
@@ -1207,20 +1342,47 @@ export default function UpdateEmployee() {
                 >
                   <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
                     {item.state ? (
-                      <img src={URL.createObjectURL(item.state)} />
+                      <>
+                        {!(
+                          item.state?.name?.endsWith(".pdf") ||
+                          item.state?.name?.endsWith(".doc") ||
+                          item.state?.name?.endsWith(".docx")
+                        ) && <img src={URL.createObjectURL(item.state)} />}
+                      </>
                     ) : (
-                      <img src={item.data?.file_name} />
+                      <>
+                        {!(
+                          item.data?.file_name?.endsWith(".pdf") ||
+                          item.data?.file_name?.endsWith(".doc") ||
+                          item.data?.file_name?.endsWith(".docx")
+                        ) && <img src={item.data?.file_name} />}
+                      </>
                     )}
-
                     <div className="absolute top-0 h-full w-full flex justify-center items-center">
-                      <div className="flex gap-2">
-                        <label htmlFor={`image_${index}`}>
-                          <UploadFileIcon className="text-white cursor-pointer" />
+                      <div className="flex gap-2 items-center">
+                        {item.data?.file_name && (
+                          <Link
+                            to={item.data?.file_name}
+                            target="_blank"
+                            className="p-4 rounded-full"
+                          >
+                            <VisibilityIcon className="text-navy" />
+                          </Link>
+                        )}
+                        <label
+                          htmlFor={`image_${index}`}
+                          className="p-4 rounded-full shadow bg-orange-200"
+                        >
+                          <UploadFileIcon className="cursor-pointer text-orange-500" />
                         </label>
-                        <DeleteIcon
-                          className="text-white cursor-pointer"
-                          onClick={() => handleImageDelete(item.setState)}
-                        />
+                        {!item.data?.file_name && (
+                          <button
+                            onClick={() => handleImageDelete(item.setState)}
+                            className="p-4 rounded-full shadow bg-red-200"
+                          >
+                            <DeleteIcon className="text-red-600" />
+                          </button>
+                        )}
                       </div>
                     </div>
                     <input
@@ -1234,9 +1396,8 @@ export default function UpdateEmployee() {
                       className="hidden"
                     />
                   </div>
-                  <p className="font-semibold">
-                    {item.label} {index + 1}
-                  </p>
+                  {item?.state?.name && <p>{item?.state?.name}</p>}
+                  <p className="font-semibold">{item.label}</p>
                 </div>
               ))}
             </section>
@@ -1254,8 +1415,10 @@ export default function UpdateEmployee() {
                 variant="contained"
                 color="success"
                 onClick={handleUpdateEmployee}
+                className="flex gap-4 items-center"
               >
-                {t("Save")}
+                {t("Update")}
+                {updateLoading && <MoonLoader size={14} color="#ffffff" />}
               </Button>
             </div>
           </CustomTabPanel>

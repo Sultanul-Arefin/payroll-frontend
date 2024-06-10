@@ -151,11 +151,11 @@ export default function Employee() {
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
-          <FormControlLabel
+          {/* <FormControlLabel
             onChange={() => setAdminAccess(!adminAccess)}
             control={<Switch />}
             label="Admin Access"
-          />
+          /> */}
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />
             <input

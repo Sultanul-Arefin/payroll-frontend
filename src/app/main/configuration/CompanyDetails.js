@@ -88,7 +88,7 @@ export default function CompanyDetails() {
               />
             )}
 
-            {userInfo.user_role !== "EMPLOYEE" && (
+            {( userInfo.user_role !== "EMPLOYEE" && userInfo.user_role !== "DEPARTMENT_MANAGER") && (
               <Link to="/company/update">
                 <Button variant="contained" color="secondary">
                   {t("CompanyUpdateButton")}

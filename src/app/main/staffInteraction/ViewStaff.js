@@ -198,13 +198,14 @@ export default function ViewStaff() {
   };
   return (
     <div className="p-24">
+      
       <div className="flex justify-between items-center">
         <Typography variant="h6">Staff Panel</Typography>
-        <FormControlLabel
+        {/* <FormControlLabel
           onChange={() => setAdminAccess(!adminAccess)}
           control={<Switch />}
           label="Admin Access"
-        />
+        /> */}
       </div>
       {loader ? (
         <Loader />
