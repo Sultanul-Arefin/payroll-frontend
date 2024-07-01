@@ -33,6 +33,34 @@ export default function AddDesignation() {
       status: true,
     });
   };
+
+  //get all designation
+  const { isLoading, isError, data, error, refetch } = useQuery(
+    ["designation"],
+    fetchGetData
+  );
+  async function fetchGetData() {
+    const response = await fetch(`https://tellpe.com/api/v1/designation`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (!response.ok) {
+      throw new Error("Network response was not ok");
+    }
+    if (response.status === 401) {
+      navigate("/sign-in");
+    }
+    return response.json();
+  }
+
+  if (isLoading) {
+    return <Loader />;
+  }
+
+  if (isError) {
+    return console.error(isError.message);
+  }
   //handle Update Designation
   const handleUpdateDesignation = (id) => {
     const postData = { company_id: id, name: updatedDesignation };
@@ -64,33 +92,6 @@ export default function AddDesignation() {
       })
       .catch((error) => console.error(error));
   };
-  //get all designation
-  const { isLoading, isError, data, error, refetch } = useQuery(
-    ["designation"],
-    fetchGetData
-  );
-  async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/designation`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-    if (response.status === 401) {
-      navigate("/sign-in");
-    }
-    return response.json();
-  }
-
-  if (isLoading) {
-    return <Loader />;
-  }
-
-  if (isError) {
-    return console.error(isError.message);
-  }
 
   //add department function
   const handleAddDesignation = (e) => {
@@ -130,15 +131,22 @@ export default function AddDesignation() {
       <Card className="h-fit md:w-1/3">
         <form
           onSubmit={handleAddDesignation}
-          className="p-24 flex flex-col gap-6"
+          className="p-24 flex flex-col gap-10"
         >
+          <p className="font-semibold text-xl">Add Designation</p>
           <TextField
             label={t("EnterDesignationName")}
             placeholder={t("EnterDesignationName")}
             name="designation_name"
             required
           />
-          <Button type="submit" color="secondary" variant="contained" className="flex items-center gap-8">
+          <Button
+            type="submit"
+            disabled={postloading}
+            color="secondary"
+            variant="contained"
+            className="flex items-center gap-8"
+          >
             {t("Add")}
             {postloading && <CircularProgress size={16} color="inherit" />}
           </Button>
@@ -192,6 +200,7 @@ export default function AddDesignation() {
                     color="secondary"
                     variant="contained"
                     onClick={() => handleUpdateArea(d.id)}
+                    size="small"
                   >
                     {t("Update")}
                   </Button>

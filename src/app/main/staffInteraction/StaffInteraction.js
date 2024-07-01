@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, IconButton, InputAdornment, Paper, TextField, Typography } from "@mui/material";
+import { Button, CircularProgress, IconButton, InputAdornment, Paper, TextField, Typography } from "@mui/material";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
@@ -12,11 +12,12 @@ export default function StaffInteraction() {
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
   const [employees, setEmployees] = useState([]);
-  const [roles, setRoles] = useState([]);
   const [employee, setEmployee] = React.useState("");
+  const [roles, setRoles] = useState([]);
   const [role, setRole] = React.useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loader, setLoader] = useState(false);
 
   const handleClickShowPassword = () => {
     setShowPassword(!showPassword);
@@ -97,6 +98,7 @@ export default function StaffInteraction() {
 
   //active user
   const handleActiveUser = () => {
+    setLoader(true);
     const formData = new FormData();
     formData.append("user_id", employee);
     formData.append("role_id", role);
@@ -171,6 +173,7 @@ export default function StaffInteraction() {
           label="Password"
           name="password"
           fullWidth
+          required
           onChange={(e) => setPassword(e.target.value)}
           type={showPassword ? "text" : "password"}
           variant="outlined"
@@ -197,8 +200,11 @@ export default function StaffInteraction() {
             onClick={handleActiveUser}
             variant="contained"
             color="secondary"
+            className="flex items-center gap-8"
+            disabled = {employee === "" || role === "" || loader}
           >
             Save
+            {loader && <CircularProgress size={16} color="inherit" />}
           </Button>
         </div>
       </Paper>

@@ -49,6 +49,8 @@ import TerminateEmployee from "../main/employee/TerminateEmployee";
 import SupportTicket from "../main/supportticket/SupportTicket";
 import SubmitTicket from "../main/supportticket/SubmitTicket";
 import EmployeeDetails from "../main/employee/EmployeeDetails";
+import PreviewTaxReport from "../digitalTaxReport/PreviewTaxReport";
+import PreviewSocialReport from "../digitalSocialReport/PreviewSocialReport";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -384,11 +386,29 @@ const routes = [
     ),
   },
   {
+    path: "/preview_tax_report/:month/:year/:email",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <PreviewTaxReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
     path: "/create_social_report",
     element: (
       <PrivateRoute>
         {" "}
         <CreateSocialReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/preview_social_report/:month/:year/:email",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <PreviewSocialReport />{" "}
       </PrivateRoute>
     ),
   },

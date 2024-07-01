@@ -55,7 +55,7 @@ export default function ViewPayslip() {
       {loader ? (
         <Loader />
       ) : (
-        <div ref={componentRef}>
+        <div ref={componentRef} className="mx-24">
           <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
           <div className="mt-24 flex gap-16">
             <Paper className="p-24 w-1/2">

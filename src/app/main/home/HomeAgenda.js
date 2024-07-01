@@ -26,19 +26,20 @@ export default function HomeAgenda() {
   const [viewDialogOpen, setViewDialogOpen] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
+  const [postLoading, setPostLoading] = useState(false);
   const [agenda, setAgenda] = useState([]);
   const [events, setEvents] = useState([]);
   const [eventDetails, setEventDetails] = useState({
     title: "",
     desc: "",
-    start: null,
-    end: null,
+    start: "",
+    end: "",
   });
   const [updatedEventDetails, setUpdatedEventDetails] = useState({
     title: "",
     desc: "",
-    start: null,
-    end: null,
+    start: "",
+    end: "",
   });
 
   const [agendaDetails, setAgendaDetails] = useState({});
@@ -114,6 +115,7 @@ export default function HomeAgenda() {
 
   //add event or agenda
   const saveEvent = () => {
+    setPostLoading(true);
     // Format date and time
     const formatDateTime = (dateTime) => {
       return new Date(dateTime).toISOString().slice(0, 19).replace("T", " ");
@@ -144,8 +146,15 @@ export default function HomeAgenda() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          setEventDetails({
+            title: "",
+            desc: "",
+            start: "",
+            end: "",
+          })
           refetch();
           closeDialog();
+          setPostLoading(false)
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -159,6 +168,7 @@ export default function HomeAgenda() {
 
   //update event or agenda
   const updateEvent = (id) => {
+    setPostLoading(true)
     // Format date and time
     const formatDateTime = (dateTime) => {
       return new Date(dateTime).toISOString().slice(0, 19).replace("T", " ");
@@ -199,6 +209,7 @@ export default function HomeAgenda() {
           toast.success(jsonResponse.message);
           refetch();
           closeViewAgenda();
+          setPostLoading(false)
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -435,6 +446,7 @@ export default function HomeAgenda() {
             size="small"
             variant="contained"
             color="secondary"
+            disabled = {eventDetails.start === "" || eventDetails.end === "" || eventDetails.title === "" || eventDetails.desc === "" || postLoading === true }
           >
             Save
           </Button>
@@ -487,6 +499,7 @@ export default function HomeAgenda() {
             variant="contained"
             color="primary"
             onClick={() => updateEvent(agendaDetails.id)}
+            disabled = {postLoading === true}
           >
             Update
           </Button>

@@ -60,7 +60,7 @@ export default function CompanyDetails() {
         // }
         setData(jsonData.data);
       } catch (error) {
-        navigate("/sign-in");
+        console.log(error);
       }
       setLoading(false);
     };

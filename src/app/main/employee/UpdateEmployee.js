@@ -192,6 +192,7 @@ export default function UpdateEmployee() {
   //wages setup states
   const [fixed, isFixed] = useState(true);
   const [wages, setWages] = useState(null);
+  console.log(wages);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
   const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
   const [paidSickLeaveRate, setPaidSickLeaveRate] = useState(null);
@@ -399,6 +400,7 @@ export default function UpdateEmployee() {
         setAssign(jsonData.data.assign_to);
         setUpdatedGender(jsonData.data.user_details.gender);
         setSalaryItems(jsonData.data.salary_items);
+        setWages(jsonData.data.salary_items[0]?.amount);
       } catch (error) {
         console.error(error);
       }
@@ -849,7 +851,7 @@ export default function UpdateEmployee() {
                   {t("BankInformation")}
                 </Typography>
                 <div className="grid sm:grid-cols-2 gap-16">
-                  <FormControl fullWidth>
+                  {/* <FormControl fullWidth>
                     <InputLabel id="payment-type-label">
                       Payment Type
                     </InputLabel>
@@ -866,7 +868,7 @@ export default function UpdateEmployee() {
                       <MenuItem value={1}>Weekly</MenuItem>
                       <MenuItem value={2}>Monthly</MenuItem>
                     </Select>
-                  </FormControl>
+                  </FormControl> */}
                   <TextField
                     label={t("EnterBankName")}
                     name="bank_name"
@@ -915,7 +917,7 @@ export default function UpdateEmployee() {
                     <TextField
                       label="Enter Amount"
                       className="w-full sm:w-1/2"
-                      value={wages ? wages : salaryItems[0]?.amount}
+                      value={wages}
                       onChange={(e) => setWages(e.target.value)}
                       type="number"
                     />
@@ -1048,6 +1050,7 @@ export default function UpdateEmployee() {
                   variant="contained"
                   color="success"
                   onClick={handleUpdateEmployee}
+                  disabled={wages == ""}
                   className="flex gap-4 items-center"
                 >
                   {t("Update")}

@@ -31,64 +31,66 @@ export default function DedicatedSocialReport() {
         if (jsonResponse.status === "200") {
           toast.success(jsonResponse.message);
           e.target.reset();
-          setFile(null)
+          setFile(null);
           setLoading(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             console.error(jsonResponse.message);
+            setLoading(false);
+            toast.error(jsonResponse.message);
           }
         }
       });
   };
   return (
-    <Paper className="m-24 p-24">
+    <section className="m-24 p-24">
       <h2 className="text-xl font-semibold text-navy">
         Upload Your Dedicated Government Social Report Format
       </h2>
       <Divider className="my-16" />
-      <p>
+      <p className="md:w-1/2">
         Upload your dedicated payslip here,clicking upload will send it to
         softdrive on receipt.Softdrive will install your dedicated country
         payslip into your software.SoftDrive will update you on the installation
         progress by email
       </p>
-      <form className="flex flex-col items-center gap-12 mt-24" onSubmit={handleSubmit}>
-        <TextField
-          required
-          name="user_name"
-          fullWidth
-          label="User Name"
-          className="md:w-1/2"
-        />
-        <TextField
-          required
-          name="country_name"
-          fullWidth
-          label="Enter Country"
-          className="md:w-1/2"
-        />
-        <TextField
-          required
-          onChange={(e) => setFile(e.target.files[0])}
-          fullWidth
-          type="file"
-          className="md:w-1/2"
-        />
-        <Button
-          className="md:w-1/2 flex gap-4 items-center"
-          variant="contained"
-          color="secondary"
-          type="submit"
-        >
-          Upload
-          {loading && <MoonLoader color="white" size={14} />}
-        </Button>
-        <p className="font-semibold">
-          User name and Password will be emailed to the employee.
-        </p>
-      </form>
-    </Paper>
+      <Paper className="mt-24 p-24 sm:w-1/2">
+        <form className="flex flex-col gap-12" onSubmit={handleSubmit}>
+          <TextField
+            required
+            name="user_name"
+            fullWidth
+            label="User Name"
+          />
+          <TextField
+            required
+            name="country_name"
+            fullWidth
+            label="Enter Country"
+          />
+          <TextField
+            required
+            onChange={(e) => setFile(e.target.files[0])}
+            fullWidth
+            type="file"
+          />
+          <Button
+            className="flex gap-4 items-center"
+            variant="contained"
+            color="secondary"
+            type="submit"
+            disabled = {loading}
+          >
+            Upload
+            {loading && <MoonLoader size={14} />}
+          </Button>
+          <p className="font-semibold">
+            User name and Password will be emailed to the employee.
+          </p>
+        </form>
+      </Paper>
+    </section>
   );
 }

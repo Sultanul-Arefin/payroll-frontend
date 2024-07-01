@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, FormControlLabel, Switch } from "@mui/material";
+import { Button } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -10,7 +10,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import BorderColorIcon from '@mui/icons-material/BorderColor';
+import EditIcon from '@mui/icons-material/Edit';
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import UnpublishedIcon from "@mui/icons-material/Unpublished";
 import SearchIcon from "@mui/icons-material/Search";
@@ -235,7 +235,7 @@ export default function Employee() {
                               component={Link}
                               to={`/company/update-employee/${selectedId}`}
                             >
-                              <BorderColorIcon className="mr-5 text-yellow-800" />
+                              <EditIcon className="mr-5 text-yellow-800" />
                               {t("Update")}
                             </MenuItem>
                             <MenuItem

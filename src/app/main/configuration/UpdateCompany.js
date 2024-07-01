@@ -65,7 +65,7 @@ export default function UpdateCompany() {
         const jsonData = await response.json();
         setData(jsonData.data);
       } catch (error) {
-        navigate("/sign-in");
+        console.log(error);
       }
       setLoading(false);
     };
