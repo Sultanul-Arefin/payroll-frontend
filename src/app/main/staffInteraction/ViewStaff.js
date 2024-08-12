@@ -39,6 +39,11 @@ export default function ViewStaff() {
   const [role, setRole] = useState("");
   const [adminAccess, setAdminAccess] = useState(false);
 
+  const [paginationMeta, setPaginationMeta] = useState({});
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(15);
+  const [cursor, setCursor] = useState("");
+
   //manage dialogue
   const [openDialog, setOpenDialog] = React.useState(false);
   const [openRoleDialog, setOpenRoleDialog] = React.useState(false);
@@ -59,10 +64,10 @@ export default function ViewStaff() {
   const id = open ? "simple-popover" : undefined;
   //get staffs
   useEffect(() => {
-    let url = "https://tellpe.com/api/v1/user?is_staff_panel_given=1";
-    if (adminAccess) {
-      url += "&has_admin_access=1";
-    }
+    let url = `https://tellpe.com/api/v1/user?is_staff_panel_given=1&rows=${perPage}&cursor=${cursor}`;
+    // if (adminAccess) {
+    //   url += "&has_admin_access=1";
+    // }
     const fetchData = async () => {
       setLoader(true);
       try {
@@ -87,6 +92,8 @@ export default function ViewStaff() {
           return;
         }
         setStaffs(jsonData.data);
+        setPaginationMeta(jsonData?.meta);
+        setPerPage(jsonData?.meta?.per_page);
         setLoader(false);
       } catch (error) {
         console.error(error);
@@ -95,8 +102,20 @@ export default function ViewStaff() {
     };
 
     fetchData();
-  }, [updateLoading, adminAccess]);
-  //get staffs
+  }, [updateLoading, adminAccess, currentPage, perPage]);
+
+  // Handle previous and next page navigation
+  const handlePrevPage = (cursor) => {
+    setCurrentPage((prevPage) => prevPage - 1);
+    setCursor(cursor);
+  };
+
+  const handleNextPage = (cursor) => {
+    setCurrentPage((prevPage) => prevPage + 1);
+    setCursor(cursor);
+  };
+  
+  //get roles
   useEffect(() => {
     const fetchData = async () => {
       setLoader(true);
@@ -198,7 +217,6 @@ export default function ViewStaff() {
   };
   return (
     <div className="p-24">
-      
       <div className="flex justify-between items-center">
         <Typography variant="h6">Staff Panel</Typography>
         {/* <FormControlLabel
@@ -210,73 +228,114 @@ export default function ViewStaff() {
       {loader ? (
         <Loader />
       ) : (
-        <TableContainer component={Paper} className="mt-10">
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHead className="bg-navy">
-              <TableRow>
-                <TableCell className="text-white">Name</TableCell>
-                <TableCell className="text-white">Role</TableCell>
-                <TableCell className="text-white">Email</TableCell>
-                <TableCell className="text-white">Action</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {staffs?.map((d) => (
-                <TableRow
-                  key={d.id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    {d.name}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    {d.role}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    {d.email}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    <MoreVertIcon
-                      aria-describedby={id}
-                      variant="contained"
-                      onClick={(e) => handleClick(e, d)}
-                      className="cursor-pointer"
-                    />
-                    <Popover
-                      id={id}
-                      open={open}
-                      anchorEl={anchorEl}
-                      onClose={handleClose}
-                      anchorOrigin={{
-                        vertical: "bottom",
-                        horizontal: "left",
-                      }}
-                    >
-                      <div className="flex flex-col gap-5 p-5">
-                        <Button
-                          onClick={() => setOpenDialog(true)}
-                          variant="contained"
-                          size="small"
-                          className="bg-navy text-white hover:text-navy"
-                        >
-                          Update Password
-                        </Button>
-                        <Button
-                          onClick={() => setOpenRoleDialog(true)}
-                          variant="contained"
-                          size="small"
-                          className="bg-orange-500 text-white hover:text-orange"
-                        >
-                          Update Role
-                        </Button>
-                      </div>
-                    </Popover>
-                  </TableCell>
+        <>
+          <TableContainer component={Paper} className="mt-10">
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHead className="bg-navy">
+                <TableRow>
+                  <TableCell className="text-white">Name</TableCell>
+                  <TableCell className="text-white">Role</TableCell>
+                  <TableCell className="text-white">Email</TableCell>
+                  <TableCell className="text-white">Action</TableCell>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TableContainer>
+              </TableHead>
+              <TableBody>
+                {staffs?.map((d) => (
+                  <TableRow
+                    key={d.id}
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      {d.name}
+                    </TableCell>
+                    <TableCell component="th" scope="row">
+                      {d.role}
+                    </TableCell>
+                    <TableCell component="th" scope="row">
+                      {d.email}
+                    </TableCell>
+                    <TableCell component="th" scope="row">
+                      <MoreVertIcon
+                        aria-describedby={id}
+                        variant="contained"
+                        onClick={(e) => handleClick(e, d)}
+                        className="cursor-pointer"
+                      />
+                      <Popover
+                        id={id}
+                        open={open}
+                        anchorEl={anchorEl}
+                        onClose={handleClose}
+                        anchorOrigin={{
+                          vertical: "bottom",
+                          horizontal: "left",
+                        }}
+                      >
+                        <div className="flex flex-col gap-5 p-5">
+                          <Button
+                            onClick={() => setOpenDialog(true)}
+                            variant="contained"
+                            size="small"
+                            className="bg-navy text-white hover:text-navy"
+                          >
+                            Update Password
+                          </Button>
+                          <Button
+                            onClick={() => setOpenRoleDialog(true)}
+                            variant="contained"
+                            size="small"
+                            className="bg-orange-500 text-white hover:text-orange"
+                          >
+                            Update Role
+                          </Button>
+                        </div>
+                      </Popover>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <div
+            style={{ marginTop: "20px" }}
+            className="flex justify-center gap-5 items-center"
+          >
+            <Button
+              disabled={!paginationMeta.prev_cursor}
+              onClick={() => handlePrevPage(paginationMeta.prev_cursor)}
+              variant="contained"
+              className="bg-navy text-white hover:text-blue"
+            >
+              Prev
+            </Button>
+            {/* <span style={{ margin: "0 10px" }}>
+          Page {currentPage} of{" "}
+          {Math.ceil(categoreiersDetailsData.length / perPage)}
+        </span> */}
+            <Button
+              disabled={!paginationMeta.next_cursor}
+              onClick={() => handleNextPage(paginationMeta.next_cursor)}
+              variant="contained"
+              className="bg-navy text-white hover:text-blue"
+            >
+              Next
+            </Button>
+            <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+              <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={perPage}
+                label="Per Page"
+                onChange={(e) => setPerPage(e.target.value)}
+              >
+                <MenuItem value={5}>5</MenuItem>
+                <MenuItem value={10}>10</MenuItem>
+                <MenuItem value={15}>15</MenuItem>
+              </Select>
+            </FormControl>
+          </div>
+        </>
       )}
       {/* Update Staff Password */}
       <React.Fragment>

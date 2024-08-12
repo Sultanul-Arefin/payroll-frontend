@@ -1,4 +1,4 @@
-import { Button, Divider, Paper } from "@mui/material";
+import { Button, Divider, FormControl, InputLabel, MenuItem, Paper, Select } from "@mui/material";
 import React, { useState } from "react";
 import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
 import Loader from "src/components/Loader";
@@ -12,6 +12,10 @@ import { toast } from "react-toastify";
 
 export default function Notification() {
   const accessToken = localStorage.getItem("accessToken");
+  const [paginationMeta, setPaginationMeta] = useState({});
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(15);
+  const [cursor, setCursor] = useState("");
 
   //manage dialoge
   const [open, setOpen] = React.useState(false);
@@ -55,11 +59,14 @@ export default function Notification() {
     fetchGetData
   );
   async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/notifications`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
+    const response = await fetch(
+      `https://tellpe.com/api/v1/notifications`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
@@ -139,6 +146,45 @@ export default function Notification() {
             )}
           </div>
         ))}
+      </div>
+      <div
+        style={{ marginTop: "20px" }}
+        className="flex justify-center gap-5 items-center"
+      >
+        <Button
+          disabled={!paginationMeta.prev_cursor}
+          onClick={() => handlePrevPage(paginationMeta.prev_cursor)}
+          variant="contained"
+          className="bg-navy text-white hover:text-blue"
+        >
+          Prev
+        </Button>
+        {/* <span style={{ margin: "0 10px" }}>
+              Page {currentPage} of{" "}
+              {Math.ceil(categoreiersDetailsData.length / perPage)}
+            </span> */}
+        <Button
+          disabled={!paginationMeta.next_cursor}
+          onClick={() => handleNextPage(paginationMeta.next_cursor)}
+          variant="contained"
+          className="bg-navy text-white hover:text-blue"
+        >
+          Next
+        </Button>
+        <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+          <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+          <Select
+            labelId="demo-simple-select-label"
+            id="demo-simple-select"
+            value={perPage}
+            label="Per Page"
+            onChange={(e) => setPerPage(e.target.value)}
+          >
+            <MenuItem value={5}>5</MenuItem>
+            <MenuItem value={10}>10</MenuItem>
+            <MenuItem value={15}>15</MenuItem>
+          </Select>
+        </FormControl>
       </div>
       <Dialog
         open={open}

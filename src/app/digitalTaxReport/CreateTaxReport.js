@@ -11,6 +11,10 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import Radio from "@mui/material/Radio";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import FormLabel from "@mui/material/FormLabel";
 
 export default function CreateTaxReport() {
   const accessToken = localStorage.getItem("accessToken");
@@ -21,6 +25,12 @@ export default function CreateTaxReport() {
   const [year, setYear] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  //manage radio
+  const [selectedValue, setSelectedValue] = useState("govt");
+
+  const handleChange = (event) => {
+    setSelectedValue(event.target.value);
+  };
   const months = [
     "January",
     "February",
@@ -185,7 +195,64 @@ export default function CreateTaxReport() {
                   ))}
                 </Select>
               </FormControl>
-              <div>
+
+              <FormControl>
+                <FormLabel id="demo-radio-buttons-group-label">
+                  Email Options
+                </FormLabel>
+                <RadioGroup
+                  aria-labelledby="demo-radio-buttons-group-label"
+                  value={selectedValue}
+                  name="radio-buttons-group"
+                  onChange={handleChange}
+                >
+                  <FormControlLabel
+                    value="govt"
+                    control={<Radio />}
+                    label="Government email address"
+                  />
+                  <FormControlLabel
+                    value="tax"
+                    control={<Radio />}
+                    label="Tax reporting link"
+                  />
+                </RadioGroup>
+
+                {selectedValue === "tax" && (
+                  <>
+                    <TextField
+                      label="Tax reporting link"
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label="Link Password(Optional)"
+                      variant="outlined"
+                      margin="normal"
+                      fullWidth
+                    />
+                  </>
+                )}
+
+                {selectedValue === "govt" && (
+                  <>
+                    <TextField
+                      label="Government email address"
+                      variant="outlined"
+                      onBlur={(e) => setEmail(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                  </>
+                )}
+
+                <p className="font-semibold text-navy text-sm ml-5 mt-5">
+                  Click outside to search
+                </p>
+              </FormControl>
+
+              {/* <div>
                 <TextField
                   fullWidth
                   label="Tax reporting link /government email address"
@@ -194,7 +261,7 @@ export default function CreateTaxReport() {
                 <p className="font-semibold text-navy text-sm ml-5 mt-5">
                   Click outside to search
                 </p>
-              </div>
+              </div> */}
             </div>
           </form>
           <div className="overflow-x-auto mt-24">

@@ -32,7 +32,6 @@ export default function CategoreyListDetails() {
   const [loading, setLoading] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const [categoreiersDetailsData, setCategoreiersDetailsData] = useState([]);
-  // const [paginationLinks, setPaginationLinks] = useState({});
   const [paginationMeta, setPaginationMeta] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(15);
@@ -97,7 +96,6 @@ export default function CategoreyListDetails() {
         } else {
           const jsonData = await response.json();
           setCategoreiersDetailsData(jsonData?.data);
-          // setPaginationLinks(jsonData?.links);
           setPaginationMeta(jsonData?.meta);
           setPerPage(jsonData?.meta?.per_page);
           setLoading(false);

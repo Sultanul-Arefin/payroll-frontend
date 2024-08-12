@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
 import { Link, useNavigate } from "react-router-dom";
-import { Button } from "@mui/material";
+import { Button, FormControl, InputLabel, Select } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -10,7 +10,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
-import EditIcon from '@mui/icons-material/Edit';
+import EditIcon from "@mui/icons-material/Edit";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import UnpublishedIcon from "@mui/icons-material/Unpublished";
 import SearchIcon from "@mui/icons-material/Search";
@@ -43,16 +43,22 @@ export default function Employee() {
   const open = Boolean(anchorEl);
   const popid = open ? "simple-popover" : undefined;
 
+  const [paginationMeta, setPaginationMeta] = useState({});
+  console.log(paginationMeta);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [perPage, setPerPage] = useState(15);
+  const [cursor, setCursor] = useState("");
+
   //get employee data
   useEffect(() => {
     let url = "";
 
     if (searchInput) {
-      url = `https://tellpe.com/api/v1/user?search=${searchInput}`;
+      url = `https://tellpe.com/api/v1/user?search=${searchInput}&rows=${perPage}&cursor=${cursor}`;
     } else if (isActive === 0) {
-      url = `https://tellpe.com/api/v1/user?is_activated=0`;
+      url = `https://tellpe.com/api/v1/user?is_activated=0&rows=${perPage}&cursor=${cursor}`;
     } else {
-      url = `https://tellpe.com/api/v1/user?is_activated=1`;
+      url = `https://tellpe.com/api/v1/user?is_activated=1&rows=${perPage}&cursor=${cursor}`;
     }
 
     if (adminAccess) {
@@ -82,6 +88,8 @@ export default function Employee() {
           return;
         }
         setEmployees(jsonData.data);
+        setPaginationMeta(jsonData?.meta);
+        setPerPage(jsonData?.meta?.per_page);
       } catch (error) {
         console.error(error);
       }
@@ -89,7 +97,18 @@ export default function Employee() {
     };
 
     fetchData();
-  }, [isActive, searchInput, adminAccess]);
+  }, [isActive, searchInput, adminAccess, currentPage, perPage]);
+
+  // Handle previous and next page navigation
+  const handlePrevPage = (cursor) => {
+    setCurrentPage((prevPage) => prevPage - 1);
+    setCursor(cursor);
+  };
+
+  const handleNextPage = (cursor) => {
+    setCurrentPage((prevPage) => prevPage + 1);
+    setCursor(cursor);
+  };
 
   //handle Active & Deactive User
   const handleUserStatus = (status) => {
@@ -174,7 +193,7 @@ export default function Employee() {
       {loading ? (
         <Loader />
       ) : (
-        <div>
+        <>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
@@ -270,7 +289,46 @@ export default function Employee() {
               </TableBody>
             </Table>
           </TableContainer>
-        </div>
+          <div
+            style={{ marginTop: "20px" }}
+            className="flex justify-center gap-5 items-center"
+          >
+            <Button
+              disabled={!paginationMeta.prev_cursor}
+              onClick={() => handlePrevPage(paginationMeta.prev_cursor)}
+              variant="contained"
+              className="bg-navy text-white hover:text-blue"
+            >
+              Prev
+            </Button>
+            {/* <span style={{ margin: "0 10px" }}>
+              Page {currentPage} of{" "}
+              {Math.ceil(categoreiersDetailsData.length / perPage)}
+            </span> */}
+            <Button
+              disabled={!paginationMeta.next_cursor}
+              onClick={() => handleNextPage(paginationMeta.next_cursor)}
+              variant="contained"
+              className="bg-navy text-white hover:text-blue"
+            >
+              Next
+            </Button>
+            <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
+              <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+              <Select
+                labelId="demo-simple-select-label"
+                id="demo-simple-select"
+                value={perPage}
+                label="Per Page"
+                onChange={(e) => setPerPage(e.target.value)}
+              >
+                <MenuItem value={5}>5</MenuItem>
+                <MenuItem value={10}>10</MenuItem>
+                <MenuItem value={15}>15</MenuItem>
+              </Select>
+            </FormControl>
+          </div>
+        </>
       )}
     </div>
   );

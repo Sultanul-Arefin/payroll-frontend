@@ -83,9 +83,16 @@ export default function HolidayTimeManagement() {
   }, [departmentId]);
 
   //get requested leave list
-  let url = `https://tellpe.com/api/v1/leave-list`;
-  if (employeeId !== null) {
+  let url = 'https://tellpe.com/api/v1/leave-list';
+  if (employeeId !== null && departmentId !== null) {
+    // If both employeeId and departmentId are present
+    url = `https://tellpe.com/api/v1/leave-list?user_id=${employeeId}&department_id=${departmentId}`;
+  } else if (employeeId !== null) {
+    // If only employeeId is present
     url = `https://tellpe.com/api/v1/leave-list?user_id=${employeeId}`;
+  } else if (departmentId !== null) {
+    // If only departmentId is present
+    url = `https://tellpe.com/api/v1/leave-list?department_id=${departmentId}`;
   }
 
   const fetchGetData = async () => {
@@ -166,7 +173,10 @@ export default function HolidayTimeManagement() {
               id="department_name"
               name="department_name"
               label={t("SelectDepartmentName")}
-              onChange={(e) => setDepartmentId(e.target.value)}
+              onChange={(e) => {
+                setDepartmentId(e.target.value);
+                setEmployeeId(null);
+              }}
             >
               {departments.map((d, i) => (
                 <MenuItem key={i} value={d.id}>

@@ -36,6 +36,16 @@ function SignInPage() {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
+    if(email === ""){
+      toast.error("Enter a registered email");
+      setLoader(false);
+      return;
+    }
+    if(password === ""){
+      toast.error("Enter a valid password");
+      setLoader(false);
+      return;
+    }
     const loginData = { email, password };
     fetch("https://tellpe.com/api/v1/login", {
       method: "POST",

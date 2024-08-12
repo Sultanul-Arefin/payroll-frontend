@@ -251,13 +251,13 @@ export const HRPayrollAdmin = [
         url: "/department_wise_report",
         end: true,
       },
-      {
-        id: "InternalReport",
-        title: "Internal Report",
-        type: "item",
-        url: "/internal_report",
-        end: true,
-      },
+      // {
+      //   id: "InternalReport",
+      //   title: "Internal Report",
+      //   type: "item",
+      //   url: "/internal_report",
+      //   end: true,
+      // },
     ],
   },
 ];
