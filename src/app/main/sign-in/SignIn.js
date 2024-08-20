@@ -57,6 +57,9 @@ function SignInPage() {
       .then((res) => res.json())
       .then((data) => {
         if (data.status === "success") {
+          caches.keys().then((names) => {
+            for (let name of names) caches.delete(name);
+          });
           localStorage.setItem("accessToken", data.data.token);
           localStorage.setItem("userInfo", JSON.stringify(data.data.user_info));
           localStorage.setItem(

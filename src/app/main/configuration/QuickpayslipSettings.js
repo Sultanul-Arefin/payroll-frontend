@@ -346,6 +346,13 @@ export default function QuickpayslipSettings() {
                 disabled={editLeave}
                 onChange={(e) => setAnnualLeave(e.target.value)}
               />
+              <TextField
+                label="NUMBER OF COMPASSION LEAVES"
+                value={annualLeave}
+                fullWidth
+                disabled={editLeave}
+                onChange={(e) => setAnnualLeave(e.target.value)}
+              />
             </div>
             {!editLeave && (
               <Button

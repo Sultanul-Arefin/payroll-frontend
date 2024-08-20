@@ -192,17 +192,8 @@ export default function EmployeeDetails() {
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Name:</span> {employee?.name}
-                </p>
-                <p>
-                  {" "}
                   <span className="font-semibold">Date of Birth:</span>{" "}
                   {employee?.user_details?.date_of_birth}
-                </p>
-                <p>
-                  {" "}
-                  <span className="font-semibold">NID:</span>{" "}
-                  {employee?.user_details?.nid}
                 </p>
                 <p>
                   {" "}
@@ -240,6 +231,71 @@ export default function EmployeeDetails() {
                   <span className="font-semibold">Area:</span>{" "}
                   {employee?.user_details?.user_area}
                 </p>
+
+                {employee?.user_details?.national_identity_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">
+                      National Identity Number:
+                    </span>{" "}
+                    {employee?.user_details?.national_identity_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.pension_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">Pension Number:</span>{" "}
+                    {employee?.user_details?.pension_number}
+                  </p>
+                )}
+                {employee?.user_details?.social_security_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">
+                      Social Security Number:
+                    </span>{" "}
+                    {employee?.user_details?.social_security_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.tax_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">Tax Number:</span>{" "}
+                    {employee?.user_details?.tax_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.visa_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">Visa Number:</span>{" "}
+                    {employee?.user_details?.visa_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.work_permit_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">
+                      Work Permit Number:
+                    </span>{" "}
+                    {employee?.user_details?.work_permit_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.others.length > 0 && (
+                  <>
+                    {employee?.user_details?.others?.map((udo, i) => (
+                      <p key={i}>
+                        {" "}
+                        <span className="font-semibold">{udo?.type}:</span>{" "}
+                        {udo?.value}
+                      </p>
+                    ))}
+                  </>
+                )}
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">
                 <p className="text-xl font-semibold">Office Details</p>
@@ -427,7 +483,9 @@ export default function EmployeeDetails() {
           </p>
           <div className="flex gap-4">
             <Button
-              onClick={() => handleDelete(confirmBoxData?.employee_salary_item_id)}
+              onClick={() =>
+                handleDelete(confirmBoxData?.employee_salary_item_id)
+              }
               size="small"
               variant="contained"
               color="secondary"
