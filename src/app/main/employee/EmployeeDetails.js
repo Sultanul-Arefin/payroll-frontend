@@ -285,7 +285,7 @@ export default function EmployeeDetails() {
                   </p>
                 )}
 
-                {employee?.user_details?.others.length > 0 && (
+                {employee?.user_details?.others?.length > 0 && (
                   <>
                     {employee?.user_details?.others?.map((udo, i) => (
                       <p key={i}>

@@ -32,6 +32,8 @@ import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { t } from "i18next";
 import { MoonLoader } from "react-spinners";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { padding } from "@mui/system";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -71,8 +73,9 @@ const style = {
   left: "50%",
   transform: "translate(-50%, -50%)",
   width: 400,
+  padding: 2,
   bgcolor: "background.paper",
-  border: "2px solid #000 rounded",
+  borderRadius: "16px",
   boxShadow: 24,
 };
 
@@ -95,20 +98,13 @@ export default function AddEmployee() {
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
   const [userZipCide, setUserZipCide] = useState("");
-  // const [userCountry, setUserCountry] = useState("");
-  const [openPassport, setOpenPassport] = useState(false);
-  const [userPassportNumber, setUserPassportNumber] = useState("");
 
   const [openNID, setOpenNID] = useState(false);
   const [userNidNumber, setUserNidNumber] = useState("");
 
-  const [openTinNumber, setOpenTinNumber] = useState(false);
-  const [userTinNumber, setUserTinNumber] = useState("");
-
   const [openOtherNumber, setOpenOtherNumber] = useState(false);
-  const [otherNumberName, setOtherNumberName] = useState(null);
-
-  const [otherNumber, setOtherNumber] = useState(null);
+  const [otherNumberName, setOtherNumberName] = useState("");
+  const [otherNumber, setOtherNumber] = useState("");
   const [otherNumbersList, setOtherNumbersList] = useState([]);
 
   const [openTaxNumber, setOpenTaxNumber] = useState(false);
@@ -120,17 +116,13 @@ export default function AddEmployee() {
   const [openSocialNumber, setOpenSocialNumber] = useState(false);
   const [socialNumber, setSocialNumber] = useState("");
 
-  const [openNidNumber, setOpenNidNumber] = useState(false);
-  const [nidNumber, setNidNumber] = useState("");
-
   const [openPensionNumber, setOpenPensionNumber] = useState(false);
   const [pensionNumber, setPensionNumber] = useState("");
 
   const [openWorkNumber, setOpenWorkNumber] = useState(false);
   const [workNumber, setWorkNumber] = useState("");
 
-  const handleAddNumber = (e) => {
-    e.preventDefault();
+  const handleAddNumber = () => {
     // Create a new object with the current input values
     const newNumber = {
       type: otherNumberName,
@@ -141,8 +133,8 @@ export default function AddEmployee() {
     setOtherNumbersList([...otherNumbersList, newNumber]);
 
     // Clear the input fields after adding
-    setOtherNumberName(null);
-    setOtherNumber(null);
+    setOtherNumberName("");
+    setOtherNumber("");
   };
   const [coutnries, setCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(null);
@@ -277,15 +269,13 @@ export default function AddEmployee() {
     formData.append("user_city", userCity);
     formData.append("zip_code", userZipCide);
     formData.append("country_id", selectedCountry);
-    // formData.append("passport", userPassportNumber);
-    // formData.append("nid", userNidNumber);
-    // formData.append("tin", userTinNumber);
+
+    formData.append("national_identity_number", userNidNumber);
     formData.append("tax_number", taxNumber);
     formData.append("social_security_number", socialNumber);
     formData.append("pension_number", pensionNumber);
     formData.append("visa_number", visaNumber);
     formData.append("work_permit_number", workNumber);
-    formData.append("national_identity_number", userNidNumber);
     formData.append("others_number", JSON.stringify(otherNumbersList));
     // company information
     formData.append("customer_id", userId);
@@ -665,36 +655,6 @@ export default function AddEmployee() {
                   defaultValue={userZipCide}
                   onChange={(e) => setUserZipCide(e.target.value)}
                 />
-                {/* <TextField
-                  required
-                  label={t("EnterCountry")}
-                  name="country_id"
-                  defaultValue={userCountry}
-                  onChange={(e) => setUserCountry(e.target.value)}
-                /> */}
-
-                {/* <div className="flex flex-col gap-8">
-                  <FormGroup>
-                    <FormControlLabel
-                      control={
-                        <Switch
-                          checked={openPassport}
-                          onChange={(e) => setOpenPassport(e.target.checked)}
-                        />
-                      }
-                      label={t("EnterPassportNumber")}
-                    />
-                  </FormGroup>
-                  {openPassport && (
-                    <TextField
-                      label={t("EnterPassportNumber")}
-                      name="passport"
-                      defaultValue={userPassportNumber}
-                      onChange={(e) => setUserPassportNumber(e.target.value)}
-                      fullWidth
-                    />
-                  )}
-                </div> */}
 
                 <div className="flex flex-col gap-8">
                   <FormGroup>
@@ -785,6 +745,7 @@ export default function AddEmployee() {
                     />
                   )}
                 </div>
+
                 <div className="flex flex-col gap-8">
                   {/* Social Security Number */}
                   <FormGroup>
@@ -809,28 +770,7 @@ export default function AddEmployee() {
                     />
                   )}
                 </div>
-                <div className="flex flex-col gap-8">
-                  {/* NID Number */}
-                  <FormGroup>
-                    <FormControlLabel
-                      control={
-                        <Switch
-                          checked={openNidNumber}
-                          onChange={(e) => setOpenNidNumber(e.target.checked)}
-                        />
-                      }
-                      label="Enter NID Number"
-                    />
-                  </FormGroup>
-                  {openNidNumber && (
-                    <TextField
-                      label="Enter NID Number"
-                      value={nidNumber}
-                      onChange={(e) => setNidNumber(e.target.value)}
-                      fullWidth
-                    />
-                  )}
-                </div>
+
                 <div className="flex flex-col gap-8">
                   {/* Pension Number */}
                   <FormGroup>
@@ -883,21 +823,18 @@ export default function AddEmployee() {
                   </div>
 
                   {openOtherNumber && (
-                    <form
-                      onSubmit={handleAddNumber}
-                      className="flex gap-8 items-center"
-                    >
+                    <div className="flex gap-8 items-center">
                       <TextField
                         required
                         label="Enter Other Document Name"
-                        defaultValue={otherNumberName}
+                        value={otherNumberName}
                         onChange={(e) => setOtherNumberName(e.target.value)}
                         fullWidth
                       />
                       <TextField
                         required
                         label="Enter Other Document Number"
-                        defaultValue={otherNumber}
+                        value={otherNumber}
                         onChange={(e) => setOtherNumber(e.target.value)}
                         fullWidth
                       />
@@ -905,10 +842,12 @@ export default function AddEmployee() {
                         variant="contained"
                         color="secondary"
                         type="submit"
+                        onClick={handleAddNumber}
+                        disabled={otherNumber === "" || otherNumberName === ""}
                       >
                         Add
                       </Button>
-                    </form>
+                    </div>
                   )}
 
                   <Modal
@@ -918,31 +857,51 @@ export default function AddEmployee() {
                     aria-describedby="modal-modal-description"
                   >
                     <Box sx={style}>
-                      <TableContainer>
-                        <Table aria-label="simple table">
-                          <TableHead  className="bg-navy">
+                      <p className="font-semibold">
+                        Extra documents name & numbers
+                      </p>
+                      <TableContainer className="rounded-xl my-8">
+                        {" "}
+                        {/* Add rounded class here */}
+                        <Table aria-label="simple table" className="rounded-xl">
+                          {" "}
+                          {/* Add rounded class here */}
+                          <TableHead className="bg-navy">
                             <TableRow>
-                              <TableCell className="text-white">Key</TableCell>
-                              <TableCell className="text-white">Value</TableCell>
+                              <TableCell className="text-white">SL</TableCell>
+                              <TableCell className="text-white">
+                                Document name
+                              </TableCell>
+                              <TableCell className="text-white">
+                                Document number
+                              </TableCell>
                             </TableRow>
                           </TableHead>
                           <TableBody>
-                            {otherNumbersList.map((row,i) => (
-                              <TableRow
-                                key={i}
-                                sx={{
-                                  "&:last-child td, &:last-child th": {
-                                    border: 0,
-                                  },
-                                }}
-                              >
-                                <TableCell>{row.type}</TableCell>
-                                <TableCell>{row.value}</TableCell>
+                            {otherNumbersList.map((row, i) => (
+                              <TableRow key={i}>
+                                <TableCell className="border-b border-navy">
+                                  {i + 1}
+                                </TableCell>
+                                <TableCell className="border-b border-navy">
+                                  {row.type}
+                                </TableCell>
+                                <TableCell className="border-b border-navy">
+                                  {row.value}
+                                </TableCell>
                               </TableRow>
                             ))}
                           </TableBody>
                         </Table>
                       </TableContainer>
+                      <Button
+                        variant="contained"
+                        color="error"
+                        onClick={handleClose}
+                        size="small"
+                      >
+                        Close
+                      </Button>
                     </Box>
                   </Modal>
                 </div>

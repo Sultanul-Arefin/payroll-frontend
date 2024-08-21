@@ -19,6 +19,16 @@ import {
   Button,
   Stack,
   Autocomplete,
+  FormGroup,
+  FormControlLabel,
+  Switch,
+  Modal,
+  TableContainer,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
 } from "@mui/material";
 import PropTypes from "prop-types";
 import Loader from "src/components/Loader";
@@ -58,7 +68,22 @@ function a11yProps(index) {
   };
 }
 
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 600,
+  padding: 2,
+  bgcolor: "background.paper",
+  borderRadius: "16px",
+  boxShadow: 24,
+};
+
 export default function UpdateEmployee() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
   const { id } = useParams();
   const navigate = useNavigate();
   const [value, setValue] = React.useState(0);
@@ -77,15 +102,6 @@ export default function UpdateEmployee() {
     (country) => country.id === user_details?.country_id
   );
   const [selectedCountry, setSelectedCountry] = useState(null);
-  // useEffect(() => {
-  //   // If user_details.country_id exists, set the selected country
-  //   if (user_details?.country_id) {
-  //     const selectedCountry = coutnries.find(
-  //       (country) => country.id === user_details?.country_id
-  //     );
-  //     setSelectedCountry(selectedCountry);
-  //   }
-  // }, [coutnries, user_details?.country_id]);
 
   const handleCountryChange = (event, newValue) => {
     const selectedCountry = coutnries.find(
@@ -133,36 +149,35 @@ export default function UpdateEmployee() {
 
   const handleBlur = async () => {
     // if (email) {
-      try {
-        const response = await fetch(
-          "https://tellpe.com/api/v1/validate-employee-email",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization: `Bearer ${accessToken}`,
-            },
-            body: JSON.stringify({ email }),
-          }
-        );
-        if (!response.ok) {
-          throw new Error("Network response was not ok");
+    try {
+      const response = await fetch(
+        "https://tellpe.com/api/v1/validate-employee-email",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ email }),
         }
-
-        const data = await response.json();
-        if (data.status === "success") {
-          setEmailSuccessMsg(data.message);
-          setEmailErrorMsg("");
-          setUserEmail(email);
-        }
-        else if(data.status === 'error'){
-          setEmailSuccessMsg("");
-          setEmailErrorMsg(data.message);
-          setUserEmail("");
-        }
-      } catch (error) {
-        console.error("Error:", error);
+      );
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
       }
+
+      const data = await response.json();
+      if (data.status === "success") {
+        setEmailSuccessMsg(data.message);
+        setEmailErrorMsg("");
+        setUserEmail(email);
+      } else if (data.status === "error") {
+        setEmailSuccessMsg("");
+        setEmailErrorMsg(data.message);
+        setUserEmail("");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
     // }
   };
   const [dob, setDob] = useState("");
@@ -171,10 +186,74 @@ export default function UpdateEmployee() {
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
   const [userZipCode, setUserZipCide] = useState("");
-  const [userCountry, setUserCountry] = useState("");
-  const [userPassportNumber, setUserPassportNumber] = useState("");
+
   const [userNidNumber, setUserNidNumber] = useState("");
-  const [userTinNumber, setUserTinNumber] = useState("");
+  const [taxNumber, setTaxNumber] = useState("");
+  const [visaNumber, setVisaNumber] = useState("");
+  const [socialNumber, setSocialNumber] = useState("");
+  const [pensionNumber, setPensionNumber] = useState("");
+  const [workNumber, setWorkNumber] = useState("");
+
+  // Toggle states based on user_details
+  const [openNID, setOpenNID] = useState(false);
+  const [openTaxNumber, setOpenTaxNumber] = useState(false);
+  const [openVisaNumber, setOpenVisaNumber] = useState(false);
+  const [openSocialNumber, setOpenSocialNumber] = useState(false);
+  const [openPensionNumber, setOpenPensionNumber] = useState(false);
+  const [openWorkNumber, setOpenWorkNumber] = useState(false);
+  const [openOtherNumber, setOpenOtherNumber] = useState(false);
+  const [otherNumberName, setOtherNumberName] = useState("");
+  const [otherNumber, setOtherNumber] = useState("");
+  const [otherNumbersList, setOtherNumbersList] = useState([]);
+
+  const handleAddNumber = () => {
+    // Create a new object with the current input values
+    const newNumber = {
+      type: otherNumberName,
+      value: otherNumber,
+    };
+
+    // Add the new object to the list
+    setOtherNumbersList([...otherNumbersList, newNumber]);
+
+    // Clear the input fields after adding
+    setOtherNumberName("");
+    setOtherNumber("");
+  };
+
+  const handleRemoveNumber = (index) => {
+    // Filter out the object at the specified index
+    const updatedList = otherNumbersList.filter((_, i) => i !== index);
+  
+    // Update the state with the new list
+    setOtherNumbersList(updatedList);
+  };
+
+  // Use useEffect to update states based on user_details
+  useEffect(() => {
+    if (user_details) {
+      setUserNidNumber(user_details.national_identity_number || "");
+      setOpenNID(user_details.national_identity_number !== null);
+
+      setTaxNumber(user_details.tax_number || "");
+      setOpenTaxNumber(user_details.tax_number !== null);
+
+      setVisaNumber(user_details.visa_number || "");
+      setOpenVisaNumber(user_details.visa_number !== null);
+
+      setSocialNumber(user_details.social_security_number || "");
+      setOpenSocialNumber(user_details.social_security_number !== null);
+
+      setPensionNumber(user_details.pension_number || "");
+      setOpenPensionNumber(user_details.pension_number !== null);
+
+      setWorkNumber(user_details.work_permit_number || "");
+      setOpenWorkNumber(user_details.work_permit_number !== null);
+
+      setOtherNumbersList(user_details.others || []);
+      setOpenOtherNumber(user_details.others !== null);
+    }
+  }, [user_details]); // Dependency array ensures this runs when user_details changes
   //office information
   const [companyId, setCompanyId] = useState("");
   const [joiningDate, setJoiningDate] = useState("");
@@ -192,7 +271,6 @@ export default function UpdateEmployee() {
   //wages setup states
   const [fixed, isFixed] = useState(true);
   const [wages, setWages] = useState(null);
-  console.log(wages);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
   const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
   const [paidSickLeaveRate, setPaidSickLeaveRate] = useState(null);
@@ -278,9 +356,13 @@ export default function UpdateEmployee() {
     userCity && formData.append("user_city", userCity);
     userZipCode && formData.append("zip_code", userZipCode);
     selectedCountry && formData.append("country_id", selectedCountry);
-    userPassportNumber && formData.append("passport", userPassportNumber);
-    userNidNumber && formData.append("nid", userNidNumber);
-    userTinNumber && formData.append("tin", userTinNumber);
+    userNidNumber && formData.append("national_identity_number", userNidNumber);
+    taxNumber  && formData.append("tax_number", taxNumber);
+    socialNumber  && formData.append("social_security_number", socialNumber);
+    pensionNumber  && formData.append("pension_number", pensionNumber);
+    visaNumber  && formData.append("visa_number", visaNumber);
+    workNumber  && formData.append("work_permit_number", workNumber);
+    otherNumbersList.length > 0  && formData.append("others_number", JSON.stringify(otherNumbersList));
 
     //company information
     companyId && formData.append("company_id", companyId);
@@ -618,8 +700,18 @@ export default function UpdateEmployee() {
                       onBlur={handleBlur}
                       fullWidth
                     />
-                    {emailSuccessMsg !== "" && <p className="mt-8 ml-8 text-navy font-semibold"> {emailSuccessMsg} </p>}
-                    {emailErrorMsg !== "" && <p className="mt-8 ml-8 text-red-500 font-semibold"> {emailErrorMsg} </p>}
+                    {emailSuccessMsg !== "" && (
+                      <p className="mt-8 ml-8 text-navy font-semibold">
+                        {" "}
+                        {emailSuccessMsg}{" "}
+                      </p>
+                    )}
+                    {emailErrorMsg !== "" && (
+                      <p className="mt-8 ml-8 text-red-500 font-semibold">
+                        {" "}
+                        {emailErrorMsg}{" "}
+                      </p>
+                    )}
                   </div>
                   <Stack spacing={2}>
                     <Autocomplete
@@ -667,51 +759,308 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setUserZipCide(e.target.value)}
                   />
-                  {/* <TextField
-                    required
-                    label={t("EnterCountry")}
-                    name="country_id"
-                    defaultValue={
-                      userCountry ? userCountry : user_details?.country_id
-                    }
-                    onChange={(e) => setUserCountry(e.target.value)}
-                  /> */}
-                  <TextField
-                    required
-                    label={t("EnterPassportNumber")}
-                    name="passport"
-                    defaultValue={
-                      userPassportNumber
-                        ? userPassportNumber
-                        : user_details?.passport
-                    }
-                    onChange={(e) => setUserPassportNumber(e.target.value)}
-                  />
-                  <TextField
-                    required
-                    label={t("EnterNIDNumber")}
-                    name="nid"
-                    defaultValue={
-                      userNidNumber ? userNidNumber : user_details?.nid
-                    }
-                    onChange={(e) => setUserNidNumber(e.target.value)}
-                  />
-                  <TextField
-                    required
-                    label={t("EnterTinNumber")}
-                    name="tin"
-                    defaultValue={
-                      userTinNumber ? userTinNumber : user_details?.tin
-                    }
-                    onChange={(e) => setUserTinNumber(e.target.value)}
-                  />
+                  <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openNID}
+                            onChange={(e) => setOpenNID(e.target.checked)}
+                          />
+                        }
+                        label={t("EnterNIDNumber")}
+                      />
+                    </FormGroup>
+                    {openNID && (
+                      <TextField
+                        label={t("EnterNIDNumber")}
+                        name="nid"
+                        defaultValue={
+                          userNidNumber !== ""
+                            ? userNidNumber
+                            : user_details?.national_identity_number
+                        }
+                        onChange={(e) => setUserNidNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openWorkNumber}
+                            onChange={(e) =>
+                              setOpenWorkNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Work Permit Number"
+                      />
+                    </FormGroup>
+                    {openWorkNumber && (
+                      <TextField
+                        label="Enter Work Permit Number"
+                        defaultValue={
+                          workNumber !== ""
+                            ? workNumber
+                            : user_details?.work_permit_number
+                        }
+                        onChange={(e) => setWorkNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openTaxNumber}
+                            onChange={(e) => setOpenTaxNumber(e.target.checked)}
+                          />
+                        }
+                        label="Enter Tax Number"
+                      />
+                    </FormGroup>
+                    {openTaxNumber && (
+                      <TextField
+                        label="Enter Tax Number"
+                        defaultValue={
+                          taxNumber !== ""
+                            ? taxNumber
+                            : user_details?.tax_number
+                        }
+                        onChange={(e) => setTaxNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* Visa Number */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openVisaNumber}
+                            onChange={(e) =>
+                              setOpenVisaNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Visa Number"
+                      />
+                    </FormGroup>
+                    {openVisaNumber && (
+                      <TextField
+                        label="Enter Visa Number"
+                        value={
+                          visaNumber !== ""
+                            ? visaNumber
+                            : user_details?.visa_number
+                        }
+                        onChange={(e) => setVisaNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* Social Security Number */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openSocialNumber}
+                            onChange={(e) =>
+                              setOpenSocialNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Social Security Number"
+                      />
+                    </FormGroup>
+                    {openSocialNumber && (
+                      <TextField
+                        label="Enter Social Security Number"
+                        value={
+                          socialNumber !== ""
+                            ? socialNumber
+                            : user_details?.social_security_number
+                        }
+                        onChange={(e) => setSocialNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* Pension Number */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openPensionNumber}
+                            onChange={(e) =>
+                              setOpenPensionNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Pension Number"
+                      />
+                    </FormGroup>
+                    {openPensionNumber && (
+                      <TextField
+                        label="Enter Pension Number"
+                        value={
+                          pensionNumber !== ""
+                            ? pensionNumber
+                            : user_details?.pension_number
+                        }
+                        onChange={(e) => setPensionNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    <div className="flex justify-between">
+                      <FormGroup>
+                        <FormControlLabel
+                          control={
+                            <Switch
+                              checked={openOtherNumber}
+                              onChange={(e) =>
+                                setOpenOtherNumber(e.target.checked)
+                              }
+                            />
+                          }
+                          label="If you have any extra documents number, please enter here."
+                        />
+                      </FormGroup>
+                      <Button
+                        onClick={handleOpen}
+                        variant="contained"
+                        disabled={otherNumbersList?.length === 0}
+                        color="secondary"
+                        size="small"
+                      >
+                        View
+                      </Button>
+                    </div>
+
+                    {openOtherNumber && (
+                      <div className="flex gap-8 items-center">
+                        <TextField
+                          required
+                          label="Enter Other Document Name"
+                          value={otherNumberName}
+                          onChange={(e) => setOtherNumberName(e.target.value)}
+                          fullWidth
+                        />
+                        <TextField
+                          required
+                          label="Enter Other Document Number"
+                          value={otherNumber}
+                          onChange={(e) => setOtherNumber(e.target.value)}
+                          fullWidth
+                        />
+                        <Button
+                          variant="contained"
+                          color="secondary"
+                          type="submit"
+                          onClick={handleAddNumber}
+                          disabled={
+                            otherNumber === "" || otherNumberName === ""
+                          }
+                        >
+                          Add
+                        </Button>
+                      </div>
+                    )}
+
+                    <Modal
+                      open={open}
+                      onClose={handleClose}
+                      aria-labelledby="modal-modal-title"
+                      aria-describedby="modal-modal-description"
+                    >
+                      <Box sx={style}>
+                        <p className="font-semibold">
+                          Extra documents name & numbers
+                        </p>
+                        <TableContainer className="rounded-xl my-8">
+                          {" "}
+                          {/* Add rounded class here */}
+                          <Table
+                            aria-label="simple table"
+                            className="rounded-xl"
+                          >
+                            {" "}
+                            {/* Add rounded class here */}
+                            <TableHead className="bg-navy">
+                              <TableRow>
+                                <TableCell className="text-white">SL</TableCell>
+                                <TableCell className="text-white">
+                                  Document name
+                                </TableCell>
+                                <TableCell className="text-white">
+                                  Document number
+                                </TableCell>
+                                <TableCell className="text-white">
+                                  Action
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              {otherNumbersList?.map((row, i) => (
+                                <TableRow key={i}>
+                                  <TableCell className="border-b border-navy">
+                                    {i + 1}
+                                  </TableCell>
+                                  <TableCell className="border-b border-navy">
+                                    {row.type}
+                                  </TableCell>
+                                  <TableCell className="border-b border-navy">
+                                    {row.value}
+                                  </TableCell>
+                                  <TableCell className="border-b border-navy">
+                                    <Button
+                                      variant="contained"
+                                      color="error"
+                                      size="small"
+                                      onClick={()=> handleRemoveNumber(i)}
+                                    >
+                                      Remove
+                                    </Button>
+                                  </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                        <Button
+                          variant="contained"
+                          color="error"
+                          onClick={handleClose}
+                          size="small"
+                        >
+                          Close
+                        </Button>
+                      </Box>
+                    </Modal>
+                  </div>
                 </div>
                 <div className="flex justify-center mt-24">
                   <Button
                     variant="contained"
                     color="secondary"
                     onClick={() => setValue(1)}
-                    disabled={emailErrorMsg !== ''}
+                    disabled={emailErrorMsg !== ""}
                   >
                     {t("Next")}
                   </Button>
