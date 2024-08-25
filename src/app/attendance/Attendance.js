@@ -185,7 +185,7 @@ export default function Attendance() {
   // Array of day names
   const days = ["S", "M", "T", "W", "T", "F", "S"];
 
-  //get tasks information
+  //get attendance
   const { isLoading, isError, data, refetch } = useQuery(
     ["attendance"],
     fetchGetData
@@ -606,6 +606,24 @@ export default function Attendance() {
               <TableCell className="text-white font-semibold">
                 Given Time
               </TableCell>
+              <TableCell className="text-white font-semibold">
+                In Time
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                Out Time
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                Office Type
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                Work Time
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                Lunch Time
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                Office Hour
+              </TableCell>
               <TableCell className="text-white font-semibold">Status</TableCell>
               <TableCell className="text-white font-semibold">Action</TableCell>
             </TableRow>
@@ -616,10 +634,16 @@ export default function Attendance() {
                 key={i}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
               >
-                <TableCell>{a?.date}</TableCell>
-                <TableCell>{a?.created_at}</TableCell>
-                <TableCell className="uppercase">{a.status}</TableCell>
-                <TableCell className="flex gap-4">
+                <TableCell className="border-b-2">{a?.date}</TableCell>
+                <TableCell className="border-b-2">{a?.created_at}</TableCell>
+                <TableCell className="border-b-2">{a?.details[0]?.in_time}</TableCell>
+                <TableCell className="border-b-2">{a?.details[0]?.out_time}</TableCell>
+                <TableCell className="border-b-2">{a?.details[0]?.office_type}</TableCell>
+                <TableCell className="border-b-2">{a?.working_hours_per_day}</TableCell>
+                <TableCell className="border-b-2">{a?.lunch_and_others_per_day}</TableCell>
+                <TableCell className="border-b-2">{a?.total_office_hours}</TableCell>
+                <TableCell className="uppercase border-b-2">{a?.status}</TableCell>
+                <TableCell className="flex gap-4 border-b-2">
                   <button
                     aria-describedby={id}
                     variant="contained"
@@ -795,7 +819,10 @@ export default function Attendance() {
                   <DialogContent className="flex flex-col items-center gap-16">
                     <p className="text-xl font-semibold">Are you sure?</p>
                     <p>
-                      You want to delete attendance of <span className="font-semibold">{confirmBoxData?.date}</span>
+                      You want to delete attendance of{" "}
+                      <span className="font-semibold">
+                        {confirmBoxData?.date}
+                      </span>
                     </p>
                     <div className="flex gap-4">
                       <Button

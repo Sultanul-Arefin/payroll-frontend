@@ -140,7 +140,7 @@ export default function AttendanceManagement() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          setAnchorEl(null)
+          setAnchorEl(null);
           refetch();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -170,7 +170,7 @@ export default function AttendanceManagement() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          setAnchorEl(null)
+          setAnchorEl(null);
           refetch();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -196,7 +196,7 @@ export default function AttendanceManagement() {
               <Typography>{r?.date}</Typography>
             </AccordionSummary>
             <AccordionDetails>
-              <TableContainer component={Paper}>
+              <TableContainer className="shadow rounded">
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHead className="bg-navy">
                     <TableRow>
@@ -205,11 +205,19 @@ export default function AttendanceManagement() {
                       <TableCell className="text-white">
                         Attendance Time
                       </TableCell>
-                      <TableCell className="text-white">
-                        First In Time
+                      <TableCell className="text-white">In Time</TableCell>
+                      <TableCell className="text-white">Out Time</TableCell>
+                      <TableCell className="text-white font-semibold">
+                        Office Type
                       </TableCell>
-                      <TableCell className="text-white">
-                        Last Out Time
+                      <TableCell className="text-white font-semibold">
+                        Work Time
+                      </TableCell>
+                      <TableCell className="text-white font-semibold">
+                        Lunch Time
+                      </TableCell>
+                      <TableCell className="text-white font-semibold">
+                        Office Hour
                       </TableCell>
                       <TableCell className="text-white">Details</TableCell>
                     </TableRow>
@@ -222,22 +230,35 @@ export default function AttendanceManagement() {
                           "&:last-child td, &:last-child th": { border: 0 },
                         }}
                       >
-                        <TableCell component="th" scope="row">
+                        <TableCell component="th" scope="row" className="border-b-2">
                           {row?.user_name}
                         </TableCell>
-                        <TableCell component="th" scope="row">
+                        <TableCell component="th" scope="row" className="border-b-2">
                           {row?.user_email}
                         </TableCell>
-                        <TableCell component="th" scope="row">
-                          {row?.created_at}
+                        <TableCell component="th" scope="row" className="border-b-2">
+                          {r?.created_at}
                         </TableCell>
-                        <TableCell component="th" scope="row">
+                        <TableCell component="th" scope="row" className="border-b-2">
                           {row?.attendance_details[0]?.in_time}
                         </TableCell>
-                        <TableCell component="th" scope="row">
+                        <TableCell component="th" scope="row" className="border-b-2">
                           {row?.attendance_details[0]?.out_time}
                         </TableCell>
-                        <TableCell component="th" scope="row">
+                        <TableCell className="border-b-2">
+                          {row?.attendance_details[0]?.office_type}
+                        </TableCell>
+                        <TableCell className="border-b-2">
+                          {r?.working_hours_per_day}
+                        </TableCell>
+                        <TableCell className="border-b-2">
+                          {r?.lunch_and_others_per_day}
+                        </TableCell>
+                        <TableCell className="border-b-2">
+                          {r?.total_office_hours}
+                        </TableCell>
+
+                        <TableCell component="th" scope="row" className="border-b-2">
                           <button
                             aria-describedby={id}
                             variant="contained"
@@ -277,9 +298,11 @@ export default function AttendanceManagement() {
                                 Delete
                               </MenuItem>
                               <MenuItem
-                                onClick={() => handleAcceptAttendanceIndividual(
-                                  modalData[0]?.attendance_id
-                                )}
+                                onClick={() =>
+                                  handleAcceptAttendanceIndividual(
+                                    modalData[0]?.attendance_id
+                                  )
+                                }
                                 className="p-8"
                               >
                                 <CheckBox className="mr-5 text-green-500" />{" "}
