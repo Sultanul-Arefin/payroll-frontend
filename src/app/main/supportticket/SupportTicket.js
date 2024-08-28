@@ -96,9 +96,15 @@ export default function SupportTicket() {
                     {c?.status}
                   </TableCell>
                   <TableCell component="th" scope="row">
-                    <Button variant="contained" color="secondary" size="small">
-                      Details
-                    </Button>
+                    <Link to={`/support_ticket/${c?.id}`}>
+                      <Button
+                        variant="contained"
+                        color="secondary"
+                        size="small"
+                      >
+                        Details
+                      </Button>
+                    </Link>
                   </TableCell>
                 </TableRow>
               ))}

@@ -51,6 +51,7 @@ import SubmitTicket from "../main/supportticket/SubmitTicket";
 import EmployeeDetails from "../main/employee/EmployeeDetails";
 import PreviewTaxReport from "../digitalTaxReport/PreviewTaxReport";
 import PreviewSocialReport from "../digitalSocialReport/PreviewSocialReport";
+import SupportTicketDetails from "../main/supportticket/SupportTicketDetails";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -88,6 +89,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <SupportTicket/>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/support_ticket/:id",
+    element: (
+      <PrivateRoute>
+        <SupportTicketDetails/>
       </PrivateRoute>
     ),
   },
