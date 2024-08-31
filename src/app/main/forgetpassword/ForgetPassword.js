@@ -11,7 +11,7 @@ export default function ForgetPassword() {
     setLoader(true);
     e.preventDefault();
     const email = e.target.email.value;
-    fetch("https://tellpe.com/api/v1/forgot-password", {
+    fetch(`${process.env.REACT_APP_API_ROOT}/forgot-password`, {
       method: "POST",
       headers: {
         "content-type": "application/json",

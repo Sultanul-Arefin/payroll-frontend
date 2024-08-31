@@ -32,7 +32,7 @@ export default function StaffInteraction() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/user?is_staff_panel_given=0",
+          `${process.env.REACT_APP_API_ROOT}/user?is_staff_panel_given=0`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -67,7 +67,7 @@ export default function StaffInteraction() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/roles", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/roles`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -111,7 +111,7 @@ export default function StaffInteraction() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/activate-user`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/activate-user`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

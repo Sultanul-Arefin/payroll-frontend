@@ -64,10 +64,7 @@ export default function ViewStaff() {
   const id = open ? "simple-popover" : undefined;
   //get staffs
   useEffect(() => {
-    let url = `https://tellpe.com/api/v1/user?is_staff_panel_given=1&rows=${perPage}&cursor=${cursor}`;
-    // if (adminAccess) {
-    //   url += "&has_admin_access=1";
-    // }
+    let url = `${process.env.REACT_APP_API_ROOT}/user?is_staff_panel_given=1&rows=${perPage}&cursor=${cursor}`;
     const fetchData = async () => {
       setLoader(true);
       try {
@@ -120,7 +117,7 @@ export default function ViewStaff() {
     const fetchData = async () => {
       setLoader(true);
       try {
-        const response = await fetch("https://tellpe.com/api/v1/roles", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/roles`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -164,7 +161,7 @@ export default function ViewStaff() {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/update-password/${userId}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/update-password/${userId}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -183,6 +180,8 @@ export default function ViewStaff() {
       })
       .catch((error) => console.error(error));
   };
+
+  
   //handle update role
   const handleUpdateRole = () => {
     const payload = { role_id: role, _method: "PATCH" };
@@ -196,7 +195,7 @@ export default function ViewStaff() {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/update-role/${userId}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/update-role/${userId}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -215,6 +214,7 @@ export default function ViewStaff() {
       })
       .catch((error) => console.error(error));
   };
+
   return (
     <div className="p-24">
       <div className="flex justify-between items-center">
@@ -308,10 +308,6 @@ export default function ViewStaff() {
             >
               Prev
             </Button>
-            {/* <span style={{ margin: "0 10px" }}>
-          Page {currentPage} of{" "}
-          {Math.ceil(categoreiersDetailsData.length / perPage)}
-        </span> */}
             <Button
               disabled={!paginationMeta.next_cursor}
               onClick={() => handleNextPage(paginationMeta.next_cursor)}
@@ -369,6 +365,7 @@ export default function ViewStaff() {
               variant="contained"
               size="sm"
               className="bg-navy text-white rounded-full hover:text-navy"
+              disabled={updateLoading}
             >
               Update
             </Button>
@@ -421,6 +418,7 @@ export default function ViewStaff() {
               variant="contained"
               size="sm"
               className="bg-navy text-white rounded-full hover:text-navy"
+              disabled={updateLoading}
             >
               Update
             </Button>

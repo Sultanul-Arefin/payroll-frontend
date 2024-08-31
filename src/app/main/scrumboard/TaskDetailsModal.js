@@ -46,7 +46,7 @@ export default function TaskDetailsModal({
     const fetchData = async () => {
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch("https://tellpe.com/api/v1/user", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -101,7 +101,7 @@ export default function TaskDetailsModal({
       body: JSON.stringify(postData),
     };
     fetch(
-      `https://tellpe.com/api/v1/update-task/${taskDetails.id}`,
+      `${process.env.REACT_APP_API_ROOT}/update-task/${taskDetails.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -133,7 +133,7 @@ export default function TaskDetailsModal({
       body: formdata,
     };
     fetch(
-      `https://tellpe.com/api/v1/add-comment/${taskDetails.id}`,
+      `${process.env.REACT_APP_API_ROOT}/add-comment/${taskDetails.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -193,7 +193,7 @@ export default function TaskDetailsModal({
       body: formdata,
     };
     fetch(
-      `https://tellpe.com/api/v1/update-task-status/${taskDetails.id}`,
+      `${process.env.REACT_APP_API_ROOT}/update-task-status/${taskDetails.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -236,7 +236,7 @@ export default function TaskDetailsModal({
       body: formdata,
     };
     fetch(
-      `https://tellpe.com/api/v1/update-task-percentage/${taskDetails.id}`,
+      `${process.env.REACT_APP_API_ROOT}/update-task-percentage/${taskDetails.id}`,
       requestOptions
     )
       .then((response) => response.json())

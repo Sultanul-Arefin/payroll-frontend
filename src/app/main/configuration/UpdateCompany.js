@@ -13,6 +13,7 @@ export default function UpdateCompany() {
   const [updatedCompanyLogo, setUpdatedCompanyLogo] = useState(null);
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
   const { t } = useTranslation();
@@ -42,7 +43,7 @@ export default function UpdateCompany() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch("https://tellpe.com/api/v1/company", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -75,6 +76,7 @@ export default function UpdateCompany() {
 
   //update company function
   const handleUpdateCompany = (e) => {
+    setUpdateLoading(true);
     e.preventDefault();
     const form = e.target;
     const company_name = form.company_name.value;
@@ -119,17 +121,19 @@ export default function UpdateCompany() {
       },
       body: formdata,
     };
-    fetch(`https://tellpe.com/api/v1/company/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/company/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           navigate("/company/details");
           toast.success(jsonResponse.message);
+          setUpdateLoading(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
+            setUpdateLoading(false);
           }
         }
       })
@@ -282,7 +286,7 @@ export default function UpdateCompany() {
               label={t("CompanyContactPersonPhone")}
             />
           </div>
-          <Button variant="contained" color="secondary" type="submit">
+          <Button variant="contained" color="secondary" type="submit" disabled={updateLoading}>
             {t("CompanyUpdateButton")}
           </Button>
         </form>

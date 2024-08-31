@@ -31,7 +31,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
+          `${process.env.REACT_APP_API_ROOT}/employee-salary-items?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -59,7 +59,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/employee-salary-items-calculation?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
+          `${process.env.REACT_APP_API_ROOT}/employee-salary-items-calculation?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -84,7 +84,7 @@ export default function PayslipSetup() {
   }, []);
   //handle Run Payslip
   const handleRunPayslip = () => {
-    fetch(`https://tellpe.com/api/v1/run-payslip`, {
+    fetch(`${process.env.REACT_APP_API_ROOT}/run-payslip`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

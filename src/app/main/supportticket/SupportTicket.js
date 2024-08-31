@@ -22,7 +22,7 @@ export default function SupportTicket() {
       setLoader(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/support-tickets",
+          `${process.env.REACT_APP_API_ROOT}/support-tickets`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,

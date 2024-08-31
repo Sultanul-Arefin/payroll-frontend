@@ -29,7 +29,7 @@ export default function CreatePayslipItems() {
   //get salary items
   useEffect(() => {
     if (serviceId) {
-      fetch(`https://tellpe.com/api/v1/salary-items/${serviceId}`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/salary-items/${serviceId}`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -44,7 +44,7 @@ export default function CreatePayslipItems() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/salary-items-categories?add_new_salary_item=1",
+          `${process.env.REACT_APP_API_ROOT}/salary-items-categories?add_new_salary_item=1`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -79,7 +79,7 @@ export default function CreatePayslipItems() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -103,7 +103,7 @@ export default function CreatePayslipItems() {
   //get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -150,7 +150,7 @@ export default function CreatePayslipItems() {
       body: JSON.stringify(postData),
     };
     fetch(
-      `https://tellpe.com/api/v1/associate-salary-items-with-employees`,
+      `${process.env.REACT_APP_API_ROOT}/associate-salary-items-with-employees`,
       requestOptions
     )
       .then((response) => response.json())

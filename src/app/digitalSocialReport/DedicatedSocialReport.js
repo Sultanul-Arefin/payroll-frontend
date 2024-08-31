@@ -19,7 +19,7 @@ export default function DedicatedSocialReport() {
     formData.append("user_name", user_name);
     formData.append("country_name", country_name);
     formData.append("file_name", file);
-    fetch(`https://tellpe.com/api/v1/upload-dedicated-digital-social-report`, {
+    fetch(`${process.env.REACT_APP_API_ROOT}/upload-dedicated-digital-social-report`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${accessToken}`,

@@ -46,7 +46,7 @@ export default function HolidayDetailsDialogue({
       },
       body: JSON.stringify(postData),
     };
-    fetch(`https://tellpe.com/api/v1/leave-status`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/leave-status`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

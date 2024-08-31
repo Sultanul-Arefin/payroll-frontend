@@ -37,7 +37,7 @@ export default function CompanyDetails() {
       setLoading(true);
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch("https://tellpe.com/api/v1/company", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },

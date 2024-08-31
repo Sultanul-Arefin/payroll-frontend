@@ -35,7 +35,7 @@ function UserNavbarHeader() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/user-information",
+          `${process.env.REACT_APP_API_ROOT}/user-information`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,

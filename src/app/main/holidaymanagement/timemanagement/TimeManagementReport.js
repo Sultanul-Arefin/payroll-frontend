@@ -52,7 +52,7 @@ export default function TimeManagementReport() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -87,7 +87,7 @@ export default function TimeManagementReport() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/time-management-report?department_id=${department}&year=${year}`,
+          `${process.env.REACT_APP_API_ROOT}/time-management-report?department_id=${department}&year=${year}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

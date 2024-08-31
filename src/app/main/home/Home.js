@@ -11,7 +11,6 @@ import { Button } from "@mui/material";
 export default function Home() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [chartData, setChartData] = useState([]);
-
   const [chartFormat, setChartFormat] = useState(2);
   //reload site for get permission
   const [shouldReload, setShouldReload] = useState(true);
@@ -35,7 +34,7 @@ export default function Home() {
       // setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/dashboard/last-12-months-data",
+          `${process.env.REACT_APP_API_ROOT}/dashboard/last-12-months-data`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,

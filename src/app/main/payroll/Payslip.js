@@ -126,7 +126,7 @@ export default function Payslip() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -150,7 +150,7 @@ export default function Payslip() {
   // get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -177,9 +177,9 @@ export default function Payslip() {
   // get payslips data
   let url;
   if (userInfo?.user_role === "EMPLOYEE") {
-    url = `https://tellpe.com/api/v1/payslips?employee_id=${userId}`;
+    url = `${process.env.REACT_APP_API_ROOT}/payslips?employee_id=${userId}`;
   } else {
-    url = `https://tellpe.com/api/v1/payslips?rows=${perPage}&cursor=${cursor}`;
+    url = `${process.env.REACT_APP_API_ROOT}/payslips?rows=${perPage}&cursor=${cursor}`;
   }
   useEffect(() => {
     const fetchData = async () => {
@@ -222,7 +222,7 @@ export default function Payslip() {
       to_date,
       payment_date,
     };
-    fetch(`https://tellpe.com/api/v1/request-for-payslip`, {
+    fetch(`${process.env.REACT_APP_API_ROOT}/request-for-payslip`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -257,7 +257,7 @@ export default function Payslip() {
       to_date,
       payment_date,
     };
-    fetch(`https://tellpe.com/api/v1/run-department-wise-payslip`, {
+    fetch(`${process.env.REACT_APP_API_ROOT}/run-department-wise-payslip`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -293,7 +293,7 @@ export default function Payslip() {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/delete-payslip/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/delete-payslip/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

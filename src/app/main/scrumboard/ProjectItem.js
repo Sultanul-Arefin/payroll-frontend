@@ -35,7 +35,7 @@ function ProjectItem({ board, setStatus }) {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/update-status/${board.id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/update-status/${board.id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

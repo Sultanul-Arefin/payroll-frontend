@@ -14,7 +14,7 @@ export default function HomeCalendar() {
       // setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/dashboard/holiday",
+          `${process.env.REACT_APP_API_ROOT}/dashboard/holiday`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

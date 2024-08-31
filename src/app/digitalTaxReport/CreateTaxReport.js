@@ -52,7 +52,7 @@ export default function CreateTaxReport() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch("https://tellpe.com/api/v1/company", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -95,7 +95,7 @@ export default function CreateTaxReport() {
       },
       body: formdata,
     };
-    fetch(`https://tellpe.com/api/v1/create-digital-tax-report`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/create-digital-tax-report`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

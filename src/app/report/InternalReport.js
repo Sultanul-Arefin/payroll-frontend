@@ -48,7 +48,7 @@ export default function InternalReport() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
           },
@@ -80,7 +80,7 @@ export default function InternalReport() {
   //get employee data
   useEffect(() => {
     if (department !== "") {
-      let url = `https://tellpe.com/api/v1/user?is_activated=1&department_id=${department}`;
+      let url = `${process.env.REACT_APP_API_ROOT}/user?is_activated=1&department_id=${department}`;
       const fetchData = async () => {
         try {
           const response = await fetch(url, {
@@ -116,11 +116,11 @@ export default function InternalReport() {
   //get reports
   const fetchData = async () => {
     setLoader(true);
-    let url = `https://tellpe.com/api/v1/internal-report?type=${type}&department_id=${department}&employee_id=${employee}`;
+    let url = `${process.env.REACT_APP_API_ROOT}/internal-report?type=${type}&department_id=${department}&employee_id=${employee}`;
     if (type === "yearly") {
-      url = `https://tellpe.com/api/v1/internal-report?type=${type}&department_id=${department}&employee_id=${employee}&year=${year}`;
+      url = `${process.env.REACT_APP_API_ROOT}/internal-report?type=${type}&department_id=${department}&employee_id=${employee}&year=${year}`;
     } else if (type === "monthly") {
-      url = `https://tellpe.com/api/v1/internal-report?type=${type}&department_id=${department}&employee_id=${employee}&month=${month}`;
+      url = `${process.env.REACT_APP_API_ROOT}/internal-report?type=${type}&department_id=${department}&employee_id=${employee}&month=${month}`;
     }
     try {
       const response = await fetch(url, {

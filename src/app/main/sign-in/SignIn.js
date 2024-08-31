@@ -7,7 +7,7 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { MoonLoader } from "react-spinners";
 import { IconButton, InputAdornment } from "@mui/material";
 import { Email, Visibility, VisibilityOff } from "@mui/icons-material";
@@ -47,7 +47,7 @@ function SignInPage() {
       return;
     }
     const loginData = { email, password };
-    fetch("https://tellpe.com/api/v1/login", {
+    fetch(`${process.env.REACT_APP_API_ROOT}/login`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
@@ -74,7 +74,7 @@ function SignInPage() {
           localStorage.setItem("packageId", data.data.packageId);
           localStorage.setItem("role", data.data.role);
           // Additional API Call
-          fetch("https://tellpe.com/api/v1/permissions/users", {
+          fetch(`${process.env.REACT_APP_API_ROOT}/permissions/users`, {
             headers: {
               Authorization: `Bearer ${data.data.token}`, // Use the newly received token
             },

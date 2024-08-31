@@ -40,7 +40,7 @@ export default function DepartmentWiseReport() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -76,7 +76,7 @@ export default function DepartmentWiseReport() {
       const fetchData = async () => {
         try {
           const response = await fetch(
-            `https://tellpe.com/api/v1/department-wise-report?department_id=${department}&month=${month}`,
+            `${process.env.REACT_APP_API_ROOT}/department-wise-report?department_id=${department}&month=${month}`,
             {
               headers: {
                 Authorization: `Bearer ${accessToken}`,

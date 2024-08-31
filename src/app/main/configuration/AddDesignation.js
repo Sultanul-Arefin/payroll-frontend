@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
-// import PostHeader from "src/helpers/PostHeader";
-import { Button, Card, CircularProgress, TextField } from "@mui/material";
+import { Button, Card, TextField } from "@mui/material";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
@@ -40,7 +39,7 @@ export default function AddDesignation() {
     fetchGetData
   );
   async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/designation`, {
+    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/designation`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -73,7 +72,7 @@ export default function AddDesignation() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/designation/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/designation/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -108,7 +107,7 @@ export default function AddDesignation() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/designation`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/designation`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -148,7 +147,6 @@ export default function AddDesignation() {
             className="flex items-center gap-8"
           >
             {t("Add")}
-            {postloading && <CircularProgress size={16} color="inherit" />}
           </Button>
         </form>
       </Card>

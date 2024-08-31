@@ -67,7 +67,7 @@ export default function ResetPassword() {
       setLoader(false);
     } else {
       setErr("");
-      fetch(`https://tellpe.com/api/v1/reset-password`, requestOptions)
+      fetch(`${process.env.REACT_APP_API_ROOT}/reset-password`, requestOptions)
         .then((response) => response.json())
         .then((jsonResponse) => {
           if (jsonResponse.status === "success") {

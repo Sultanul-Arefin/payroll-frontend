@@ -98,7 +98,7 @@ export default function HomeAgenda() {
   //get agenda datas
   const { data: agendas, refetch } = useQuery(["agenda"], fetchGetData);
   async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/agenda`, {
+    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/agenda`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
       },
@@ -141,7 +141,7 @@ export default function HomeAgenda() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/agenda`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/agenda`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -202,7 +202,7 @@ export default function HomeAgenda() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/agenda/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/agenda/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -220,37 +220,9 @@ export default function HomeAgenda() {
       })
       .catch((error) => console.error(error));
   };
-
-  //get all agenda data
-  // useEffect(() => {
-  //   let url = "https://tellpe.com/api/v1/agenda";
-  //   const fetchData = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const response = await fetch(url, {
-  //         headers: {
-  //           Authorization: `Bearer ${accessToken}`,
-  //         },
-  //       });
-  //       if (response.status === 401) {
-  //         navigate("/sign-in");
-  //         return;
-  //       }
-
-  //       const jsonData = await response.json();
-  //       setAgenda(jsonData?.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //     setLoading(false);
-  //   };
-
-  //   fetchData();
-  // }, []);
-
   //get all agenda calendar data
   useEffect(() => {
-    let url = "https://tellpe.com/api/v1/calendar-agenda";
+    let url = `${process.env.REACT_APP_API_ROOT}/calendar-agenda`;
     const fetchData = async () => {
       setLoading(true);
       try {
@@ -287,7 +259,7 @@ export default function HomeAgenda() {
 
   //delete agenda
   async function deleteDataWithToken(dataId) {
-    const url = `https://tellpe.com/api/v1/agenda/${dataId}`;
+    const url = `${process.env.REACT_APP_API_ROOT}/agenda/${dataId}`;
     try {
       const response = await fetch(url, {
         method: "DELETE",

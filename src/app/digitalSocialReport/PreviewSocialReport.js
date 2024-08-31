@@ -36,7 +36,7 @@ export default function PreviewSocialReport() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch("https://tellpe.com/api/v1/company", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -80,7 +80,7 @@ export default function PreviewSocialReport() {
       },
       body: formdata,
     };
-    fetch(`https://tellpe.com/api/v1/create-digital-social-report`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/create-digital-social-report`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -111,7 +111,7 @@ export default function PreviewSocialReport() {
       },
       body: formdata,
     };
-    fetch(`https://tellpe.com/api/v1/send-digital-social-report`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/send-digital-social-report`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

@@ -18,7 +18,7 @@ export default function HomeCompanyOverview() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/dashboard/total/employee",
+          `${process.env.REACT_APP_API_ROOT}/dashboard/total/employee`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -46,7 +46,7 @@ export default function HomeCompanyOverview() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/dashboard/total/department",
+          `${process.env.REACT_APP_API_ROOT}/dashboard/total/department`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -74,7 +74,7 @@ export default function HomeCompanyOverview() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/dashboard/total-paid-salary",
+          `${process.env.REACT_APP_API_ROOT}/dashboard/total-paid-salary`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -102,7 +102,7 @@ export default function HomeCompanyOverview() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/dashboard/total-staff-cost",
+          `${process.env.REACT_APP_API_ROOT}/dashboard/total-staff-cost`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

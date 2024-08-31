@@ -41,7 +41,7 @@ export default function CreateSocialReport() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch("https://tellpe.com/api/v1/company", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -85,7 +85,7 @@ export default function CreateSocialReport() {
       body: formdata,
     };
     fetch(
-      `https://tellpe.com/api/v1/create-digital-social-report`,
+      `${process.env.REACT_APP_API_ROOT}/create-digital-social-report`,
       requestOptions
     )
       .then((response) => response.json())

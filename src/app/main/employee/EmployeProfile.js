@@ -31,7 +31,7 @@ export default function EmployeProfile() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`https://tellpe.com/api/v1/user/${id}`, {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user/${id}`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
           },

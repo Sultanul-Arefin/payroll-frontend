@@ -82,7 +82,7 @@ export default function CategoreyListDetails() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/salary-items-value-against-category?salary_items_category_id=${id}&rows=${perPage}&cursor=${cursor}`,
+          `${process.env.REACT_APP_API_ROOT}/salary-items-value-against-category?salary_items_category_id=${id}&rows=${perPage}&cursor=${cursor}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
@@ -122,7 +122,7 @@ export default function CategoreyListDetails() {
     };
 
     fetch(
-      `https://tellpe.com/api/v1/salary-item-amount/${modalData.id}`,
+      `${process.env.REACT_APP_API_ROOT}/salary-item-amount/${modalData.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -158,7 +158,7 @@ export default function CategoreyListDetails() {
     };
 
     fetch(
-      `https://tellpe.com/api/v1/salary-item-amount/${modalData.id}`,
+      `${process.env.REACT_APP_API_ROOT}/salary-item-amount/${modalData.id}`,
       requestOptions
     )
       .then((response) => response.json())

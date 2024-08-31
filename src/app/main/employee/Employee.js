@@ -44,7 +44,6 @@ export default function Employee() {
   const popid = open ? "simple-popover" : undefined;
 
   const [paginationMeta, setPaginationMeta] = useState({});
-  console.log(paginationMeta);
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(15);
   const [cursor, setCursor] = useState("");
@@ -54,11 +53,11 @@ export default function Employee() {
     let url = "";
 
     if (searchInput) {
-      url = `https://tellpe.com/api/v1/user?search=${searchInput}&rows=${perPage}&cursor=${cursor}`;
+      url = `${process.env.REACT_APP_API_ROOT}/user?search=${searchInput}&rows=${perPage}&cursor=${cursor}`;
     } else if (isActive === 0) {
-      url = `https://tellpe.com/api/v1/user?is_activated=0&rows=${perPage}&cursor=${cursor}`;
+      url = `${process.env.REACT_APP_API_ROOT}/user?is_activated=0&rows=${perPage}&cursor=${cursor}`;
     } else {
-      url = `https://tellpe.com/api/v1/user?is_activated=1&rows=${perPage}&cursor=${cursor}`;
+      url = `${process.env.REACT_APP_API_ROOT}/user?is_activated=1&rows=${perPage}&cursor=${cursor}`;
     }
 
     if (adminAccess) {
@@ -125,7 +124,7 @@ export default function Employee() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/user/${selectedId}/status`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/user/${selectedId}/status`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -170,11 +169,6 @@ export default function Employee() {
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
-          {/* <FormControlLabel
-            onChange={() => setAdminAccess(!adminAccess)}
-            control={<Switch />}
-            label="Admin Access"
-          /> */}
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />
             <input
@@ -301,10 +295,6 @@ export default function Employee() {
             >
               Prev
             </Button>
-            {/* <span style={{ margin: "0 10px" }}>
-              Page {currentPage} of{" "}
-              {Math.ceil(categoreiersDetailsData.length / perPage)}
-            </span> */}
             <Button
               disabled={!paginationMeta.next_cursor}
               onClick={() => handleNextPage(paginationMeta.next_cursor)}

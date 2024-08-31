@@ -21,7 +21,7 @@ export default function Projects() {
       try {
         const accessToken = localStorage.getItem("accessToken");
         const response = await fetch(
-          `https://tellpe.com/api/v1/projects?status=${status}`,
+          `${process.env.REACT_APP_API_ROOT}/projects?status=${status}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

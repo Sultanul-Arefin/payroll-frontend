@@ -51,7 +51,7 @@ export default function RequestLeave({ setValue }) {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/leave-store`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/leave-store`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -73,7 +73,7 @@ export default function RequestLeave({ setValue }) {
     const fetchData = async () => {
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch("https://tellpe.com/api/v1/leave-types", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/leave-types`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },

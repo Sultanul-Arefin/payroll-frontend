@@ -19,7 +19,7 @@ export default function TerminateEmployee() {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/terminate-employee?employee_id=${id}`,
+          `${process.env.REACT_APP_API_ROOT}/terminate-employee?employee_id=${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,

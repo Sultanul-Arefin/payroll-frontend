@@ -1,12 +1,10 @@
 import Badge from "@mui/material/Badge";
 import IconButton from "@mui/material/IconButton";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import withReducer from "app/store/withReducer";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import reducer from "./store";
-import { selectNotifications } from "./store/dataSlice";
 import { toggleNotificationPanel } from "./store/stateSlice";
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 function NotificationPanelToggleButton(props) {
@@ -17,7 +15,7 @@ function NotificationPanelToggleButton(props) {
   const { isError, data } = useQuery(["notifications"], fetchGetData);
   async function fetchGetData() {
     const response = await fetch(
-      `https://tellpe.com/api/v1/notifications/un-read`,
+      `${process.env.REACT_APP_API_ROOT}/notifications/un-read`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("accessToken")}`,

@@ -106,7 +106,7 @@ function NotificationPanel(props) {
   );
   async function fetchGetData() {
     const response = await fetch(
-      `https://tellpe.com/api/v1/notifications/un-read`,
+      `${process.env.REACT_APP_API_ROOT}/notifications/un-read`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -134,7 +134,7 @@ function NotificationPanel(props) {
     setOpen(true);
     setDialoge(item);
     if (item.read_at == null || item.read_at == "") {
-      fetch(`https://tellpe.com/api/v1/notifications/${item?.id}/mark/read`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/notifications/${item?.id}/mark/read`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

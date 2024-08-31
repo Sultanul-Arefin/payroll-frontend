@@ -52,6 +52,7 @@ import EmployeeDetails from "../main/employee/EmployeeDetails";
 import PreviewTaxReport from "../digitalTaxReport/PreviewTaxReport";
 import PreviewSocialReport from "../digitalSocialReport/PreviewSocialReport";
 import SupportTicketDetails from "../main/supportticket/SupportTicketDetails";
+import ChangePassword from "../main/changepassword/ChangePassword";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -445,6 +446,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <InternalReport />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/change_password",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ChangePassword />{" "}
       </PrivateRoute>
     ),
   },

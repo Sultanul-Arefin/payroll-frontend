@@ -96,7 +96,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/task`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/task`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -129,7 +129,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
     };
 
     fetch(
-      `https://tellpe.com/api/v1/update-project-column/${d.id}`,
+      `${process.env.REACT_APP_API_ROOT}/update-project-column/${d.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -184,7 +184,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/change-column-index`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/change-column-index`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

@@ -105,7 +105,7 @@ export default function QuickpayslipSettings() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/add-payslip-settings`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/add-payslip-settings`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -137,7 +137,7 @@ export default function QuickpayslipSettings() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/add-leave-days`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/add-leave-days`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -161,7 +161,7 @@ export default function QuickpayslipSettings() {
       setLoader(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/view-payslip-settings",
+          `${process.env.REACT_APP_API_ROOT}/view-payslip-settings`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
@@ -214,7 +214,7 @@ export default function QuickpayslipSettings() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/view-leave-days",
+          `${process.env.REACT_APP_API_ROOT}/view-leave-days`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
@@ -307,13 +307,11 @@ export default function QuickpayslipSettings() {
                   workingDayPerWeek === "" ||
                   workingHoursPerDay === "" ||
                   lunchHoursPerDay === "" ||
-                  workingHoursPerWeek === ""
+                  workingHoursPerWeek === "" ||
+                  updateCompanyLoader
                 }
               >
                 Update
-                {updateCompanyLoader && (
-                  <CircularProgress size={16} color="inherit" />
-                )}
               </Button>
             )}
           </section>
@@ -360,68 +358,13 @@ export default function QuickpayslipSettings() {
                 variant="contained"
                 color="secondary"
                 className="mt-16 flex items-center gap-8"
+                disabled={updateLeaveLoader}
               >
                 Update
-                {updateLeaveLoader && (
-                  <CircularProgress size={16} color="inherit" />
-                )}
               </Button>
             )}
           </section>
-          {/* <section className="mt-48">
-        <div className="flex justify-between items-center">
-          <Typography variant="h6" className="font-semibold mb-16">
-            REGULATED MINIMUM BASE RATE
-          </Typography>
-          <Button
-            onClick={() => setEditRegulated(!editRegulated)}
-            variant="contained"
-            color="secondary"
-            size="small"
-          >
-            {editRegulated ? "Edit" : "Cancel"}
-          </Button>
-        </div>
-        <div className="mt-24">
-          <TableContainer component={Paper}>
-            <Table>
-              <TableHead>
-                <TableRow>
-                  {columns.map((column, index) => (
-                    <TableCell key={index}>{column}</TableCell>
-                  ))}
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                <TableRow>
-                  {columns.map((column, index) => (
-                    <TableCell key={index}>
-                      <TextField
-                        variant="outlined"
-                        fullWidth
-                        type="number"
-                        value={values[column]}
-                        disabled={editRegulated}
-                        onChange={(e) => handleChange(column, e.target.value)}
-                      />
-                    </TableCell>
-                  ))}
-                </TableRow>
-              </TableBody>
-            </Table>
-          </TableContainer>
-        </div>
-        {!editRegulated && (
-          <Button
-            onClick={() => setEditRegulated(!editRegulated)}
-            variant="contained"
-            color="secondary"
-            className="mt-16"
-          >
-            Update
-          </Button>
-        )}
-      </section> */}
+          
         </Paper>
       )}
     </>

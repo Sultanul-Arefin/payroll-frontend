@@ -45,7 +45,7 @@ export default function AddLeaveRequest() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -78,7 +78,7 @@ export default function AddLeaveRequest() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/user?department_id=${department}`,
+          `${process.env.REACT_APP_API_ROOT}/user?department_id=${department}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -113,7 +113,7 @@ export default function AddLeaveRequest() {
     const fetchData = async () => {
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch("https://tellpe.com/api/v1/leave-types", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/leave-types`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -147,7 +147,7 @@ export default function AddLeaveRequest() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/leave-store`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/leave-store`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

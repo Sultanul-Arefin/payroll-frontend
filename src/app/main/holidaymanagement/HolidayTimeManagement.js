@@ -48,7 +48,7 @@ export default function HolidayTimeManagement() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -72,7 +72,7 @@ export default function HolidayTimeManagement() {
   //get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -83,16 +83,16 @@ export default function HolidayTimeManagement() {
   }, [departmentId]);
 
   //get requested leave list
-  let url = 'https://tellpe.com/api/v1/leave-list';
+  let url = `${process.env.REACT_APP_API_ROOT}/leave-list`;
   if (employeeId !== null && departmentId !== null) {
     // If both employeeId and departmentId are present
-    url = `https://tellpe.com/api/v1/leave-list?user_id=${employeeId}&department_id=${departmentId}`;
+    url = `${process.env.REACT_APP_API_ROOT}/leave-list?user_id=${employeeId}&department_id=${departmentId}`;
   } else if (employeeId !== null) {
     // If only employeeId is present
-    url = `https://tellpe.com/api/v1/leave-list?user_id=${employeeId}`;
+    url = `${process.env.REACT_APP_API_ROOT}/leave-list?user_id=${employeeId}`;
   } else if (departmentId !== null) {
     // If only departmentId is present
-    url = `https://tellpe.com/api/v1/leave-list?department_id=${departmentId}`;
+    url = `${process.env.REACT_APP_API_ROOT}/leave-list?department_id=${departmentId}`;
   }
 
   const fetchGetData = async () => {

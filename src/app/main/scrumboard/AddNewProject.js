@@ -26,7 +26,7 @@ export default function AddNewProject() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/projects`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/projects`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

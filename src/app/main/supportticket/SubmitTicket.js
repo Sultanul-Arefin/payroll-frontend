@@ -26,7 +26,7 @@ export default function SubmitTicket() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/help-article-category",
+          `${process.env.REACT_APP_API_ROOT}/help-article-category`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -61,7 +61,7 @@ export default function SubmitTicket() {
   useEffect(() => {
     if (moduleId) {
       fetch(
-        `https://tellpe.com/api/v1/help-articles?help_article_category_id=${moduleId}`,
+        `${process.env.REACT_APP_API_ROOT}/help-articles?help_article_category_id=${moduleId}`,
         {
           headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -95,7 +95,7 @@ export default function SubmitTicket() {
       },
       body: JSON.stringify(postData),
     };
-    fetch(`https://tellpe.com/api/v1/support-tickets`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/support-tickets`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

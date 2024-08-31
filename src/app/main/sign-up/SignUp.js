@@ -34,7 +34,7 @@ export default function SignUp() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/package-list");
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/package-list`);
         const jsonData = await response.json();
         setPackages(jsonData.data);
       } catch (error) {
@@ -48,7 +48,7 @@ export default function SignUp() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/country-list");
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/country-list`);
         const jsonData = await response.json();
         setCountries(jsonData.data);
       } catch (error) {
@@ -92,7 +92,7 @@ export default function SignUp() {
         user_city,
         country_id: selectedCountry,
       };
-      fetch("https://tellpe.com/api/v1/register", {
+      fetch(`${process.env.REACT_APP_API_ROOT}/register`, {
         method: "POST",
         headers: {
           "content-type": "application/json",

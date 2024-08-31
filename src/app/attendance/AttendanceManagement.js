@@ -63,7 +63,7 @@ export default function AttendanceManagement() {
   );
   async function fetchGetData() {
     const response = await fetch(
-      `https://tellpe.com/api/v1/requested-attendance`,
+      `${process.env.REACT_APP_API_ROOT}/requested-attendance`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -102,7 +102,7 @@ export default function AttendanceManagement() {
     };
 
     fetch(
-      `https://tellpe.com/api/v1/approve-all-attendance-by-date`,
+      `${process.env.REACT_APP_API_ROOT}/approve-all-attendance-by-date`,
       requestOptions
     )
       .then((response) => response.json())
@@ -133,7 +133,7 @@ export default function AttendanceManagement() {
       body: JSON.stringify(postData),
     };
     fetch(
-      `https://tellpe.com/api/v1/approve-individual-attendance/${id} `,
+      `${process.env.REACT_APP_API_ROOT}/approve-individual-attendance/${id} `,
       requestOptions
     )
       .then((response) => response.json())
@@ -165,7 +165,7 @@ export default function AttendanceManagement() {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/attendance/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/attendance/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

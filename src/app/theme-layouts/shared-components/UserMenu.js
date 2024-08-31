@@ -23,7 +23,7 @@ function UserMenu(props) {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/user-information",
+          `${process.env.REACT_APP_API_ROOT}/user-information`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
@@ -70,7 +70,7 @@ function UserMenu(props) {
   //logout user
   const handleLogOut = () => {
     const token = localStorage.getItem("accessToken");
-    fetch("https://tellpe.com/api/v1/logout", {
+    fetch(`${process.env.REACT_APP_API_ROOT}/logout`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -145,9 +145,15 @@ function UserMenu(props) {
               </ListItemIcon>
               <ListItemText primary="Support Ticket" />
             </MenuItem>
+            <MenuItem component={Link} to="change_password" role="button">
+              <ListItemIcon className="min-w-40">
+                <FuseSvgIcon>heroicons-outline:lock-open </FuseSvgIcon>
+              </ListItemIcon>
+              <ListItemText primary="Change Password" />
+            </MenuItem>
             <MenuItem onClick={handleLogOut} role="button">
               <ListItemIcon className="min-w-40">
-                <FuseSvgIcon>heroicons-outline:lock-open</FuseSvgIcon>
+                <FuseSvgIcon>heroicons-outline:logout</FuseSvgIcon>
               </ListItemIcon>
               <ListItemText primary="Sign Out" />
             </MenuItem>

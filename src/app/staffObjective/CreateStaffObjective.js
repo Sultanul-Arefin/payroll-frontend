@@ -24,7 +24,7 @@ export default function CreateStaffObjective() {
   const [reviewDocs, setReviewDocs] = useState("");
   //get admins
   useEffect(() => {
-    let url = "https://tellpe.com/api/v1/user?is_admin=1";
+    let url = `${process.env.REACT_APP_API_ROOT}/user?is_admin=1`;
     const fetchData = async () => {
       try {
         const response = await fetch(url, {
@@ -57,7 +57,7 @@ export default function CreateStaffObjective() {
   }, []);
   //get employees
   useEffect(() => {
-    let url = "https://tellpe.com/api/v1/user";
+    let url = `${process.env.REACT_APP_API_ROOT}/user`;
     const fetchData = async () => {
       try {
         const response = await fetch(url, {
@@ -122,7 +122,7 @@ export default function CreateStaffObjective() {
       },
       body: formdata,
     };
-    fetch(`https://tellpe.com/api/v1/staff-objective`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/staff-objective`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         console.log(jsonResponse);

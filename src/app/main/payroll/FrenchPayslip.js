@@ -23,7 +23,7 @@ export default function FrenchPayslip() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/preview-french-payslip/${id}`,
+          `${process.env.REACT_APP_API_ROOT}/preview-french-payslip/${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,

@@ -30,7 +30,7 @@ export default function AttendanceReport() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/attendance-report?from_date=${from}&to_date=${to}`,
+          `${process.env.REACT_APP_API_ROOT}/attendance-report?from_date=${from}&to_date=${to}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

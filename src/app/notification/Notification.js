@@ -25,7 +25,7 @@ export default function Notification() {
     setOpen(true);
     setDialoge(item);
     if (item.read_at == null || item.read_at == "") {
-      fetch(`https://tellpe.com/api/v1/notifications/${item?.id}/mark/read`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/notifications/${item?.id}/mark/read`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -60,7 +60,7 @@ export default function Notification() {
   );
   async function fetchGetData() {
     const response = await fetch(
-      `https://tellpe.com/api/v1/notifications`,
+      `${process.env.REACT_APP_API_ROOT}/notifications`,
       {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -86,7 +86,7 @@ export default function Notification() {
 
   //mark all notifiation as read
   const maskAsRead = () => {
-    fetch(`https://tellpe.com/api/v1/notifications/mark/read`, {
+    fetch(`${process.env.REACT_APP_API_ROOT}/notifications/mark/read`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

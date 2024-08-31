@@ -112,7 +112,7 @@ export default function Attendance() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -136,7 +136,7 @@ export default function Attendance() {
   // get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`https://tellpe.com/api/v1/user?department_id=${departmentId}`, {
+      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
@@ -191,7 +191,7 @@ export default function Attendance() {
     fetchGetData
   );
   async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/attendance`, {
+    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/attendance`, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
@@ -234,7 +234,7 @@ export default function Attendance() {
       },
       body: JSON.stringify(postData),
     };
-    fetch(`https://tellpe.com/api/v1/attendance`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/attendance`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -278,7 +278,7 @@ export default function Attendance() {
       body: JSON.stringify(postData),
     };
     fetch(
-      `https://tellpe.com/api/v1/manual-attendance-by-admin`,
+      `${process.env.REACT_APP_API_ROOT}/manual-attendance-by-admin`,
       requestOptions
     )
       .then((response) => response.json())
@@ -319,7 +319,7 @@ export default function Attendance() {
       body: JSON.stringify(payload),
     };
     fetch(
-      `https://tellpe.com/api/v1/update-attendance-details/${edit.id}`,
+      `${process.env.REACT_APP_API_ROOT}/update-attendance-details/${edit.id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -357,7 +357,7 @@ export default function Attendance() {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/attendance/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/attendance/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

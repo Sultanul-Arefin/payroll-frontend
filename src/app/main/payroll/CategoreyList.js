@@ -43,7 +43,7 @@ export default function CategoreyList() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/salary-items-categories",
+          `${process.env.REACT_APP_API_ROOT}/salary-items-categories`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -81,7 +81,7 @@ export default function CategoreyList() {
       setLoading(true);
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/salary-items-categories?add_new_salary_item=1",
+          `${process.env.REACT_APP_API_ROOT}/salary-items-categories?add_new_salary_item=1`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -119,7 +119,7 @@ export default function CategoreyList() {
     const salary_items_category_id = e.target.categorey_name.value;
     const name = e.target.item_name.value;
     const itemData = { salary_items_category_id, name };
-    fetch(`https://tellpe.com/api/v1/salary-items`, {
+    fetch(`${process.env.REACT_APP_API_ROOT}/salary-items`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

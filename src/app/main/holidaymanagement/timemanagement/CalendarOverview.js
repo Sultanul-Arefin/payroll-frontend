@@ -48,7 +48,7 @@ export default function CalendarOverview() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -81,7 +81,7 @@ export default function CalendarOverview() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/user?department_id=${department}`,
+          `${process.env.REACT_APP_API_ROOT}/user?department_id=${department}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -116,7 +116,7 @@ export default function CalendarOverview() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/attendance-calendar-overview-per-person?department_id=${department}&user_id=${employee}&from_date=${from}&to_date=${to}`,
+          `${process.env.REACT_APP_API_ROOT}/attendance-calendar-overview-per-person?department_id=${department}&user_id=${employee}&from_date=${from}&to_date=${to}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

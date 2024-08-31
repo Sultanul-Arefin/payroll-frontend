@@ -39,7 +39,7 @@ export default function EmployeeObjective() {
   //get objectives
   useEffect(() => {
     setLoader(true);
-    let url = "https://tellpe.com/api/v1/staff-objective";
+    let url = `${process.env.REACT_APP_API_ROOT}/staff-objective`;
     const fetchData = async () => {
       try {
         const response = await fetch(url, {

@@ -61,7 +61,7 @@ export default function EmployeeDetails() {
     setLoading(true);
     const fetchData = async () => {
       try {
-        const response = await fetch(`https://tellpe.com/api/v1/user/${id}`, {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user/${id}`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -109,7 +109,7 @@ export default function EmployeeDetails() {
     };
 
     fetch(
-      `https://tellpe.com/api/v1/salary-item-amount/${modalData?.employee_salary_item_id}`,
+      `${process.env.REACT_APP_API_ROOT}/salary-item-amount/${modalData?.employee_salary_item_id}`,
       requestOptions
     )
       .then((response) => response.json())
@@ -128,7 +128,8 @@ export default function EmployeeDetails() {
       })
       .catch((error) => console.error(error));
   };
-  // handle update
+  
+  // handle delete
   const handleDelete = (id) => {
     const payload = {
       _method: "DELETE",
@@ -143,7 +144,7 @@ export default function EmployeeDetails() {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/salary-item-amount/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/salary-item-amount/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {

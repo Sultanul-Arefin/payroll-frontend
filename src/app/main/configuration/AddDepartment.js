@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
 import {
   Button,
   Card,
-  CircularProgress,
   FormControl,
   InputLabel,
   MenuItem,
@@ -51,7 +50,7 @@ export default function AddDepartment() {
     fetchGetData
   );
   async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/all-departments`, {
+    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/all-departments`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -85,7 +84,7 @@ export default function AddDepartment() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/department/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/department/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -105,44 +104,6 @@ export default function AddDepartment() {
       .catch((error) => console.error(error));
   };
 
-  //get department
-  // useEffect(() => {
-  //   const fetchData = async () => {
-  //     setLoading(true);
-  //     try {
-  //       const response = await fetch(
-  //         `https://tellpe.com/api/v1/all-departments`,
-  //         {
-  //           headers: {
-  //             Authorization: `Bearer ${token}`,
-  //           },
-  //         }
-  //       );
-  //       const jsonData = await response.json();
-  //       if (response.status === 401) {
-  //         navigate("/sign-in");
-  //         return;
-  //       }
-  //       if (response.status === 403) {
-  //         navigate("/company/details");
-  //         toast.error(jsonData.message);
-  //         return;
-  //       }
-  //       if (response.status === 409) {
-  //         navigate("/company/company_payslip_settings");
-  //         toast.error(jsonData.message);
-  //         return;
-  //       }
-  //       setData(jsonData.data);
-  //     } catch (error) {
-  //       console.error(error);
-  //     }
-  //     setLoading(false);
-  //   };
-
-  //   fetchData();
-  // }, [postloading, updateloading]);
-
   //add department function
   const handleAddDepartment = (e) => {
     setPostLoading(true);
@@ -159,7 +120,7 @@ export default function AddDepartment() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/department`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/department`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -217,7 +178,6 @@ export default function AddDepartment() {
             disabled={postloading}
           >
             {t("Add")}
-            {postloading && <CircularProgress size={16} color="inherit" />}
           </Button>
         </form>
       </Card>

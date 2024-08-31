@@ -32,8 +32,6 @@ import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { t } from "i18next";
 import { MoonLoader } from "react-spinners";
-import CancelIcon from "@mui/icons-material/Cancel";
-import { padding } from "@mui/system";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -178,7 +176,7 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/country-list");
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/country-list`);
         const jsonData = await response.json();
         setCountries(jsonData.data);
       } catch (error) {
@@ -359,7 +357,7 @@ export default function AddEmployee() {
       toast.error("Please Fill the wages field!");
       setLoader(false);
     } else {
-      fetch(`https://tellpe.com/api/v1/user`, requestOptions)
+      fetch(`${process.env.REACT_APP_API_ROOT}/user`, requestOptions)
         .then((response) => response.json())
         .then((jsonResponse) => {
           if (jsonResponse.status === "success") {
@@ -383,7 +381,7 @@ export default function AddEmployee() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/user?is_admin=1",
+          `${process.env.REACT_APP_API_ROOT}/user?is_admin=1`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -417,7 +415,7 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/designation", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/designation`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -451,7 +449,7 @@ export default function AddEmployee() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "https://tellpe.com/api/v1/get-customer-id",
+          `${process.env.REACT_APP_API_ROOT}/get-customer-id`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -486,7 +484,7 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },

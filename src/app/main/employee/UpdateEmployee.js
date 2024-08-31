@@ -94,6 +94,7 @@ export default function UpdateEmployee() {
   const [updateLoading, setUpdateLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
+  
   const [salaryItems, setSalaryItems] = useState([]);
   const { assign_to, department_id, designation_id, name, user_details } =
     employee;
@@ -114,7 +115,6 @@ export default function UpdateEmployee() {
   const [contractDocs, setContractDocs] = useState([]);
   const [officialDocs, setOfficialDocs] = useState([]);
   const [otherDocs, setOtherDocs] = useState([]);
-  // console.log(contractDocs, officialDocs, otherDocs);
 
   useEffect(() => {
     if (employee) {
@@ -151,7 +151,7 @@ export default function UpdateEmployee() {
     // if (email) {
     try {
       const response = await fetch(
-        "https://tellpe.com/api/v1/validate-employee-email",
+        `${process.env.REACT_APP_API_ROOT}/validate-employee-email`,
         {
           method: "POST",
           headers: {
@@ -251,7 +251,7 @@ export default function UpdateEmployee() {
       setOpenWorkNumber(user_details.work_permit_number !== null);
 
       setOtherNumbersList(user_details.others || []);
-      setOpenOtherNumber(user_details.others !== null);
+      setOpenOtherNumber(user_details.others === null ? false : true);
     }
   }, [user_details]); // Dependency array ensures this runs when user_details changes
   //office information
@@ -417,7 +417,7 @@ export default function UpdateEmployee() {
       },
       body: formData,
     };
-    fetch(`https://tellpe.com/api/v1/user/update/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/user/update/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -440,7 +440,7 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/country-list");
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/country-list`);
         const jsonData = await response.json();
         setCountries(jsonData.data);
       } catch (error) {
@@ -455,7 +455,7 @@ export default function UpdateEmployee() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`https://tellpe.com/api/v1/user/${id}`, {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user/${id}`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -495,7 +495,7 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/user", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user?is_admin=1`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -527,7 +527,7 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/designation", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/designation`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -559,7 +559,7 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://tellpe.com/api/v1/departments", {
+        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -1144,7 +1144,7 @@ export default function UpdateEmployee() {
                 <FormControl fullWidth>
                   <InputLabel id="assign-label">{t("AssignTo")}</InputLabel>
                   <Select
-                    defaultValue={assign ? assign : assign_to}
+                    defaultValue={assign}
                     onChange={(e) => setAssign(e.target.value)}
                     labelId="assign-label"
                     id="assign_to"

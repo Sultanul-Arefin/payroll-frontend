@@ -1,2 +1,3 @@
-Issues in wages setup:
+Issues:
 =====================
+1. Employee update assign to data

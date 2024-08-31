@@ -24,7 +24,7 @@ export default function TaskList() {
     fetchGetData
   );
   async function fetchGetData() {
-    const response = await fetch(`https://tellpe.com/api/v1/task/${id}`, {
+    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/task/${id}`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -60,7 +60,7 @@ export default function TaskList() {
       body: JSON.stringify(postData),
     };
 
-    fetch(`https://tellpe.com/api/v1/project-column`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/project-column`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -104,7 +104,7 @@ export default function TaskList() {
     };
 
     // Send a POST request to your API with the payload
-    fetch("https://tellpe.com/api/v1/change-task-column", {
+    fetch(`${process.env.REACT_APP_API_ROOT}/change-task-column`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

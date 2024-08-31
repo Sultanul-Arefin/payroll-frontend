@@ -27,7 +27,7 @@ export default function ProjectOverview({ id }) {
   const [desc, setDesc] = useState("");
   //get employee data
   useEffect(() => {
-    let url = "https://tellpe.com/api/v1/user?is_activated=1";
+    let url = `${process.env.REACT_APP_API_ROOT}/user?is_activated=1`;
     const fetchData = async () => {
       try {
         const response = await fetch(url, {
@@ -65,7 +65,7 @@ export default function ProjectOverview({ id }) {
       setLoading(true);
       try {
         const response = await fetch(
-          `https://tellpe.com/api/v1/project-overview/${id}`,
+          `${process.env.REACT_APP_API_ROOT}/project-overview/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -123,7 +123,7 @@ export default function ProjectOverview({ id }) {
       body: formData,
     };
 
-    fetch(`https://tellpe.com/api/v1/projects/${id}`, requestOptions)
+    fetch(`${process.env.REACT_APP_API_ROOT}/projects/${id}`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
