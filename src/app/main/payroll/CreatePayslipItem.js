@@ -9,16 +9,19 @@ import { MoonLoader } from "react-spinners";
 
 export default function CreatePayslipItems() {
   const { t } = useTranslation();
-  // data state manage  
+  // data state manage
   const [loader, setLoader] = useState(false);
   const [isGeneral, setIsGeneral] = useState(false);
+  const [isAmount, setIsAmount] = useState(true);
+  const [isPercentage, setIsPercentage] = useState(false);
+
   const [serviceId, setServiceId] = useState(null);
   const [amount, setAmount] = useState(null);
   const [companyDeduction, setCompanyDeduction] = useState(null);
   const [employeeDeduction, setEmployeeDeduction] = useState(null);
   const [employeeContribution, setEmployeeContribution] = useState(null);
 
-  // data array manage 
+  // data array manage
   const [addItemCategories, setAddItemCategories] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState(null);
@@ -79,11 +82,14 @@ export default function CreatePayslipItems() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
         if (response.status === 401) {
           // Handle 401 Unauthorized
@@ -103,15 +109,19 @@ export default function CreatePayslipItems() {
   //get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      })
+      fetch(
+        `${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      )
         .then((res) => res.json())
         .then((data) => setEmployees(data.data));
     }
   }, [departmentId]);
+
   //handle Add Salary
   const handleAddSalary = (e) => {
     setLoader(true);
@@ -169,6 +179,7 @@ export default function CreatePayslipItems() {
       })
       .catch((error) => console.error(error));
   };
+
   return (
     <div className="p-24 min-h-screen">
       <p className="text-xl font-bold dark:text-white">
@@ -178,7 +189,7 @@ export default function CreatePayslipItems() {
         onSubmit={handleAddSalary}
         className="mt-5 rounded-md bg-white p-24 shadow-md"
       >
-        {/* <div className="flex gap-4 text-[14px] mb-16">
+        <div className="flex gap-4 text-[14px] mb-16">
           <p>{t("IssuedTo")}</p>
           <div className="flex items-center gap-4">
             <input
@@ -190,10 +201,56 @@ export default function CreatePayslipItems() {
             />
             <p>{t("GeneralorIndividual")}</p>
           </div>
-        </div> */}
+        </div>
         <div>
           {serviceId === 7 || serviceId === 8 ? null : (
-            <TextField name="amount" onChange={e => setAmount(e.target.value)} label={t("EnterAmount")} fullWidth />
+            <div>
+              {isAmount && (
+                <TextField
+                  name="amount"
+                  onChange={(e) => setAmount(e.target.value)}
+                  label={t("EnterAmount")}
+                  className="w-1/2"
+                />
+              )}
+              {isPercentage && (
+                <TextField
+                  name="amount"
+                  onChange={(e) => setAmount(e.target.value)}
+                  label="Enter Percentage"
+                  className="w-1/2"
+                />
+              )}
+
+              <div className="flex items-center gap-16 mt-4">
+                <div className="flex items-center gap-4">
+                  <input
+                    checked={isAmount}
+                    type="checkbox"
+                    id="role"
+                    name="role"
+                    onChange={(e) => {
+                      setIsAmount(e.target.checked);
+                      setIsPercentage(!isPercentage);
+                    }}
+                  />
+                  <p>Amount</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <input
+                    checked={isPercentage}
+                    type="checkbox"
+                    id="role"
+                    name="role"
+                    onChange={(e) => {
+                      setIsPercentage(e.target.checked);
+                      setIsAmount(!isAmount);
+                    }}
+                  />
+                  <p>Pencentage</p>
+                </div>
+              </div>
+            </div>
           )}
 
           {isGeneral === false && (
@@ -290,7 +347,7 @@ export default function CreatePayslipItems() {
               label="Company Deductions"
               name="company_deduction"
               fullWidth
-              onChange={(e)=> setCompanyDeduction(e.target.value)}
+              onChange={(e) => setCompanyDeduction(e.target.value)}
             />
           )}
 
@@ -300,7 +357,7 @@ export default function CreatePayslipItems() {
               label="Employee Contributions"
               name="employee_contribution"
               fullWidth
-              onChange={(e)=> setEmployeeContribution(e.target.value)}
+              onChange={(e) => setEmployeeContribution(e.target.value)}
             />
           )}
 
@@ -310,12 +367,17 @@ export default function CreatePayslipItems() {
               label="Employee Deductions"
               name="employee_deduction"
               fullWidth
-              onChange={(e)=> setEmployeeDeduction(e.target.value)}
+              onChange={(e) => setEmployeeDeduction(e.target.value)}
             />
           )}
         </div>
         <div className="mt-16 flex gap-8 items-center">
-          <Button variant="contained" type="submit" color="secondary" disabled={loader}>
+          <Button
+            variant="contained"
+            type="submit"
+            color="secondary"
+            disabled={loader}
+          >
             {t("Save")}
             {loader && (
               <MoonLoader

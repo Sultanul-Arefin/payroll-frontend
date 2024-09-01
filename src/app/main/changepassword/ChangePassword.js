@@ -52,9 +52,9 @@ export default function ChangePassword() {
   };
 
   return (
-    <section className="m-24 p-24">
-      <h2 className="text-xl font-semibold text-navy">Change Password</h2>
+    <section className="m-24 p-24 md:flex md:flex-col md:justify-center md:items-center">
       <Paper className="p-24 flex flex-col gap-16 mt-16 md:w-1/2">
+        <h2 className="text-xl font-semibold text-navy">Change Password</h2>
         <TextField
           onChange={(e) => setCurrentPass(e.target.value)}
           fullWidth
