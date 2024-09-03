@@ -324,7 +324,7 @@ export default function Payslip() {
 
   return (
     <div className="p-24 min-h-screen">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col gap-16 md:flex-row justify-between items-center">
         <p className="text-xl font-bold dark:text-white">
           {t("GeneralPayslipList")}
         </p>
@@ -525,13 +525,13 @@ export default function Payslip() {
             Scroll down the language bar for other dedicated payslips (option on
             request).
           </p>
-          <div className="flex justify-between items-center">
+          <div className="md:flex justify-between items-center">
             <p className="font-semibold text-red-500 my-16">
               By selecting the month an automatic email will be sent to all
               stuff advising them that the payslip is available for selected
               month in their dashboard for viewing
             </p>
-            <FormControl className="md:w-1/6">
+            <FormControl className="md:w-1/6" fullWidth>
               <InputLabel id="demo-simple-select-label">
                 Select Month
               </InputLabel>

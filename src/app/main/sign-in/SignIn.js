@@ -7,13 +7,22 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import { useNavigate } from "react-router-dom/dist";
 import { toast } from "react-toastify";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MoonLoader } from "react-spinners";
 import { IconButton, InputAdornment } from "@mui/material";
 import { Email, Visibility, VisibilityOff } from "@mui/icons-material";
 
 function SignInPage() {
   const navigate = useNavigate();
+  const [logo, setLogo] = useState("");
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_API_ROOT}/site-settings`)
+      .then((res) => res.json())
+      .then((data) => {
+        setLogo(data?.data?.data?.logo);
+        localStorage.setItem("Loader", data?.data?.data?.loader);
+      });
+  }, []);
   // useEffect(() => {
   //   const accessToken = localStorage.getItem("accessToken");
   //   if (accessToken) {
@@ -36,12 +45,12 @@ function SignInPage() {
     const form = e.target;
     const email = form.email.value;
     const password = form.password.value;
-    if(email === ""){
+    if (email === "") {
       toast.error("Enter a registered email");
       setLoader(false);
       return;
     }
-    if(password === ""){
+    if (password === "") {
       toast.error("Enter a valid password");
       setLoader(false);
       return;
@@ -106,11 +115,7 @@ function SignInPage() {
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
       <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
-          <img
-            className=""
-            src="https://tellpe.com/storage/uploads/company/logo/omada-logo.jpeg"
-            alt="logo"
-          />
+          <img className="" src={logo} alt="logo" />
 
           <Typography className="mt-16 text-4xl font-extrabold tracking-tight leading-tight">
             Sign in

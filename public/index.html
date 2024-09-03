@@ -10,7 +10,6 @@
       name="keywords"
       content="Payroll, Payroll Management, Payslip Generation, Project Management, Holiday Tracking, Omada Software, Payroll Automation, HR Software, Employee Management, SaaS Payroll Solution"
     />
-
     <meta name="author" content="Withinpixels" />
     <meta
       name="viewport"
@@ -20,28 +19,16 @@
     <base href="/" />
 
     <link href="%PUBLIC_URL%/assets/tailwind-base.css" rel="stylesheet" />
-
-    <!--
-          manifest.json provides metadata used when your web app is added to the
-          homescreen on Android. See https://developers.google.com/web/fundamentals/engage-and-retain/web-app-manifest/
-        -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link
       rel="shortcut icon"
+      id="favicon"
       href="https://bfin.company/wp-content/uploads/2018/09/cropped-fin-ok-1.png"
     />
-
-    <!--<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">-->
-
-    <!--        You can choose main icon from variety of the material ui icon fonts-->
     <link
       href="%PUBLIC_URL%/assets/fonts/material-design-icons/MaterialIconsOutlined.css"
       rel="stylesheet"
     />
-    <!--        <link href="%PUBLIC_URL%/assets/fonts/material-design-icons/MaterialIcons.css" rel="stylesheet">-->
-    <!--        <link href="%PUBLIC_URL%/assets/fonts/material-design-icons/MaterialIconsRound.css" rel="stylesheet">-->
-    <!--        <link href="%PUBLIC_URL%/assets/fonts/material-design-icons/MaterialIconsSharp.css" rel="stylesheet">-->
-    <!--        <link href="%PUBLIC_URL%/assets/fonts/material-design-icons/MaterialIconsTwoTone.css" rel="stylesheet">-->
 
     <link href="%PUBLIC_URL%/assets/fonts/inter/inter.css" rel="stylesheet" />
     <link
@@ -50,16 +37,37 @@
     />
 
     <noscript id="emotion-insertion-point"></noscript>
-    <!--
-          Notice the use of %PUBLIC_URL% in the tags above.
-          It will be replaced with the URL of the `public` folder during the build.
-          Only files inside the `public` folder can be referenced from the HTML.
-
-          Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-          work correctly both with client-side routing and a non-root public URL.
-          Learn how to configure a non-root public URL by running `npm run build`.
-        -->
     <title>BFIN IT</title>
+
+    <script>
+      (function () {
+        // Replace with your API endpoint
+        const apiEndpoint = `https://tellpe.com/api/v1/site-settings`;
+
+        fetch(apiEndpoint)
+          .then((response) => response.json())
+          .then((data) => {
+            // Set the app title
+            document.title = data?.data?.data?.title || "Default Title";
+
+            // Set the favicon
+            const favicon = document.getElementById("favicon");
+            if (favicon) {
+              favicon.href = data?.data?.data?.favicon || favicon.href;
+            }
+
+            // Set the loader image
+            const splashScreenImg = document.getElementById(
+              "fuse-splash-screen-img"
+            );
+            if (splashScreenImg) {
+              splashScreenImg.src =
+                data?.data?.data?.loader || splashScreenImg.src;
+            }
+          })
+          .catch((error) => console.error("Error fetching app data:", error));
+      })();
+    </script>
 
     <!-- FUSE Splash Screen CSS -->
     <style>
@@ -147,13 +155,14 @@
     <div id="root" class="flex">
       <!-- FUSE Splash Screen -->
       <div id="fuse-splash-screen">
-        <div class="logo">
+        <!-- <div class="logo">
           <img
             width="128"
-            src="https://bfin.technology/wp-content/uploads/2022/12/cropped-favicon-1-180x180.png"
+            id="fuse-splash-screen-img"
+            src="https://admin.payroll.tellpe.com/storage/uploads/site_settings/favicon/25446_1725346242.png"
             alt="logo"
           />
-        </div>
+        </div> -->
         <div id="spinner">
           <div class="bounce1"></div>
           <div class="bounce2"></div>
@@ -162,15 +171,5 @@
       </div>
       <!-- / FUSE Splash Screen -->
     </div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

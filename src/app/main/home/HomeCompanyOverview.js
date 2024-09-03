@@ -131,7 +131,7 @@ export default function HomeCompanyOverview() {
       ) : (
         <div>
           <p className="font-semibold text-[24px]">{t("HomeCompany")}</p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-24 mt-24">
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-24 mt-24">
             <Paper className="p-16 rounded-[5px] flex justify-between">
               <div>
                 <p className="text-[36px] font-bold text-navy">

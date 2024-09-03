@@ -51,16 +51,16 @@ export default function ViewPayslip() {
     fetchData();
   }, []);
   return (
-    <section className="p-24 mx-auto max-w-[70%]">
+    <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
       {loader ? (
         <Loader />
       ) : (
-        <div ref={componentRef} className="mx-24">
+        <div ref={componentRef} className="mx-12 md:mx-24">
           <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
-          <div className="mt-24 flex gap-16">
-            <Paper className="p-24 w-1/2">
+          <div className="mt-24 flex flex-col md:flex-row gap-16">
+            <Paper className="p-12 md:p-24 md:w-1/2">
               <p className="font-semibold">Employee Details</p>
-              <div className="mt-8 grid grid-cols-2 gap-4">
+              <div className="mt-8 grid md:grid-cols-2 gap-4">
                 <p>
                   {" "}
                   <span className="font-semibold">Name:</span> {user_info?.name}
@@ -99,9 +99,9 @@ export default function ViewPayslip() {
                 </p>
               </div>
             </Paper>
-            <Paper className="p-24 w-1/2">
+            <Paper className="p-12 md:p-24 md:w-1/2">
               <p className="font-semibold">Company Details</p>
-              <div className="mt-8 grid grid-cols-2 gap-4">
+              <div className="mt-8 grid md:grid-cols-2 gap-4">
                 <p>
                   <span className="font-semibold">Name:</span>{" "}
                   {company_info?.company_name}
@@ -133,7 +133,7 @@ export default function ViewPayslip() {
             <p className="font-semibold mt-24">
               Government Employment Convention Regulation References:
             </p>
-            <table className="mt-12">
+            <table className="min-w-full mt-12 overflow-x-scroll">
               <thead className="bg-blue-gray-A700">
                 <tr>
                   <td className="text-white text-sm text-center p-6">
@@ -263,7 +263,7 @@ export default function ViewPayslip() {
               </tbody>
             </table>
             {/* social deduction  */}
-            <table className="min-w-full mt-12">
+            <table className="min-w-full mt-12 overflow-x-scroll">
               <thead className="bg-blue-gray-A700">
                 <tr>
                   <td className="p-6 text-white text-sm text-center">
@@ -353,7 +353,7 @@ export default function ViewPayslip() {
               </tbody>
             </table>
             {/* other deduction  */}
-            <table className="min-w-full mt-12">
+            <table className="min-w-full mt-12 overflow-x-scroll">
               <thead className="bg-blue-gray-A700">
                 <tr>
                   <td className="p-6 text-white text-sm text-center">
@@ -443,7 +443,7 @@ export default function ViewPayslip() {
               </tbody>
             </table>
 
-            <table className="mt-12">
+            <table className="min-w-full mt-12 overflow-x-scroll">
               <thead className="bg-blue-gray-A700">
                 <tr>
                   <td></td>
@@ -701,29 +701,30 @@ export default function ViewPayslip() {
               </tbody>
             </table>
           </div>
+
+          <div className="mt-24 flex flex-wrap justify-center gap-8">
+            <Link to={"/payroll/payslip"}>
+              <Button color="error" variant="contained" size="small">
+                Back
+              </Button>
+            </Link>
+            <Button
+              onClick={handlePrint}
+              color="success"
+              variant="contained"
+              size="small"
+            >
+              Print
+            </Button>
+            <Button color="secondary" variant="contained" size="small">
+              Email Payslip Version
+            </Button>
+            <Button color="success" variant="contained" size="small">
+              Email Staff Payslip in Dashboard
+            </Button>
+          </div>
         </div>
       )}
-      <div className="mt-16 flex justify-center gap-8">
-        <Link to={"/payroll/payslip"}>
-          <Button color="error" variant="contained" size="small">
-            Back
-          </Button>
-        </Link>
-        <Button
-          onClick={handlePrint}
-          color="success"
-          variant="contained"
-          size="small"
-        >
-          Print
-        </Button>
-        <Button color="secondary" variant="contained" size="small">
-          Email Payslip Version
-        </Button>
-        <Button color="success" variant="contained" size="small">
-          Email Staff Payslip in Dashboard
-        </Button>
-      </div>
     </section>
   );
 }
