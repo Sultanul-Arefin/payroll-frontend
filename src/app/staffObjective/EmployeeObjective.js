@@ -99,23 +99,23 @@ export default function EmployeeObjective() {
               {objectives?.map((d) => (
                 <TableRow
                   key={d.id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  className="border-b-2"
                 >
                   <TableCell component="th" scope="row">
                     {d.review_data}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {d.employee_name}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {d.review_bye}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     <Link to={d?.review_document} target="_blank">
                       <img src={adobe} className="h-[30px]" />
                     </Link>
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     <Button
                       variant="contained"
                       size="small"

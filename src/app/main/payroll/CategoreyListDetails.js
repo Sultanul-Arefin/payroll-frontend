@@ -232,27 +232,27 @@ export default function CategoreyListDetails() {
                 {categoreiersDetailsData.map((cd, i) => (
                   <TableRow
                     key={i}
-                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                    className="border-b-2"
                   >
                     <TableCell component="th" scope="row">
                       {i + 1}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {cd.item_name}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {cd.category}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {cd.salary_amount}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {cd.issue_to}
                     </TableCell>
                     {/* <TableCell component="th" scope="row">
                       No
                     </TableCell> */}
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       <Button
                         aria-describedby={popoverId}
                         onClick={(e) => handleClick(e, cd)}

@@ -586,24 +586,24 @@ export default function Payslip() {
                   {payslips.map((p) => (
                     <TableRow
                       key={p.id}
-                      sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                      className="border-b-2"
                     >
                       <TableCell component="th" scope="row">
                         {p.employee.name}
                       </TableCell>
-                      <TableCell component="th" scope="row">
+                      <TableCell component="th" scope="row" className="border-l-2">
                         {p.employee.email}
                       </TableCell>
-                      <TableCell component="th" scope="row">
+                      <TableCell component="th" scope="row" className="border-l-2">
                         {p.month}
                       </TableCell>
-                      <TableCell component="th" scope="row">
+                      <TableCell component="th" scope="row" className="border-l-2">
                         {p.payment_date.slice(0, 10)}
                       </TableCell>
                       <TableCell
                         component="th"
                         scope="row"
-                        className="flex gap-4"
+                        className="flex gap-4 border-l-2"
                       >
                         {p.employee_payslip_type === 2 ? (
                           <Link to={`/payroll/french-payslip/${p.id}`}>

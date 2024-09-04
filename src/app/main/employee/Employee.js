@@ -203,21 +203,21 @@ export default function Employee() {
                 {employees.map((d) => (
                   <TableRow
                     key={d.id}
-                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                    className="border-b-2"
                   >
                     <TableCell component="th" scope="row">
                       {d.name}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {d.email}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {d.user_details.user_city}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {d.user_details.user_phone}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       <MoreVertIcon
                         aria-describedby={popid}
                         onClick={(e) => handleClick(e, d.id)}

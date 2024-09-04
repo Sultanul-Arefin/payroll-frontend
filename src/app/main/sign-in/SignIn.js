@@ -115,7 +115,9 @@ function SignInPage() {
     <div className="flex flex-col sm:flex-row items-center md:items-start sm:justify-center md:justify-start flex-1 min-w-0">
       <Paper className="h-full sm:h-auto md:flex md:items-center md:justify-center w-full sm:w-auto md:h-full md:w-1/2 py-8 px-16 sm:p-48 md:p-64 sm:rounded-2xl md:rounded-none sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
-          <img className="" src={logo} alt="logo" />
+          <div className="flex justify-center">
+            <img src={logo} alt="" className="h-[100px]" />
+          </div>
 
           <Typography className="mt-16 text-4xl font-extrabold tracking-tight leading-tight">
             Sign in
@@ -187,6 +189,7 @@ function SignInPage() {
               aria-label="Sign in"
               type="submit"
               size="large"
+              disabled={loader}
             >
               {loader ? (
                 <MoonLoader
@@ -267,6 +270,13 @@ function SignInPage() {
             Saturday. While getting response from us you can check the FAQ
             section.
           </div>
+          {/* <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
+            If you need support or have any query, contact us at
+            unayhrsoft@gmail.com. We will reply you with in 24
+            hours from Sunday to Thursday and with in 48 hours from Friday to
+            Saturday. While getting response from us you can check the FAQ
+            section.
+          </div> */}
         </div>
       </Box>
     </div>

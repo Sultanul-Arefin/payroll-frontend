@@ -95,17 +95,17 @@ export default function AttendanceReport() {
           </TableHead>
           <TableBody>
             {data?.map((d, i) => (
-              <TableRow key={i}>
+              <TableRow key={i} className="border-b-2">
                 <TableCell>{d?.name}</TableCell>
-                <TableCell>{d?.department_name}</TableCell>
-                <TableCell>{d?.present_days}</TableCell>
-                <TableCell>{d?.overtime}</TableCell>
-                <TableCell>{d?.early_departure}</TableCell>
-                <TableCell>{d?.double_overtime}</TableCell>
-                <TableCell>{d?.annual_leave}</TableCell>
-                <TableCell>{d?.sick_leave}</TableCell>
-                <TableCell>{d?.unpaid_sick_leave_absent}</TableCell>
-                <TableCell>{d?.recuperated_hour}</TableCell>
+                <TableCell className="border-l-2">{d?.department_name}</TableCell>
+                <TableCell className="border-l-2">{d?.present_days}</TableCell>
+                <TableCell className="border-l-2">{d?.overtime}</TableCell>
+                <TableCell className="border-l-2">{d?.early_departure}</TableCell>
+                <TableCell className="border-l-2">{d?.double_overtime}</TableCell>
+                <TableCell className="border-l-2">{d?.annual_leave}</TableCell>
+                <TableCell className="border-l-2">{d?.sick_leave}</TableCell>
+                <TableCell className="border-l-2">{d?.unpaid_sick_leave_absent}</TableCell>
+                <TableCell className="border-l-2">{d?.recuperated_hour}</TableCell>
               </TableRow>
             ))}
           </TableBody>

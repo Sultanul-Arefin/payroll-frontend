@@ -243,18 +243,18 @@ export default function ViewStaff() {
                 {staffs?.map((d) => (
                   <TableRow
                     key={d.id}
-                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                    className="border-b-2"
                   >
                     <TableCell component="th" scope="row">
                       {d.name}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {d.role}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       {d.email}
                     </TableCell>
-                    <TableCell component="th" scope="row">
+                    <TableCell component="th" scope="row" className="border-l-2">
                       <MoreVertIcon
                         aria-describedby={id}
                         variant="contained"

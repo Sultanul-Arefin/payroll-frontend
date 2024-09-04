@@ -189,7 +189,51 @@ export default function CreatePayslipItems() {
         onSubmit={handleAddSalary}
         className="mt-5 rounded-md bg-white p-24 shadow-md"
       >
-        <div className="flex gap-4 text-[14px] mb-16">
+        <div className="mt-16">
+          {/* <p className="text-[14px]">{t("SelectService&SalaryItem")}</p> */}
+          <div className="flex flex-col sm:flex-row gap-16">
+            <FormControl fullWidth className="">
+              <InputLabel id="select-service-label">
+                {t("SelectService")}
+              </InputLabel>
+              <Select
+                defaultValue=""
+                labelId="select-service-label"
+                id="select-service"
+                name="service_name"
+                label={t("SelectService")}
+                onChange={(e) => setServiceId(e.target.value)}
+              >
+                {addItemCategories?.map((c, i) => (
+                  <MenuItem key={i} value={c.id}>
+                    {c.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            <FormControl fullWidth className="">
+              <InputLabel id="salary-item-label">
+                {t("SelectSalaryItem")}
+              </InputLabel>
+              <Select
+                defaultValue=""
+                labelId="salary-item-label"
+                id="salary-item"
+                name="salary_item_id"
+                label={t("SelectSalaryItem")}
+                disabled={salaryItems.length === 0}
+              >
+                {salaryItems.map((si, i) => (
+                  <MenuItem key={i} value={si.id}>
+                    {si.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </div>
+        </div>
+
+        <div className="flex gap-4 text-[14px] mt-16">
           <p>{t("IssuedTo")}</p>
           <div className="flex items-center gap-4">
             <input
@@ -202,7 +246,8 @@ export default function CreatePayslipItems() {
             <p>{t("GeneralorIndividual")}</p>
           </div>
         </div>
-        <div>
+
+        <div className="mt-16">
           {serviceId === 7 || serviceId === 8 ? null : (
             <div>
               {isAmount && (
@@ -222,7 +267,7 @@ export default function CreatePayslipItems() {
                 />
               )}
 
-              <div className="flex items-center gap-16 mt-4">
+              <div className="flex items-center gap-16 mt-8">
                 <div className="flex items-center gap-4">
                   <input
                     checked={isAmount}
@@ -297,49 +342,6 @@ export default function CreatePayslipItems() {
           )}
         </div>
 
-        <div className="mt-16">
-          {/* <p className="text-[14px]">{t("SelectService&SalaryItem")}</p> */}
-          <div className="flex flex-col sm:flex-row gap-16">
-            <FormControl fullWidth className="">
-              <InputLabel id="select-service-label">
-                {t("SelectService")}
-              </InputLabel>
-              <Select
-                defaultValue=""
-                labelId="select-service-label"
-                id="select-service"
-                name="service_name"
-                label={t("SelectService")}
-                onChange={(e) => setServiceId(e.target.value)}
-              >
-                {addItemCategories?.map((c, i) => (
-                  <MenuItem key={i} value={c.id}>
-                    {c.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-            <FormControl fullWidth className="">
-              <InputLabel id="salary-item-label">
-                {t("SelectSalaryItem")}
-              </InputLabel>
-              <Select
-                defaultValue=""
-                labelId="salary-item-label"
-                id="salary-item"
-                name="salary_item_id"
-                label={t("SelectSalaryItem")}
-                disabled={salaryItems.length === 0}
-              >
-                {salaryItems.map((si, i) => (
-                  <MenuItem key={i} value={si.id}>
-                    {si.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
-        </div>
         <div className="flex flex-col sm:flex-row gap-16 mt-16">
           {(serviceId === 7 || serviceId === 8) && (
             <TextField
@@ -371,6 +373,7 @@ export default function CreatePayslipItems() {
             />
           )}
         </div>
+
         <div className="mt-16 flex gap-8 items-center">
           <Button
             variant="contained"

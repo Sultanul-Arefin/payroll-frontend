@@ -216,20 +216,20 @@ export default function CalendarOverview() {
           </TableHead>
           <TableBody>
             {data?.map((d, i) => (
-              <TableRow key={i}>
+              <TableRow key={i} className="border-b-2">
                 <TableCell>{d?.date}</TableCell>
-                <TableCell>{d?.entry_time}</TableCell>
-                <TableCell>{d?.exit_time}</TableCell>
-                <TableCell>{d?.details}</TableCell>
-                <TableCell>{d?.total_office_hours}</TableCell>
-                <TableCell>{d?.hours_worked}</TableCell>
-                <TableCell>{d?.lunch_and_other_hour}</TableCell>
-                <TableCell>{d?.description}</TableCell>
-                <TableCell>{d?.overtime}</TableCell>
-                <TableCell>{d?.double_overtime}</TableCell>
-                <TableCell>{d?.recuperated}</TableCell>
-                <TableCell>{d?.early_day_departure}</TableCell>
-                <TableCell>{d?.status}</TableCell>
+                <TableCell className="border-l-2">{d?.entry_time}</TableCell>
+                <TableCell className="border-l-2">{d?.exit_time}</TableCell>
+                <TableCell className="border-l-2">{d?.details}</TableCell>
+                <TableCell className="border-l-2">{d?.total_office_hours}</TableCell>
+                <TableCell className="border-l-2">{d?.hours_worked}</TableCell>
+                <TableCell className="border-l-2">{d?.lunch_and_other_hour}</TableCell>
+                <TableCell className="border-l-2">{d?.description}</TableCell>
+                <TableCell className="border-l-2">{d?.overtime}</TableCell>
+                <TableCell className="border-l-2">{d?.double_overtime}</TableCell>
+                <TableCell className="border-l-2">{d?.recuperated}</TableCell>
+                <TableCell className="border-l-2">{d?.early_day_departure}</TableCell>
+                <TableCell className="border-l-2">{d?.status}</TableCell>
               </TableRow>
             ))}
           </TableBody>

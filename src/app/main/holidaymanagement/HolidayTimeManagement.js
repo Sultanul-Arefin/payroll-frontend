@@ -225,27 +225,27 @@ export default function HolidayTimeManagement() {
               .map((d) => (
                 <TableRow
                   key={d.id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  className="border-b-2"
                 >
                   <TableCell component="th" scope="row">
                     {d.employee_name}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {d.employee_email}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {d.employee_department ? d.employee_department : ""}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {d.leave_status}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {d.leave_type_name}
                   </TableCell>
                   <TableCell
                     component="th"
                     scope="row"
-                    className="flex gap-4 items-center"
+                    className="flex gap-4 items-center border-l-2"
                   >
                     <Button
                       variant="contained"

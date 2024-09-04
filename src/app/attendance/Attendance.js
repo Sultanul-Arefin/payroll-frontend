@@ -112,11 +112,14 @@ export default function Attendance() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
         if (response.status === 401) {
           // Handle 401 Unauthorized
@@ -136,11 +139,14 @@ export default function Attendance() {
   // get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      })
+      fetch(
+        `${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      )
         .then((res) => {
           if (res.status === 401) {
             // Handle 401 Unauthorized
@@ -191,11 +197,14 @@ export default function Attendance() {
     fetchGetData
   );
   async function fetchGetData() {
-    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/attendance`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    });
+    const response = await fetch(
+      `${process.env.REACT_APP_API_ROOT}/attendance`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
     if (!response.ok) {
       throw new Error("Network response was not ok");
     }
@@ -564,6 +573,10 @@ export default function Attendance() {
                       <p className="mt-4 ml-4 font-semibold">Out Time</p>
                     </div>
                   </div>
+                  <p className="text-red my-16 font-semibold">
+                    If your given attendance total time is less than 4 hours,
+                    the lunch hours won't be calculated.
+                  </p>
                 </>
               )}
 
@@ -630,20 +643,31 @@ export default function Attendance() {
           </TableHead>
           <TableBody>
             {data?.data?.map((a, i) => (
-              <TableRow
-                key={i}
-                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-              >
-                <TableCell className="border-b-2">{a?.date}</TableCell>
-                <TableCell className="border-b-2">{a?.created_at}</TableCell>
-                <TableCell className="border-b-2">{a?.details[0]?.in_time}</TableCell>
-                <TableCell className="border-b-2">{a?.details[0]?.out_time}</TableCell>
-                <TableCell className="border-b-2">{a?.details[0]?.office_type}</TableCell>
-                <TableCell className="border-b-2">{a?.working_hours_per_day}</TableCell>
-                <TableCell className="border-b-2">{a?.lunch_and_others_per_day}</TableCell>
-                <TableCell className="border-b-2">{a?.total_office_hours}</TableCell>
-                <TableCell className="uppercase border-b-2">{a?.status}</TableCell>
-                <TableCell className="flex gap-4 border-b-2">
+              <TableRow key={i} className="border-b-2">
+                <TableCell>{a?.date}</TableCell>
+                <TableCell className="border-l-2">{a?.created_at}</TableCell>
+                <TableCell className="border-l-2">
+                  {a?.details[0]?.in_time}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {a?.details[0]?.out_time}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {a?.details[0]?.office_type}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {a?.working_hours_per_day}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {a?.lunch_and_others_per_day}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {a?.total_office_hours}
+                </TableCell>
+                <TableCell className="uppercase border-l-2">
+                  {a?.status}
+                </TableCell>
+                <TableCell className="flex gap-4 border-l-2">
                   <button
                     aria-describedby={id}
                     variant="contained"

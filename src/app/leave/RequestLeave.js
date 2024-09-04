@@ -5,6 +5,13 @@ import {
   MenuItem,
   Select,
   TextField,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -73,11 +80,14 @@ export default function RequestLeave({ setValue }) {
     const fetchData = async () => {
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/leave-types`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/leave-types`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         if (response.status === 401) {
           return;
         }
@@ -90,76 +100,118 @@ export default function RequestLeave({ setValue }) {
 
     fetchData();
   }, []);
+
+  const tableHeads = [
+    "ANNUAL LEAVE QUOTA(DAY)",
+    "ANNUAL LEAVE TAKEN(DAY)",
+    "REMAINING ANNUAL LEAVE(DAY)",
+    "SICK LEAVE QUOTA(DAY)",
+    "SICK LEAVE TAKEN(DAY)",
+    "REMAINING SICK LEAVE(DAY)",
+    "UNPAID LEAVE TAKEN(ABSENT)",
+    "MATERNITY LEAVE TAKEN (DAY)",
+  ];
+
   return (
-    <form onSubmit={handleRequestLeave}>
-      <div className="grid sm:grid-cols-2 gap-16">
-        <div className="w-full">
-          <p className="mb-8">{t("SelectDates")}</p>
-          <DatePicker
-            value={dates}
-            // minDate={new Date()}
-            onChange={handleDateChange}
-            multiple
-            sort
-            format={format}
-            calendarPosition="bottom-center"
-            plugins={[<DatePanel />]}
-            style={{
-              width: "100%",
-              padding: "25px",
-            }}
-            containerStyle={{
-              width: "100%",
-            }}
-          />
-        </div>
-        <div>
-          <div className="mb-8">{t("SelectReason")}</div>
-          <FormControl className="w-full">
-            <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
-            <Select
-              defaultValue=""
-              labelId="leave-label"
-              name="leave_type"
-              id="leave_type"
-              label={t("SelectReason")}
-            >
-              {types.map((t) => (
-                <MenuItem key={t.id} value={t.id}>
-                  {t.name}
-                </MenuItem>
+    <section>
+      <TableContainer component={Paper}>
+        <Table sx={{ minWidth: 650 }} aria-label="simple table">
+          <TableHead className="bg-navy">
+            <TableRow>
+              {tableHeads.map((t, i) => (
+                <TableCell key={i} className="text-white">
+                  {t}{" "}
+                </TableCell>
               ))}
-            </Select>
-          </FormControl>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            <TableRow>
+              <TableCell>10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+              <TableCell className="border-l-2">10</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </TableContainer>
+
+      <p className="mt-32 mb-16 font-semibold">Request for leave</p>
+      <form onSubmit={handleRequestLeave}>
+        <div className="grid sm:grid-cols-2 gap-16">
+          <div className="w-full">
+            <p className="mb-8">{t("SelectDates")}</p>
+            <DatePicker
+              value={dates}
+              // minDate={new Date()}
+              onChange={handleDateChange}
+              multiple
+              sort
+              format={format}
+              calendarPosition="bottom-center"
+              plugins={[<DatePanel />]}
+              style={{
+                width: "100%",
+                padding: "25px",
+              }}
+              containerStyle={{
+                width: "100%",
+              }}
+            />
+          </div>
+          <div>
+            <div className="mb-8">{t("SelectDocument")}</div>
+            <input
+              type="file"
+              name="image"
+              className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
+            />
+          </div>
+          <div>
+            {/* <div className="mb-8">{t("SelectReason")}</div> */}
+            <FormControl className="w-full">
+              <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
+              <Select
+                defaultValue=""
+                labelId="leave-label"
+                name="leave_type"
+                id="leave_type"
+                label={t("SelectReason")}
+              >
+                {types.map((t) => (
+                  <MenuItem key={t.id} value={t.id}>
+                    {t.name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+          </div>
+          <div>
+            {/* <div className="mb-8">{t("EnterMessage")}</div> */}
+            <TextField
+              required
+              label={t("EnterMessage")}
+              name="leave_message"
+              fullWidth
+            />
+          </div>
+          
         </div>
-        <div>
-          <div className="mb-8">{t("EnterMessage")}</div>
-          <TextField
-            required
-            label={t("EnterMessage")}
-            name="leave_message"
-            fullWidth
-          />
+        <div className="flex justify-end">
+          <Button
+            className="mt-16"
+            type="submit"
+            variant="contained"
+            color="secondary"
+          >
+            {t("Submit")}
+          </Button>
         </div>
-        <div>
-          <div className="mb-8">{t("SelectDocument")}</div>
-          <input
-            type="file"
-            name="image"
-            className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
-          />
-        </div>
-      </div>
-      <div className="flex justify-end">
-        <Button
-          className="mt-16"
-          type="submit"
-          variant="contained"
-          color="secondary"
-        >
-          {t("Submit")}
-        </Button>
-      </div>
-    </form>
+      </form>
+    </section>
   );
 }

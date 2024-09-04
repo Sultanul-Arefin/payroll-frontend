@@ -175,19 +175,19 @@ export default function TimeManagementReport() {
           </TableHead>
           <TableBody>
             {data?.map((d, i) => (
-              <TableRow key={i}>
+              <TableRow key={i} className="border-b-2">
                 <TableCell>{d?.year}</TableCell>
-                <TableCell>{d?.name}</TableCell>
-                <TableCell>{d?.employee_id}</TableCell>
-                <TableCell>{d?.department}</TableCell>
-                <TableCell>{d?.annual_leave_quota}</TableCell>
-                <TableCell>{d?.annual_leave_taken}</TableCell>
-                <TableCell>{d?.remaining_annual_leave}</TableCell>
-                <TableCell>{d?.sick_leave_quota}</TableCell>
-                <TableCell>{d?.sick_leave_taken}</TableCell>
-                <TableCell>{d?.remaining_sick_leave}</TableCell>
-                <TableCell>{d?.unpaid_sick_leave_absent}</TableCell>
-                <TableCell>{d?.maternity_leave}</TableCell>
+                <TableCell className="border-l-2">{d?.name}</TableCell>
+                <TableCell className="border-l-2">{d?.employee_id}</TableCell>
+                <TableCell className="border-l-2">{d?.department}</TableCell>
+                <TableCell className="border-l-2">{d?.annual_leave_quota}</TableCell>
+                <TableCell className="border-l-2">{d?.annual_leave_taken}</TableCell>
+                <TableCell className="border-l-2">{d?.remaining_annual_leave}</TableCell>
+                <TableCell className="border-l-2">{d?.sick_leave_quota}</TableCell>
+                <TableCell className="border-l-2">{d?.sick_leave_taken}</TableCell>
+                <TableCell className="border-l-2">{d?.remaining_sick_leave}</TableCell>
+                <TableCell className="border-l-2">{d?.unpaid_sick_leave_absent}</TableCell>
+                <TableCell className="border-l-2">{d?.maternity_leave}</TableCell>
               </TableRow>
             ))}
           </TableBody>

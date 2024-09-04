@@ -188,9 +188,9 @@ export default function TaskItem({ d, i, id, refetch, data }) {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          toast.success(jsonResponse.message);
-          handleCloseChangePosition();
           refetch();
+          handleCloseChangePosition();
+          toast.success(jsonResponse.message);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
