@@ -14,6 +14,8 @@ export default function CreatePayslipItems() {
   const [isGeneral, setIsGeneral] = useState(false);
   const [isAmount, setIsAmount] = useState(true);
   const [isPercentage, setIsPercentage] = useState(false);
+  console.log(isPercentage);
+  
 
   const [serviceId, setServiceId] = useState(null);
   const [amount, setAmount] = useState(null);
@@ -127,13 +129,13 @@ export default function CreatePayslipItems() {
     setLoader(true);
     e.preventDefault();
     const salary_item_id = parseInt(e.target.salary_item_id.value);
-    let is_general = 0;
     let postData = {};
     if (isGeneral === true) {
       postData = {
-        is_general,
+        is_general: 1,
         salary_item_id: salary_item_id,
         amount,
+        // is_percentage: isPercentage === true ? 1 : 0,
         is_percentage: 0,
         company_deduction: companyDeduction,
         employee_contribution: employeeContribution,
@@ -141,16 +143,20 @@ export default function CreatePayslipItems() {
       };
     } else {
       postData = {
-        is_general,
+        is_general: 0,
         salary_item_id: salary_item_id,
         amount,
         employee_id: parseInt(e.target.employee_id.value),
+        // is_percentage: isPercentage === true ? 1 : 0,
         is_percentage: 0,
         company_deduction: companyDeduction,
         employee_contribution: employeeContribution,
         employee_deduction: employeeDeduction,
       };
     }
+
+    console.log(postData);
+    
     const requestOptions = {
       method: "POST",
       headers: {
@@ -174,6 +180,7 @@ export default function CreatePayslipItems() {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
+            setLoader(false);
           }
         }
       })
@@ -267,7 +274,7 @@ export default function CreatePayslipItems() {
                 />
               )}
 
-              <div className="flex items-center gap-16 mt-8">
+              {/* <div className="flex items-center gap-16 mt-8">
                 <div className="flex items-center gap-4">
                   <input
                     checked={isAmount}
@@ -294,7 +301,7 @@ export default function CreatePayslipItems() {
                   />
                   <p>Pencentage</p>
                 </div>
-              </div>
+              </div> */}
             </div>
           )}
 

@@ -19,11 +19,16 @@ import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import DatePicker from "react-multi-date-picker";
 import DatePanel from "react-multi-date-picker/plugins/date_panel";
+import Loader from "src/components/Loader";
 
 export default function RequestLeave({ setValue }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [types, setTypes] = useState([]);
+  const [count, setCount] = useState({});
+  const [loader, setLoader] = useState(false);
+  const accessToken = localStorage.getItem("accessToken");
+
   //leave date picker
   const format = "YYYY/MM/DD";
   const [dates, setDates] = useState([]);
@@ -53,7 +58,7 @@ export default function RequestLeave({ setValue }) {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+        Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify(postData),
     };
@@ -79,7 +84,6 @@ export default function RequestLeave({ setValue }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const accessToken = localStorage.getItem("accessToken");
         const response = await fetch(
           `${process.env.REACT_APP_API_ROOT}/leave-types`,
           {
@@ -101,6 +105,33 @@ export default function RequestLeave({ setValue }) {
     fetchData();
   }, []);
 
+  // get leave count
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoader(true);
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/leave-count`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        if (response.status === 401) {
+          return;
+        }
+        const jsonData = await response.json();
+        setCount(jsonData.data);
+        setLoader(false);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   const tableHeads = [
     "ANNUAL LEAVE QUOTA(DAY)",
     "ANNUAL LEAVE TAKEN(DAY)",
@@ -114,104 +145,125 @@ export default function RequestLeave({ setValue }) {
 
   return (
     <section>
-      <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead className="bg-navy">
-            <TableRow>
-              {tableHeads.map((t, i) => (
-                <TableCell key={i} className="text-white">
-                  {t}{" "}
-                </TableCell>
-              ))}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            <TableRow>
-              <TableCell>10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-              <TableCell className="border-l-2">10</TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </TableContainer>
-
-      <p className="mt-32 mb-16 font-semibold">Request for leave</p>
-      <form onSubmit={handleRequestLeave}>
-        <div className="grid sm:grid-cols-2 gap-16">
-          <div className="w-full">
-            <p className="mb-8">{t("SelectDates")}</p>
-            <DatePicker
-              value={dates}
-              // minDate={new Date()}
-              onChange={handleDateChange}
-              multiple
-              sort
-              format={format}
-              calendarPosition="bottom-center"
-              plugins={[<DatePanel />]}
-              style={{
-                width: "100%",
-                padding: "25px",
-              }}
-              containerStyle={{
-                width: "100%",
-              }}
-            />
-          </div>
-          <div>
-            <div className="mb-8">{t("SelectDocument")}</div>
-            <input
-              type="file"
-              name="image"
-              className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
-            />
-          </div>
-          <div>
-            {/* <div className="mb-8">{t("SelectReason")}</div> */}
-            <FormControl className="w-full">
-              <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
-              <Select
-                defaultValue=""
-                labelId="leave-label"
-                name="leave_type"
-                id="leave_type"
-                label={t("SelectReason")}
+      {loader ? (
+        <Loader />
+      ) : (
+        <>
+          <TableContainer component={Paper}>
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHead className="bg-navy">
+                <TableRow>
+                  {tableHeads.map((t, i) => (
+                    <TableCell key={i} className="text-white">
+                      {t}{" "}
+                    </TableCell>
+                  ))}
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell className="border-l-2">
+                    {" "}
+                    {count?.annual_leave_quota}{" "}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.annual_leave_taken}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.remaining_annual_leave}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.sick_leave_quota}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.sick_leave_taken}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.remaining_sick_leave}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.unpaid_sick_leave_absent}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {count?.maternity_leave}
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <p className="mt-32 mb-16 font-semibold">Request for leave</p>
+          <form onSubmit={handleRequestLeave}>
+            <div className="grid sm:grid-cols-2 gap-16">
+              <div className="w-full">
+                <p className="mb-8">{t("SelectDates")}</p>
+                <DatePicker
+                  value={dates}
+                  // minDate={new Date()}
+                  onChange={handleDateChange}
+                  multiple
+                  sort
+                  format={format}
+                  calendarPosition="bottom-center"
+                  plugins={[<DatePanel />]}
+                  style={{
+                    width: "100%",
+                    padding: "25px",
+                  }}
+                  containerStyle={{
+                    width: "100%",
+                  }}
+                />
+              </div>
+              <div>
+                <div className="mb-8">{t("SelectDocument")}</div>
+                <input
+                  type="file"
+                  name="image"
+                  className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
+                />
+              </div>
+              <div>
+                {/* <div className="mb-8">{t("SelectReason")}</div> */}
+                <FormControl className="w-full">
+                  <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
+                  <Select
+                    defaultValue=""
+                    labelId="leave-label"
+                    name="leave_type"
+                    id="leave_type"
+                    label={t("SelectReason")}
+                  >
+                    {types.map((t) => (
+                      <MenuItem key={t.id} value={t.id}>
+                        {t.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+              </div>
+              <div>
+                {/* <div className="mb-8">{t("EnterMessage")}</div> */}
+                <TextField
+                  required
+                  label={t("EnterMessage")}
+                  name="leave_message"
+                  fullWidth
+                />
+              </div>
+            </div>
+            <div className="flex justify-end">
+              <Button
+                className="mt-16"
+                type="submit"
+                variant="contained"
+                color="secondary"
               >
-                {types.map((t) => (
-                  <MenuItem key={t.id} value={t.id}>
-                    {t.name}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
-          <div>
-            {/* <div className="mb-8">{t("EnterMessage")}</div> */}
-            <TextField
-              required
-              label={t("EnterMessage")}
-              name="leave_message"
-              fullWidth
-            />
-          </div>
-          
-        </div>
-        <div className="flex justify-end">
-          <Button
-            className="mt-16"
-            type="submit"
-            variant="contained"
-            color="secondary"
-          >
-            {t("Submit")}
-          </Button>
-        </div>
-      </form>
+                {t("Submit")}
+              </Button>
+            </div>
+          </form>
+        </>
+      )}
     </section>
   );
 }
