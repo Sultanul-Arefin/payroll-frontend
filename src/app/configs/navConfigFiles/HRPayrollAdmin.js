@@ -104,6 +104,20 @@ export const HRPayrollAdmin = [
         url: "/payroll/payslip",
         end: true,
       },
+      {
+        id: "payslip_history",
+        title: "Payslip History",
+        type: "item",
+        url: "/payroll/payslip-history",
+        end: true,
+      },
+      {
+        id: "dedicated-payslip",
+        title: "Dedicated Payslip",
+        type: "item",
+        url: "/payroll/dedicated-payslip",
+        end: true,
+      },
     ],
   },
   {

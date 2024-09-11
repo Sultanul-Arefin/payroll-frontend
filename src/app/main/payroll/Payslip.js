@@ -126,11 +126,14 @@ export default function Payslip() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
         if (response.status === 401) {
           // Handle 401 Unauthorized
@@ -150,11 +153,14 @@ export default function Payslip() {
   // get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      })
+      fetch(
+        `${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      )
         .then((res) => {
           if (res.status === 401) {
             // Handle 401 Unauthorized
@@ -293,7 +299,10 @@ export default function Payslip() {
       body: formData,
     };
 
-    fetch(`${process.env.REACT_APP_API_ROOT}/delete-payslip/${id}`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/delete-payslip/${id}`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -328,24 +337,25 @@ export default function Payslip() {
         <p className="text-xl font-bold dark:text-white">
           {t("GeneralPayslipList")}
         </p>
-        {( userInfo.user_role !== "EMPLOYEE" && userInfo.user_role !== "DEPARTMENT_MANAGER") && (
-          <div className="flex gap-6">
-            <Button
-              variant="contained"
-              color="secondary"
-              onClick={handleClickOpen2}
-            >
-              Auto Payslip
-            </Button>
-            <Button
-              variant="contained"
-              color="secondary"
-              onClick={handleClickOpen}
-            >
-              {t("CreateNewPayslip")}
-            </Button>
-          </div>
-        )}
+        {userInfo.user_role !== "EMPLOYEE" &&
+          userInfo.user_role !== "DEPARTMENT_MANAGER" && (
+            <div className="flex gap-6">
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={handleClickOpen2}
+              >
+                Auto Payslip
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={handleClickOpen}
+              >
+                {t("CreateNewPayslip")}
+              </Button>
+            </div>
+          )}
         {/* create new payslip modal */}
         <Dialog
           open={open}
@@ -518,40 +528,41 @@ export default function Payslip() {
           </form>
         </Dialog>
       </div>
-      {( userInfo.user_role !== "EMPLOYEE" && userInfo.user_role !== "DEPARTMENT_MANAGER") && (
-        <>
-          <p className="font-semibold text-navy my-16">
-            The software payslip is adaptive to all country payroll compliance.
-            Scroll down the language bar for other dedicated payslips (option on
-            request).
-          </p>
-          <div className="md:flex justify-between items-center">
-            <p className="font-semibold text-red-500 my-16">
-              By selecting the month an automatic email will be sent to all
-              stuff advising them that the payslip is available for selected
-              month in their dashboard for viewing
+      {userInfo.user_role !== "EMPLOYEE" &&
+        userInfo.user_role !== "DEPARTMENT_MANAGER" && (
+          <>
+            <p className="font-semibold text-navy my-16">
+              The software payslip is adaptive to all country payroll
+              compliance. Scroll down the language bar for other dedicated
+              payslips (option on request).
             </p>
-            <FormControl className="md:w-1/6" fullWidth>
-              <InputLabel id="demo-simple-select-label">
-                Select Month
-              </InputLabel>
-              <Select
-                labelId="demo-simple-select-label"
-                id="demo-simple-select"
-                value={month}
-                label="Select Month"
-                onChange={handleChange}
-              >
-                {months.map((m) => (
-                  <MenuItem value={m.key} key={m.key}>
-                    {m.value}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </div>
-        </>
-      )}
+            <div className="md:flex justify-between items-center">
+              <p className="font-semibold text-red-500 my-16">
+                By selecting the month an automatic email will be sent to all
+                stuff advising them that the payslip is available for selected
+                month in their dashboard for viewing
+              </p>
+              <FormControl className="md:w-1/6" fullWidth>
+                <InputLabel id="demo-simple-select-label">
+                  Select Month
+                </InputLabel>
+                <Select
+                  labelId="demo-simple-select-label"
+                  id="demo-simple-select"
+                  value={month}
+                  label="Select Month"
+                  onChange={handleChange}
+                >
+                  {months.map((m) => (
+                    <MenuItem value={m.key} key={m.key}>
+                      {m.value}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </div>
+          </>
+        )}
       {loading ? (
         <Loader />
       ) : (
@@ -571,11 +582,12 @@ export default function Payslip() {
                     <TableCell className="font-semibold text-white">
                       {t("Email")}
                     </TableCell>
+                    <TableCell className="text-white">Department</TableCell>
                     <TableCell className="font-semibold text-white">
                       {t("Month")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      {t("Date")}
+                      Payment {t("Date")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
                       {t("Action")}
@@ -584,20 +596,32 @@ export default function Payslip() {
                 </TableHead>
                 <TableBody>
                   {payslips.map((p) => (
-                    <TableRow
-                      key={p.id}
-                      className="border-b-2"
-                    >
+                    <TableRow key={p.id} className="border-b-2">
                       <TableCell component="th" scope="row">
                         {p.employee.name}
                       </TableCell>
-                      <TableCell component="th" scope="row" className="border-l-2">
+                      <TableCell
+                        component="th"
+                        scope="row"
+                        className="border-l-2"
+                      >
                         {p.employee.email}
                       </TableCell>
-                      <TableCell component="th" scope="row" className="border-l-2">
+                      <TableCell className="border-l-2">
+                        {p.department}
+                      </TableCell>
+                      <TableCell
+                        component="th"
+                        scope="row"
+                        className="border-l-2"
+                      >
                         {p.month}
                       </TableCell>
-                      <TableCell component="th" scope="row" className="border-l-2">
+                      <TableCell
+                        component="th"
+                        scope="row"
+                        className="border-l-2"
+                      >
                         {p.payment_date.slice(0, 10)}
                       </TableCell>
                       <TableCell
@@ -659,7 +683,13 @@ export default function Payslip() {
           >
             Cancel
           </Button>
-          <Button onClick={()=> handlePayslipDelete(confirmBox?.id)} type="submit" variant="contained" color="error" size="small">
+          <Button
+            onClick={() => handlePayslipDelete(confirmBox?.id)}
+            type="submit"
+            variant="contained"
+            color="error"
+            size="small"
+          >
             Delete
           </Button>
         </DialogActions>

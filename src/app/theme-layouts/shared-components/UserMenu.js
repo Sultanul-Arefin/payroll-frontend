@@ -145,6 +145,12 @@ function UserMenu(props) {
               </ListItemIcon>
               <ListItemText primary="Support Ticket" />
             </MenuItem>
+            <MenuItem component={Link} to="/help_center" role="button">
+              <ListItemIcon className="min-w-40">
+                <FuseSvgIcon>heroicons-outline:question-mark-circle</FuseSvgIcon>
+              </ListItemIcon>
+              <ListItemText primary="Help Center" />
+            </MenuItem>
             <MenuItem component={Link} to="change_password" role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:lock-open </FuseSvgIcon>

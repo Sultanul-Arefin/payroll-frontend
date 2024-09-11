@@ -81,21 +81,21 @@ export default function SupportTicket() {
               {data?.map((c) => (
                 <TableRow
                   key={c.id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  className="border-b-2"
                 >
                   <TableCell component="th" scope="row">
                     {c?.created_at}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {c?.subject}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {c?.page_name}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     {c?.status}
                   </TableCell>
-                  <TableCell component="th" scope="row">
+                  <TableCell component="th" scope="row" className="border-l-2">
                     <Link to={`/support_ticket/${c?.id}`}>
                       <Button
                         variant="contained"

@@ -53,6 +53,10 @@ import PreviewTaxReport from "../digitalTaxReport/PreviewTaxReport";
 import PreviewSocialReport from "../digitalSocialReport/PreviewSocialReport";
 import SupportTicketDetails from "../main/supportticket/SupportTicketDetails";
 import ChangePassword from "../main/changepassword/ChangePassword";
+import PayslipHistory from "../main/payroll/PayslipHistory";
+import OwnPayslip from "../main/payroll/OwnPayslip";
+import HelpCenter from "../main/helpcenter/HelpCenter";
+import HelpArticleDetails from "../main/helpcenter/HelpArticleDetails";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -106,6 +110,22 @@ const routes = [
     element: (
       <PrivateRoute>
         <SubmitTicket/>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/help_center",
+    element: (
+      <PrivateRoute>
+        <HelpCenter/>
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/help_article_details/:id",
+    element: (
+      <PrivateRoute>
+        <HelpArticleDetails/>
       </PrivateRoute>
     ),
   },
@@ -227,6 +247,22 @@ const routes = [
     element: (
       <PrivateRoute>
         <PayslipSetup />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/payslip-history",
+    element: (
+      <PrivateRoute>
+        <PayslipHistory />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/dedicated-payslip",
+    element: (
+      <PrivateRoute>
+        <OwnPayslip />
       </PrivateRoute>
     ),
   },

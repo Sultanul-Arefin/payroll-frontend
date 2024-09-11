@@ -68,6 +68,15 @@ export default function Attendance() {
   const [currentTime, setCurrentTime] = useState("");
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
 
+  const [toDate, setToDate] = useState("");
+
+  useEffect(() => {
+    const today = new Date();
+    const options = { weekday: "long", day: "numeric", month: "long" };
+    const formattedDate = today.toLocaleDateString("en-GB", options); // "en-GB" ensures the day comes before the month
+    setToDate(formattedDate);
+  }, []);
+
   const [officeType, setOfficeType] = React.useState("");
 
   //manage popover
@@ -441,9 +450,8 @@ export default function Attendance() {
                 </div>
               ))}
             </div>
-            <p>Today (10 AM - 8 PM)</p>
             <div className="h-8 w-full bg-navy rounded-full"></div>
-            <p className="text-gray-600">Shift change on Monday, 11 July</p>
+            <p className="text-gray-600">{toDate}</p>
           </div>
         </div>
         {data?.meta?.attendance_type_key === 1 ? (
@@ -459,7 +467,7 @@ export default function Attendance() {
             >
               <div className="flex justify-between items-center">
                 <p className="text-xl font-semibold text-navy">{currentTime}</p>
-                <p className="font-semibold text-navy">
+                <p className="font-semibold">
                   {userInfo?.user_role === "ADMIN" &&
                     "Past Attendance by Admin"}
                 </p>
