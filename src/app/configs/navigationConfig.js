@@ -1,3 +1,4 @@
+import { FreePayroll } from "./navConfigFiles/FreePayroll";
 import { HRPayrollAdmin } from "./navConfigFiles/HRPayrollAdmin";
 import { HRPayrollDeptManager } from "./navConfigFiles/HRPayrollDeptManager";
 import { HRPayrollEmployee } from "./navConfigFiles/HRPayrollEmployee";
@@ -44,6 +45,9 @@ else if ((packageId == 23 || packageId == 24 || packageId == 25 || packageId == 
 }
 else if ((packageId == 23 || packageId == 24 || packageId == 25 || packageId == 26 || packageId == 27 ) && role == 3) {
   navigationConfig = ProjectManagementEmployee;
+}
+else if (packageId == 14  && role == 1) {
+  navigationConfig = FreePayroll;
 }
 
 export default navigationConfig;

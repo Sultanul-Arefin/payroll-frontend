@@ -94,7 +94,8 @@ export default function UpdateEmployee() {
   const [updateLoading, setUpdateLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
-  
+  const [managers, setManagers] = useState([]);
+
   const [salaryItems, setSalaryItems] = useState([]);
   const { assign_to, department_id, designation_id, name, user_details } =
     employee;
@@ -136,7 +137,6 @@ export default function UpdateEmployee() {
     }
   }, [employee]);
   //dynamic data states
-  const [employees, setEmployees] = useState([]);
   const [designations, setDesignations] = useState([]);
   const [departments, setDepartments] = useState([]);
   //personal information states
@@ -436,6 +436,42 @@ export default function UpdateEmployee() {
       .catch((error) => console.error(error));
   };
 
+  //get manager
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/user?is_manager=1`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        setManagers(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
   // get country list
   useEffect(() => {
     const fetchData = async () => {
@@ -487,38 +523,6 @@ export default function UpdateEmployee() {
         console.error(error);
       }
       setLoading(false);
-    };
-
-    fetchData();
-  }, []);
-  //get employee data
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user?is_admin=1`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
-        const jsonData = await response.json();
-        if (response.status === 401) {
-          navigate("/sign-in");
-          return;
-        }
-        if (response.status === 403) {
-          navigate("/company/details");
-          toast.error(jsonData.message);
-          return;
-        }
-        if (response.status === 409) {
-          navigate("/company/company_payslip_settings");
-          toast.error(jsonData.message);
-          return;
-        }
-        setEmployees(jsonData.data);
-      } catch (error) {
-        console.error(error);
-      }
     };
 
     fetchData();
@@ -1142,15 +1146,15 @@ export default function UpdateEmployee() {
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
-                  <InputLabel id="assign-label">{t("AssignTo")}</InputLabel>
+                  <InputLabel id="assign-label">Line Manager</InputLabel>
                   <Select
-                    defaultValue={assign}
+                    value={assign}
                     onChange={(e) => setAssign(e.target.value)}
                     labelId="assign-label"
                     id="assign_to"
-                    label={t("AssignTo")}
+                    label="Line Manager"
                   >
-                    {employees.map((e, i) => (
+                    {managers.map((e, i) => (
                       <MenuItem key={i} value={e.id}>
                         {e.name}
                       </MenuItem>

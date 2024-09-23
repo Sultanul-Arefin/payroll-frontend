@@ -237,7 +237,7 @@ export default function AttendanceManagement() {
                           {row?.user_email}
                         </TableCell>
                         <TableCell component="th" scope="row" className="border-b-2">
-                          {r?.created_at}
+                          {row?.created_at}
                         </TableCell>
                         <TableCell component="th" scope="row" className="border-b-2">
                           {row?.attendance_details[0]?.in_time}

@@ -247,7 +247,7 @@ export default function AddEmployee() {
     setStateFunction(null);
   };
   //states of data array
-  const [employees, setEmployess] = useState([]);
+  const [managers, setManagers] = useState([]);
   const [designations, setDesignations] = useState([]);
   const [departments, setDepartments] = useState([]);
   const accessToken = localStorage.getItem("accessToken");
@@ -376,12 +376,12 @@ export default function AddEmployee() {
         .catch((error) => console.error(error));
     }
   };
-  //get employees
+  //get manager
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `${process.env.REACT_APP_API_ROOT}/user?is_admin=1`,
+          `${process.env.REACT_APP_API_ROOT}/user?is_manager=1`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -403,7 +403,7 @@ export default function AddEmployee() {
           toast.error(jsonData.message);
           return;
         }
-        setEmployess(jsonData.data);
+        setManagers(jsonData.data);
       } catch (error) {
         console.error(error);
       }
@@ -1003,15 +1003,15 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="assign-label">{t("AssignTo")}</InputLabel>
+                <InputLabel id="assign-label">Line Manager</InputLabel>
                 <Select
                   defaultValue={assign}
                   onChange={(e) => setAssign(e.target.value)}
                   labelId="assign-label"
                   id="assign_to"
-                  label={t("AssignTo")}
+                  label="Line manager"
                 >
-                  {employees.map((e, i) => (
+                  {managers.map((e, i) => (
                     <MenuItem key={i} value={e.id}>
                       {e.name}
                     </MenuItem>

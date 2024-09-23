@@ -89,7 +89,6 @@ export default function ProjectOverview({ id }) {
         }
         setProjectDetails(jsonData.data.project);
         setManager(jsonData.data.project.project_manager.id);
-
         setEditable(jsonData.data.if_editable);
         setOverviews(jsonData.data.project_data);
         setTaskOverViews(jsonData.data.task_overview);
@@ -174,7 +173,7 @@ export default function ProjectOverview({ id }) {
                 />
                 <label>Project manager</label>
                 <select
-                  defaultValue={manager}
+                  value={manager}
                   className="p-8 border-2 outline-none rounded w-full"
                   onChange={(e) => setManager(e.target.value)}
                 >
@@ -186,7 +185,7 @@ export default function ProjectOverview({ id }) {
                 </select>
 
                 <Button
-                  disabled={manager === ""}
+                  disabled={manager === "" || updateLoading}
                   onClick={handleUpdate}
                   className="rounded-3xl bg-navy text-white hover:bg-blue-800"
                   size="medium"

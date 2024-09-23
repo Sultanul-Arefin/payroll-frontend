@@ -29,7 +29,7 @@ export default function HomeEmployeeAction() {
         <TableBody>
           <TableRow>
             <TableCell className="border-r-4">{userInfo?.user_name}</TableCell>
-            <TableCell className="border-r-4"></TableCell>
+            <TableCell className="border-r-4">{userInfo?.line_manager}</TableCell>
             <TableCell className="flex gap-4 justify-center">
               <Link to="/profile">
                 <Button variant="contained" color="info">

@@ -645,6 +645,9 @@ export default function Attendance() {
               <TableCell className="text-white font-semibold">
                 Office Hour
               </TableCell>
+              <TableCell className="text-white font-semibold">
+                Worked Hour
+              </TableCell>
               <TableCell className="text-white font-semibold">Status</TableCell>
               <TableCell className="text-white font-semibold">Action</TableCell>
             </TableRow>
@@ -672,10 +675,13 @@ export default function Attendance() {
                 <TableCell className="border-l-2">
                   {a?.total_office_hours}
                 </TableCell>
+                <TableCell className="border-l-2">
+                  {a?.hours_worked}
+                </TableCell>
                 <TableCell className="uppercase border-l-2">
                   {a?.status}
                 </TableCell>
-                <TableCell className="flex gap-4 border-l-2">
+                <TableCell className="border-l-2">
                   <button
                     aria-describedby={id}
                     variant="contained"
