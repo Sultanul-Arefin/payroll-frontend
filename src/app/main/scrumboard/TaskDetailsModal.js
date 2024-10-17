@@ -11,15 +11,18 @@ import {
   FormControl,
   Select,
   MenuItem,
+  Input,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import CloseIcon from "@mui/icons-material/Close";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import TextsmsIcon from "@mui/icons-material/Textsms";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import FitbitIcon from "@mui/icons-material/Fitbit";
+import AttachmentIcon from "@mui/icons-material/Attachment";
+import { Delete, RemoveRedEye } from "@mui/icons-material";
 
 export default function TaskDetailsModal({
   taskDetails,
@@ -28,6 +31,9 @@ export default function TaskDetailsModal({
   refetch,
 }) {
   const [selectedIDs, setSelectedIDs] = useState([]);
+  const [attachment, setAttachment] = useState("");
+  const [attachments, setAttachments] = useState([]);
+
   const [selectedUsers, setSelectedUsers] = useState(taskDetails.users || []);
   const navigate = useNavigate();
   const [comment, setComment] = useState("");
@@ -152,6 +158,102 @@ export default function TaskDetailsModal({
       })
       .catch((error) => console.error(error));
   };
+  //add attachment
+  const addAttachment = () => {
+    const formdata = new FormData();
+    formdata.append("files", attachment);
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formdata,
+    };
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/upload-task/${taskDetails.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          handleDialogueClose();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+  //get attachment
+  const fetchData = async () => {
+    try {
+      const accessToken = localStorage.getItem("accessToken");
+      const response = await fetch(
+        `${process.env.REACT_APP_API_ROOT}/task-file/${taskDetails.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      );
+      const jsonData = await response.json();
+      if (response.status === 401) {
+        navigate("/sign-in");
+        return;
+      }
+      if (response.status === 403) {
+        navigate("/company/details");
+        toast.error(jsonData.message);
+        return;
+      }
+      if (response.status === 409) {
+        navigate("/company/company_payslip_settings");
+        toast.error(jsonData.message);
+        return;
+      }
+      setAttachments(jsonData.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  useEffect(() => {
+    if (taskDetails.id) {
+      fetchData();
+    }
+  }, [taskDetails.id]);
+  //add attachment
+  const deleteAttachment = (id) => {
+    const formdata = new FormData();
+    formdata.append("_method", "DELETE");
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+      body: formdata,
+    };
+    fetch(`${process.env.REACT_APP_API_ROOT}/delete-file/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          refetch();
+          handleDialogueClose();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   //manage status change
   const stausArray = [
     {
@@ -215,9 +317,9 @@ export default function TaskDetailsModal({
   };
 
   const [percentage, setPercentage] = useState("");
-  const handlePercentageStatusChange =(e)=>{
+  const handlePercentageStatusChange = (e) => {
     setPercentage(e.target.value);
-  }
+  };
   useEffect(() => {
     if (percentage !== "") {
       updatePercentage();
@@ -258,19 +360,7 @@ export default function TaskDetailsModal({
   };
 
   //percentages value
-  const percentages = [
-    0,
-    10,
-    20,
-    30,
-    40,
-    50,
-    60,
-    70,
-    80,
-    90,
-    100,
-  ]
+  const percentages = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
   return (
     <React.Fragment>
       <Dialog
@@ -280,162 +370,207 @@ export default function TaskDetailsModal({
         onClose={handleDialogueClose}
       >
         <DialogContent className="flex justify-between gap-8">
-          <form
-            className="flex flex-1 flex-col gap-16"
-            onSubmit={handleUpdateTask}
-          >
-            <div className="flex justify-between items-center">
-              <Typography className="font-semibold text-xl mx-8">
-                {taskDetails.task_title} Details
-              </Typography>
-              <div className="flex items-center gap-6">
-                <p className="flex font-semibold gap-2 items-center">
-                  <FitbitIcon className="text-navy" />
-                  Status
-                </p>
-                <FormControl fullWidth>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    onChange={handleStatusChange}
-                    defaultValue={taskDetails.status}
-                  >
-                    {stausArray.map((sa, i) => (
-                      <MenuItem key={i} value={sa.value}>
-                        {sa.name}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </div>
-            </div>
-            <div className="flex justify-end">
-              <div className="flex items-center gap-6">
-                <p className="flex font-semibold gap-2 items-center">
-                  Percentage
-                </p>
-                <FormControl fullWidth>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    onChange={handlePercentageStatusChange}
-                    defaultValue={taskDetails.percentage}
-                  >
-                    {percentages.map((p, i) => (
-                      <MenuItem key={i} value={p}>
-                        {p}
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl>
-              </div>
-            </div>
-            <TextField
-              name="task_title"
-              label="Title"
-              defaultValue={taskDetails.task_title}
-              fullWidth
-            />
-            <TextField
-              name="task_description"
-              label="Description"
-              defaultValue={taskDetails.task_description}
-              multiline
-              rows={4}
-              fullWidth
-            />
-            {/* <div className="flex items-center">
-              <FuseSvgIcon size={20}>heroicons-outline:tag</FuseSvgIcon>
-              <Typography className="font-semibold text-16 mx-8">
-                Labels
-              </Typography>
-            </div>
-            <Autocomplete
-              multiple
-              options={labels}
-              getOptionLabel={(label) => label.name}
-              filterSelectedOptions
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Select Labels"
-                  placeholder="Select Labels"
-                />
-              )}
-            /> */}
-            <div className="flex items-center">
-              <FuseSvgIcon size={20}>heroicons-outline:users</FuseSvgIcon>
-              <Typography className="font-semibold text-16 mx-8">
-                Members
-              </Typography>
-            </div>
-            <Autocomplete
-              multiple
-              onChange={handleSelect}
-              options={members}
-              value={selectedUsers}
-              getOptionLabel={(member) => member.name}
-              filterSelectedOptions
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="Select Members"
-                  placeholder="Select Members"
-                />
-              )}
-            />
-            <div className="flex items-center">
-              <FuseSvgIcon size={20}>heroicons-outline:clock</FuseSvgIcon>
-              <Typography className="font-semibold text-16 mx-8">
-                Project Time
-              </Typography>
-            </div>
-            <div className="grid grid-cols-2 gap-8">
-              <div className="w-full">
-                <p className="mb-4">Enter Start date</p>
-                <TextField
-                  type="date"
-                  inputProps={{
-                    inputMode: "numeric",
-                    pattern: "\\d{4}-\\d{2}-\\d{2}",
-                  }}
-                  name="start_date_time"
-                  defaultValue={taskDetails.start_date_time}
-                  fullWidth
-                />
-              </div>
-              <div className="w-full">
-                <p className="mb-4">Enter End date</p>
-                <TextField
-                  type="date"
-                  name="end_date_time"
-                  inputProps={{
-                    inputMode: "numeric",
-                    pattern: "\\d{4}-\\d{2}-\\d{2}",
-                  }}
-                  defaultValue={taskDetails.end_date_time}
-                  fullWidth
-                />
-              </div>
-              <div className="w-full">
-                <p className="mb-4">Estimated Time (Hour)</p>
-                <TextField
-                  type="number"
-                  name="estimation_hour"
-                  defaultValue={taskDetails.estimation_hour}
-                  fullWidth
-                  placeholder="Ex: Write in hour"
-                />
-              </div>
-            </div>
-            <Button
-              variant="contained"
-              color="secondary"
-              type="submit"
-              className="w-fit"
+          {/* form data  */}
+          <div className="flex-1">
+            <form
+              className="flex flex-1 flex-col gap-16"
+              onSubmit={handleUpdateTask}
             >
-              Update
-            </Button>
+              <div className="flex justify-between items-center">
+                <Typography className="font-semibold text-xl mx-8">
+                  {taskDetails.task_title} Details
+                </Typography>
+                <div className="flex items-center gap-6">
+                  <p className="flex font-semibold gap-2 items-center">
+                    <FitbitIcon className="text-navy" />
+                    Status
+                  </p>
+                  <FormControl fullWidth>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      onChange={handleStatusChange}
+                      defaultValue={taskDetails.status}
+                    >
+                      {stausArray.map((sa, i) => (
+                        <MenuItem key={i} value={sa.value}>
+                          {sa.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </div>
+              </div>
+              <div className="flex justify-end">
+                <div className="flex items-center gap-6">
+                  <p className="flex font-semibold gap-2 items-center">
+                    Percentage
+                  </p>
+                  <FormControl fullWidth>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      onChange={handlePercentageStatusChange}
+                      defaultValue={taskDetails.percentage}
+                    >
+                      {percentages.map((p, i) => (
+                        <MenuItem key={i} value={p}>
+                          {p}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </div>
+              </div>
+              <TextField
+                name="task_title"
+                label="Title"
+                defaultValue={taskDetails.task_title}
+                fullWidth
+              />
+              <TextField
+                name="task_description"
+                label="Description"
+                defaultValue={taskDetails.task_description}
+                multiline
+                rows={4}
+                fullWidth
+              />
+              <div className="flex items-center">
+                <FuseSvgIcon size={20}>heroicons-outline:users</FuseSvgIcon>
+                <Typography className="font-semibold text-16 mx-8">
+                  Members
+                </Typography>
+              </div>
+              <Autocomplete
+                multiple
+                onChange={handleSelect}
+                options={members}
+                value={selectedUsers}
+                getOptionLabel={(member) => member.name}
+                filterSelectedOptions
+                renderInput={(params) => (
+                  <TextField
+                    {...params}
+                    label="Select Members"
+                    placeholder="Select Members"
+                  />
+                )}
+              />
+              <div className="flex items-center">
+                <FuseSvgIcon size={20}>heroicons-outline:clock</FuseSvgIcon>
+                <Typography className="font-semibold text-16 mx-8">
+                  Project Time
+                </Typography>
+              </div>
+              <div className="grid grid-cols-2 gap-8">
+                <div className="w-full">
+                  <p className="mb-4">Enter Start date</p>
+                  <TextField
+                    type="date"
+                    inputProps={{
+                      inputMode: "numeric",
+                      pattern: "\\d{4}-\\d{2}-\\d{2}",
+                    }}
+                    name="start_date_time"
+                    defaultValue={taskDetails.start_date_time}
+                    fullWidth
+                  />
+                </div>
+                <div className="w-full">
+                  <p className="mb-4">Enter End date</p>
+                  <TextField
+                    type="date"
+                    name="end_date_time"
+                    inputProps={{
+                      inputMode: "numeric",
+                      pattern: "\\d{4}-\\d{2}-\\d{2}",
+                    }}
+                    defaultValue={taskDetails.end_date_time}
+                    fullWidth
+                  />
+                </div>
+                <div className="w-full">
+                  <p className="mb-4">Estimated Time (Hour)</p>
+                  <TextField
+                    type="number"
+                    name="estimation_hour"
+                    defaultValue={taskDetails.estimation_hour}
+                    fullWidth
+                    placeholder="Ex: Write in hour"
+                  />
+                </div>
+              </div>
+              <Button
+                variant="contained"
+                color="secondary"
+                type="submit"
+                size="small"
+                className="w-fit"
+              >
+                Update
+              </Button>
+            </form>
+            {/* add file  */}
+            <div className="flex flex-col gap-8 my-16">
+              <div className="flex items-center">
+                <AttachmentIcon />
+                <Typography className="font-semibold text-16 mx-8">
+                  Add Attachment
+                </Typography>
+              </div>
+              <div>
+                <input
+                  onChange={(e) => setAttachment(e.target.files[0])}
+                  type="file"
+                  className="px-16 py-12 border border-black rounded w-full"
+                />
+              </div>
+
+              <Button
+                variant="contained"
+                color="secondary"
+                type="submit"
+                size="small"
+                onClick={addAttachment}
+                className="w-fit"
+                disabled={attachment === ""}
+              >
+                Upload
+              </Button>
+              {attachments?.length > 0 && (
+                <div>
+                  <Typography className="font-semibold text-16 mx-8">
+                    Attachments
+                  </Typography>
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    {attachments?.map((a, i) => (
+                      <div key={i} className="relative group">
+                        <img
+                          src={a?.url}
+                          className="h-[150px] w-[150px] rounded shadow"
+                        />
+                        <div className="absolute top-0 left-0 bg-black/80 hidden group-hover:flex justify-center items-center w-full h-full rounded ease-linear duration-300">
+                          {/* <Link
+                            to={a?.url}
+                            target="_blank"
+                            className="text-white no-underline"
+                          >
+                            <RemoveRedEye />
+                          </Link> */}
+                          <button
+                            onClick={() => deleteAttachment(a?.id)}
+                            className="text-red"
+                          >
+                            <Delete />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
             {/* add comment  */}
             <div>
               <div className="flex items-center">
@@ -452,21 +587,19 @@ export default function TaskDetailsModal({
                   row={3}
                   variant="outlined"
                   label="Add comment"
-                  placeholder="Write a comment..."
                 />
 
                 <Button
+                  disabled={comment === ""}
                   className="mt-16"
                   variant="contained"
                   color="secondary"
                   size="small"
                   onClick={addComment}
                 >
-                  Save
+                  Comment
                 </Button>
               </div>
-            </div>
-            <div>
               <div className="flex items-center">
                 <FuseSvgIcon size={20}>
                   heroicons-outline:clipboard-list
@@ -479,16 +612,17 @@ export default function TaskDetailsModal({
                 <ListItem key={i} dense className="mt-16">
                   <div className="border p-8 w-full">
                     <Typography className="flex gap-4 items-center">
-                      <TextsmsIcon /> {tc?.comment}
+                      <TextsmsIcon className="text-gray-500" /> {tc?.comment}
                     </Typography>
                     <Typography className="flex gap-4 items-center">
-                      <AccountCircleIcon /> {tc?.comment_by}
+                      <AccountCircleIcon className="text-gray-500" />{" "}
+                      {tc?.comment_by}
                     </Typography>
                   </div>
                 </ListItem>
               ))}
             </div>
-          </form>
+          </div>
           <div className="flex flex-col h-fit gap-8 rounded-xl p-8 bg-gray-100 text-gray-500">
             <CloseIcon
               onClick={handleDialogueClose}

@@ -132,17 +132,6 @@ export default function RequestLeave({ setValue }) {
     fetchData();
   }, []);
 
-  const tableHeads = [
-    "ANNUAL LEAVE QUOTA(DAY)",
-    "ANNUAL LEAVE TAKEN(DAY)",
-    "REMAINING ANNUAL LEAVE(DAY)",
-    "SICK LEAVE QUOTA(DAY)",
-    "SICK LEAVE TAKEN(DAY)",
-    "REMAINING SICK LEAVE(DAY)",
-    "UNPAID LEAVE TAKEN(ABSENT)",
-    "MATERNITY LEAVE TAKEN (DAY)",
-  ];
-
   return (
     <section>
       {loader ? (
@@ -153,13 +142,33 @@ export default function RequestLeave({ setValue }) {
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  {tableHeads.map((t, i) => (
-                    <TableCell key={i} className="text-white">
-                      {t}{" "}
-                    </TableCell>
-                  ))}
+                  <TableCell className="text-white">
+                    {t("AnnualLeaveQuota(Day)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("AnnualLeaveTaken(Day)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("RemainingAnnualLeave(Day)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("SickLeaveQuota(Day)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("SickLeaveTaken(Day)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("RemainingSickLeave(Day)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("UnpaidLeaveTaken(Absent)")}{" "}
+                  </TableCell>
+                  <TableCell className="text-white">
+                    {t("MaternityLeaveTaken(Day)")}{" "}
+                  </TableCell>
                 </TableRow>
               </TableHead>
+
               <TableBody>
                 <TableRow>
                   <TableCell className="border-l-2">
@@ -191,7 +200,7 @@ export default function RequestLeave({ setValue }) {
               </TableBody>
             </Table>
           </TableContainer>
-          <p className="mt-32 mb-16 font-semibold">Request for leave</p>
+          <p className="mt-32 mb-16 font-semibold">{t("RequestForLeave")}</p>
           <form onSubmit={handleRequestLeave}>
             <div className="grid sm:grid-cols-2 gap-16">
               <div className="w-full">

@@ -20,8 +20,11 @@ import AddLeaveRequest from "./timemanagement/AddLeaveRequest";
 import CalendarOverview from "./timemanagement/CalendarOverview";
 import TimeManagementReport from "./timemanagement/TimeManagementReport";
 import AttendanceReport from "./timemanagement/AttendanceReport";
+import { useTranslation } from "react-i18next";
+import { t } from "i18next";
 
 function CustomTabPanel(props) {
+  const {t} = useTranslation();
   const { children, value, index, ...other } = props;
   return (
     <div
@@ -70,11 +73,11 @@ export default function HolidayManagement() {
             aria-label="basic tabs example"
             variant="fullWidth"
           >
-            <Tab label="Add Leave Request" {...a11yProps(0)} />
-            <Tab label="Individual Request" {...a11yProps(1)} />
-            <Tab label="Management Reports" {...a11yProps(2)} />
-            <Tab label="Attendance Reports" {...a11yProps(3)} />
-            <Tab label="Calendar Overview" {...a11yProps(4)} />
+            <Tab label={t("AddLeaveRequest")} {...a11yProps(0)} />
+            <Tab label={t("IndividualRequest")} {...a11yProps(1)} />
+            <Tab label={t("ManagementReports")} {...a11yProps(2)} />
+            <Tab label={t("AttendanceReports")} {...a11yProps(3)} />
+            <Tab label={t("CalendarOverview")} {...a11yProps(4)} />
           </Tabs>
         </Box>
         {/* personal information data field */}

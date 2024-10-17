@@ -14,11 +14,13 @@ import {
   TextField,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function CalendarOverview() {
   const accessToken = localStorage.getItem("accessToken");
+  const { t } = useTranslation();
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [data, setData] = useState([]);
@@ -28,31 +30,18 @@ export default function CalendarOverview() {
   const [employee, setEmployee] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-
-  const tableHeads = [
-    "DATE",
-    "ENTRY",
-    "EXIT",
-    "DETAILS",
-    "OFFICE HOUR",
-    "HOURS WORKED",
-    "LUNCH HOUR",
-    "DESCRIPTION",
-    "OVERTIME",
-    "DOUBLE OVERTIME",
-    "RECUPERATED",
-    "EARLY DEPARTURE",
-    "ATTENDANCE STATUS",
-  ];
   //get department
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -150,12 +139,12 @@ export default function CalendarOverview() {
     <section>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
         <FormControl fullWidth>
-          <InputLabel id="department-label">Select Department</InputLabel>
+          <InputLabel id="department-label">{t("SelectDepartment")}</InputLabel>
           <Select
             defaultValue={department}
             labelId="department-label"
             id="department_id"
-            label="Select Department"
+            label={t("SelectDepartment")}
             onChange={(e) => setDepartment(e.target.value)}
           >
             {departments?.map((e, i) => (
@@ -168,12 +157,14 @@ export default function CalendarOverview() {
         {department !== "" && (
           <>
             <FormControl fullWidth>
-              <InputLabel id="department-label">Select Employee</InputLabel>
+              <InputLabel id="department-label">
+                {t("SelectEmployee")}
+              </InputLabel>
               <Select
                 defaultValue={employee}
                 labelId="department-label"
                 id="department_id"
-                label="Select Employee"
+                label={t("SelectEmployee")}
                 onChange={(e) => setEmployee(e.target.value)}
               >
                 {employees?.map((e, i) => (
@@ -185,9 +176,9 @@ export default function CalendarOverview() {
             </FormControl>
           </>
         )}
-        <p>From Date</p>
+        <p>{t("FromDate")}</p>
         <TextField onChange={(e) => setFrom(e.target.value)} type="date" />
-        <p>To Date</p>
+        <p>{t("ToDate")}</p>
         <TextField onChange={(e) => setTo(e.target.value)} type="date" />
         <Button onClick={handleGetData} variant="contained" color="secondary">
           {loader ? (
@@ -198,7 +189,7 @@ export default function CalendarOverview() {
               data-testid="loader"
             />
           ) : (
-            "Submit"
+            <>{t("Submit")}</>
           )}
         </Button>
       </div>
@@ -207,11 +198,25 @@ export default function CalendarOverview() {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead className="bg-navy">
             <TableRow>
-              {tableHeads.map((t, i) => (
-                <TableCell key={i} className="text-white">
-                  {t}{" "}
-                </TableCell>
-              ))}
+              <TableCell className="text-white">{t("Date")}</TableCell>
+              <TableCell className="text-white">{t("Entry")}</TableCell>
+              <TableCell className="text-white">{t("Exit")}</TableCell>
+              <TableCell className="text-white">{t("Details")}</TableCell>
+              <TableCell className="text-white">{t("OfficeHour")}</TableCell>
+              <TableCell className="text-white">{t("HoursWorked")}</TableCell>
+              <TableCell className="text-white">{t("LunchHour")}</TableCell>
+              <TableCell className="text-white">{t("Description")}</TableCell>
+              <TableCell className="text-white">{t("Overtime")}</TableCell>
+              <TableCell className="text-white">
+                {t("DoubleOvertime")}
+              </TableCell>
+              <TableCell className="text-white">{t("Recuperated")}</TableCell>
+              <TableCell className="text-white">
+                {t("EarlyDeparture")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("AttendanceStatus")}
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -221,14 +226,22 @@ export default function CalendarOverview() {
                 <TableCell className="border-l-2">{d?.entry_time}</TableCell>
                 <TableCell className="border-l-2">{d?.exit_time}</TableCell>
                 <TableCell className="border-l-2">{d?.details}</TableCell>
-                <TableCell className="border-l-2">{d?.total_office_hours}</TableCell>
+                <TableCell className="border-l-2">
+                  {d?.total_office_hours}
+                </TableCell>
                 <TableCell className="border-l-2">{d?.hours_worked}</TableCell>
-                <TableCell className="border-l-2">{d?.lunch_and_other_hour}</TableCell>
+                <TableCell className="border-l-2">
+                  {d?.lunch_and_other_hour}
+                </TableCell>
                 <TableCell className="border-l-2">{d?.description}</TableCell>
                 <TableCell className="border-l-2">{d?.overtime}</TableCell>
-                <TableCell className="border-l-2">{d?.double_overtime}</TableCell>
+                <TableCell className="border-l-2">
+                  {d?.double_overtime}
+                </TableCell>
                 <TableCell className="border-l-2">{d?.recuperated}</TableCell>
-                <TableCell className="border-l-2">{d?.early_day_departure}</TableCell>
+                <TableCell className="border-l-2">
+                  {d?.early_day_departure}
+                </TableCell>
                 <TableCell className="border-l-2">{d?.status}</TableCell>
               </TableRow>
             ))}

@@ -8,11 +8,13 @@ import {
   TextField,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function CreateSocialReport() {
+  const {t} = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
@@ -117,49 +119,49 @@ export default function CreateSocialReport() {
       ) : (
         <Paper className="m-24 p-24">
           <h2 className="text-xl font-semibold text-navy">
-            Government Deduction and Contribution Report
+            {t("GovernmentDeduction")}
           </h2>
           <form className="mt-16">
             <div className="grid md:grid-cols-2 gap-12">
               <TextField
                 fullWidth
-                label="Company Name"
+                label={t("CompanyName")}
                 value={company?.company_name}
               />
               <TextField
                 fullWidth
-                label="Address"
+                label={t("Address")}
                 value={company?.company_address}
               />
               <TextField
                 fullWidth
-                label="Employee Government No"
+                label={t("EmployeeGovernmentNo")}
                 value={company?.government_employee_no}
               />
               <TextField
                 fullWidth
-                label="Bank Name"
+                label={t("BankName")}
                 value={company?.bank_name}
               />
               <TextField
                 fullWidth
-                label="BIC/Swift Code"
+                label={t("BIC/SwiftCode")}
                 value={company?.bank_bic_or_swift_code}
               />
               <TextField
                 fullWidth
-                label="IBAN/Account No"
+                label={t("IBAN/AccountNo")}
                 value={company?.bank_iban_or_account_no}
               />
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  Select Period
+                  {t("SelectPeriod")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={month}
-                  label="Select Period"
+                  label={t("SelectPeriod")}
                   onChange={(e) => setMonth(e.target.value)}
                 >
                   {months.map((m) => (
@@ -171,13 +173,13 @@ export default function CreateSocialReport() {
               </FormControl>
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  Select Year
+                  {t("SelectYear")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={year}
-                  label="Select Year"
+                  label={t("SelectYear")}
                   onChange={(e) => setYear(e.target.value)}
                 >
                   {years.map((y) => (
@@ -190,11 +192,11 @@ export default function CreateSocialReport() {
               <div>
                 <TextField
                   fullWidth
-                  label="Tax reporting link /government email address"
+                  label={t("TaxReportingLink")}
                   onBlur={(e) => setEmail(e.target.value)}
                 />
                 <p className="font-semibold text-navy text-sm ml-5 mt-5">
-                  Click outside to search
+                  {t("ClickOutsideToSearch")}
                 </p>
               </div>
             </div>
@@ -204,19 +206,19 @@ export default function CreateSocialReport() {
               <thead className="bg-gray-50">
                 <tr>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Name
+                    {t("Name")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Details
+                    {t("Details")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Staff Contribution
+                    {t("StaffContribution")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Company Contribution
+                    {t("CompanyContribution")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Combined Contribution
+                    {t("CombinedContribution")}
                   </th>
                 </tr>
               </thead>
@@ -250,7 +252,7 @@ export default function CreateSocialReport() {
               disabled={data?.length === 0}
               to={`/preview_social_report/${month}/${year}/${email}`} // replace with your route
             >
-              Preview
+              {t("Preview")}
             </Button>
           </div>
         </Paper>

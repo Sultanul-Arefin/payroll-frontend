@@ -18,6 +18,7 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import { Button, FormControl } from "@mui/material";
 import { useTranslation } from "react-i18next";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 
 export default function CategoreyList() {
   const { t } = useTranslation();
@@ -36,7 +37,7 @@ export default function CategoreyList() {
   const [addItemCategories, setAddItemCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
-  
+
   //get categories data
   useEffect(() => {
     const fetchData = async () => {
@@ -145,6 +146,16 @@ export default function CategoreyList() {
     <div className="p-24 min-h-screen">
       <div className="flex justify-end items-center">
         <div className="flex items-center gap-4">
+          <Button
+            variant="text"
+            component={Link}
+            target="_blank"
+            to={
+              "https://www.youtube.com/watch?v=-OZxSqQSiLY&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=6"
+            }
+          >
+            <YouTubeIcon color="error" />
+          </Button>
           <Link to="/payroll/create-payslip-item">
             <Button variant="contained" color="secondary">
               {t("CreatePayslipItem")}
@@ -207,16 +218,13 @@ export default function CategoreyList() {
           <Table aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white"> {t("CATEGOREY")}</TableCell>
-                <TableCell className="text-white"> {t("DETAILS")}</TableCell>
+                <TableCell className="text-white"> {t("Categorey")}</TableCell>
+                <TableCell className="text-white"> {t("Details")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {categories.map((c) => (
-                <TableRow
-                  key={c.id}
-                  className="border-b-2"
-                >
+                <TableRow key={c.id} className="border-b-2">
                   <TableCell component="th" scope="row">
                     {c.name}
                   </TableCell>

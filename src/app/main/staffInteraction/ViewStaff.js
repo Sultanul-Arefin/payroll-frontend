@@ -25,10 +25,13 @@ import React, { useEffect, useState } from "react";
 import Loader from "src/components/Loader";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import { useTranslation } from "react-i18next";
 
 export default function ViewStaff() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [loader, setLoader] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const [staffs, setStaffs] = useState([]);
@@ -111,17 +114,20 @@ export default function ViewStaff() {
     setCurrentPage((prevPage) => prevPage + 1);
     setCursor(cursor);
   };
-  
+
   //get roles
   useEffect(() => {
     const fetchData = async () => {
       setLoader(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/roles`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/roles`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -161,7 +167,10 @@ export default function ViewStaff() {
       body: formData,
     };
 
-    fetch(`${process.env.REACT_APP_API_ROOT}/update-password/${userId}`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/update-password/${userId}`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -181,7 +190,6 @@ export default function ViewStaff() {
       .catch((error) => console.error(error));
   };
 
-  
   //handle update role
   const handleUpdateRole = () => {
     const payload = { role_id: role, _method: "PATCH" };
@@ -195,7 +203,10 @@ export default function ViewStaff() {
       body: formData,
     };
 
-    fetch(`${process.env.REACT_APP_API_ROOT}/update-role/${userId}`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/update-role/${userId}`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -217,13 +228,18 @@ export default function ViewStaff() {
 
   return (
     <div className="p-24">
-      <div className="flex justify-between items-center">
-        <Typography variant="h6">Staff Panel</Typography>
-        {/* <FormControlLabel
-          onChange={() => setAdminAccess(!adminAccess)}
-          control={<Switch />}
-          label="Admin Access"
-        /> */}
+      <div className="flex gap-8 items-center">
+        <Typography variant="h6">{t("StaffPanel")}</Typography>
+        <Button
+          variant="text"
+          component={Link}
+          target="_blank"
+          to={
+            "https://www.youtube.com/watch?v=WvlQV6KdClM&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
+          }
+        >
+          <YouTubeIcon color="error" />
+        </Button>
       </div>
       {loader ? (
         <Loader />
@@ -233,28 +249,37 @@ export default function ViewStaff() {
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell className="text-white">Name</TableCell>
-                  <TableCell className="text-white">Role</TableCell>
-                  <TableCell className="text-white">Email</TableCell>
-                  <TableCell className="text-white">Action</TableCell>
+                  <TableCell className="text-white"> {t("Name")} </TableCell>
+                  <TableCell className="text-white"> {t("Role")} </TableCell>
+                  <TableCell className="text-white"> {t("Email")} </TableCell>
+                  <TableCell className="text-white"> {t("Action")} </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {staffs?.map((d) => (
-                  <TableRow
-                    key={d.id}
-                    className="border-b-2"
-                  >
+                  <TableRow key={d.id} className="border-b-2">
                     <TableCell component="th" scope="row">
                       {d.name}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       {d.role}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       {d.email}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       <MoreVertIcon
                         aria-describedby={id}
                         variant="contained"
@@ -278,7 +303,7 @@ export default function ViewStaff() {
                             size="small"
                             className="bg-navy text-white hover:text-navy"
                           >
-                            Update Password
+                            {t("UpdatePassword")}
                           </Button>
                           <Button
                             onClick={() => setOpenRoleDialog(true)}
@@ -286,7 +311,7 @@ export default function ViewStaff() {
                             size="small"
                             className="bg-orange-500 text-white hover:text-orange"
                           >
-                            Update Role
+                            {t("UpdateRole")}
                           </Button>
                         </div>
                       </Popover>

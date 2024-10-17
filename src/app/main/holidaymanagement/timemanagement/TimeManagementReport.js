@@ -1,23 +1,25 @@
 import {
-    Button,
-    FormControl,
-    InputLabel,
-    MenuItem,
-    Paper,
-    Select,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
-    TextField,
-  } from "@mui/material";
+  Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function TimeManagementReport() {
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [departments, setDepartments] = useState([]);
   const [loader, setLoader] = useState(false);
@@ -26,37 +28,24 @@ export default function TimeManagementReport() {
   const [department, setDepartment] = useState("");
   const [year, setYear] = useState("");
 
-
   const years = Array.from({ length: 10 }, (_, index) => 2024 - index);
 
   const handleYearChange = (event) => {
     setYear(event.target.value);
   };
-  								
-  const tableHeads = [
-    "YEAR",
-    "NAME",
-    "EMPLOYEE ID",
-    "DEPARTMENT",
-    "ANNUAL LEAVE QUOTA(DAY)",
-    "ANNUAL LEAVE TAKEN(DAY)",
-    "REMAINING ANNUAL LEAVE(DAY)",
-    "SICK LEAVE QUOTA(DAY)",
-    "SICK LEAVE TAKEN(DAY)",
-    "REMAINING SICK LEAVE(DAY)",
-    "UNPAID LEAVE TAKEN(ABSENT)",
-    "MATERNITY LEAVE TAKEN (DAY)",
-  ];
 
   //get department
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -121,12 +110,15 @@ export default function TimeManagementReport() {
     <section>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
         <FormControl fullWidth>
-          <InputLabel id="department-label">Select Department</InputLabel>
+          <InputLabel id="department-label">
+            {" "}
+            {t("SelectDepartment")}
+          </InputLabel>
           <Select
             defaultValue={department}
             labelId="department-label"
             id="department_id"
-            label="Select Department"
+            label={t("SelectDepartment")}
             onChange={(e) => setDepartment(e.target.value)}
           >
             {departments?.map((e, i) => (
@@ -138,7 +130,7 @@ export default function TimeManagementReport() {
         </FormControl>
         <TextField
           select
-          label="Select Year"
+          label={t("SelectYear")}
           value={year}
           onChange={handleYearChange}
           fullWidth
@@ -158,7 +150,7 @@ export default function TimeManagementReport() {
               data-testid="loader"
             />
           ) : (
-            "Submit"
+            <>{t("Submit")}</>
           )}
         </Button>
       </div>
@@ -166,11 +158,33 @@ export default function TimeManagementReport() {
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead className="bg-navy">
             <TableRow>
-              {tableHeads.map((t, i) => (
-                <TableCell key={i} className="text-white">
-                  {t}{" "}
-                </TableCell>
-              ))}
+              <TableCell className="text-white">{t("Name")}</TableCell>
+              <TableCell className="text-white">{t("EmployeeId")}</TableCell>
+              <TableCell className="text-white">{t("Department")}</TableCell>
+              <TableCell className="text-white">
+                {t("AnnualLeaveQuota")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("AnnualLeaveTaken")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("RemainingAnnualLeave")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("SickLeaveQuota")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("SickLeaveTaken")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("RemainingSickLeave")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("UnpaidLeaveTaken")}
+              </TableCell>
+              <TableCell className="text-white">
+                {t("MaternityLeaveTaken")}
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -180,14 +194,30 @@ export default function TimeManagementReport() {
                 <TableCell className="border-l-2">{d?.name}</TableCell>
                 <TableCell className="border-l-2">{d?.employee_id}</TableCell>
                 <TableCell className="border-l-2">{d?.department}</TableCell>
-                <TableCell className="border-l-2">{d?.annual_leave_quota}</TableCell>
-                <TableCell className="border-l-2">{d?.annual_leave_taken}</TableCell>
-                <TableCell className="border-l-2">{d?.remaining_annual_leave}</TableCell>
-                <TableCell className="border-l-2">{d?.sick_leave_quota}</TableCell>
-                <TableCell className="border-l-2">{d?.sick_leave_taken}</TableCell>
-                <TableCell className="border-l-2">{d?.remaining_sick_leave}</TableCell>
-                <TableCell className="border-l-2">{d?.unpaid_sick_leave_absent}</TableCell>
-                <TableCell className="border-l-2">{d?.maternity_leave}</TableCell>
+                <TableCell className="border-l-2">
+                  {d?.annual_leave_quota}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.annual_leave_taken}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.remaining_annual_leave}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.sick_leave_quota}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.sick_leave_taken}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.remaining_sick_leave}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.unpaid_sick_leave_absent}
+                </TableCell>
+                <TableCell className="border-l-2">
+                  {d?.maternity_leave}
+                </TableCell>
               </TableRow>
             ))}
           </TableBody>

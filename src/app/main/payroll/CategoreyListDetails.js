@@ -25,8 +25,10 @@ import MoreVertIcon from "@mui/icons-material/MoreVert";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function CategoreyListDetails() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -40,6 +42,9 @@ export default function CategoreyListDetails() {
   //modal data
   const [modalData, setModalData] = React.useState({});
   const [updatedAmount, setUpdatedAmount] = React.useState("");
+  const [companyDeduction, setCompanyDeduction] = React.useState("");
+  const [employeeContribution, setEmployeeContribution] = React.useState("");
+  const [employeeDeduction, setEmployeeDeduction] = React.useState("");
 
   //manage popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -110,7 +115,22 @@ export default function CategoreyListDetails() {
 
   //handle update salary item
   const handleUpdateSalaryItem = () => {
-    const payload = { amount: updatedAmount, _method: "PATCH" };
+    let payload = {};
+    if (id === "7") {
+      payload = {
+        company_deduction: companyDeduction,
+        employee_contribution: employeeContribution,
+        _method: "PATCH",
+      };
+    } else if (id === "8") {
+      payload = {
+        company_deduction: companyDeduction,
+        employee_deduction: employeeDeduction,
+        _method: "PATCH",
+      };
+    } else {
+      payload = { amount: updatedAmount, _method: "PATCH" };
+    }
     const formData = new URLSearchParams(payload).toString();
     const requestOptions = {
       method: "PATCH",
@@ -199,60 +219,89 @@ export default function CategoreyListDetails() {
       ) : (
         <div>
           <p className="text-xl font-bold">
-            {categoreiersDetailsData[0]?.category} Details
+            {categoreiersDetailsData[0]?.category} {t("Details")}
           </p>
           <TableContainer component={Paper} className="mt-20">
             <Table aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
                   <TableCell className="font-semibold text-white">
-                    Serial No
+                    {t("SerialNo")}
                   </TableCell>
                   <TableCell className="font-semibold text-white">
-                    Salarey Item
+                    {t("SalareyItem")}
                   </TableCell>
                   <TableCell className="font-semibold text-white">
-                    Categorey
+                    {t("Categorey")}
                   </TableCell>
                   <TableCell className="font-semibold text-white">
-                    Salary Amount
+                    {t("SalaryAmount")}
                   </TableCell>
                   <TableCell className="font-semibold text-white">
-                    Issued To
+                    {t("IssuedTo")}
                   </TableCell>
                   {/* <TableCell className="font-semibold text-white">
                     Validate
                   </TableCell> */}
                   <TableCell className="font-semibold text-white">
-                    Actions
+                    {t("Action")}
                   </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
                 {categoreiersDetailsData.map((cd, i) => (
-                  <TableRow
-                    key={i}
-                    className="border-b-2"
-                  >
+                  <TableRow key={i} className="border-b-2">
                     <TableCell component="th" scope="row">
                       {i + 1}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
-                      {cd.item_name}
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
+                      {cd?.item_name}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
-                      {cd.category}
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
+                      {cd?.category}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
-                      {cd.salary_amount}
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
+                      {id === "7" && (
+                        <>
+                          {cd?.salary_amount?.company_deduction},
+                          {cd?.salary_amount?.employee_contribution}
+                        </>
+                      )}
+                      {id === "8" && (
+                        <>
+                          {cd?.salary_amount?.company_deduction},
+                          {cd?.salary_amount?.employee_deduction}
+                        </>
+                      )}
+                      {id !== "7" && id !== "8" && <>{cd?.salary_amount}</>}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
-                      {cd.issue_to}
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
+                      {cd?.issue_to}
                     </TableCell>
                     {/* <TableCell component="th" scope="row">
                       No
                     </TableCell> */}
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       <Button
                         aria-describedby={popoverId}
                         onClick={(e) => handleClick(e, cd)}
@@ -274,15 +323,15 @@ export default function CategoreyListDetails() {
                           onClick={handleClickOpenModal}
                         >
                           <EditIcon className="mr-5 text-navy" />
-                          Update
+                          {t("Update")}
                         </MenuItem>
-                        {(id != 1 && id != 2) && (
+                        {id != 1 && id != 2 && (
                           <MenuItem
                             className="p-8"
                             onClick={handleClickOpenDeleteModal}
                           >
                             <DeleteIcon className="mr-5 text-red-500" />
-                            Delete
+                            {t("Delete")}
                           </MenuItem>
                         )}
                       </Popover>
@@ -301,50 +350,124 @@ export default function CategoreyListDetails() {
             aria-describedby="alert-dialog-description"
           >
             <DialogTitle id="alert-dialog-title">
-              Update Salary Amount
+              {t("UpdateSalaryAmount")}
             </DialogTitle>
-            <DialogContent className="p-24 grid md:grid-cols-2 gap-8">
-              <div>
-                <p>Issued To</p>
-                <TextField
-                  fullWidth
-                  disabled
-                  defaultValue={modalData.issue_to}
-                  className="mt-8"
-                />
+            <DialogContent>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <p>{t("IssuedTo")}</p>
+                  <TextField
+                    fullWidth
+                    disabled
+                    defaultValue={modalData.issue_to}
+                    className="mt-8"
+                  />
+                </div>
+                <div>
+                  <p>{t("ItemName")}</p>
+                  <TextField
+                    fullWidth
+                    disabled
+                    defaultValue={modalData.item_name}
+                    className="mt-8"
+                  />
+                </div>
+                <div>
+                  <p>{t("CategoreyName")}</p>
+                  <TextField
+                    fullWidth
+                    disabled
+                    defaultValue={modalData.category}
+                    className="mt-8"
+                  />
+                </div>
               </div>
+
               <div>
-                <p>Item Name</p>
-                <TextField
-                  fullWidth
-                  disabled
-                  defaultValue={modalData.item_name}
-                  className="mt-8"
-                />
-              </div>
-              <div>
-                <p>Categorey Name</p>
-                <TextField
-                  fullWidth
-                  disabled
-                  defaultValue={modalData.category}
-                  className="mt-8"
-                />
-              </div>
-              <div>
-                <p>Salary Amount</p>
-                <TextField
-                  onChange={(e) => setUpdatedAmount(e.target.value)}
-                  fullWidth
-                  defaultValue={modalData.salary_amount}
-                  className="mt-8"
-                />
+                {id === "7" && (
+                  <div className="grid md:grid-cols-2 gap-8 mt-8">
+                    <div>
+                      <p>{t("CompanyDeduction")}</p>
+                      <TextField
+                        onChange={(e) => setCompanyDeduction(e.target.value)}
+                        fullWidth
+                        defaultValue={
+                          modalData?.salary_amount?.company_deduction
+                        }
+                        className="mt-8"
+                      />
+                    </div>
+                    <div>
+                      <p>{t("EmployeeContribution")}</p>
+                      <TextField
+                        onChange={(e) =>
+                          setEmployeeContribution(e.target.value)
+                        }
+                        fullWidth
+                        defaultValue={
+                          modalData?.salary_amount?.employee_contribution
+                        }
+                        className="mt-8"
+                      />
+                    </div>
+                  </div>
+                )}
+                {id === "8" && (
+                  <div className="grid md:grid-cols-2 gap-8 mt-8">
+                    <div>
+                      <p>{t("CompanyDeduction")}</p>
+                      <TextField
+                        onChange={(e) => setCompanyDeduction(e.target.value)}
+                        fullWidth
+                        defaultValue={
+                          modalData?.salary_amount?.company_deduction
+                        }
+                        className="mt-8"
+                      />
+                    </div>
+                    <div>
+                      <p>{t("EmployeeDeduction")}</p>
+                      <TextField
+                        onChange={(e) => setEmployeeDeduction(e.target.value)}
+                        fullWidth
+                        defaultValue={
+                          modalData?.salary_amount?.employee_deduction
+                        }
+                        className="mt-8"
+                      />
+                    </div>
+                  </div>
+                )}
+                {id !== "7" && id !== "8" && (
+                  <div className="mt-8">
+                    <p>{t("SalaryAmount")}</p>
+                    <TextField
+                      onChange={(e) => setUpdatedAmount(e.target.value)}
+                      fullWidth
+                      defaultValue={modalData?.salary_amount}
+                      className="mt-8"
+                    />
+                  </div>
+                )}
               </div>
             </DialogContent>
             <DialogActions className="p-24">
-              <Button variant="contained" color="error" size="small" onClick={handleCloseModal}>Close</Button>
-              <Button variant="contained" color="secondary" size="small" onClick={handleUpdateSalaryItem} autoFocus>
-                Update
+              <Button
+                variant="contained"
+                color="error"
+                size="small"
+                onClick={handleCloseModal}
+              >
+                {t("Close")}
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                size="small"
+                onClick={handleUpdateSalaryItem}
+                autoFocus
+              >
+                {t("Update")}
               </Button>
             </DialogActions>
           </Dialog>
@@ -362,9 +485,9 @@ export default function CategoreyListDetails() {
               </p>
             </DialogContent>
             <DialogActions>
-              <Button onClick={handleCloseDeleteModal}>Close</Button>
+              <Button onClick={handleCloseDeleteModal}>{t("Close")}</Button>
               <Button onClick={handleSalaryItemDelete} autoFocus>
-                Delete
+                {t("Delete")}
               </Button>
             </DialogActions>
           </Dialog>

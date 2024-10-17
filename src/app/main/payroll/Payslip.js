@@ -345,7 +345,7 @@ export default function Payslip() {
                 color="secondary"
                 onClick={handleClickOpen2}
               >
-                Auto Payslip
+                {t("AutoPayslip")}
               </Button>
               <Button
                 variant="contained"
@@ -532,25 +532,21 @@ export default function Payslip() {
         userInfo.user_role !== "DEPARTMENT_MANAGER" && (
           <>
             <p className="font-semibold text-navy my-16">
-              The software payslip is adaptive to all country payroll
-              compliance. Scroll down the language bar for other dedicated
-              payslips (option on request).
+              {t("PayslipContent1")}
             </p>
             <div className="md:flex justify-between items-center">
               <p className="font-semibold text-red-500 my-16">
-                By selecting the month an automatic email will be sent to all
-                stuff advising them that the payslip is available for selected
-                month in their dashboard for viewing
+                {t("PayslipContent2")}
               </p>
               <FormControl className="md:w-1/6" fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  Select Month
+                  {t("SelectMonth")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={month}
-                  label="Select Month"
+                  label={t("SelectMonth")}
                   onChange={handleChange}
                 >
                   {months.map((m) => (
@@ -582,12 +578,14 @@ export default function Payslip() {
                     <TableCell className="font-semibold text-white">
                       {t("Email")}
                     </TableCell>
-                    <TableCell className="text-white">Department</TableCell>
+                    <TableCell className="text-white">
+                      {t("Department")}
+                    </TableCell>
                     <TableCell className="font-semibold text-white">
                       {t("Month")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      Payment {t("Date")}
+                      {t("Date")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
                       {t("Action")}

@@ -1,7 +1,11 @@
+// import { useTranslation } from "react-i18next";
+// const {t} = useTranslation();
+
 export const HRPayrollEmployee = [
     {
       id: "home",
       title: "Home",
+      // translate: `${t("HOME")}`,
       translate: "HOME",
       type: "item",
       icon: "heroicons-outline:home",

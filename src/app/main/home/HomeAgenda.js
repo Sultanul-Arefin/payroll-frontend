@@ -20,8 +20,10 @@ import {
 } from "@mui/material";
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
 export default function HomeAgenda() {
+  const { t } = useTranslation();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [viewDialogOpen, setViewDialogOpen] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
@@ -304,7 +306,7 @@ export default function HomeAgenda() {
       {/* agenda planner  */}
       <Paper className="p-16 mt-16 md:mt-0 md:w-1/2">
         <div className="flex justify-between p-8">
-          <h5 className="font-semibold text-xl text-navy">Agenda Planner</h5>
+          <h5 className="font-semibold text-xl text-navy">{t("AgendaPlanner")}</h5>
           <button onClick={() => setDialogOpen(true)}>
             <AddCircleIcon className="text-navy" fontSize="medium" />
           </button>
@@ -312,10 +314,10 @@ export default function HomeAgenda() {
         <table className="min-w-full mt-16">
           <thead>
             <tr className="bg-navy">
-              <th className="text-left px-8 py-16 border text-white">Title</th>
-              <th className="text-left px-8 py-16 border text-white">Start</th>
-              <th className="text-left px-8 py-16 border text-white">End</th>
-              <th className="text-left px-8 py-16 border text-white">Action</th>
+              <th className="text-left px-8 py-16 border text-white">{t("Title")}</th>
+              <th className="text-left px-8 py-16 border text-white">{t("Start")}</th>
+              <th className="text-left px-8 py-16 border text-white">{t("End")}</th>
+              <th className="text-left px-8 py-16 border text-white">{t("Action")}</th>
             </tr>
           </thead>
           <tbody>
@@ -347,14 +349,14 @@ export default function HomeAgenda() {
                       onClick={() => handleViewAgenda()}
                     >
                       <VisibilityIcon className="mr-5 text-navy" />
-                      View
+                      {t("View")}
                     </MenuItem>
                     <MenuItem
                       className="p-8"
                       onClick={() => deleteDataWithToken(agendaDetails?.id)}
                     >
                       <DeleteIcon className="text-red-500 mr-5" />
-                      Delete
+                      {t("Delete")}
                     </MenuItem>
                   </Popover>
                 </td>
@@ -365,9 +367,9 @@ export default function HomeAgenda() {
       </Paper>
       {/* add event dialog */}
       <Dialog fullWidth open={dialogOpen} onClose={closeDialog}>
-        <DialogTitle>Add Event</DialogTitle>
+        <DialogTitle>{t("AddEvent")}</DialogTitle>
         <DialogContent className="flex flex-col gap-6">
-          <p>Select Start Date</p>
+          <p>{t("Start")}</p>
           <TextField
             type="datetime-local"
             name="start"
@@ -376,7 +378,7 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
-          <p>Select End Date</p>
+          <p>{t("End")}</p>
           <TextField
             type="datetime-local"
             name="end"
@@ -385,7 +387,7 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
-          <p>Enter Title</p>
+          <p>{t("Title")}</p>
           <TextField
             name="title"
             value={eventDetails.title}
@@ -393,7 +395,7 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
-          <p>Enter Description</p>
+          <p>{t("Description")}</p>
           <TextField
             name="desc"
             value={eventDetails.desc}
@@ -411,7 +413,7 @@ export default function HomeAgenda() {
             variant="contained"
             color="error"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             onClick={saveEvent}
@@ -420,15 +422,15 @@ export default function HomeAgenda() {
             color="secondary"
             disabled = {eventDetails.start === "" || eventDetails.end === "" || eventDetails.title === "" || eventDetails.desc === "" || postLoading === true }
           >
-            Save
+            {t("Save")}
           </Button>
         </DialogActions>
       </Dialog>
       {/* view event dialog */}
       <Dialog fullWidth open={viewDialogOpen} onClose={closeViewAgenda}>
-        <DialogTitle>Event Details</DialogTitle>
+        <DialogTitle>{t("EventDetails")}</DialogTitle>
         <DialogContent className="flex flex-col gap-6">
-          <p>Start Date</p>
+          <p>{t("Start")}</p>
           <TextField
             type="datetime-local"
             name="start"
@@ -437,7 +439,7 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
-          <p>End Date</p>
+          <p>{t("End")}</p>
           <TextField
             type="datetime-local"
             name="end"
@@ -446,7 +448,7 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
-          <p>Title</p>
+          <p>{t("Title")}</p>
           <TextField
             name="title"
             defaultValue={agendaDetails.title}
@@ -454,7 +456,7 @@ export default function HomeAgenda() {
             fullWidth
             margin="dense"
           />
-          <p>Description</p>
+          <p>{t("Description")}</p>
           <TextField
             name="desc"
             defaultValue={agendaDetails.description}
@@ -473,7 +475,7 @@ export default function HomeAgenda() {
             onClick={() => updateEvent(agendaDetails.id)}
             disabled = {postLoading === true}
           >
-            Update
+            {t("Update")}
           </Button>
           <Button
             onClick={closeViewAgenda}
@@ -481,7 +483,7 @@ export default function HomeAgenda() {
             variant="contained"
             color="error"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
         </DialogActions>
       </Dialog>

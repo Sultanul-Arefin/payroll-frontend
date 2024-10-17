@@ -203,7 +203,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
   };
 
   return (
-    <Card key={i} className="h-fit bg-gray-50 min-w-[300px]">
+    <Card key={i} className="h-fit min-w-[300px]">
       <Droppable droppableId={`${d.id}`}>
         {(droppableProvided) => (
           <section
@@ -216,11 +216,11 @@ export default function TaskItem({ d, i, id, refetch, data }) {
             >
               <div>
                 {addColumnTitle.status && addColumnTitle.target_id == d.id ? (
-                  <div className="mix-w-[300px] flex items-center justify-between bg-white rounded-lg">
+                  <div className="mix-w-[300px] flex items-center justify-between bg-white rounded">
                     <input
                       defaultValue={d.column}
                       onChange={(e) => setUpdatedColumnName(e.target.value)}
-                      className="w-3/4 p-4 rounded-lg focus:outline-none text-black"
+                      className="w-3/4 p-4 rounded focus:outline-none text-black"
                     />
                     <div className="w-1/4 flex gap-2 justify-end mr-2">
                       <button

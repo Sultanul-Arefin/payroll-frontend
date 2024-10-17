@@ -15,8 +15,10 @@ import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormLabel from "@mui/material/FormLabel";
+import { useTranslation } from "react-i18next";
 
 export default function CreateTaxReport() {
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
@@ -52,11 +54,14 @@ export default function CreateTaxReport() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/company`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -95,7 +100,10 @@ export default function CreateTaxReport() {
       },
       body: formdata,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/create-digital-tax-report`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/create-digital-tax-report`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -124,50 +132,48 @@ export default function CreateTaxReport() {
         <Loader />
       ) : (
         <Paper className="m-24 p-24">
-          <h2 className="text-xl font-semibold text-navy">
-            Dedicated Digital Payroll Reporting per Country/Client
-          </h2>
+          <h2 className="text-xl font-semibold text-navy">{t("CreateTax")}</h2>
           <form className="mt-16">
             <div className="grid md:grid-cols-2 gap-12">
               <TextField
                 fullWidth
-                label="Company Name"
+                label={t("CompanyName")}
                 value={company?.company_name}
               />
               <TextField
                 fullWidth
-                label="Address"
+                label={t("Address")}
                 value={company?.company_address}
               />
               <TextField
                 fullWidth
-                label="Employee Government No"
+                label={t("EmployeeGovernmentNo")}
                 value={company?.government_employee_no}
               />
               <TextField
                 fullWidth
-                label="Bank Name"
+                label={t("BankName")}
                 value={company?.bank_name}
               />
               <TextField
                 fullWidth
-                label="BIC/Swift Code"
+                label={t("BIC/SwiftCode")}
                 value={company?.bank_bic_or_swift_code}
               />
               <TextField
                 fullWidth
-                label="IBAN/Account No"
+                label={t("IBAN/AccountNo")}
                 value={company?.bank_iban_or_account_no}
               />
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  Select Period
+                  {t("Select Priod")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={month}
-                  label="Select Period"
+                  label={t("Select Priod")}
                   onChange={(e) => setMonth(e.target.value)}
                 >
                   {months.map((m) => (
@@ -179,13 +185,13 @@ export default function CreateTaxReport() {
               </FormControl>
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  Select Year
+                  {t("SelectYear")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={year}
-                  label="Select Year"
+                  label={t("SelectYear")}
                   onChange={(e) => setYear(e.target.value)}
                 >
                   {years.map((y) => (
@@ -198,7 +204,7 @@ export default function CreateTaxReport() {
 
               <FormControl>
                 <FormLabel id="demo-radio-buttons-group-label">
-                  Email Options
+                  {t("EmailOpions")}
                 </FormLabel>
                 <RadioGroup
                   aria-labelledby="demo-radio-buttons-group-label"
@@ -209,25 +215,25 @@ export default function CreateTaxReport() {
                   <FormControlLabel
                     value="govt"
                     control={<Radio />}
-                    label="Government email address"
+                    label={t("GovernmentEmailAddress")}
                   />
                   <FormControlLabel
                     value="tax"
                     control={<Radio />}
-                    label="Tax reporting link"
+                    label={t("TaxReportingLink")}
                   />
                 </RadioGroup>
 
                 {selectedValue === "tax" && (
                   <>
                     <TextField
-                      label="Tax reporting link"
+                      label={t("TaxReportingLink")}
                       variant="outlined"
                       margin="normal"
                       fullWidth
                     />
                     <TextField
-                      label="Link Password(Optional)"
+                      label={t("LinkPassword(Optional)")}
                       variant="outlined"
                       margin="normal"
                       fullWidth
@@ -238,7 +244,7 @@ export default function CreateTaxReport() {
                 {selectedValue === "govt" && (
                   <>
                     <TextField
-                      label="Government email address"
+                      label={t("GovernmentEmailAddress")}
                       variant="outlined"
                       onBlur={(e) => setEmail(e.target.value)}
                       margin="normal"
@@ -248,7 +254,7 @@ export default function CreateTaxReport() {
                 )}
 
                 <p className="font-semibold text-navy text-sm ml-5 mt-5">
-                  Click outside to search
+                  {t("ClickOutsideToSearch")}
                 </p>
               </FormControl>
 
@@ -269,28 +275,28 @@ export default function CreateTaxReport() {
               <thead className="bg-gray-50">
                 <tr>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Name
+                    {t("Name")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Tax No
+                    {t("TaxNo")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Month
+                    {t("Month")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Year
+                    {t("Year")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Gross Pay
+                    {t("GrossPay")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Income Tax
+                    {t("IncomeTax")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Other Tax
+                    {t("OtherTax")}
                   </th>
                   <th className="p-12 text-left font-medium text-navy uppercase tracking-wider">
-                    Total Paid
+                    {t("TotalPaid")}
                   </th>
                 </tr>
               </thead>
@@ -333,7 +339,7 @@ export default function CreateTaxReport() {
               disabled={data?.length === 0}
               to={`/preview_tax_report/${month}/${year}/${email}`} // replace with your route
             >
-              Preview
+              {t("Preview")}
             </Button>
           </div>
         </Paper>

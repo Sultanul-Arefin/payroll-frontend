@@ -9,10 +9,12 @@ import {
   TextField,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 export default function CreateStaffObjective() {
+  const {t} = useTranslation();
   const token = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [postLoader, setPostLoader] = useState(false);
@@ -146,12 +148,12 @@ export default function CreateStaffObjective() {
   return (
     <Paper className="m-24 p-24">
       <h2 className="text-xl font-semibold text-navy">
-        Staff Objective & Performance Review
+        {t("CreateStaff")}
       </h2>
       <form onSubmit={handleCreateStaffObjective}>
         <div className="grid md:grid-cols-2 gap-8 mt-16">
           <div>
-            <p>Select Date</p>
+            <p>{t("SelectDate")}</p>
             <TextField
               name="review_date"
               type="Date"
@@ -160,7 +162,7 @@ export default function CreateStaffObjective() {
             />
           </div>
           <div>
-            <p>Select Employee</p>
+            <p>{t("SelectEmployee")}</p>
             <FormControl fullWidth className="mt-8">
               <Select
                 defaultValue=""
@@ -178,7 +180,7 @@ export default function CreateStaffObjective() {
             </FormControl>
           </div>
           <div>
-            <p>Review By</p>
+            <p>{t("ReviewBy")}</p>
             <FormControl fullWidth className="mt-8">
               <Select
                 defaultValue=""
@@ -196,7 +198,7 @@ export default function CreateStaffObjective() {
             </FormControl>
           </div>
           <div>
-            <p>Meeting Details</p>
+            <p>{t("MeetingDetails")}</p>
             <TextField
               name="meeting_details"
               type="text"
@@ -205,7 +207,7 @@ export default function CreateStaffObjective() {
             />
           </div>
           <div>
-            <p>Review Note</p>
+            <p>{t("ReviewNote")}</p>
             <TextField
               name="review_notes"
               type="text"
@@ -214,7 +216,7 @@ export default function CreateStaffObjective() {
             />
           </div>
           <div>
-            <p>Official Review</p>
+            <p>{t("OfficialReview")}</p>
             <TextField
               name="official_review_notes"
               type="text"
@@ -223,7 +225,7 @@ export default function CreateStaffObjective() {
             />
           </div>
           <div>
-            <p>Review Document</p>
+            <p>{t("ReviewDocument")}</p>
             <TextField
               type="file"
               accept=".pdf, .doc, .docx"
@@ -239,7 +241,7 @@ export default function CreateStaffObjective() {
           color="secondary"
           className="mt-16 flex items-center gap-8"
         >
-          Save
+          {t("Save")}
           {postLoader && <CircularProgress size={16} color="inherit" />}
         </Button>
       </form>

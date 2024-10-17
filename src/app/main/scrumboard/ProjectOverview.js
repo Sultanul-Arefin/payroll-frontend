@@ -7,10 +7,12 @@ import {
   TextField,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { BeatLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function ProjectOverview({ id }) {
+  const {t} = useTranslation()
   const [overviews, setOverviews] = useState([]);
   const token = localStorage.getItem("accessToken");
   const [editable, setEditable] = useState("");
@@ -153,25 +155,27 @@ export default function ProjectOverview({ id }) {
       ) : (
         <>
           <div className="flex justify-between">
-            <p className="text-xl font-semibold">Project Overview</p>
+            <p className="text-xl font-semibold">
+              {t("ProjectOverview")}
+            </p>
           </div>
           <Divider className="my-8" />
           {editable === true && (
             <>
               <div className="flex flex-col gap-8">
-                <label>Project title</label>
+                <label>{t("Project title")}</label>
                 <input
                   className="p-8 border-2 outline-none rounded w-full"
                   defaultValue={projectDetails?.project_title}
                   onChange={(e) => setTitle(e.target.value)}
                 />
-                <label>Project description</label>
+                <label>{t("ProjectDescription")}</label>
                 <input
                   className="p-8 border-2 outline-none rounded w-full"
                   defaultValue={projectDetails?.project_description}
                   onChange={(e) => setDesc(e.target.value)}
                 />
-                <label>Project manager</label>
+                <label>{t("ProjectManager")}</label>
                 <select
                   value={manager}
                   className="p-8 border-2 outline-none rounded w-full"
@@ -191,7 +195,7 @@ export default function ProjectOverview({ id }) {
                   size="medium"
                   variant="contained"
                 >
-                  Update
+                  {t("Update")}
                 </Button>
               </div>
               <Divider className="my-8" />
@@ -219,7 +223,7 @@ export default function ProjectOverview({ id }) {
           </div>
           <div className="mt-16">
             <div className="flex justify-between">
-              <p className="text-xl font-semibold">Task Overview</p>
+              <p className="text-xl font-semibold">{t("TaskOverview")}</p>
               {/* <p className="text-xl font-semibold">
                 {overviews[0]?.task_count}/{totalTask}
               </p> */}

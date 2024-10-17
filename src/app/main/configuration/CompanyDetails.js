@@ -2,9 +2,10 @@ import Loader from "../../../components/Loader";
 import React, { useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, Typography } from "@mui/material";
+import { Button, MenuItem, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 
 export default function CompanyDetails() {
   const { t } = useTranslation();
@@ -37,11 +38,14 @@ export default function CompanyDetails() {
       setLoading(true);
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/company`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -88,13 +92,25 @@ export default function CompanyDetails() {
               />
             )}
 
-            {( userInfo.user_role !== "EMPLOYEE" && userInfo.user_role !== "DEPARTMENT_MANAGER") && (
-              <Link to="/company/update">
-                <Button variant="contained" color="secondary">
-                  {t("CompanyUpdateButton")}
-                </Button>
-              </Link>
-            )}
+            {userInfo.user_role !== "EMPLOYEE" &&
+              userInfo.user_role !== "DEPARTMENT_MANAGER" && (
+                <div className="flex items-center gap-8">
+                  <MenuItem
+                    target="_blank"
+                    component={Link}
+                    to={
+                      "https://www.youtube.com/watch?v=uGVQOkJ30JE&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&ab_channel=BFINITacosmopolitansociety"
+                    }
+                  >
+                    <YouTubeIcon color="error" />
+                  </MenuItem>
+                  <Link to="/company/update">
+                    <Button variant="contained" color="secondary">
+                      {t("CompanyUpdateButton")}
+                    </Button>
+                  </Link>
+                </div>
+              )}
 
             {/* <Link to="/company/update">
               <Button variant="contained" color="secondary">

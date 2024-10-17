@@ -5,6 +5,7 @@ import Select from "@mui/material/Select";
 import { Button, FormControl, InputLabel, TextField } from "@mui/material";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 import { MoonLoader } from "react-spinners";
 
 export default function CreatePayslipItems() {
@@ -14,8 +15,6 @@ export default function CreatePayslipItems() {
   const [isGeneral, setIsGeneral] = useState(false);
   const [isAmount, setIsAmount] = useState(true);
   const [isPercentage, setIsPercentage] = useState(false);
-  console.log(isPercentage);
-  
 
   const [serviceId, setServiceId] = useState(null);
   const [amount, setAmount] = useState(null);
@@ -156,7 +155,7 @@ export default function CreatePayslipItems() {
     }
 
     console.log(postData);
-    
+
     const requestOptions = {
       method: "POST",
       headers: {
@@ -189,9 +188,22 @@ export default function CreatePayslipItems() {
 
   return (
     <div className="p-24 min-h-screen">
-      <p className="text-xl font-bold dark:text-white">
-        {t("CreatePayslipItem")}
-      </p>
+      <div className="flex items-center gap-8">
+        <p className="text-xl font-bold dark:text-white">
+          {t("CreatePayslipItem")}
+        </p>
+        <Button
+          variant="text"
+          component={Link}
+          target="_blank"
+          to={
+            "https://www.youtube.com/watch?v=qitUaMGr4Zw&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
+          }
+        >
+          <YouTubeIcon color="error" />
+        </Button>
+      </div>
+
       <form
         onSubmit={handleAddSalary}
         className="mt-5 rounded-md bg-white p-24 shadow-md"

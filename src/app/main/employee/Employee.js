@@ -19,6 +19,7 @@ import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Visibility from "@mui/icons-material/Visibility";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 
 export default function Employee() {
   const { t } = useTranslation();
@@ -29,13 +30,15 @@ export default function Employee() {
   const [searchInput, setSearchInput] = useState(null);
   const accessToken = localStorage.getItem("accessToken");
   const [adminAccess, setAdminAccess] = useState(false);
+  const [update, setUpdate] = useState("");
   const navigate = useNavigate();
 
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const handleClick = (event, id) => {
+  const handleClick = (event, id, editId) => {
     setAnchorEl(event.currentTarget);
     setSelectedId(id);
+    setUpdate(editId);
   };
   const handleClose = () => {
     setAnchorEl(null);
@@ -124,7 +127,10 @@ export default function Employee() {
       },
       body: formData,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/user/${selectedId}/status`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/user/${selectedId}/status`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -169,6 +175,15 @@ export default function Employee() {
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
+          <MenuItem
+            component={Link}
+            target="_blank"
+            to={
+              "https://www.youtube.com/watch?v=cSunYzUS6nI&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=2&ab_channel=BFINITacosmopolitansociety"
+            }
+          >
+            <YouTubeIcon color="error" />
+          </MenuItem>
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />
             <input
@@ -201,26 +216,39 @@ export default function Employee() {
               </TableHead>
               <TableBody>
                 {employees.map((d) => (
-                  <TableRow
-                    key={d.id}
-                    className="border-b-2"
-                  >
+                  <TableRow key={d.id} className="border-b-2">
                     <TableCell component="th" scope="row">
                       {d.name}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       {d.email}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       {d.user_details.user_city}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       {d.user_details.user_phone}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2"
+                    >
                       <MoreVertIcon
                         aria-describedby={popid}
-                        onClick={(e) => handleClick(e, d.id)}
+                        onClick={(e) => handleClick(e, d.id, d.is_editable)}
                         className="h-[24px] text-blue-800 cursor-pointer"
                       />
                       <Popover
@@ -243,14 +271,17 @@ export default function Employee() {
                               <Visibility className="mr-5 text-navy" />
                               View
                             </MenuItem>
-                            <MenuItem
-                              className="p-8"
-                              component={Link}
-                              to={`/company/update-employee/${selectedId}`}
-                            >
-                              <EditIcon className="mr-5 text-yellow-800" />
-                              {t("Update")}
-                            </MenuItem>
+                            {update === 1 && (
+                              <MenuItem
+                                className="p-8"
+                                component={Link}
+                                to={`/company/update-employee/${selectedId}`}
+                              >
+                                <EditIcon className="mr-5 text-yellow-800" />
+                                {t("Update")}
+                              </MenuItem>
+                            )}
+
                             <MenuItem
                               className="p-8"
                               onClick={() => handleUserStatus(0)}

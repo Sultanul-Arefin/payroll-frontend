@@ -18,8 +18,10 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import { Link } from "react-router-dom";
 import adobe from "../../images/adobe.png";
+import { useTranslation } from "react-i18next";
 
 export default function EmployeeObjective() {
+  const {t} = useTranslation();
   const token = localStorage.getItem("accessToken");
   const [objectives, setObjectives] = useState([]);
   const [loader, setLoader] = useState(false);
@@ -74,10 +76,10 @@ export default function EmployeeObjective() {
   return (
     <section className="p-24">
       <div className="flex justify-between">
-        <Typography variant="h6">Employee Objectives</Typography>
+        <Typography variant="h6">{t("EmployeeObjectives")}</Typography>
         <Link to="/create_employee_objective">
           <Button variant="contained" color="secondary">
-            Create Objective
+            {t("CreateObjective")}
           </Button>
         </Link>
       </div>
@@ -88,11 +90,11 @@ export default function EmployeeObjective() {
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white">Date</TableCell>
-                <TableCell className="text-white">Employee</TableCell>
-                <TableCell className="text-white">Reviewer</TableCell>
-                <TableCell className="text-white">Document</TableCell>
-                <TableCell className="text-white">View</TableCell>
+                <TableCell className="text-white">{t("Date")}</TableCell>
+                <TableCell className="text-white">{t("Employee")}</TableCell>
+                <TableCell className="text-white">{t("Reviewer")}</TableCell>
+                <TableCell className="text-white">{t("Document")}</TableCell>
+                <TableCell className="text-white">{t("View")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -122,7 +124,7 @@ export default function EmployeeObjective() {
                       color="secondary"
                       onClick={() => handleClickOpen(d)}
                     >
-                      View Details
+                      {t("ViewDetails")}
                     </Button>
                   </TableCell>
                 </TableRow>

@@ -11,8 +11,10 @@ import {
 } from "@mui/material";
 import Loader from "src/components/Loader";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function EmployeProfile() {
+  const {t} = useTranslation();
   const id = localStorage.getItem("userId");
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -68,111 +70,111 @@ export default function EmployeProfile() {
         <>
           <div>
             <Typography variant="h6" className="font-semibold mb-16">
-              Personal Information
+              {t("PersonalInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <p>
-                <span className="font-semibold">Name:</span>
+                <span className="font-semibold">{t("Name")}:</span>
                 {name}
               </p>
               <p>
-                <span className="font-semibold">Date of Birth:</span>
+                <span className="font-semibold">{t("DateOfBirth")}:</span>
                 {user_details?.date_of_birth}
               </p>
               <p>
-                <span className="font-semibold">Gender:</span>
+                <span className="font-semibold">{t("Gender")}:</span>
               </p>
               <p>
-                <span className="font-semibold">Phone:</span>
+                <span className="font-semibold">{t("Phone")}:</span>
                 {user_details?.user_phone}
               </p>
               <p>
-                <span className="font-semibold">Area:</span>
+                <span className="font-semibold">{t("Area")}:</span>
                 {user_details?.user_area}
               </p>
               <p>
-                <span className="font-semibold">City:</span>
+                <span className="font-semibold">{t("City")}:</span>
                 {user_details?.user_city}
               </p>
               <p>
-                <span className="font-semibold">Zip Code:</span>
+                <span className="font-semibold">{t("ZipCode")}:</span>
                 {user_details?.zip_code}
               </p>
               <p>
-                <span className="font-semibold">Country Id:</span>
+                <span className="font-semibold">{t("CountryId")}:</span>
                 {user_details?.country_id}
               </p>
               <p>
-                <span className="font-semibold">Passport No:</span>
+                <span className="font-semibold">{t("PassportNo")}:</span>
                 {user_details?.passport}
               </p>
               <p>
-                <span className="font-semibold">NID No:</span>
+                <span className="font-semibold">{t("NIDNo")}:</span>
                 {user_details?.nid}
               </p>
               <p>
-                <span className="font-semibold">TIN No:</span>
+                <span className="font-semibold">{t("TINNo")}:</span>
                 {user_details?.tin}
               </p>
             </div>
           </div>
           <div>
             <Typography variant="h6" className="font-semibold my-16">
-              Company Information
+              {t("CompanyInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <p>
-                <span className="font-semibold">Compnay Id:</span>
+                <span className="font-semibold">{t("CompnayId")}:</span>
                 {company_id}
               </p>
               <p>
-                <span className="font-semibold">Department:</span>
+                <span className="font-semibold">{t("Department")}:</span>
                 {department_name}
               </p>
               <p>
-                <span className="font-semibold">Designation:</span>
+                <span className="font-semibold">{t("Designation")}:</span>
                 {designation_name}
               </p>
               <p>
-                <span className="font-semibold">Assign To:</span>
+                <span className="font-semibold">{t("AssignTo")}:</span>
                 {assign_to_name}
               </p>
               <p>
-                <span className="font-semibold">Joining Date:</span>
+                <span className="font-semibold">{t("JoiningDate")}:</span>
                 {user_details?.joining_date}
               </p>
             </div>
           </div>
           <div>
             <Typography variant="h6" className="font-semibold my-16">
-              Account Information
+              {t("AccountInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <p>
-                <span className="font-semibold">Email:</span>
+                <span className="font-semibold">{t("Email")}:</span>
                 {email}
               </p>
               <p>
-                <span className="font-semibold">Payment type:</span>
-                {/* {user_details?.payment_type} */} Monthly
+                <span className="font-semibold">{t("PaymentType")}:</span>
+                {/* {user_details?.payment_type} */} {t("Monthly")}
               </p>
             </div>
           </div>
           <div>
             <Typography variant="h6" className="font-semibold my-16">
-              Bank Information
+              {t("BankInformation")}
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <p>
-                <span className="font-semibold">Bank Name:</span>
+                <span className="font-semibold">{t("BankName")}:</span>
                 {user_details?.bank_name}
               </p>
               <p>
-                <span className="font-semibold">Swift Code:</span>
+                <span className="font-semibold">{t("SwiftCode")}:</span>
                 {user_details?.bank_bic_or_swift_code}
               </p>
               <p>
-                <span className="font-semibold">Account No:</span>
+                <span className="font-semibold">{t("AccountNo")}:</span>
                 {user_details?.bank_iban_or_account_no}
               </p>
             </div>

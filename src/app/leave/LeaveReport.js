@@ -103,7 +103,7 @@ export default function LeaveReport() {
                       onClick={() => handleClickOpen(d)}
                       size="small"
                     >
-                      View
+                      {t("View")}
                     </Button>
                     <HolidayDetailsDialogue
                       leaveDetails={leaveDetails}

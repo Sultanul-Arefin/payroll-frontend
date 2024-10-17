@@ -7,8 +7,12 @@ import HomeEmployeeAction from "./HomeEmployeeAction";
 import HomeAgenda from "./HomeAgenda";
 import HomeLineChart from "./HomeLineChart";
 import { Button } from "@mui/material";
+import { Link } from "react-router-dom";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import { useTranslation } from "react-i18next";
 
 export default function Home() {
+  const { t } = useTranslation();
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const [chartData, setChartData] = useState([]);
   const [chartFormat, setChartFormat] = useState(2);
@@ -60,6 +64,16 @@ export default function Home() {
     <section className="p-24">
       {userInfo.user_role === "EMPLOYEE" ? (
         <>
+          <Button
+            variant="text"
+            component={Link}
+            target="_blank"
+            to={
+              "https://www.youtube.com/watch?v=SW2-wzMBqPs&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=6"
+            }
+          >
+            <YouTubeIcon color="error" />
+          </Button>
           <HomeEmployeeAction />
           <div className="">
             <HomeAgenda />
@@ -77,7 +91,7 @@ export default function Home() {
                 chartFormat === 2 && "bg-navy text-white hover:bg-navy"
               }`}
             >
-              Line Chart
+              {t("LineChart")}
             </Button>
             <Button
               onClick={() => setChartFormat(1)}
@@ -85,10 +99,14 @@ export default function Home() {
                 chartFormat === 1 && "bg-navy text-white hover:bg-navy"
               }`}
             >
-              Bar Chart
+              {t("BarChart")}
             </Button>
           </div>
-          {chartFormat === 1 ? <HomeChart chartData={chartData} /> : <HomeLineChart chartData={chartData} />}
+          {chartFormat === 1 ? (
+            <HomeChart chartData={chartData} />
+          ) : (
+            <HomeLineChart chartData={chartData} />
+          )}
 
           <HomeAgenda />
           {/* <HomeCalendar /> */}

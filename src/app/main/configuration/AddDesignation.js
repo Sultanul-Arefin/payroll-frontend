@@ -132,7 +132,7 @@ export default function AddDesignation() {
           onSubmit={handleAddDesignation}
           className="p-24 flex flex-col gap-10"
         >
-          <p className="font-semibold text-xl">Add Designation</p>
+          <p className="font-semibold text-xl">{t("AddDesignation")}</p>
           <TextField
             label={t("EnterDesignationName")}
             placeholder={t("EnterDesignationName")}

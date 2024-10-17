@@ -10,30 +10,34 @@ import {
   TableRow,
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function HomeEmployeeAction() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const packageId = localStorage.getItem("packageId");
+  const { t } = useTranslation();
   return (
     <TableContainer component={Paper} className="mt-24">
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
         <TableHead className="bg-navy">
           <TableRow>
-            <TableCell className="text-white">Employee</TableCell>
-            <TableCell className="text-white">Line Manager</TableCell>
+            <TableCell className="text-white">{t("Employee")}</TableCell>
+            <TableCell className="text-white">{t("LineManager")}</TableCell>
             <TableCell className="text-white" align="center">
-              Action
+              {t("Action")}
             </TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           <TableRow>
             <TableCell className="border-r-4">{userInfo?.user_name}</TableCell>
-            <TableCell className="border-r-4">{userInfo?.line_manager}</TableCell>
+            <TableCell className="border-r-4">
+              {userInfo?.line_manager}
+            </TableCell>
             <TableCell className="flex gap-4 justify-center">
               <Link to="/profile">
                 <Button variant="contained" color="info">
-                  Information
+                  {t("Information")}
                 </Button>
               </Link>
               {!(
@@ -51,12 +55,12 @@ export default function HomeEmployeeAction() {
                 <>
                   <Link to="/attandance">
                     <Button variant="contained" color="success">
-                      Attendance
+                      {t("Attendance")}
                     </Button>
                   </Link>
                   <Link to="/projects">
                     <Button variant="contained" color="warning">
-                      Task
+                      {t("Task")}
                     </Button>
                   </Link>
                 </>
@@ -71,14 +75,14 @@ export default function HomeEmployeeAction() {
               ) && (
                 <Link to="/payroll/payslip">
                   <Button variant="contained" color="secondary">
-                    Payslip
+                    {t("Payslip")}
                   </Button>
                 </Link>
               )}
 
               <Link to="/leave">
                 <Button variant="contained" color="error">
-                  Leave
+                  {t("Leave")}
                 </Button>
               </Link>
             </TableCell>

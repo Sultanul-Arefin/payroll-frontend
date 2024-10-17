@@ -146,7 +146,7 @@ export default function AddDepartment() {
           onSubmit={handleAddDepartment}
           className="p-24 flex flex-col gap-10"
         >
-          <p className="font-semibold text-xl">Add Department</p>
+          <p className="font-semibold text-xl">{t("AddDepartment")}</p>
           <TextField
             label={t("EnterDepartmentName")}
             placeholder={t("EnterDepartmentName")}

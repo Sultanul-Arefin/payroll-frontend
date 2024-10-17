@@ -171,7 +171,7 @@ export default function HomeCompanyOverview() {
                 <p className="text-[36px] font-bold text-navy">
                   {paidSalary?.total_paid_salary}
                 </p>
-                <p className="text-[16px] font-semibold">Total Paid Salary</p>
+                <p className="text-[16px] font-semibold">{t("TotalPaidSalary")}</p>
               </div>
 
               <img
@@ -186,7 +186,7 @@ export default function HomeCompanyOverview() {
                 <p className="text-[36px] font-bold text-navy">
                   {staffCost?.total_staff_cost}
                 </p>
-                <p className="text-[16px] font-semibold">Total Staff Cost</p>
+                <p className="text-[16px] font-semibold">{t("TotalStaffCost")}</p>
               </div>
               
               <img

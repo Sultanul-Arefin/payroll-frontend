@@ -23,12 +23,14 @@ import Slide from "@mui/material/Slide";
 import MoreVert from "@mui/icons-material/MoreVert";
 import { CheckBox, Visibility } from "@mui/icons-material";
 import DeleteIcon from "@mui/icons-material/Delete";
+import { useTranslation } from "react-i18next";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
 export default function AttendanceManagement() {
+  const {t} = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [modalData, setModalData] = useState([]);
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
@@ -184,7 +186,7 @@ export default function AttendanceManagement() {
   };
   return (
     <div className="p-24">
-      <p className="text-xl font-semibold mb-16">Attendance Management</p>
+      <p className="text-xl font-semibold mb-16">{t("AttendanceManagement")}</p>
       <div>
         {data?.data?.map((r, i) => (
           <Accordion key={i}>
@@ -200,26 +202,32 @@ export default function AttendanceManagement() {
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHead className="bg-navy">
                     <TableRow>
-                      <TableCell className="text-white">Name</TableCell>
-                      <TableCell className="text-white">Email</TableCell>
                       <TableCell className="text-white">
-                        Attendance Time
+                        {t("Name")}
                       </TableCell>
-                      <TableCell className="text-white">In Time</TableCell>
-                      <TableCell className="text-white">Out Time</TableCell>
+                      <TableCell className="text-white">
+                        {t("Email")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("AttendanceTime")}
+                      </TableCell>
+                      <TableCell className="text-white">{t("InTime")}</TableCell>
+                      <TableCell className="text-white">{t("OutTime")}</TableCell>
                       <TableCell className="text-white font-semibold">
-                        Office Type
+                        {t("OfficeType")}
                       </TableCell>
                       <TableCell className="text-white font-semibold">
-                        Work Time
+                        {t("WorkTime")}
                       </TableCell>
                       <TableCell className="text-white font-semibold">
-                        Lunch Time
+                        {t("LunchTime")}
                       </TableCell>
                       <TableCell className="text-white font-semibold">
-                        Office Hour
+                        {t("OfficeHour")}
                       </TableCell>
-                      <TableCell className="text-white">Details</TableCell>
+                      <TableCell className="text-white">
+                        {t("Details")}
+                      </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -284,7 +292,7 @@ export default function AttendanceManagement() {
                                 className="p-8"
                               >
                                 <Visibility className="mr-5 text-navy" />{" "}
-                                Details
+                                {t("Details")}
                               </MenuItem>
                               <MenuItem
                                 onClick={() =>
@@ -295,7 +303,7 @@ export default function AttendanceManagement() {
                                 className="p-8"
                               >
                                 <DeleteIcon className="mr-5 text-red-500" />{" "}
-                                Delete
+                                {t("Delete")}
                               </MenuItem>
                               <MenuItem
                                 onClick={() =>
@@ -306,7 +314,7 @@ export default function AttendanceManagement() {
                                 className="p-8"
                               >
                                 <CheckBox className="mr-5 text-green-500" />{" "}
-                                Approve
+                                {t("Approve")}
                               </MenuItem>
                             </>
                           </Popover>
@@ -320,19 +328,19 @@ export default function AttendanceManagement() {
                           fullWidth={true}
                           maxWidth={"md"}
                         >
-                          <DialogTitle>Details</DialogTitle>
+                          <DialogTitle>{t("Details")}</DialogTitle>
                           <DialogContent>
                             <Table className="rounded shadow">
                               <TableHead className="bg-navy">
                                 <TableRow>
                                   <TableCell className="text-white">
-                                    Office Type
+                                    {t("OfficeType")}
                                   </TableCell>
                                   <TableCell className="text-white">
-                                    In Time
+                                    {t("InTime")}
                                   </TableCell>
                                   <TableCell className="text-white">
-                                    Out Time
+                                    {t("OutTime")}
                                   </TableCell>
                                 </TableRow>
                               </TableHead>
@@ -354,7 +362,7 @@ export default function AttendanceManagement() {
                               variant="contained"
                               color="error"
                             >
-                              Close
+                              {t("Close")}
                             </Button>
                           </DialogActions>
                         </Dialog>

@@ -414,7 +414,7 @@ export default function Attendance() {
                   })}
                 />
               </div>
-              <p className="text-gray-600 font-semibold">ON TIME</p>
+              <p className="text-gray-600 font-semibold">{t("OnTime")}</p>
             </div>
             <div className="flex flex-col gap-8 items-center">
               <div style={{ width: 120, height: 120 }}>
@@ -431,7 +431,7 @@ export default function Attendance() {
                   })}
                 />
               </div>
-              <p className="text-gray-600 font-semibold">Average Time</p>
+              <p className="text-gray-600 font-semibold">{t("AverageTime")}</p>
             </div>
           </div>
         </div>
@@ -521,12 +521,14 @@ export default function Attendance() {
                     onChange={handleFromDateChange}
                   />
                   <FormControl fullWidth>
-                    <InputLabel id="office-type">Select Office Type</InputLabel>
+                    <InputLabel id="office-type">
+                      {t("SelectOfficeType")}
+                    </InputLabel>
                     <Select
                       labelId="office-type"
                       id="demo-simple-select"
                       value={officeType}
-                      label="Select Office Type"
+                      label={t("SelectOfficeType")}
                       onChange={handleChange}
                     >
                       <MenuItem value={1}>From Office</MenuItem>
@@ -535,11 +537,11 @@ export default function Attendance() {
                   </FormControl>
                   <div className="w-full">
                     <TextField type="time" fullWidth name="in_time" required />
-                    <p className="mt-4 ml-4 font-semibold">In Time</p>
+                    <p className="mt-4 ml-4 font-semibold">{t("InTime")}</p>
                   </div>
                   <div className="w-full">
                     <TextField type="time" fullWidth name="out_time" required />
-                    <p className="mt-4 ml-4 font-semibold">Out Time</p>
+                    <p className="mt-4 ml-4 font-semibold">{t("OutTime")}</p>
                   </div>
                 </div>
               ) : (
@@ -547,13 +549,13 @@ export default function Attendance() {
                   <div className="my-16">
                     <FormControl fullWidth>
                       <InputLabel id="office-type">
-                        Select Office Type
+                        {t("SelectOfficeType")}
                       </InputLabel>
                       <Select
                         labelId="office-type"
                         id="demo-simple-select"
                         value={officeType}
-                        label="Select Office Type"
+                        label={t("SelectOfficeType")}
                         onChange={handleChange}
                       >
                         <MenuItem value={1}>From Office</MenuItem>
@@ -569,7 +571,7 @@ export default function Attendance() {
                         name="in_time"
                         required
                       />
-                      <p className="mt-4 ml-4 font-semibold">In Time</p>
+                      <p className="mt-4 ml-4 font-semibold">{t("InTime")}</p>
                     </div>
                     <div className="w-full">
                       <TextField
@@ -578,12 +580,11 @@ export default function Attendance() {
                         name="out_time"
                         required
                       />
-                      <p className="mt-4 ml-4 font-semibold">Out Time</p>
+                      <p className="mt-4 ml-4 font-semibold">{t("OutTime")}</p>
                     </div>
                   </div>
                   <p className="text-red my-16 font-semibold">
-                    If your given attendance total time is less than 4 hours,
-                    the lunch hours won't be calculated.
+                    {t("AttendanceText")}
                   </p>
                 </>
               )}
@@ -597,21 +598,18 @@ export default function Attendance() {
                     data-testid="loader"
                   />
                 ) : (
-                  "Add Attendance"
+                  <>{t("AddAttendance")}</>
                 )}
               </Button>
             </form>
           </div>
         ) : (
           <div>
-            <p className="font-semibold">Machine Attendance</p>
+            <p className="font-semibold">{t("MachineAttendance")}</p>
             <div className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow list-decimal text-red font-semibold text-justify">
-              <p>* You're assigned to give attendance from machine.</p>
-              <p>* Please, give machine attendance.</p>
-              <p>
-                * If you don't have machine access, please contact with HR - HR
-                will change your attendance to regular/web attendance.
-              </p>
+              <p>* {t("MachineAttendanceText1")}</p>
+              <p>* {t("MachineAttendanceText2")}</p>
+              <p>* {t("MachineAttendanceText3")}</p>
             </div>
           </div>
         )}
@@ -625,31 +623,35 @@ export default function Attendance() {
                 {t("Date")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Given Time
+                {t("GivenTime")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                In Time
+                {t("InTime")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Out Time
+                {t("OutTime")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Office Type
+                {t("OfficeType")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Work Time
+                {t("WorkTime")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Lunch Time
+                {t("LunchTime")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Office Hour
+                {t("OfficeHour")}
               </TableCell>
               <TableCell className="text-white font-semibold">
-                Worked Hour
+                {t("WorkedHour")}
               </TableCell>
-              <TableCell className="text-white font-semibold">Status</TableCell>
-              <TableCell className="text-white font-semibold">Action</TableCell>
+              <TableCell className="text-white font-semibold">
+                {t("Status")}
+              </TableCell>
+              <TableCell className="text-white font-semibold">
+                {t("Action")}
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -675,9 +677,7 @@ export default function Attendance() {
                 <TableCell className="border-l-2">
                   {a?.total_office_hours}
                 </TableCell>
-                <TableCell className="border-l-2">
-                  {a?.hours_worked}
-                </TableCell>
+                <TableCell className="border-l-2">{a?.hours_worked}</TableCell>
                 <TableCell className="uppercase border-l-2">
                   {a?.status}
                 </TableCell>
@@ -701,7 +701,8 @@ export default function Attendance() {
                   >
                     <>
                       <MenuItem onClick={() => handleClickOpen(i)}>
-                        <VisibilityIcon className="text-navy mr-5" /> Details
+                        <VisibilityIcon className="text-navy mr-5" />
+                        {t("Details")}
                       </MenuItem>
                       {modalData?.is_deletable === 1 && (
                         <MenuItem
@@ -709,7 +710,8 @@ export default function Attendance() {
                             handleOpenModal(modalData);
                           }}
                         >
-                          <DeleteIcon className="text-red-500 mr-5" /> Delete
+                          <DeleteIcon className="text-red-500 mr-5" />
+                          {t("Delete")}
                         </MenuItem>
                       )}
                     </>
@@ -724,18 +726,24 @@ export default function Attendance() {
                   fullWidth={true}
                   maxWidth={"md"}
                 >
-                  <DialogTitle>Details</DialogTitle>
+                  <DialogTitle>{t("Details")}</DialogTitle>
                   <DialogContent>
                     <Table className="rounded shadow">
                       <TableHead className="bg-navy">
                         <TableRow>
                           <TableCell className="text-white">
-                            Office Type
+                            {t("OfficeType")}
                           </TableCell>
-                          <TableCell className="text-white">In Time</TableCell>
-                          <TableCell className="text-white">Out Time</TableCell>
+                          <TableCell className="text-white">
+                            {t("InTime")}
+                          </TableCell>
+                          <TableCell className="text-white">
+                            {t("OutTime")}
+                          </TableCell>
                           {modalData?.is_editable === 1 && (
-                            <TableCell className="text-white">Action</TableCell>
+                            <TableCell className="text-white">
+                              {t("Action")}
+                            </TableCell>
                           )}
                         </TableRow>
                       </TableHead>
@@ -788,7 +796,7 @@ export default function Attendance() {
                                       variant="contained"
                                       color="error"
                                     >
-                                      Cancel
+                                      {t("Cancel")}
                                     </Button>
                                     <Button
                                       onClick={handleUpdateAttendance}
@@ -825,7 +833,7 @@ export default function Attendance() {
                                     color="secondary"
                                   >
                                     {" "}
-                                    Edit
+                                    {t("Edit")}
                                   </Button>
                                 )}
                               </TableCell>
@@ -842,7 +850,7 @@ export default function Attendance() {
                       variant="contained"
                       color="error"
                     >
-                      Close
+                      {t("Close")}
                     </Button>
                   </DialogActions>
                 </Dialog>
@@ -871,7 +879,7 @@ export default function Attendance() {
                         variant="contained"
                         color="secondary"
                       >
-                        Confirm
+                        {t("Confirm")}
                       </Button>
                       <Button
                         onClick={handleCloseModal}
@@ -879,7 +887,7 @@ export default function Attendance() {
                         variant="contained"
                         color="error"
                       >
-                        Cancel
+                        {t("Cancel")}
                       </Button>
                     </div>
                   </DialogContent>

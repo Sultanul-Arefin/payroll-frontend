@@ -1,13 +1,14 @@
 import Loader from "../../../components/Loader";
-import { Button, Typography } from "@mui/material";
+import { Button, MenuItem, Typography } from "@mui/material";
 import { TextField } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import "react-datepicker/dist/react-datepicker.css";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useTranslation } from "react-i18next";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 
 export default function UpdateCompany() {
   const [updatedCompanyLogo, setUpdatedCompanyLogo] = useState(null);
@@ -43,11 +44,14 @@ export default function UpdateCompany() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/company`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         if (response.status === 401) {
           navigate("/sign-in");
           return;
@@ -148,39 +152,50 @@ export default function UpdateCompany() {
           onSubmit={handleUpdateCompany}
           className="rounded-lg bg-white p-24 dark:!bg-navy-700"
         >
-          <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
-            {updatedCompanyLogo ? (
-              <img
-                src={URL.createObjectURL(updatedCompanyLogo)}
-                alt="company_logo"
-                className="rounded-full h-full w-full"
-              />
-            ) : (
-              <img
-                src={company_logo}
-                alt="company_logo_default"
-                className="rounded-full h-full w-full"
-              />
-            )}
-            <div className="absolute top-0 h-full w-full flex justify-center items-center">
-              <div className="flex gap-2">
-                <label htmlFor="user_image">
-                  <CameraAltIcon className="text-white cursor-pointer" />
-                </label>
-                <DeleteIcon
-                  className="text-white cursor-pointer"
-                  onClick={() => setUpdatedCompanyLogo(null)}
+          <div className="flex justify-between items-center">
+            <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
+              {updatedCompanyLogo ? (
+                <img
+                  src={URL.createObjectURL(updatedCompanyLogo)}
+                  alt="company_logo"
+                  className="rounded-full h-full w-full"
                 />
+              ) : (
+                <img
+                  src={company_logo}
+                  alt="company_logo_default"
+                  className="rounded-full h-full w-full"
+                />
+              )}
+              <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                <div className="flex gap-2">
+                  <label htmlFor="user_image">
+                    <CameraAltIcon className="text-white cursor-pointer" />
+                  </label>
+                  <DeleteIcon
+                    className="text-white cursor-pointer"
+                    onClick={() => setUpdatedCompanyLogo(null)}
+                  />
+                </div>
               </div>
+              <TextField
+                type="file"
+                id="user_image"
+                accept="image/jpeg, image/jpg, image/png"
+                onChange={(e) => setUpdatedCompanyLogo(e.target.files[0])}
+                name="user_image"
+                className="hidden"
+              />
             </div>
-            <TextField
-              type="file"
-              id="user_image"
-              accept="image/jpeg, image/jpg, image/png"
-              onChange={(e) => setUpdatedCompanyLogo(e.target.files[0])}
-              name="user_image"
-              className="hidden"
-            />
+            <MenuItem
+              component={Link}
+              target="_blank"
+              to={
+                "https://www.youtube.com/watch?v=uGVQOkJ30JE&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&ab_channel=BFINITacosmopolitansociety"
+              }
+            >
+              <YouTubeIcon color="error" />
+            </MenuItem>
           </div>
           <Typography variant="h6" className="font-semibold my-24">
             {t("CompanyInformation")}
@@ -286,7 +301,12 @@ export default function UpdateCompany() {
               label={t("CompanyContactPersonPhone")}
             />
           </div>
-          <Button variant="contained" color="secondary" type="submit" disabled={updateLoading}>
+          <Button
+            variant="contained"
+            color="secondary"
+            type="submit"
+            disabled={updateLoading}
+          >
             {t("CompanyUpdateButton")}
           </Button>
         </form>

@@ -1,10 +1,12 @@
 import { Button, Divider, Paper, TextField } from "@mui/material";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function DedicatedTaxReport() {
+  const { t } = useTranslation();
   const [file, setFile] = useState(null);
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
@@ -51,24 +53,17 @@ export default function DedicatedTaxReport() {
   return (
     <section className="m-24 p-24 md:flex flex-col justify-center items-center">
       <div className="md:w-1/2">
-        <h2 className="text-xl font-semibold text-navy">
-          Choose your own dedicated Tax Report
-        </h2>
+        <h2 className="text-xl font-semibold text-navy">{t("DedicatedTax")}</h2>
         <Divider className="my-16" />
-        <p className="">
-          Upload your dedicated tax report here,clicking upload will send it to
-          softdrive on receipt. Softdrive will install your dedicated country
-          tax report into your software. SoftDrive will update you on the
-          installation progress by email.
-        </p>
+        <p className="">{t("DedicatedTaxDesc")}</p>
         <Paper className="mt-24 p-24">
           <form className="flex flex-col gap-12" onSubmit={handleSubmit}>
-            <TextField required name="user_name" fullWidth label="User Name" />
+            <TextField required name="user_name" fullWidth label={t("UserName")} />
             <TextField
               required
               name="country_name"
               fullWidth
-              label="Enter Country"
+              label={t("EnterCountry")}
             />
             <TextField
               required
@@ -83,11 +78,11 @@ export default function DedicatedTaxReport() {
               type="submit"
               disabled={loading}
             >
-              Upload
+              {t("Upload")}
               {loading && <MoonLoader size={14} />}
             </Button>
             <p className="font-semibold">
-              User name and Password will be emailed to the employee.
+              {t("UserNamePassword")}
             </p>
           </form>
         </Paper>

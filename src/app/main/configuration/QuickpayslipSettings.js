@@ -1,6 +1,8 @@
 import {
   Button,
   CircularProgress,
+  IconButton,
+  MenuItem,
   Paper,
   Table,
   TableBody,
@@ -14,11 +16,16 @@ import {
 import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function QuickpayslipSettings() {
+  const { t } = useTranslation();
   const [editCompany, setEditCompany] = useState(true);
   const [editLeave, setEditLeave] = useState(true);
   const [editRegulated, setEditRegulated] = useState(true);
+  const navigate = useNavigate();
 
   const [loader, setLoader] = useState(false);
   const [updateCompanyLoader, setUpdateCompanyLoader] = useState(false);
@@ -105,7 +112,10 @@ export default function QuickpayslipSettings() {
       },
       body: formData,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/add-payslip-settings`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/add-payslip-settings`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -256,42 +266,53 @@ export default function QuickpayslipSettings() {
         <Paper className="m-24 p-24">
           <section>
             <div className="flex justify-between items-center">
-              <Typography variant="h6" className="font-semibold mb-16">
-                Company Payslip Settings
-              </Typography>
+              <div className="flex items-center gap-8 mb-16">
+                <Typography variant="h6" className="font-semibold">
+                  {t("CompanyPayslipSettings")}
+                </Typography>
+                <MenuItem
+                  target="_blank"
+                  component={Link}
+                  to={
+                    "https://www.youtube.com/watch?v=uGVQOkJ30JE&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&ab_channel=BFINITacosmopolitansociety"
+                  }
+                >
+                  <YouTubeIcon color="error" />
+                </MenuItem>
+              </div>
               <Button
                 onClick={() => setEditCompany(!editCompany)}
                 variant="contained"
                 color="secondary"
                 size="small"
               >
-                {editCompany ? "Edit" : "Cancel"}
+                {editCompany ? t("EditCompany") : t("CancelEditCompany")}
               </Button>
             </div>
             <div className="mt-24 grid sm:grid-cols-2 gap-24">
               <TextField
-                label="NUMBER OF WORKING DAYS (PER WEEK)"
+                label={t("NumberOfWorkingDays")}
                 value={workingDayPerWeek}
                 fullWidth
                 disabled={editCompany}
                 onChange={(e) => setWorkingDayPerWeek(e.target.value)}
               />
               <TextField
-                label="WORKING HOURS PER DAY"
+                label={t("WorkingHoursPerDay")}
                 value={workingHoursPerDay}
                 fullWidth
                 disabled={editCompany}
                 onChange={(e) => setWorkingHoursPerDay(e.target.value)}
               />
               <TextField
-                label="LUNCH & OTHERS PER DAY"
+                label={t("LunchAndOthersPerDay")}
                 value={lunchHoursPerDay}
                 fullWidth
                 disabled={editCompany}
                 onChange={(e) => setLunchHoursPerDay(e.target.value)}
               />
               <TextField
-                label="WORKING HOURS PER WEEK"
+                label={t("WorkingHoursPerWeek")}
                 value={workingHoursPerWeek}
                 fullWidth
                 disabled
@@ -311,14 +332,14 @@ export default function QuickpayslipSettings() {
                   updateCompanyLoader
                 }
               >
-                Update
+                {t("UpdateButton")}
               </Button>
             )}
           </section>
           <section className="mt-48">
             <div className="flex justify-between items-center">
               <Typography variant="h6" className="font-semibold mb-16">
-                Leave Settings
+                {t("LeaveSettings")}
               </Typography>
               <Button
                 onClick={() => setEditLeave(!editLeave)}
@@ -326,30 +347,30 @@ export default function QuickpayslipSettings() {
                 color="secondary"
                 size="small"
               >
-                {editLeave ? "Edit" : "Cancel"}
+                {editLeave ? t("EditLeave") : t("CancelEditLeave")}
               </Button>
             </div>
             <div className="mt-24 grid sm:grid-cols-2 gap-24">
               <TextField
-                label="NUMBER OF SICK LEAVES"
+                label={t("NumberOfSickLeaves")}
                 value={sickLeave}
                 fullWidth
                 disabled={editLeave}
                 onChange={(e) => setSickLeave(e.target.value)}
               />
               <TextField
-                label="NUMBER OF ANNUAL LEAVES"
+                label={t("NumberOfAnnualLeaves")}
                 value={annualLeave}
                 fullWidth
                 disabled={editLeave}
                 onChange={(e) => setAnnualLeave(e.target.value)}
               />
               <TextField
-                label="NUMBER OF COMPASSION LEAVES"
+                label={t("NumberOfCompassionLeaves")}
                 value={annualLeave}
                 fullWidth
                 disabled={editLeave}
-                onChange={(e) => setAnnualLeave(e.target.value)}
+                onChange={(e) => setCompassionLeave(e.target.value)}
               />
             </div>
             {!editLeave && (
@@ -360,11 +381,10 @@ export default function QuickpayslipSettings() {
                 className="mt-16 flex items-center gap-8"
                 disabled={updateLeaveLoader}
               >
-                Update
+                {t("UpdateButton")}
               </Button>
             )}
           </section>
-          
         </Paper>
       )}
     </>

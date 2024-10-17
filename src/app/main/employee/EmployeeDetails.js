@@ -9,6 +9,7 @@ import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 import {
   Button,
   Dialog,
@@ -21,6 +22,7 @@ import {
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { MoonLoader } from "react-spinners";
+import { MenuItem } from "@mui/base";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -61,11 +63,14 @@ export default function EmployeeDetails() {
     setLoading(true);
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user/${id}`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/user/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -128,7 +133,7 @@ export default function EmployeeDetails() {
       })
       .catch((error) => console.error(error));
   };
-  
+
   // handle delete
   const handleDelete = (id) => {
     const payload = {
@@ -144,7 +149,10 @@ export default function EmployeeDetails() {
       body: formData,
     };
 
-    fetch(`${process.env.REACT_APP_API_ROOT}/salary-item-amount/${id}`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/salary-item-amount/${id}`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -338,8 +346,20 @@ export default function EmployeeDetails() {
                 </p>
               </Paper>
             </div>
-            <TableContainer component={Paper} className="p-24">
+            <div className="flex items-center gap-8">
               <p className="text-xl font-semibold">Salary Details</p>
+              <Button
+                variant="text"
+                component={Link}
+                target="_blank"
+                to={
+                  "https://www.youtube.com/watch?v=qitUaMGr4Zw&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
+                }
+              >
+                <YouTubeIcon color="error" />
+              </Button>
+            </div>
+            <TableContainer component={Paper} className="p-24">
               <Table
                 sx={{ minWidth: 650 }}
                 aria-label="simple table"

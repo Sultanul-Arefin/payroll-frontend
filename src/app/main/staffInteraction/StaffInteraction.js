@@ -1,14 +1,25 @@
 import React, { useEffect, useState } from "react";
-import { Button, CircularProgress, IconButton, InputAdornment, Paper, TextField, Typography } from "@mui/material";
+import {
+  Button,
+  CircularProgress,
+  IconButton,
+  InputAdornment,
+  Paper,
+  TextField,
+  Typography,
+} from "@mui/material";
 import InputLabel from "@mui/material/InputLabel";
 import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import { useTranslation } from "react-i18next";
 
 export default function StaffInteraction() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
   const [employees, setEmployees] = useState([]);
@@ -67,11 +78,14 @@ export default function StaffInteraction() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/roles`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/roles`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -131,17 +145,29 @@ export default function StaffInteraction() {
   return (
     <section className="p-12 sm:p-24 flex flex-col gap-16 items-center justify-center">
       <Paper className="p-24 sm:w-1/2 flex flex-col gap-8">
-        <Typography variant="h6" className="font-semibold">
-          Create Staff Panel
-        </Typography>
+        <div className="flex items-center gap-8">
+          <Typography variant="h6" className="font-semibold">
+          {t("CreateStaffPanel")}
+          </Typography>
+          <Button
+            variant="text"
+            component={Link}
+            target="_blank"
+            to={
+              "https://www.youtube.com/watch?v=WvlQV6KdClM&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
+            }
+          >
+            <YouTubeIcon color="error" />
+          </Button>
+        </div>
 
         <FormControl fullWidth>
-          <InputLabel id="demo-simple-select-label">Select Employee</InputLabel>
+          <InputLabel id="demo-simple-select-label">{t("SelectEmployee")}</InputLabel>
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
             value={employee}
-            label="Select Employee"
+            label={t("SelectEmployee")}
             onChange={(e) => setEmployee(e.target.value)}
           >
             {employees?.map((e) => (
@@ -153,12 +179,12 @@ export default function StaffInteraction() {
         </FormControl>
 
         <FormControl fullWidth>
-          <InputLabel id="demo-simple-select-label">Select Role</InputLabel>
+          <InputLabel id="demo-simple-select-label">{t("SelectRole")}</InputLabel>
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
             value={role}
-            label="Select Role"
+            label={t("SelectRole")}
             onChange={(e) => setRole(e.target.value)}
           >
             {roles?.map((r) => (
@@ -170,7 +196,7 @@ export default function StaffInteraction() {
         </FormControl>
 
         <TextField
-          label="Password"
+          label={t("EnterPassword")}
           name="password"
           fullWidth
           required
@@ -194,16 +220,16 @@ export default function StaffInteraction() {
         />
         <div className="flex justify-between">
           <Button variant="contained" color="error">
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             onClick={handleActiveUser}
             variant="contained"
             color="secondary"
             className="flex items-center gap-8"
-            disabled = {employee === "" || role === "" || loader}
+            disabled={employee === "" || role === "" || loader}
           >
-            Save
+            {t("Save")}
             {loader && <CircularProgress size={16} color="inherit" />}
           </Button>
         </div>

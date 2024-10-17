@@ -7,6 +7,7 @@ import {
   TextField,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import DatePicker from "react-multi-date-picker";
 import DatePanel from "react-multi-date-picker/plugins/date_panel";
 import { MoonLoader } from "react-spinners";
@@ -14,6 +15,7 @@ import { toast } from "react-toastify";
 
 export default function AddLeaveRequest() {
   const accessToken = localStorage.getItem("accessToken");
+  const { t } = useTranslation();
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
   const [types, setTypes] = useState([]);
@@ -45,11 +47,14 @@ export default function AddLeaveRequest() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -113,11 +118,14 @@ export default function AddLeaveRequest() {
     const fetchData = async () => {
       try {
         const accessToken = localStorage.getItem("accessToken");
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/leave-types`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/leave-types`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         if (response.status === 401) {
           return;
         }
@@ -133,11 +141,17 @@ export default function AddLeaveRequest() {
 
   // handle Request Leave
   const handleRequestLeave = () => {
-    setLoader(true)
+    setLoader(true);
     const leave_type = type;
     const leave_message = message;
     const dates = formattedDates;
-    const postData = { department, user_id:employee, dates, leave_type, leave_message };
+    const postData = {
+      department,
+      user_id: employee,
+      dates,
+      leave_type,
+      leave_message,
+    };
     const requestOptions = {
       method: "POST",
       headers: {
@@ -152,13 +166,13 @@ export default function AddLeaveRequest() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          setLoader(false)
+          setLoader(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
-            setLoader(false)
+            setLoader(false);
           }
         }
       })
@@ -169,7 +183,7 @@ export default function AddLeaveRequest() {
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
         <div>
           <FormControl fullWidth>
-            <InputLabel id="gender-label">Select Department</InputLabel>
+            <InputLabel id="gender-label">{t("SelectDepartment")}</InputLabel>
             <Select
               defaultValue={department}
               labelId="department-label"
@@ -188,12 +202,12 @@ export default function AddLeaveRequest() {
         {department !== "" && (
           <>
             <FormControl fullWidth>
-              <InputLabel id="gender-label">Select Employee</InputLabel>
+              <InputLabel id="gender-label">{t("SelectEmployee")}</InputLabel>
               <Select
                 defaultValue={employee}
                 labelId="department-label"
                 id="department_id"
-                  label="Select Employee"
+                label="Select Employee"
                 onChange={(e) => setEmployee(e.target.value)}
               >
                 {employees.map((e, i) => (
@@ -208,7 +222,7 @@ export default function AddLeaveRequest() {
         {employee !== "" && (
           <>
             <div className="w-full">
-              <p className="mb-16">Select Dates</p>
+              <p className="mb-16">{t("SelectDates")}</p>
               <DatePicker
                 value={dates}
                 // minDate={new Date()}
@@ -229,7 +243,7 @@ export default function AddLeaveRequest() {
             </div>
             <div>
               <FormControl className="w-full">
-                <InputLabel id="leave-label">Select Reason</InputLabel>
+                <InputLabel id="leave-label">{t("SelectReason")}</InputLabel>
                 <Select
                   defaultValue={type}
                   labelId="leave-label"
@@ -251,11 +265,11 @@ export default function AddLeaveRequest() {
                 onChange={(e) => setMessage(e.target.value)}
                 name="leave_message"
                 fullWidth
-                label='Enter Message'
+                label={t("EnterMessage")}
               />
             </div>
             <div>
-              <p className="mb-8">Select Document</p>
+              <p className="mb-8">{t("SelectDocument")}</p>
               <input
                 type="file"
                 name="image"
@@ -268,7 +282,6 @@ export default function AddLeaveRequest() {
               color="secondary"
               className="mt-16"
             >
-              
               {loader ? (
                 <MoonLoader
                   color={"#ffffff"}
@@ -277,7 +290,9 @@ export default function AddLeaveRequest() {
                   data-testid="loader"
                 />
               ) : (
-                "Submit"
+                <>
+                {t("Submit")}
+                </>
               )}
             </Button>
           </>

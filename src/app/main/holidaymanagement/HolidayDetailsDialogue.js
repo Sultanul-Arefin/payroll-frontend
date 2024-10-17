@@ -8,6 +8,7 @@ import {
   TextField,
 } from "@mui/material";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -25,6 +26,7 @@ export default function HolidayDetailsDialogue({
   refetch,
 }) {
   const { pathname } = useLocation();
+  const {t} = useTranslation();
   const defaultEmployeeName = leaveDetails.employee_name || "";
   const defaultEmployeeEmail = leaveDetails.employee_email || "";
   const defaultLeaveId = leaveDetails.id || "";
@@ -81,43 +83,45 @@ export default function HolidayDetailsDialogue({
           aria-labelledby="alert-dialog-title"
           className="flex justify-between"
         >
-          <p>Leave Request</p>
+          <p>
+            {t("LeaveRequest")}
+          </p>
           <Button variant="contained" color="error" onClick={handleClose}>
-            Close
+            {t("Close")}
           </Button>
         </DialogTitle>
         <DialogContent>
           <div id="alert-dialog-slide-description">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <p>
-                <span className="font-semibold">Name:</span>{" "}
+                <span className="font-semibold">{t("Name")}:</span>{" "}
                 {defaultEmployeeName}
               </p>
               <p>
-                <span className="font-semibold">Email:</span>{" "}
+                <span className="font-semibold">{t("Email")}:</span>{" "}
                 {defaultEmployeeEmail}
               </p>
               <p>
-                <span className="font-semibold">Department:</span>{" "}
+                <span className="font-semibold">{t("Department")}:</span>{" "}
                 {defaultEmployeeDepartment}
               </p>
               <p>
-                <span className="font-semibold">Leave type:</span>{" "}
+                <span className="font-semibold">{t("LeaveType")}:</span>{" "}
                 {defaultEmployeeLeaveType}
               </p>
               <p>
-                <span className="font-semibold">Employee Message:</span>{" "}
+                <span className="font-semibold">{t("EmployeeMessage")}:</span>{" "}
                 {defaultEmployeeLeaveMessage}
               </p>
               {defaultAdminMessage !== "" && (
                 <p>
-                  <span className="font-semibold">Admin Message:</span>{" "}
+                  <span className="font-semibold">{t("AdminMessage")}:</span>{" "}
                   {defaultAdminMessage}
                 </p>
               )}
             </div>
             <div className="mt-8">
-              <p className="font-semibold mb-8">Leave Dates</p>
+              <p className="font-semibold mb-8">{t("LeaveDates")}</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-8">
                 {leaveDetails.leave_details?.map((ld, i) => (
                   <p
@@ -132,7 +136,7 @@ export default function HolidayDetailsDialogue({
           </div>
           {pathname !== "/leave" && (
             <div className="mt-8">
-              <p className="font-semibold mb-8">Enter Message</p>
+              <p className="font-semibold mb-8">{t("EnterMessage")}</p>
               <TextField
                 value={leaveMessage}
                 onChange={(e) => setLeaveMessage(e.target.value)}
@@ -151,14 +155,14 @@ export default function HolidayDetailsDialogue({
               color="success"
               onClick={() => handleAppproveDenyLeave(1, defaultLeaveId)}
             >
-              Approve
+              {t("Approve")}
             </Button>
             <Button
               variant="contained"
               color="warning"
               onClick={() => handleAppproveDenyLeave(3, defaultLeaveId)}
             >
-              Deny
+              {t("Deny")}
             </Button>
           </DialogActions>
         )}

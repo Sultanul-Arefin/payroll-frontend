@@ -141,7 +141,7 @@ export default function HolidayTimeManagement() {
             } hover:bg-navy hover:text-white duration-300 ease-linear`}
             onClick={() => setStatus("Pending")}
           >
-            Pending
+            {t("Pending")}
           </Button>
           <Button
             variant="contained"
@@ -150,7 +150,7 @@ export default function HolidayTimeManagement() {
             } hover:bg-navy hover:text-white duration-300 ease-linear`}
             onClick={() => setStatus("Approved")}
           >
-            Approved
+            {t("Approved")}
           </Button>
           <Button
             variant="contained"
@@ -159,7 +159,7 @@ export default function HolidayTimeManagement() {
             } hover:bg-navy hover:text-white duration-300 ease-linear`}
             onClick={() => setStatus("Denied")}
           >
-            Denied
+            {t("Denied")}
           </Button>
         </div>
         <div className="flex gap-16 flex-1 justify-end">
@@ -254,7 +254,7 @@ export default function HolidayTimeManagement() {
                       onClick={() => handleClickOpen(d)}
                       size="small"
                     >
-                      View
+                      {t("View")}
                     </Button>
                   </TableCell>
                 </TableRow>

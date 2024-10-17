@@ -21,6 +21,7 @@ import { DatePicker } from "@mui/x-date-pickers/DatePicker";
 import dayjs from "dayjs";
 import Loader from "src/components/Loader";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function PayslipHistory() {
   const accessToken = localStorage.getItem("accessToken");
@@ -30,7 +31,7 @@ export default function PayslipHistory() {
   const [from, setFrom] = useState(""); // State for 'From' date
   const [to, setTo] = useState(""); // State for 'To' date
   const [reports, setReports] = useState([]);
-  console.log(reports);
+  const {t} = useTranslation();
 
   //get employee
   useEffect(() => {
@@ -113,16 +114,16 @@ export default function PayslipHistory() {
       <div className="md:flex justify-center">
         <Paper className="flex flex-col md:w-1/3 gap-12 p-24 rounded-xl">
           <h2 className="text-xl font-semibold text-navy">
-            Find Payslip History
+            {t("FindPayslipHistory")}
           </h2>
           <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
-              Select Employee
+            {t("SelectEmployee")}
             </InputLabel>
             <Select
               labelId="employee-label"
               id="employee_id"
-              label="Select Employee"
+              label={t("SelectEmployee")}
               onChange={(e) => setEmployee(e.target.value)}
             >
               {employees.map((e, i) => (
@@ -137,7 +138,7 @@ export default function PayslipHistory() {
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DemoContainer components={["DatePicker"]}>
                 <DatePicker
-                  label="From"
+                  label={t("From")}
                   value={from ? dayjs(from) : null} // Set the value if available
                   onChange={(newDate) => {
                     setFrom(newDate ? dayjs(newDate).format("YYYY-MM-DD") : ""); // Update 'from' state with formatted date
@@ -149,7 +150,7 @@ export default function PayslipHistory() {
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DemoContainer components={["DatePicker"]}>
                 <DatePicker
-                  label="To"
+                  label={t("To")}
                   value={to ? dayjs(to) : null} // Set the value if available
                   onChange={(newDate) => {
                     setTo(newDate ? dayjs(newDate).format("YYYY-MM-DD") : ""); // Update 'to' state with formatted date
@@ -167,23 +168,23 @@ export default function PayslipHistory() {
         <>
           {reports?.length === 0 ? (
             <p className="mt-24 text-xl font-semibold text-red text-center">
-              Search with Employee and Date range
+              {t("PayslipHistoryContent")}
             </p>
           ) : (
             <>
               <h2 className="text-xl font-semibold text-navy mt-24">
-                Payslip List
+                {t("PayslipList")}
               </h2>
               <TableContainer component={Paper} className="mt-12">
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHead className="bg-navy">
                     <TableRow>
-                      <TableCell className="text-white">Name</TableCell>
-                      <TableCell className="text-white">Email</TableCell>
-                      <TableCell className="text-white">Department</TableCell>
-                      <TableCell className="text-white">Month</TableCell>
-                      <TableCell className="text-white">Payment Date</TableCell>
-                      <TableCell className="text-white">Action</TableCell>
+                      <TableCell className="text-white"> {t("Name")} </TableCell>
+                      <TableCell className="text-white"> {t("Email")} </TableCell>
+                      <TableCell className="text-white"> {t("Department")} </TableCell>
+                      <TableCell className="text-white"> {t("Month")} </TableCell>
+                      <TableCell className="text-white"> {t("PaymentDate")}</TableCell>
+                      <TableCell className="text-white"> {t("Action")} </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -210,13 +211,13 @@ export default function PayslipHistory() {
                           {r.employee_payslip_type === 2 ? (
                             <Link to={`/payroll/french-payslip/${r.id}`}>
                               <Button variant="contained" color="info">
-                                View
+                                {t("View")}
                               </Button>
                             </Link>
                           ) : (
                             <Link to={`/payroll/view-payslip/${r.id}`}>
                               <Button variant="contained" color="info">
-                                View
+                                {t("View")}
                               </Button>
                             </Link>
                           )}

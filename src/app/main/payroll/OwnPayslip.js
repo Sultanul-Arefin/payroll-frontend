@@ -1,5 +1,6 @@
 import { Button, Divider, Paper, TextField } from "@mui/material";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
@@ -9,6 +10,7 @@ export default function OwnPayslip() {
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
+  const { t } = useTranslation();
 
   const handleSubmit = (e) => {
     setLoading(true);
@@ -19,16 +21,13 @@ export default function OwnPayslip() {
     formData.append("user_name", user_name);
     formData.append("country_name", country_name);
     formData.append("file", file);
-    fetch(
-      `${process.env.REACT_APP_API_ROOT}/upload-own-design-payslip`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: formData,
-      }
-    )
+    fetch(`${process.env.REACT_APP_API_ROOT}/upload-own-design-payslip`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    })
       .then((res) => res.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -51,23 +50,18 @@ export default function OwnPayslip() {
     <section className="m-24 p-24 md:flex flex-col justify-center items-center">
       <div className="md:w-1/2">
         <h2 className="text-xl font-semibold text-navy">
-          Choose your own Dedicated Payslip
+          {t("ChooseDedicatedPayslip")}
         </h2>
         <Divider className="my-16" />
-        <p className="">
-          Upload your dedicated payslip here,clicking upload will send it to
-          softdrive on receipt. Softdrive will install your dedicated country
-          payslip into your software. SoftDrive will update you on the
-          installation progress by email.
-        </p>
+        <p className="">{t("DedicatedPayslipContent")}</p>
         <Paper className="mt-24 p-24">
           <form className="flex flex-col gap-12" onSubmit={handleSubmit}>
-            <TextField required name="user_name" fullWidth label="User Name" />
+            <TextField required name="user_name" fullWidth label={t("Name")} />
             <TextField
               required
               name="country_name"
               fullWidth
-              label="Enter Country"
+              label={t("EnterCountry")}
             />
             <TextField
               required
@@ -82,12 +76,10 @@ export default function OwnPayslip() {
               type="submit"
               disabled={loading}
             >
-              Upload
+              {t("Upload")}
               {loading && <MoonLoader size={14} />}
             </Button>
-            <p className="font-semibold">
-              User name and Password will be emailed to the employee.
-            </p>
+            <p className="font-semibold">{t("DedicatedPayslipContent2")}</p>
           </form>
         </Paper>
       </div>

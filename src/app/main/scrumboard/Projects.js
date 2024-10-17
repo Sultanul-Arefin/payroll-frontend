@@ -70,7 +70,7 @@ export default function Projects() {
             status === 2 ? "bg-navy text-white" : "bg-transparent text-navy"
           }`}
         >
-          Processing
+          {t("Processing")}
         </Button>
         <Button
           onClick={() => setStatus(1)}
@@ -78,7 +78,7 @@ export default function Projects() {
             status === 1 ? "bg-navy text-white" : "bg-transparent text-navy"
           }`}
         >
-          Completed
+          {t("Completed")}
         </Button>
         <Button
           onClick={() => setStatus(0)}
@@ -86,7 +86,7 @@ export default function Projects() {
             status === 0 ? "bg-navy text-white" : "bg-transparent text-navy"
           }`}
         >
-          Cancelled
+          {t("Cancelled")}
         </Button>
       </div>
       {loading ? (

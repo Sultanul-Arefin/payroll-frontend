@@ -30,8 +30,8 @@ import { toast } from "react-toastify";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import UploadFileIcon from "@mui/icons-material/UploadFile";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { t } from "i18next";
 import { MoonLoader } from "react-spinners";
+import { useTranslation } from "react-i18next";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -78,6 +78,7 @@ const style = {
 };
 
 export default function AddEmployee() {
+  const { t } = useTranslation();
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -176,7 +177,9 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/country-list`);
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/country-list`
+        );
         const jsonData = await response.json();
         setCountries(jsonData.data);
       } catch (error) {
@@ -415,11 +418,14 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/designation`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/designation`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -484,11 +490,14 @@ export default function AddEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -591,7 +600,7 @@ export default function AddEmployee() {
                   }}
                 />
                 <FormControl fullWidth>
-                  <InputLabel id="gender-label">Select Gender</InputLabel>
+                  <InputLabel id="gender-label">{t("SelectGender")}</InputLabel>
                   <Select
                     defaultValue={gender}
                     onChange={(e) => setGender(e.target.value)}
@@ -623,7 +632,7 @@ export default function AddEmployee() {
                     renderInput={(params) => (
                       <TextField
                         {...params}
-                        label="Select Country"
+                        label={t("SelectCountry")}
                         InputProps={{
                           ...params.InputProps,
                           type: "search",
@@ -686,12 +695,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenWorkNumber(e.target.checked)}
                         />
                       }
-                      label="Enter Work Permit Number"
+                      label={t("EnterWorkPermitNumber")}
                     />
                   </FormGroup>
                   {openWorkNumber && (
                     <TextField
-                      label="Enter Work Permit Number"
+                      label={t("EnterWorkPermitNumber")}
                       defaultValue={workNumber}
                       onChange={(e) => setWorkNumber(e.target.value)}
                       fullWidth
@@ -708,12 +717,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenTaxNumber(e.target.checked)}
                         />
                       }
-                      label="Enter Tax Number"
+                      label={t("EnterTaxNumber")}
                     />
                   </FormGroup>
                   {openTaxNumber && (
                     <TextField
-                      label="Enter Tax Number"
+                      label={t("EnterTaxNumber")}
                       defaultValue={taxNumber}
                       onChange={(e) => setTaxNumber(e.target.value)}
                       fullWidth
@@ -731,12 +740,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenVisaNumber(e.target.checked)}
                         />
                       }
-                      label="Enter Visa Number"
+                      label={t("EnterVisaNumber")}
                     />
                   </FormGroup>
                   {openVisaNumber && (
                     <TextField
-                      label="Enter Visa Number"
+                      label={t("EnterVisaNumber")}
                       value={visaNumber}
                       onChange={(e) => setVisaNumber(e.target.value)}
                       fullWidth
@@ -756,12 +765,12 @@ export default function AddEmployee() {
                           }
                         />
                       }
-                      label="Enter Social Security Number"
+                      label={t("EnterSocialSecurityNumber")}
                     />
                   </FormGroup>
                   {openSocialNumber && (
                     <TextField
-                      label="Enter Social Security Number"
+                      label={t("EnterSocialSecurityNumber")}
                       value={socialNumber}
                       onChange={(e) => setSocialNumber(e.target.value)}
                       fullWidth
@@ -781,12 +790,12 @@ export default function AddEmployee() {
                           }
                         />
                       }
-                      label="Enter Pension Number"
+                      label={t("EnterPensionNumber")}
                     />
                   </FormGroup>
                   {openPensionNumber && (
                     <TextField
-                      label="Enter Pension Number"
+                      label={t("EnterPensionNumber")}
                       value={pensionNumber}
                       onChange={(e) => setPensionNumber(e.target.value)}
                       fullWidth
@@ -806,7 +815,7 @@ export default function AddEmployee() {
                             }
                           />
                         }
-                        label="If you have any extra documents number, please enter here."
+                        label={t("ExtraDocuments")}
                       />
                     </FormGroup>
                     <Button
@@ -816,7 +825,7 @@ export default function AddEmployee() {
                       color="secondary"
                       size="small"
                     >
-                      View
+                      {t("View")}
                     </Button>
                   </div>
 
@@ -824,14 +833,14 @@ export default function AddEmployee() {
                     <div className="flex gap-8 items-center">
                       <TextField
                         required
-                        label="Enter Other Document Name"
+                        label={t("EnterOtherDocumentName")}
                         value={otherNumberName}
                         onChange={(e) => setOtherNumberName(e.target.value)}
                         fullWidth
                       />
                       <TextField
                         required
-                        label="Enter Other Document Number"
+                        label={t("EnterOtherDocumentNumber")}
                         value={otherNumber}
                         onChange={(e) => setOtherNumber(e.target.value)}
                         fullWidth
@@ -843,7 +852,7 @@ export default function AddEmployee() {
                         onClick={handleAddNumber}
                         disabled={otherNumber === "" || otherNumberName === ""}
                       >
-                        Add
+                        {t("Add")}
                       </Button>
                     </div>
                   )}
@@ -856,7 +865,7 @@ export default function AddEmployee() {
                   >
                     <Box sx={style}>
                       <p className="font-semibold">
-                        Extra documents name & numbers
+                        {t("ExtraDocumentsName&Numbers")}
                       </p>
                       <TableContainer className="rounded-xl my-8">
                         {" "}
@@ -868,10 +877,10 @@ export default function AddEmployee() {
                             <TableRow>
                               <TableCell className="text-white">SL</TableCell>
                               <TableCell className="text-white">
-                                Document name
+                                {t("DocumentName")}
                               </TableCell>
                               <TableCell className="text-white">
-                                Document number
+                                {t("DocumentNumber")}
                               </TableCell>
                             </TableRow>
                           </TableHead>
@@ -898,7 +907,7 @@ export default function AddEmployee() {
                         onClick={handleClose}
                         size="small"
                       >
-                        Close
+                        {t("Close")}
                       </Button>
                     </Box>
                   </Modal>
@@ -1003,13 +1012,13 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="assign-label">Line Manager</InputLabel>
+                <InputLabel id="assign-label">{t("LineManager")}</InputLabel>
                 <Select
                   defaultValue={assign}
                   onChange={(e) => setAssign(e.target.value)}
                   labelId="assign-label"
                   id="assign_to"
-                  label="Line manager"
+                  label={t("LineManager")}
                 >
                   {managers.map((e, i) => (
                     <MenuItem key={i} value={e.id}>
@@ -1034,14 +1043,14 @@ export default function AddEmployee() {
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="attendance-label">Attendance Type</InputLabel>
+                <InputLabel id="attendance-label">{t("AttendanceType")}</InputLabel>
                 <Select
                   defaultValue={attendanceType}
                   onChange={(e) => setAttendanceType(e.target.value)}
                   labelId="attendance-label"
                   name="attendance"
                   id="attendance"
-                  label="Attendance Type"
+                  label={t("AttendanceType")}
                   required
                 >
                   <MenuItem value={1}>Web</MenuItem>

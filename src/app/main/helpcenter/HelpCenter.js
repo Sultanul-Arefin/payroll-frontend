@@ -59,7 +59,18 @@ export default function HelpCenter() {
   }, []);
   return (
     <section className="p-24 m-24">
-      <h2 className="text-xl font-bold">Help Center</h2>
+      <div className="flex items-center gap-2">
+        <h2 className="text-xl font-bold">Help Center</h2>
+
+        {/* <Button
+          variant="text"
+          component={Link}
+          target="_blank"
+          to={"https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH"}
+        >
+          <YouTubeIcon color="error" />
+        </Button> */}
+      </div>
       <div className="grid grid-cols-2 mt-16 gap-8 sm:grid-cols-3">
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <CallIcon style={{ fontSize: "40px" }} />
@@ -72,9 +83,12 @@ export default function HelpCenter() {
           <p>finbco@gmail.com</p>
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
-          <YouTubeIcon style={{ fontSize: "40px" }} />
+          <YouTubeIcon style={{ fontSize: "40px" }} color="error" />
           <p>Browse Video Tutorials</p>
-          <Link to={`https://www.youtube.com/channel/UChyEUTj2UEJPhv2xYMbPrIQ`}>
+          <Link
+            to={`https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH`}
+            target="_blank"
+          >
             <Button variant="contained" color="secondary" size="small">
               View
             </Button>
@@ -132,7 +146,12 @@ export default function HelpCenter() {
                 {modules?.map((c) => (
                   <TableRow key={c.id} className="border-b-2">
                     <TableCell component="th" scope="row">
-                      <Link className="no-underline text-black" to={`/help_article_details/${c?.id}`}>{c?.title}</Link>
+                      <Link
+                        className="no-underline text-black"
+                        to={`/help_article_details/${c?.id}`}
+                      >
+                        {c?.title}
+                      </Link>
                     </TableCell>
                   </TableRow>
                 ))}
