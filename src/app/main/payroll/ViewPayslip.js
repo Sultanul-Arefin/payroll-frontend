@@ -697,9 +697,11 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">Holiday Due</td>
-                    <td className="text-sm text-center border-l-2"></td>
+                    <td className="text-sm text-center border-l-2">
+                    {payslip_info?.annual_leave?.annual_leave_quota}
+                    </td>
                     <td className="text-sm p-6 text-center border-l-2 border-r-2">
-                      9
+                    {payslip_info?.annual_leave?.annual_leave_quota}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
@@ -713,9 +715,11 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">Taken</td>
-                    <td className="text-sm p-6 text-center border-l-2">1</td>
+                    <td className="text-sm p-6 text-center border-l-2">
+                    {payslip_info?.annual_leave?.annual_leave_taken}
+                    </td>
                     <td className="text-sm p-6 text-center border-l-2 border-r-2">
-                      0
+                    {payslip_info?.annual_leave?.annual_leave_taken}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
@@ -730,9 +734,11 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">Balance</td>
-                    <td className="text-sm p-6 text-center border-l-2">9</td>
+                    <td className="text-sm p-6 text-center border-l-2">
+                    {payslip_info?.annual_leave?.remaining_annual_leave}
+                    </td>
                     <td className="text-sm p-6 text-center border-x-2">
-                      10
+                    {payslip_info?.annual_leave?.remaining_annual_leave}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
@@ -1392,9 +1398,11 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">Holiday Due</td>
-                    <td className="text-sm text-center border-l-2"></td>
+                    <td className="text-sm text-center border-l-2">
+                    {payslip_info?.annual_leave?.annual_leave_quota}
+                    </td>
                     <td className="text-sm p-6 text-center border-l-2 border-r-2">
-                      9
+                      {payslip_info?.annual_leave?.annual_leave_quota}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
@@ -1408,9 +1416,9 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">Taken</td>
-                    <td className="text-sm p-6 text-center border-l-2">1</td>
+                    <td className="text-sm p-6 text-center border-l-2">{payslip_info?.annual_leave?.annual_leave_taken}</td>
                     <td className="text-sm p-6 text-center border-l-2 border-r-2">
-                      0
+                    {payslip_info?.annual_leave?.annual_leave_taken}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
@@ -1425,9 +1433,9 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">Balance</td>
-                    <td className="text-sm p-6 text-center border-l-2">9</td>
+                    <td className="text-sm p-6 text-center border-l-2">{payslip_info?.annual_leave?.remaining_annual_leave}</td>
                     <td className="text-sm p-6 text-center border-x-2">
-                      10
+                    {payslip_info?.annual_leave?.remaining_annual_leave}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>

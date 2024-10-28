@@ -22,16 +22,20 @@ export default function CreateTaxReport() {
   const accessToken = localStorage.getItem("accessToken");
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
+  const [taxData, setTaxData] = useState({});
   const [month, setMonth] = useState("");
   const [email, setEmail] = useState("");
+  const [host, setHost] = useState("");
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
   const [year, setYear] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   //manage radio
-  const [selectedValue, setSelectedValue] = useState("govt");
+  const [is_mailable, set_is_mailable] = useState(1);
 
   const handleChange = (event) => {
-    setSelectedValue(event.target.value);
+    set_is_mailable(event.target.value);
   };
   const months = [
     "January",
@@ -51,6 +55,7 @@ export default function CreateTaxReport() {
 
   //get company data
   useEffect(() => {
+    localStorage.removeItem("TAX_DATA");
     const fetchData = async () => {
       setLoading(true);
       try {
@@ -92,7 +97,14 @@ export default function CreateTaxReport() {
     const formdata = new FormData();
     formdata.append("month", month);
     formdata.append("year", year);
-    formdata.append("email", email);
+    formdata.append("is_mailable", is_mailable);
+    if (is_mailable == 1) {
+      formdata.append("email", email);
+    } else if (is_mailable == 0) {
+      formdata.append("ftp_host", host);
+      formdata.append("ftp_username", userName);
+      formdata.append("ftp_password", password);
+    }
     const requestOptions = {
       method: "POST",
       headers: {
@@ -109,6 +121,7 @@ export default function CreateTaxReport() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           setData(jsonResponse?.data?.result);
+          setTaxData(jsonResponse?.data?.tax_data);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -121,10 +134,19 @@ export default function CreateTaxReport() {
   };
 
   useEffect(() => {
-    if (month && year && email) {
+    if (is_mailable == 1 && month && year && email) {
+      handleGetData();
+    } else if (
+      is_mailable == 0 &&
+      month &&
+      year &&
+      host &&
+      userName &&
+      password
+    ) {
       handleGetData();
     }
-  }, [month, year, email]);
+  }, [month, year, email, host, userName, password]);
 
   return (
     <>
@@ -167,13 +189,13 @@ export default function CreateTaxReport() {
               />
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  {t("Select Priod")}
+                  {t("SelectPeriod")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={month}
-                  label={t("Select Priod")}
+                  label={t("SelectPeriod")}
                   onChange={(e) => setMonth(e.target.value)}
                 >
                   {months.map((m) => (
@@ -208,45 +230,54 @@ export default function CreateTaxReport() {
                 </FormLabel>
                 <RadioGroup
                   aria-labelledby="demo-radio-buttons-group-label"
-                  value={selectedValue}
+                  value={is_mailable}
                   name="radio-buttons-group"
                   onChange={handleChange}
                 >
                   <FormControlLabel
-                    value="govt"
+                    value={1}
                     control={<Radio />}
                     label={t("GovernmentEmailAddress")}
                   />
                   <FormControlLabel
-                    value="tax"
+                    value={0}
                     control={<Radio />}
                     label={t("TaxReportingLink")}
                   />
                 </RadioGroup>
 
-                {selectedValue === "tax" && (
+                {is_mailable == 1 && (
                   <>
                     <TextField
-                      label={t("TaxReportingLink")}
+                      label={t("GovernmentEmailAddress")}
                       variant="outlined"
-                      margin="normal"
-                      fullWidth
-                    />
-                    <TextField
-                      label={t("LinkPassword(Optional)")}
-                      variant="outlined"
+                      onBlur={(e) => setEmail(e.target.value)}
                       margin="normal"
                       fullWidth
                     />
                   </>
                 )}
 
-                {selectedValue === "govt" && (
+                {is_mailable == 0 && (
                   <>
                     <TextField
-                      label={t("GovernmentEmailAddress")}
+                      label={t("TaxReportingLink")}
                       variant="outlined"
-                      onBlur={(e) => setEmail(e.target.value)}
+                      onBlur={(e) => setHost(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label={t("LinkName")}
+                      variant="outlined"
+                      onBlur={(e) => setUserName(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label={t("LinkPassword")}
+                      variant="outlined"
+                      onBlur={(e) => setPassword(e.target.value)}
                       margin="normal"
                       fullWidth
                     />
@@ -337,7 +368,10 @@ export default function CreateTaxReport() {
               className="mt-24"
               component={Link}
               disabled={data?.length === 0}
-              to={`/preview_tax_report/${month}/${year}/${email}`} // replace with your route
+              to={`/preview_tax_report`}
+              onClick={() => {
+                localStorage.setItem("TAX_DATA", JSON.stringify(taxData));
+              }}
             >
               {t("Preview")}
             </Button>

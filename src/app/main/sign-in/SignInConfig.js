@@ -5,6 +5,7 @@ import ResetPassword from '../resetpassword/ResetPassword';
 import PrivateRoute from 'src/routes/PrivateRoutes';
 import ViewPayslip from '../payroll/ViewPayslip';
 import FrenchPayslip from '../payroll/FrenchPayslip';
+import UkPayslip from '../payroll/UkPayslip';
 
 const SignInConfig = {
   settings: {
@@ -47,6 +48,14 @@ const SignInConfig = {
       element: (
         <PrivateRoute>
           <ViewPayslip />
+        </PrivateRoute>
+      ),
+    },
+    {
+      path: "/payroll/uk-payslip",
+      element: (
+        <PrivateRoute>
+          <UkPayslip />
         </PrivateRoute>
       ),
     },

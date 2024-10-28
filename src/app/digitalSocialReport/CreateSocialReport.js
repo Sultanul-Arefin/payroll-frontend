@@ -1,9 +1,13 @@
 import {
   Button,
   FormControl,
+  FormControlLabel,
+  FormLabel,
   InputLabel,
   MenuItem,
   Paper,
+  Radio,
+  RadioGroup,
   Select,
   TextField,
 } from "@mui/material";
@@ -14,15 +18,25 @@ import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function CreateSocialReport() {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
+  const [taxData, setTaxData] = useState({});
   const [month, setMonth] = useState("");
   const [email, setEmail] = useState("");
+  const [host, setHost] = useState("");
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
   const [year, setYear] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  //manage radio
+  const [is_mailable, set_is_mailable] = useState(1);
+
+  const handleChange = (event) => {
+    set_is_mailable(event.target.value);
+  };
   const months = [
     "January",
     "February",
@@ -40,14 +54,18 @@ export default function CreateSocialReport() {
   const years = ["2020", "2021", "2022", "2023", "2024"];
   //get company data
   useEffect(() => {
+    localStorage.removeItem("TAX_DATA");
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/company`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -78,7 +96,14 @@ export default function CreateSocialReport() {
     const formdata = new FormData();
     formdata.append("month", month);
     formdata.append("year", year);
-    formdata.append("email", email);
+    formdata.append("is_mailable", is_mailable);
+    if (is_mailable == 1) {
+      formdata.append("email", email);
+    } else if (is_mailable == 0) {
+      formdata.append("ftp_host", host);
+      formdata.append("ftp_username", userName);
+      formdata.append("ftp_password", password);
+    }
     const requestOptions = {
       method: "POST",
       headers: {
@@ -95,6 +120,7 @@ export default function CreateSocialReport() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           setData(jsonResponse?.data?.result);
+          setTaxData(jsonResponse?.data?.tax_data);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -107,10 +133,19 @@ export default function CreateSocialReport() {
   };
 
   useEffect(() => {
-    if (month && year && email) {
+    if (is_mailable == 1 && month && year && email) {
+      handleGetData();
+    } else if (
+      is_mailable == 0 &&
+      month &&
+      year &&
+      host &&
+      userName &&
+      password
+    ) {
       handleGetData();
     }
-  }, [month, year, email]);
+  }, [month, year, email, host, userName, password]);
 
   return (
     <>
@@ -189,16 +224,71 @@ export default function CreateSocialReport() {
                   ))}
                 </Select>
               </FormControl>
-              <div>
-                <TextField
-                  fullWidth
-                  label={t("TaxReportingLink")}
-                  onBlur={(e) => setEmail(e.target.value)}
-                />
+
+              <FormControl>
+                <FormLabel id="demo-radio-buttons-group-label">
+                  {t("EmailOpions")}
+                </FormLabel>
+                <RadioGroup
+                  aria-labelledby="demo-radio-buttons-group-label"
+                  value={is_mailable}
+                  name="radio-buttons-group"
+                  onChange={handleChange}
+                >
+                  <FormControlLabel
+                    value={1}
+                    control={<Radio />}
+                    label={t("GovernmentEmailAddress")}
+                  />
+                  <FormControlLabel
+                    value={0}
+                    control={<Radio />}
+                    label={t("SocialReportingLink")}
+                  />
+                </RadioGroup>
+
+                {is_mailable == 1 && (
+                  <>
+                    <TextField
+                      label={t("GovernmentEmailAddress")}
+                      variant="outlined"
+                      onBlur={(e) => setEmail(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                  </>
+                )}
+
+                {is_mailable == 0 && (
+                  <>
+                    <TextField
+                      label={t("SocialReportingLink")}
+                      variant="outlined"
+                      onBlur={(e) => setHost(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label={t("LinkName")}
+                      variant="outlined"
+                      onBlur={(e) => setUserName(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label={t("LinkPassword")}
+                      variant="outlined"
+                      onBlur={(e) => setPassword(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                  </>
+                )}
+
                 <p className="font-semibold text-navy text-sm ml-5 mt-5">
                   {t("ClickOutsideToSearch")}
                 </p>
-              </div>
+              </FormControl>
             </div>
           </form>
           <div className="overflow-x-auto mt-24">
@@ -250,7 +340,10 @@ export default function CreateSocialReport() {
               className="mt-24"
               component={Link}
               disabled={data?.length === 0}
-              to={`/preview_social_report/${month}/${year}/${email}`} // replace with your route
+              to={`/preview_social_report`} 
+              onClick={() => {
+                localStorage.setItem("TAX_DATA", JSON.stringify(taxData));
+              }}
             >
               {t("Preview")}
             </Button>

@@ -26,10 +26,8 @@ import PayslipSetup from "../main/payroll/PayslipSetup";
 import PrivateRoute from "src/routes/PrivateRoutes";
 import HolidayTimeManagement from "../main/holidaymanagement/HolidayTimeManagement";
 import Leave from "../leave/Leave";
-import ViewPayslip from "../main/payroll/ViewPayslip";
 import CategoreyListDetails from "../main/payroll/CategoreyListDetails";
 import EmployeProfile from "../main/employee/EmployeProfile";
-import FrenchPayslip from "../main/payroll/FrenchPayslip";
 import Notification from "../notification/Notification";
 import AttendanceManagement from "../attendance/AttendanceManagement";
 import StaffInteraction from "../main/staffInteraction/StaffInteraction";
@@ -266,22 +264,6 @@ const routes = [
       </PrivateRoute>
     ),
   },
-  // {
-  //   path: "/payroll/view-payslip/:id",
-  //   element: (
-  //     <PrivateRoute>
-  //       <ViewPayslip />
-  //     </PrivateRoute>
-  //   ),
-  // },
-  // {
-  //   path: "/payroll/french-payslip/:id",
-  //   element: (
-  //     <PrivateRoute>
-  //       <FrenchPayslip />
-  //     </PrivateRoute>
-  //   ),
-  // },
   {
     path: "/projects",
     element: (
@@ -432,7 +414,8 @@ const routes = [
     ),
   },
   {
-    path: "/preview_tax_report/:month/:year/:email",
+    // path: "/preview_tax_report/:month/:year/:email",
+    path: "/preview_tax_report",
     element: (
       <PrivateRoute>
         {" "}
@@ -450,7 +433,7 @@ const routes = [
     ),
   },
   {
-    path: "/preview_social_report/:month/:year/:email",
+    path: "/preview_social_report",
     element: (
       <PrivateRoute>
         {" "}

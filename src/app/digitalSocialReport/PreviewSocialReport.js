@@ -1,7 +1,4 @@
-import {
-  Button,
-  Paper,
-} from "@mui/material";
+import { Button, Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -9,7 +6,8 @@ import Loader from "src/components/Loader";
 
 export default function PreviewSocialReport() {
   const accessToken = localStorage.getItem("accessToken");
-  const { month, year, email } = useParams();
+  const taxData = localStorage.getItem("TAX_DATA");
+  const parsedTaxData = JSON.parse(taxData);
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -36,11 +34,14 @@ export default function PreviewSocialReport() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/company`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -66,13 +67,21 @@ export default function PreviewSocialReport() {
 
     fetchData();
   }, []);
+
   //get data
   const handleGetData = () => {
     setDataLoading(true);
     const formdata = new FormData();
-    formdata.append("month", month);
-    formdata.append("year", year);
-    formdata.append("email", email);
+    formdata.append("month", parsedTaxData.month);
+    formdata.append("year", parsedTaxData.year);
+    formdata.append("is_mailable", parsedTaxData.is_mailable);
+    if (parsedTaxData.is_mailable == 1) {
+      formdata.append("email", parsedTaxData.email);
+    } else if (parsedTaxData.is_mailable == 0) {
+      formdata.append("ftp_host", parsedTaxData.ftp_data.host);
+      formdata.append("ftp_username", parsedTaxData.ftp_data.userName);
+      formdata.append("ftp_password", parsedTaxData.ftp_data.password);
+    }
     const requestOptions = {
       method: "POST",
       headers: {
@@ -80,7 +89,10 @@ export default function PreviewSocialReport() {
       },
       body: formdata,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/create-digital-social-report`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/create-digital-social-report`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -97,13 +109,43 @@ export default function PreviewSocialReport() {
       })
       .catch((error) => console.error(error));
   };
+
+  useEffect(() => {
+    if (parsedTaxData.month && parsedTaxData.year && parsedTaxData.email) {
+      handleGetData();
+    } else if (
+      parsedTaxData.is_mailable == 0 &&
+      parsedTaxData.month &&
+      parsedTaxData.year &&
+      parsedTaxData.ftp_data?.ftp_host &&
+      parsedTaxData.ftp_data?.ftp_username &&
+      parsedTaxData.ftp_data?.ftp_password
+    ) {
+      handleGetData();
+    }
+  }, [
+    parsedTaxData.month,
+    parsedTaxData.year,
+    parsedTaxData.email,
+    parsedTaxData.ftp_data?.ftp_host,
+    parsedTaxData.ftp_data?.ftp_username,
+    parsedTaxData.ftp_data?.ftp_password,
+  ]);
+
   //send email
   const handleSendEmail = () => {
     setDataLoading(true);
     const formdata = new FormData();
-    formdata.append("month", month);
-    formdata.append("year", year);
-    formdata.append("email", email);
+    formdata.append("month", parsedTaxData.month);
+    formdata.append("year", parsedTaxData.year);
+    formdata.append("is_mailable", parsedTaxData.is_mailable);
+    if (parsedTaxData.is_mailable == 1) {
+      formdata.append("email", parsedTaxData.email);
+    } else if (parsedTaxData.is_mailable == 0) {
+      formdata.append("ftp_host", parsedTaxData.ftp_data?.ftp_host);
+      formdata.append("ftp_username", parsedTaxData.ftp_data?.ftp_username);
+      formdata.append("ftp_password", parsedTaxData.ftp_data?.ftp_password);
+    }
     const requestOptions = {
       method: "POST",
       headers: {
@@ -111,12 +153,15 @@ export default function PreviewSocialReport() {
       },
       body: formdata,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/send-digital-social-report`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/send-digital-social-report`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          toast.success(jsonResponse.message)
-          navigate("/create_social_report")
+          toast.success(jsonResponse.message);
+          navigate("/create_social_report");
           setDataLoading(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -130,12 +175,6 @@ export default function PreviewSocialReport() {
       .catch((error) => console.error(error));
   };
 
-  useEffect(() => {
-    if (month && year && email) {
-      handleGetData();
-    }
-  }, [month, year, email]);
-
   return (
     <>
       {loading ? (
@@ -147,10 +186,11 @@ export default function PreviewSocialReport() {
           </h2>
           <div className="grid md:grid-cols-2 gap-12 mt-16">
             <p>
-              <span className="font-semibold">Year:</span> {year}
+              <span className="font-semibold">Year:</span> {parsedTaxData.year}
             </p>
             <p>
-              <span className="font-semibold">Month:</span> {month}
+              <span className="font-semibold">Month:</span>{" "}
+              {parsedTaxData.month}
             </p>
             <p>
               <span className="font-semibold">Company Name:</span>{" "}
@@ -221,9 +261,28 @@ export default function PreviewSocialReport() {
               </tbody>
             </table>
             <div className="mt-24 flex gap-8 justify-center">
-              <Button onClick={handleSendEmail} disabled={dataLoading} size="small" variant="contained" color="warning">
-                Send Email
-              </Button>
+              {parsedTaxData.is_mailable == 1 && (
+                <Button
+                  onClick={handleSendEmail}
+                  disabled={dataLoading}
+                  size="small"
+                  variant="contained"
+                  color="warning"
+                >
+                  Send Email
+                </Button>
+              )}
+              {parsedTaxData.is_mailable == 0 && (
+                <Button
+                  onClick={handleSendEmail}
+                  disabled={dataLoading}
+                  size="small"
+                  variant="contained"
+                  color="warning"
+                >
+                  Send To FTP
+                </Button>
+              )}
               <Button size="small" variant="contained" color="success">
                 Print
               </Button>

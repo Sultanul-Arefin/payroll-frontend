@@ -1,15 +1,13 @@
-import {
-  Button,
-  Paper,
-} from "@mui/material";
+import { Button, Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 
 export default function PreviewTaxReport() {
   const accessToken = localStorage.getItem("accessToken");
-  const { month, year, email } = useParams();
+  const taxData = localStorage.getItem("TAX_DATA");
+  const parsedTaxData = JSON.parse(taxData);
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -36,11 +34,14 @@ export default function PreviewTaxReport() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/company`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/company`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -66,13 +67,22 @@ export default function PreviewTaxReport() {
 
     fetchData();
   }, []);
+  
   //get data
   const handleGetData = () => {
     setDataLoading(true);
     const formdata = new FormData();
-    formdata.append("month", month);
-    formdata.append("year", year);
-    formdata.append("email", email);
+    formdata.append("month", parsedTaxData.month);
+    formdata.append("year", parsedTaxData.year);
+    formdata.append("is_mailable", parsedTaxData.is_mailable);
+    if (parsedTaxData.is_mailable == 1) {
+      formdata.append("email", parsedTaxData.email);
+    } else if (parsedTaxData.is_mailable == 0) {
+      formdata.append("ftp_host", parsedTaxData.ftp_data.host);
+      formdata.append("ftp_username", parsedTaxData.ftp_data.userName);
+      formdata.append("ftp_password", parsedTaxData.ftp_data.password);
+    }
+
     const requestOptions = {
       method: "POST",
       headers: {
@@ -80,7 +90,10 @@ export default function PreviewTaxReport() {
       },
       body: formdata,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/create-digital-tax-report`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/create-digital-tax-report`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -99,18 +112,41 @@ export default function PreviewTaxReport() {
   };
 
   useEffect(() => {
-    if (month && year && email) {
+    if (parsedTaxData.month && parsedTaxData.year && parsedTaxData.email) {
+      handleGetData();
+    } else if (
+      parsedTaxData.is_mailable == 0 &&
+      parsedTaxData.month &&
+      parsedTaxData.year &&
+      parsedTaxData.ftp_data?.ftp_host &&
+      parsedTaxData.ftp_data?.ftp_username &&
+      parsedTaxData.ftp_data?.ftp_password
+    ) {
       handleGetData();
     }
-  }, [month, year, email]);
+  }, [
+    parsedTaxData.month,
+    parsedTaxData.year,
+    parsedTaxData.email,
+    parsedTaxData.ftp_data?.ftp_host,
+    parsedTaxData.ftp_data?.ftp_username,
+    parsedTaxData.ftp_data?.ftp_password,
+  ]);
 
   //send email
   const handleSendEmail = () => {
     setDataLoading(true);
     const formdata = new FormData();
-    formdata.append("month", month);
-    formdata.append("year", year);
-    formdata.append("email", email);
+    formdata.append("month", parsedTaxData.month);
+    formdata.append("year", parsedTaxData.year);
+    formdata.append("is_mailable", parsedTaxData.is_mailable);
+    if (parsedTaxData.is_mailable == 1) {
+      formdata.append("email", parsedTaxData.email);
+    } else if (parsedTaxData.is_mailable == 0) {
+      formdata.append("ftp_host", parsedTaxData.ftp_data?.ftp_host);
+      formdata.append("ftp_username", parsedTaxData.ftp_data?.ftp_username);
+      formdata.append("ftp_password", parsedTaxData.ftp_data?.ftp_password);
+    }
     const requestOptions = {
       method: "POST",
       headers: {
@@ -118,12 +154,15 @@ export default function PreviewTaxReport() {
       },
       body: formdata,
     };
-    fetch(`${process.env.REACT_APP_API_ROOT}/send-digital-tax-report`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/send-digital-tax-report`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          toast.success(jsonResponse.message)
-          navigate("/create_tax_report")
+          toast.success(jsonResponse.message);
+          navigate("/create_tax_report");
           setDataLoading(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -147,14 +186,37 @@ export default function PreviewTaxReport() {
             Monthly Tax Report(Details)
           </h2>
           <div className="grid md:grid-cols-2 gap-12 mt-16">
-            <p><span className="font-semibold">Year:</span> {year}</p>
-            <p><span className="font-semibold">Month:</span> {month}</p>
-            <p><span className="font-semibold">Company Name:</span> {company?.company_name}</p>
-            <p><span className="font-semibold">Company Address:</span> {company?.company_address}</p>
-            <p><span className="font-semibold">Employee Government No:</span> {company?.government_employee_no}</p>
-            <p><span className="font-semibold">Bank Name:</span> {company?.bank_name}</p>
-            <p><span className="font-semibold">BIC/Swift Code:</span> {company?.bank_bic_or_swift_code}</p>
-            <p><span className="font-semibold">IBAN/Account No:</span> {company?.bank_iban_or_account_no}</p>
+            <p>
+              <span className="font-semibold">Year:</span> {parsedTaxData.year}
+            </p>
+            <p>
+              <span className="font-semibold">Month:</span>{" "}
+              {parsedTaxData.month}
+            </p>
+            <p>
+              <span className="font-semibold">Company Name:</span>{" "}
+              {company?.company_name}
+            </p>
+            <p>
+              <span className="font-semibold">Company Address:</span>{" "}
+              {company?.company_address}
+            </p>
+            <p>
+              <span className="font-semibold">Employee Government No:</span>{" "}
+              {company?.government_employee_no}
+            </p>
+            <p>
+              <span className="font-semibold">Bank Name:</span>{" "}
+              {company?.bank_name}
+            </p>
+            <p>
+              <span className="font-semibold">BIC/Swift Code:</span>{" "}
+              {company?.bank_bic_or_swift_code}
+            </p>
+            <p>
+              <span className="font-semibold">IBAN/Account No:</span>{" "}
+              {company?.bank_iban_or_account_no}
+            </p>
           </div>
           <div className="overflow-x-auto mt-24">
             <table className="min-w-full divide-y divide-gray-200">
@@ -218,9 +280,29 @@ export default function PreviewTaxReport() {
               </tbody>
             </table>
             <div className="mt-24 flex gap-8 justify-center">
-              <Button onClick={handleSendEmail} disabled={dataLoading} size="small" variant="contained" color="warning">
-                Send Email
-              </Button>
+              {parsedTaxData.is_mailable == 1 && (
+                <Button
+                  onClick={handleSendEmail}
+                  disabled={dataLoading}
+                  size="small"
+                  variant="contained"
+                  color="warning"
+                >
+                  Send Email
+                </Button>
+              )}
+              {parsedTaxData.is_mailable == 0 && (
+                <Button
+                  onClick={handleSendEmail}
+                  disabled={dataLoading}
+                  size="small"
+                  variant="contained"
+                  color="warning"
+                >
+                  Send To FTP
+                </Button>
+              )}
+
               <Button size="small" variant="contained" color="success">
                 Print
               </Button>
