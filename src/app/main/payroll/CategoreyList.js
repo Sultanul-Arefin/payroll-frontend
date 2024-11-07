@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
@@ -19,6 +19,7 @@ import DialogContent from "@mui/material/DialogContent";
 import { Button, FormControl } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function CategoreyList() {
   const { t } = useTranslation();
@@ -37,6 +38,7 @@ export default function CategoreyList() {
   const [addItemCategories, setAddItemCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
+  const { videos } = useContext(AuthContext);
 
   //get categories data
   useEffect(() => {
@@ -146,16 +148,15 @@ export default function CategoreyList() {
     <div className="p-24 min-h-screen">
       <div className="flex justify-end items-center">
         <div className="flex items-center gap-4">
-          <Button
-            variant="text"
-            component={Link}
-            target="_blank"
-            to={
-              "https://www.youtube.com/watch?v=-OZxSqQSiLY&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=6"
-            }
-          >
-            <YouTubeIcon color="error" />
-          </Button>
+          {videos !== null && (
+            <Button
+              target="_blank"
+              component={Link}
+              to={videos[3]?.video_link}
+            >
+              <YouTubeIcon color="error" />
+            </Button>
+          )}
           <Link to="/payroll/create-payslip-item">
             <Button variant="contained" color="secondary">
               {t("CreatePayslipItem")}

@@ -97,8 +97,7 @@ export default function UpdateEmployee() {
   const [managers, setManagers] = useState([]);
 
   const [salaryItems, setSalaryItems] = useState([]);
-  const { assign_to, department_id, designation_id, name, user_details } =
-    employee;
+  const { department_id, designation_id, name, user_details } = employee;
   const [coutnries, setCountries] = useState([]);
   const country = coutnries.find(
     (country) => country.id === user_details?.country_id
@@ -224,7 +223,7 @@ export default function UpdateEmployee() {
   const handleRemoveNumber = (index) => {
     // Filter out the object at the specified index
     const updatedList = otherNumbersList.filter((_, i) => i !== index);
-  
+
     // Update the state with the new list
     setOtherNumbersList(updatedList);
   };
@@ -251,7 +250,7 @@ export default function UpdateEmployee() {
       setOpenWorkNumber(user_details.work_permit_number !== null);
 
       setOtherNumbersList(user_details.others || []);
-      setOpenOtherNumber(user_details.others === null ? false : true);
+      setOpenOtherNumber(user_details.others === null);
     }
   }, [user_details]); // Dependency array ensures this runs when user_details changes
   //office information
@@ -357,12 +356,13 @@ export default function UpdateEmployee() {
     userZipCode && formData.append("zip_code", userZipCode);
     selectedCountry && formData.append("country_id", selectedCountry);
     userNidNumber && formData.append("national_identity_number", userNidNumber);
-    taxNumber  && formData.append("tax_number", taxNumber);
-    socialNumber  && formData.append("social_security_number", socialNumber);
-    pensionNumber  && formData.append("pension_number", pensionNumber);
-    visaNumber  && formData.append("visa_number", visaNumber);
-    workNumber  && formData.append("work_permit_number", workNumber);
-    otherNumbersList.length > 0  && formData.append("others_number", JSON.stringify(otherNumbersList));
+    taxNumber && formData.append("tax_number", taxNumber);
+    socialNumber && formData.append("social_security_number", socialNumber);
+    pensionNumber && formData.append("pension_number", pensionNumber);
+    visaNumber && formData.append("visa_number", visaNumber);
+    workNumber && formData.append("work_permit_number", workNumber);
+    otherNumbersList.length > 0 &&
+      formData.append("others_number", JSON.stringify(otherNumbersList));
 
     //company information
     companyId && formData.append("company_id", companyId);
@@ -476,7 +476,9 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/country-list`);
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/country-list`
+        );
         const jsonData = await response.json();
         setCountries(jsonData.data);
       } catch (error) {
@@ -491,11 +493,14 @@ export default function UpdateEmployee() {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user/${id}`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/user/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -531,11 +536,14 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/designation`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/designation`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -563,11 +571,14 @@ export default function UpdateEmployee() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -1037,7 +1048,7 @@ export default function UpdateEmployee() {
                                       variant="contained"
                                       color="error"
                                       size="small"
-                                      onClick={()=> handleRemoveNumber(i)}
+                                      onClick={() => handleRemoveNumber(i)}
                                     >
                                       Remove
                                     </Button>
@@ -1176,6 +1187,7 @@ export default function UpdateEmployee() {
                   >
                     <MenuItem value={1}>Universal</MenuItem>
                     <MenuItem value={2}>French</MenuItem>
+                    <MenuItem value={3}>UK</MenuItem>
                   </Select>
                 </FormControl>
 

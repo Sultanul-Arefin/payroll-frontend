@@ -627,19 +627,30 @@ export default function Payslip() {
                         scope="row"
                         className="flex gap-4 border-l-2"
                       >
-                        {p.employee_payslip_type === 2 ? (
-                          <Link to={`/payroll/french-payslip/${p.id}`}>
-                            <Button variant="contained" color="info">
-                              {t("View")}
-                            </Button>
-                          </Link>
-                        ) : (
+                        {p.employee_payslip_type === 1 && (
                           <Link to={`/payroll/view-payslip/${p.id}`}>
                             <Button variant="contained" color="info">
                               {t("View")}
                             </Button>
                           </Link>
                         )}
+
+                        {p.employee_payslip_type === 2 && (
+                          <Link to={`/payroll/french-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+
+                        {p.employee_payslip_type === 3 && (
+                          <Link to={`/payroll/uk-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
                             <Button variant="contained" color="secondary">

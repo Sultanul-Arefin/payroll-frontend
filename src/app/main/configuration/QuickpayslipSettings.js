@@ -13,12 +13,13 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function QuickpayslipSettings() {
   const { t } = useTranslation();
@@ -257,7 +258,7 @@ export default function QuickpayslipSettings() {
 
     fetchData();
   }, []);
-
+  const { videos } = useContext(AuthContext);
   return (
     <>
       {loader ? (
@@ -270,15 +271,15 @@ export default function QuickpayslipSettings() {
                 <Typography variant="h6" className="font-semibold">
                   {t("CompanyPayslipSettings")}
                 </Typography>
-                <MenuItem
-                  target="_blank"
-                  component={Link}
-                  to={
-                    "https://www.youtube.com/watch?v=uGVQOkJ30JE&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&ab_channel=BFINITacosmopolitansociety"
-                  }
-                >
-                  <YouTubeIcon color="error" />
-                </MenuItem>
+                {videos !== null && (
+                  <MenuItem
+                    target="_blank"
+                    component={Link}
+                    to={videos[1]?.video_link}
+                  >
+                    <YouTubeIcon color="error" />
+                  </MenuItem>
+                )}
               </div>
               <Button
                 onClick={() => setEditCompany(!editCompany)}

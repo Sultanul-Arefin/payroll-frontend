@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Button,
   CircularProgress,
@@ -17,6 +17,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useTranslation } from "react-i18next";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function StaffInteraction() {
   const { t } = useTranslation();
@@ -29,7 +30,7 @@ export default function StaffInteraction() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loader, setLoader] = useState(false);
-
+  const { videos } = useContext(AuthContext);
   const handleClickShowPassword = () => {
     setShowPassword(!showPassword);
   };
@@ -147,22 +148,23 @@ export default function StaffInteraction() {
       <Paper className="p-24 sm:w-1/2 flex flex-col gap-8">
         <div className="flex items-center gap-8">
           <Typography variant="h6" className="font-semibold">
-          {t("CreateStaffPanel")}
+            {t("CreateStaffPanel")}
           </Typography>
-          <Button
-            variant="text"
-            component={Link}
-            target="_blank"
-            to={
-              "https://www.youtube.com/watch?v=WvlQV6KdClM&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
-            }
-          >
-            <YouTubeIcon color="error" />
-          </Button>
+          {videos !== null && (
+            <Button
+              target="_blank"
+              component={Link}
+              to={videos[0]?.video_link}
+            >
+              <YouTubeIcon color="error" />
+            </Button>
+          )}
         </div>
 
         <FormControl fullWidth>
-          <InputLabel id="demo-simple-select-label">{t("SelectEmployee")}</InputLabel>
+          <InputLabel id="demo-simple-select-label">
+            {t("SelectEmployee")}
+          </InputLabel>
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
@@ -179,7 +181,9 @@ export default function StaffInteraction() {
         </FormControl>
 
         <FormControl fullWidth>
-          <InputLabel id="demo-simple-select-label">{t("SelectRole")}</InputLabel>
+          <InputLabel id="demo-simple-select-label">
+            {t("SelectRole")}
+          </InputLabel>
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"

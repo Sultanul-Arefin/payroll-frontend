@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
@@ -7,6 +7,7 @@ import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { MoonLoader } from "react-spinners";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function CreatePayslipItems() {
   const { t } = useTranslation();
@@ -29,6 +30,7 @@ export default function CreatePayslipItems() {
   const [employees, setEmployees] = useState([]);
   const [salaryItems, setSalaryItems] = useState([]);
   const accessToken = localStorage.getItem("accessToken");
+  const { videos } = useContext(AuthContext);
   const navigate = useNavigate();
   //get salary items
   useEffect(() => {
@@ -192,16 +194,15 @@ export default function CreatePayslipItems() {
         <p className="text-xl font-bold dark:text-white">
           {t("CreatePayslipItem")}
         </p>
-        <Button
-          variant="text"
-          component={Link}
-          target="_blank"
-          to={
-            "https://www.youtube.com/watch?v=qitUaMGr4Zw&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
-          }
-        >
-          <YouTubeIcon color="error" />
-        </Button>
+        {videos !== null && (
+            <Button
+              target="_blank"
+              component={Link}
+              to={videos[3]?.video_link}
+            >
+              <YouTubeIcon color="error" />
+            </Button>
+          )}
       </div>
 
       <form

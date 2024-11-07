@@ -21,13 +21,14 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Loader from "src/components/Loader";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useTranslation } from "react-i18next";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function ViewStaff() {
   const navigate = useNavigate();
@@ -41,6 +42,7 @@ export default function ViewStaff() {
   const [updatePassword, setUpdatePassword] = useState("");
   const [role, setRole] = useState("");
   const [adminAccess, setAdminAccess] = useState(false);
+  const { videos } = useContext(AuthContext);
 
   const [paginationMeta, setPaginationMeta] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
@@ -230,16 +232,15 @@ export default function ViewStaff() {
     <div className="p-24">
       <div className="flex gap-8 items-center">
         <Typography variant="h6">{t("StaffPanel")}</Typography>
-        <Button
-          variant="text"
-          component={Link}
-          target="_blank"
-          to={
-            "https://www.youtube.com/watch?v=WvlQV6KdClM&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
-          }
-        >
-          <YouTubeIcon color="error" />
-        </Button>
+        {videos !== null && (
+            <Button
+              target="_blank"
+              component={Link}
+              to={videos[4]?.video_link}
+            >
+              <YouTubeIcon color="error" />
+            </Button>
+          )}
       </div>
       {loader ? (
         <Loader />

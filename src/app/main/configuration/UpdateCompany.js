@@ -1,7 +1,7 @@
 import Loader from "../../../components/Loader";
 import { Button, MenuItem, Typography } from "@mui/material";
 import { TextField } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "react-datepicker/dist/react-datepicker.css";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -9,6 +9,7 @@ import CameraAltIcon from "@mui/icons-material/CameraAlt";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useTranslation } from "react-i18next";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function UpdateCompany() {
   const [updatedCompanyLogo, setUpdatedCompanyLogo] = useState(null);
@@ -18,6 +19,7 @@ export default function UpdateCompany() {
   const navigate = useNavigate();
   const accessToken = localStorage.getItem("accessToken");
   const { t } = useTranslation();
+  const { videos } = useContext(AuthContext);
 
   const {
     id,
@@ -187,15 +189,15 @@ export default function UpdateCompany() {
                 className="hidden"
               />
             </div>
-            <MenuItem
-              component={Link}
-              target="_blank"
-              to={
-                "https://www.youtube.com/watch?v=uGVQOkJ30JE&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&ab_channel=BFINITacosmopolitansociety"
-              }
-            >
-              <YouTubeIcon color="error" />
-            </MenuItem>
+            {videos !== null && (
+                    <Button
+                      target="_blank"
+                      component={Link}
+                      to={videos[1]?.video_link}
+                    >
+                      <YouTubeIcon color="error" />
+                    </Button>
+                  )}
           </div>
           <Typography variant="h6" className="font-semibold my-24">
             {t("CompanyInformation")}

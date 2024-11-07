@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, FormControl, InputLabel, Select } from "@mui/material";
@@ -20,6 +20,7 @@ import { useTranslation } from "react-i18next";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Visibility from "@mui/icons-material/Visibility";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function Employee() {
   const { t } = useTranslation();
@@ -32,6 +33,7 @@ export default function Employee() {
   const [adminAccess, setAdminAccess] = useState(false);
   const [update, setUpdate] = useState("");
   const navigate = useNavigate();
+  const { videos } = useContext(AuthContext);
 
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -175,15 +177,15 @@ export default function Employee() {
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
-          <MenuItem
-            component={Link}
-            target="_blank"
-            to={
-              "https://www.youtube.com/watch?v=cSunYzUS6nI&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=2&ab_channel=BFINITacosmopolitansociety"
-            }
-          >
-            <YouTubeIcon color="error" />
-          </MenuItem>
+          {videos !== null && (
+            <MenuItem
+              target="_blank"
+              component={Link}
+              to={videos[2]?.video_link}
+            >
+              <YouTubeIcon color="error" />
+            </MenuItem>
+          )}
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />
             <input

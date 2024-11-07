@@ -1040,6 +1040,7 @@ export default function AddEmployee() {
                 >
                   <MenuItem value={1}>Universal</MenuItem>
                   <MenuItem value={2}>French</MenuItem>
+                  <MenuItem value={3}>UK</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>

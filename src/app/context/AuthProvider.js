@@ -1,4 +1,4 @@
-import React, { createContext } from "react";
+import React, { createContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext();
 
@@ -7,11 +7,26 @@ export default function AuthProvider({ children }) {
   const signedUser = JSON.parse(localStorage.getItem("userInfo"));
   const companyInfo = JSON.parse(localStorage.getItem("companyInfo"));
   const packageInfo = JSON.parse(localStorage.getItem("packageInfo"));
+  const videoLink = `${process.env.REACT_APP_API_ROOT}/youtube-videos`;
+  const [videos, setVideos] = useState(null);
+  useEffect(() => {
+    fetch(videoLink).then((res) =>
+      res.json().then((data) => {
+        if(data?.status === "success"){
+          setVideos(data?.data)
+        }else{
+          setVideos(null);
+        }
+      })
+    );
+  }, []);
   const authInfo = {
     accessToken,
     signedUser,
     companyInfo,
     packageInfo,
+    videoLink,
+    videos
   };
   return (
     <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>

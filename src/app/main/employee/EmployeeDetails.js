@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
@@ -17,12 +17,13 @@ import {
   DialogContent,
   DialogTitle,
   Slide,
-  TextField,
+  TextField, 
 } from "@mui/material";
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { MoonLoader } from "react-spinners";
 import { MenuItem } from "@mui/base";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -39,7 +40,7 @@ export default function EmployeeDetails() {
   //manage dialog
   const [modalData, setModalData] = useState({});
   const [open, setOpen] = useState(false);
-
+  const { videos } = useContext(AuthContext);
   const handleClickOpen = (data) => {
     setOpen(true);
     setModalData(data);
@@ -348,16 +349,15 @@ export default function EmployeeDetails() {
             </div>
             <div className="flex items-center gap-8">
               <p className="text-xl font-semibold">Salary Details</p>
-              <Button
-                variant="text"
-                component={Link}
-                target="_blank"
-                to={
-                  "https://www.youtube.com/watch?v=qitUaMGr4Zw&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=4"
-                }
-              >
-                <YouTubeIcon color="error" />
-              </Button>
+              {videos !== null && (
+                <Button
+                  target="_blank"
+                  component={Link}
+                  to={videos[3]?.video_link}
+                >
+                  <YouTubeIcon color="error" />
+                </Button>
+              )}
             </div>
             <TableContainer component={Paper} className="p-24">
               <Table

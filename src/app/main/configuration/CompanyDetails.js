@@ -1,11 +1,12 @@
 import Loader from "../../../components/Loader";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
 import { Link, useNavigate } from "react-router-dom";
 import { Button, MenuItem, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function CompanyDetails() {
   const { t } = useTranslation();
@@ -13,6 +14,7 @@ export default function CompanyDetails() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { videos } = useContext(AuthContext);
   const {
     company_logo,
     company_name,
@@ -95,15 +97,16 @@ export default function CompanyDetails() {
             {userInfo.user_role !== "EMPLOYEE" &&
               userInfo.user_role !== "DEPARTMENT_MANAGER" && (
                 <div className="flex items-center gap-8">
-                  <MenuItem
-                    target="_blank"
-                    component={Link}
-                    to={
-                      "https://www.youtube.com/watch?v=uGVQOkJ30JE&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&ab_channel=BFINITacosmopolitansociety"
-                    }
-                  >
-                    <YouTubeIcon color="error" />
-                  </MenuItem>
+                  {videos !== null && (
+                    <Button
+                      target="_blank"
+                      component={Link}
+                      to={videos[1]?.video_link}
+                    >
+                      <YouTubeIcon color="error" />
+                    </Button>
+                  )}
+
                   <Link to="/company/update">
                     <Button variant="contained" color="secondary">
                       {t("CompanyUpdateButton")}
