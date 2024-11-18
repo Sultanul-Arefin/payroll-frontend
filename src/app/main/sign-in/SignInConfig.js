@@ -69,7 +69,7 @@ const SignInConfig = {
       ),
     },
     {
-      path: "/payroll/us-payslip",
+      path: "/payroll/us-payslip/:id",
       element: (
         <PrivateRoute>
           <UsPayslip />

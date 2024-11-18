@@ -361,8 +361,7 @@ export default function UpdateEmployee() {
     pensionNumber && formData.append("pension_number", pensionNumber);
     visaNumber && formData.append("visa_number", visaNumber);
     workNumber && formData.append("work_permit_number", workNumber);
-    otherNumbersList.length > 0 &&
-      formData.append("others_number", JSON.stringify(otherNumbersList));
+    otherNumbersList.length > 0 && formData.append("others_number", JSON.stringify(otherNumbersList));
 
     //company information
     companyId && formData.append("company_id", companyId);
@@ -1188,6 +1187,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={1}>Universal</MenuItem>
                     <MenuItem value={2}>French</MenuItem>
                     <MenuItem value={3}>UK</MenuItem>
+                    <MenuItem value={4}>USA</MenuItem>
                   </Select>
                 </FormControl>
 

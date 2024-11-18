@@ -122,12 +122,6 @@ export default function PayslipSetup() {
       <div className="md:flex gap-16">
         <div className="mt-20 md:w-1/2">
           <p className="text-xl font-semibold">{t("PayItems")}</p>
-
-          <ul className="list-decimal text-red p-12 font-semibold">
-            <li>{t("PayslipNote1")}</li>
-            <li>{t("PayslipNote2")}</li>
-            <li>{t("PayslipNote3")}</li>
-          </ul>
           {loading ? (
             <Loader />
           ) : (
@@ -173,6 +167,11 @@ export default function PayslipSetup() {
               </Table>
             </TableContainer>
           )}
+          <ul className="list-decimal text-red p-12 font-semibold">
+            <li>{t("PayslipNote1")}</li>
+            <li>{t("PayslipNote2")}</li>
+            <li>{t("PayslipNote3")}</li>
+          </ul>
         </div>
 
         <div className="mt-20 md:w-1/2">

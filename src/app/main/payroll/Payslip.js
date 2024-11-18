@@ -651,6 +651,14 @@ export default function Payslip() {
                           </Link>
                         )}
 
+                        {p.employee_payslip_type === 4 && (
+                          <Link to={`/payroll/us-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
                             <Button variant="contained" color="secondary">

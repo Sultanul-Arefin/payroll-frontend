@@ -96,6 +96,8 @@ export default function AddEmployee() {
   const [userPhone, setUserPhone] = useState("");
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
+  const [userState, setUserState] = useState("");
+  const [userRegion, setUserRegion] = useState("");
   const [userZipCide, setUserZipCide] = useState("");
 
   const [openNID, setOpenNID] = useState(false);
@@ -137,6 +139,7 @@ export default function AddEmployee() {
   };
   const [coutnries, setCountries] = useState([]);
   const [selectedCountry, setSelectedCountry] = useState(null);
+
   const handleCountryChange = (event, newValue) => {
     const selectedCountry = coutnries.find(
       (country) => country.name === newValue
@@ -270,6 +273,11 @@ export default function AddEmployee() {
     formData.append("user_city", userCity);
     formData.append("zip_code", userZipCide);
     formData.append("country_id", selectedCountry);
+
+    if (selectedCountry === 232) {
+      formData.append("state", userState);
+      formData.append("region", userRegion);
+    }
 
     formData.append("national_identity_number", userNidNumber);
     formData.append("tax_number", taxNumber);
@@ -641,6 +649,24 @@ export default function AddEmployee() {
                     )}
                   />
                 </Stack>
+                {selectedCountry === 232 && (
+                  <>
+                    <TextField
+                      required
+                      label="Enter State"
+                      name="user_state"
+                      defaultValue={userState}
+                      onChange={(e) => setUserState(e.target.value)}
+                    />
+                    <TextField
+                      required
+                      label="Enter Region"
+                      name="user_region"
+                      defaultValue={userRegion}
+                      onChange={(e) => setUserRegion(e.target.value)}
+                    />
+                  </>
+                )}
                 <TextField
                   required
                   label={t("EnterArea")}
@@ -1041,10 +1067,13 @@ export default function AddEmployee() {
                   <MenuItem value={1}>Universal</MenuItem>
                   <MenuItem value={2}>French</MenuItem>
                   <MenuItem value={3}>UK</MenuItem>
+                  <MenuItem value={4}>USA</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>
-                <InputLabel id="attendance-label">{t("AttendanceType")}</InputLabel>
+                <InputLabel id="attendance-label">
+                  {t("AttendanceType")}
+                </InputLabel>
                 <Select
                   defaultValue={attendanceType}
                   onChange={(e) => setAttendanceType(e.target.value)}
