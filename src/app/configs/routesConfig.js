@@ -55,6 +55,7 @@ import PayslipHistory from "../main/payroll/PayslipHistory";
 import OwnPayslip from "../main/payroll/OwnPayslip";
 import HelpCenter from "../main/helpcenter/HelpCenter";
 import HelpArticleDetails from "../main/helpcenter/HelpArticleDetails";
+import CountrywiseSalaryItem from "../main/payroll/CountrywiseSalaryItem";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -261,6 +262,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <OwnPayslip />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/country-wise-salary-item",
+    element: (
+      <PrivateRoute>
+        <CountrywiseSalaryItem />
       </PrivateRoute>
     ),
   },

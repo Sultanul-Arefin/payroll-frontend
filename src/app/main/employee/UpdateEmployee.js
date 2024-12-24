@@ -269,6 +269,7 @@ export default function UpdateEmployee() {
   const [accountNumber, setAccountNumber] = useState("");
   //wages setup states
   const [fixed, isFixed] = useState(true);
+  console.log(fixed);
   const [wages, setWages] = useState(null);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
   const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
@@ -306,6 +307,7 @@ export default function UpdateEmployee() {
     // Check if fixed is default and user updated the value of ordinary time rate
     else if (!fixed && ordinaryTimeRate !== null) {
       // Update other states based on 10 times more the ordinary time rate
+      setOrdinaryTimeRate(ordinaryTimeRate * 1);
       setMaternityLeaveRate(ordinaryTimeRate * 1);
       setPaidSickLeaveRate(ordinaryTimeRate * 1);
       setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
@@ -361,7 +363,8 @@ export default function UpdateEmployee() {
     pensionNumber && formData.append("pension_number", pensionNumber);
     visaNumber && formData.append("visa_number", visaNumber);
     workNumber && formData.append("work_permit_number", workNumber);
-    otherNumbersList.length > 0 && formData.append("others_number", JSON.stringify(otherNumbersList));
+    otherNumbersList.length > 0 &&
+      formData.append("others_number", JSON.stringify(otherNumbersList));
 
     //company information
     companyId && formData.append("company_id", companyId);
@@ -379,7 +382,11 @@ export default function UpdateEmployee() {
     accountNumber && formData.append("bank_iban_or_account_no", accountNumber);
 
     //wages setup states
-    formData.append("wages", wages);
+    if (fixed === true) {
+      formData.append("wages", wages);
+    } else {
+      formData.append("wages", null);
+    }
     formData.append("ordinary_time_rate", ordinaryTimeRate);
     formData.append("maternity_time_rate", maternityLeaveRate);
     formData.append("paid_sick_leave_rate", paidSickLeaveRate);
@@ -487,6 +494,7 @@ export default function UpdateEmployee() {
 
     fetchData();
   }, []);
+
   //get individual employee data
   useEffect(() => {
     const fetchData = async () => {
@@ -523,6 +531,8 @@ export default function UpdateEmployee() {
         setUpdatedGender(jsonData.data.user_details.gender);
         setSalaryItems(jsonData.data.salary_items);
         setWages(jsonData.data.salary_items[0]?.amount);
+        isFixed(jsonData.data.is_fixed === 1 ? true : false);
+        setOrdinaryTimeRate(jsonData.data.salary_items[1]?.amount);
       } catch (error) {
         console.error(error);
       }
@@ -531,6 +541,7 @@ export default function UpdateEmployee() {
 
     fetchData();
   }, []);
+
   //get designation
   useEffect(() => {
     const fetchData = async () => {
@@ -566,6 +577,7 @@ export default function UpdateEmployee() {
 
     fetchData();
   }, []);
+
   //get department
   useEffect(() => {
     const fetchData = async () => {
@@ -1415,7 +1427,6 @@ export default function UpdateEmployee() {
                   variant="contained"
                   color="success"
                   onClick={handleUpdateEmployee}
-                  disabled={wages == ""}
                   className="flex gap-4 items-center"
                 >
                   {t("Update")}

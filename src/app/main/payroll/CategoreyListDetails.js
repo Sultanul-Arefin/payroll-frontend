@@ -42,6 +42,8 @@ export default function CategoreyListDetails() {
   //modal data
   const [modalData, setModalData] = React.useState({});
   const [updatedAmount, setUpdatedAmount] = React.useState("");
+  const [startPercentage, setStartPercentage] = React.useState("");
+  const [endPercentage, setEndPercentage] = React.useState("");
   const [companyDeduction, setCompanyDeduction] = React.useState("");
   const [employeeContribution, setEmployeeContribution] = React.useState("");
   const [employeeDeduction, setEmployeeDeduction] = React.useState("");
@@ -126,6 +128,13 @@ export default function CategoreyListDetails() {
       payload = {
         company_deduction: companyDeduction,
         employee_deduction: employeeDeduction,
+        _method: "PATCH",
+      };
+    } else if (id === "5" && modalData.is_threshold === 1) {
+      payload = {
+        start_percentage_after: startPercentage,
+        end_percentage_at: endPercentage,
+        amount: updatedAmount,
         _method: "PATCH",
       };
     } else {
@@ -229,7 +238,7 @@ export default function CategoreyListDetails() {
                     {t("SerialNo")}
                   </TableCell>
                   <TableCell className="font-semibold text-white">
-                    {t("SalareyItem")}
+                    {t("SalaryItem")}
                   </TableCell>
                   <TableCell className="font-semibold text-white">
                     {t("Categorey")}
@@ -285,7 +294,28 @@ export default function CategoreyListDetails() {
                           {cd?.salary_amount?.employee_deduction}
                         </>
                       )}
-                      {id !== "7" && id !== "8" && <>{cd?.salary_amount}</>}
+                      {id === "5" && (
+                        <>
+                          {cd?.is_threshold === 1 ? (
+                            <div>
+                              <p>Amount: {cd?.salary_amount?.amount}</p>
+                              <p>
+                                Start Percentage:{" "}
+                                {cd?.salary_amount?.start_percentage_after}
+                              </p>
+                              <p>
+                                End Percentage:{" "}
+                                {cd?.salary_amount?.end_percentage_at}
+                              </p>
+                            </div>
+                          ) : (
+                            <>{cd?.salary_amount}</>
+                          )}
+                        </>
+                      )}
+                      {id !== "7" && id !== "8" && id !== "5" && (
+                        <>{cd?.salary_amount}</>
+                      )}
                     </TableCell>
                     <TableCell
                       component="th"
@@ -412,6 +442,7 @@ export default function CategoreyListDetails() {
                     </div>
                   </div>
                 )}
+
                 {id === "8" && (
                   <div className="grid md:grid-cols-2 gap-8 mt-8">
                     <div>
@@ -438,7 +469,58 @@ export default function CategoreyListDetails() {
                     </div>
                   </div>
                 )}
-                {id !== "7" && id !== "8" && (
+
+                {id === "5" && (
+                  <>
+                    {modalData.is_threshold === 1 ? (
+                      <div className="grid md:grid-cols-2 gap-8 mt-8">
+                        <div>
+                          <p>Start Pencentage</p>
+                          <TextField
+                            onChange={(e) => setStartPercentage(e.target.value)}
+                            fullWidth
+                            defaultValue={
+                              modalData?.salary_amount?.start_percentage_after
+                            }
+                            className="mt-8"
+                          />
+                        </div>
+                        <div>
+                          <p>End Pencentage</p>
+                          <TextField
+                            onChange={(e) => setEndPercentage(e.target.value)}
+                            fullWidth
+                            defaultValue={
+                              modalData?.salary_amount?.end_percentage_at
+                            }
+                            className="mt-8"
+                          />
+                        </div>
+                        <div>
+                          <p>{t("SalaryAmount")}</p>
+                          <TextField
+                            onChange={(e) => setUpdatedAmount(e.target.value)}
+                            fullWidth
+                            defaultValue={modalData?.salary_amount?.amount}
+                            className="mt-8"
+                          />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mt-8">
+                        <p>{t("SalaryAmount")}</p>
+                        <TextField
+                          onChange={(e) => setUpdatedAmount(e.target.value)}
+                          fullWidth
+                          defaultValue={modalData?.salary_amount}
+                          className="mt-8"
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {id !== "7" && id !== "8" && id !== "5" && (
                   <div className="mt-8">
                     <p>{t("SalaryAmount")}</p>
                     <TextField

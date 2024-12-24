@@ -37,8 +37,11 @@ export default function CategoreyList() {
   const [categories, setCategories] = useState([]);
   const [addItemCategories, setAddItemCategories] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [postLoading, setPostLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const { videos } = useContext(AuthContext);
+  const [categoreyId, setCategoreyId] = useState("");
+  const [taxType, setTaxType] = useState("");
 
   //get categories data
   useEffect(() => {
@@ -119,10 +122,15 @@ export default function CategoreyList() {
   //add salary items
   const addSalaryItem = (e) => {
     e.preventDefault();
-    const salary_items_category_id = e.target.categorey_name.value;
+    setPostLoading(true);
+    const salary_items_category_id = categoreyId;
     const name = e.target.item_name.value;
     const itemData = { salary_items_category_id, name };
-    fetch(`${process.env.REACT_APP_API_ROOT}/salary-items`, {
+    let url = `${process.env.REACT_APP_API_ROOT}/salary-items`;
+    if(categoreyId === 5){
+      url = `${process.env.REACT_APP_API_ROOT}/salary-items?tax_type=${taxType}`
+    }
+    fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -140,6 +148,7 @@ export default function CategoreyList() {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
+            setPostLoading(false);
           }
         }
       });
@@ -149,11 +158,7 @@ export default function CategoreyList() {
       <div className="flex justify-end items-center">
         <div className="flex items-center gap-4">
           {videos !== null && (
-            <Button
-              target="_blank"
-              component={Link}
-              to={videos[3]?.video_link}
-            >
+            <Button target="_blank" component={Link} to={videos[3]?.video_link}>
               <YouTubeIcon color="error" />
             </Button>
           )}
@@ -181,6 +186,7 @@ export default function CategoreyList() {
                     labelId="select-categorey-label"
                     id="select-categorey"
                     name="categorey_name"
+                    onChange={(e) => setCategoreyId(e.target.value)}
                     label={t("SelectCategorey")}
                   >
                     {addItemCategories?.map((c, i) => (
@@ -190,6 +196,25 @@ export default function CategoreyList() {
                     ))}
                   </Select>
                 </FormControl>
+
+                {categoreyId === 5 && (
+                  <FormControl fullWidth className="mt-16">
+                    <InputLabel id="select-tax-type-label">
+                      Select Tax Type
+                    </InputLabel>
+                    <Select
+                      labelId="select-tax-type-label"
+                      id="select-categorey"
+                      name="categorey_name"
+                      onChange={(e) => setTaxType(e.target.value)}
+                      label="Select Tax Type"
+                    >
+                      <MenuItem value="straight">Straight</MenuItem>
+                      <MenuItem value="threshold">Threshold</MenuItem>
+                    </Select>
+                  </FormControl>
+                )}
+
                 <TextField
                   autoFocus
                   margin="dense"
@@ -204,7 +229,7 @@ export default function CategoreyList() {
               </DialogContent>
               <DialogActions>
                 <Button onClick={handleClose}>{t("Cancel")}</Button>
-                <Button type="submit" variant="contained" color="secondary">
+                <Button type="submit" variant="contained" color="secondary" disabled={postLoading}>
                   {t("Add")}
                 </Button>
               </DialogActions>

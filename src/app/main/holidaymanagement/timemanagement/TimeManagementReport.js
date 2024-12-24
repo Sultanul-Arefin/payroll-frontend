@@ -190,7 +190,6 @@ export default function TimeManagementReport() {
           <TableBody>
             {data?.map((d, i) => (
               <TableRow key={i} className="border-b-2">
-                <TableCell>{d?.year}</TableCell>
                 <TableCell className="border-l-2">{d?.name}</TableCell>
                 <TableCell className="border-l-2">{d?.employee_id}</TableCell>
                 <TableCell className="border-l-2">{d?.department}</TableCell>
