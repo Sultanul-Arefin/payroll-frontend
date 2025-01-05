@@ -308,19 +308,19 @@ export default function CountrywiseSalaryItem() {
           <Loader />
         ) : (
           <TableContainer component={Paper}>
-            <Table>
+            <Table aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell className="border px-4 py-2 text-left text-white">
+                  <TableCell className="text-white">
                     Category No
                   </TableCell>
-                  <TableCell className="border px-4 py-2 text-left text-white">
+                  <TableCell className="text-white">
                     Country Name
                   </TableCell>
-                  <TableCell className="border px-4 py-2 text-left text-white">
+                  <TableCell className="text-white">
                     Salary Item Name
                   </TableCell>
-                  <TableCell className="border px-4 py-2 text-left text-white">
+                  <TableCell className="text-white">
                     Action
                   </TableCell>
                 </TableRow>
@@ -328,16 +328,16 @@ export default function CountrywiseSalaryItem() {
               <TableBody>
                 {salaryItems?.map((item, index) => (
                   <TableRow key={item.id} hover>
-                    <TableCell className="border px-4 py-2">
+                    <TableCell component="th" scope="row" className="border-l-2 ">
                       {item.category}
                     </TableCell>
-                    <TableCell className="border px-4 py-2">
+                    <TableCell component="th" scope="row" className="border-l-2 ">
                       {item.country.name}
                     </TableCell>
-                    <TableCell className="border px-4 py-2">
+                    <TableCell component="th" scope="row" className="border-l-2 ">
                       {item.name}
                     </TableCell>
-                    <TableCell className="border px-4 py-2">
+                    <TableCell component="th" scope="row" className="border-l-2 ">
                       <Button
                         variant="contained"
                         color="error"

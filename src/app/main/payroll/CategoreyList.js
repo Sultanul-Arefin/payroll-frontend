@@ -25,7 +25,8 @@ export default function CategoreyList() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
-
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -127,8 +128,8 @@ export default function CategoreyList() {
     const name = e.target.item_name.value;
     const itemData = { salary_items_category_id, name };
     let url = `${process.env.REACT_APP_API_ROOT}/salary-items`;
-    if(categoreyId === 5){
-      url = `${process.env.REACT_APP_API_ROOT}/salary-items?tax_type=${taxType}`
+    if (categoreyId === 5) {
+      url = `${process.env.REACT_APP_API_ROOT}/salary-items?tax_type=${taxType}`;
     }
     fetch(url, {
       method: "POST",
@@ -153,9 +154,18 @@ export default function CategoreyList() {
         }
       });
   };
+  
   return (
     <div className="p-24 min-h-screen">
-      <div className="flex justify-end items-center">
+      <div className="flex justify-between">
+        {userInfo.user_email === "bfin@bobosohomail.com" && (
+          <Link to="/payroll/country-wise-salary-item">
+            <Button variant="contained" color="secondary">
+              Country Wise Salary
+            </Button>
+          </Link>
+        )}
+
         <div className="flex items-center gap-4">
           {videos !== null && (
             <Button target="_blank" component={Link} to={videos[3]?.video_link}>
@@ -229,7 +239,12 @@ export default function CategoreyList() {
               </DialogContent>
               <DialogActions>
                 <Button onClick={handleClose}>{t("Cancel")}</Button>
-                <Button type="submit" variant="contained" color="secondary" disabled={postLoading}>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  color="secondary"
+                  disabled={postLoading}
+                >
                   {t("Add")}
                 </Button>
               </DialogActions>

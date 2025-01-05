@@ -96,10 +96,15 @@ export default function AddEmployee() {
   const [userPhone, setUserPhone] = useState("");
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
+  // for us
   const [userState, setUserState] = useState("");
   const [userRegion, setUserRegion] = useState("");
-  const [userZipCide, setUserZipCide] = useState("");
+  // for india
+  const [uanNo, setUanNo] = useState("");
+  const [pfNo, setPfNo] = useState("");
+  const [esiNo, setEsiNo] = useState("");
 
+  const [userZipCide, setUserZipCide] = useState("");
   const [openNID, setOpenNID] = useState(false);
   const [userNidNumber, setUserNidNumber] = useState("");
 
@@ -264,7 +269,9 @@ export default function AddEmployee() {
     setLoader(true);
     const formData = new FormData();
     // personal information
-    formData.append("user_image", userImage);
+    if (userImage !== null) {
+      formData.append("user_image", userImage);
+    }
     formData.append("name", userName);
     formData.append("date_of_birth", dob);
     formData.append("gender", gender);
@@ -277,6 +284,12 @@ export default function AddEmployee() {
     if (selectedCountry === 232) {
       formData.append("state", userState);
       formData.append("region", userRegion);
+    }
+
+    if (selectedCountry === 100) {
+      formData.append("uan_no", uanNo);
+      formData.append("pf_no", pfNo);
+      formData.append("esi_no", esiNo);
     }
 
     formData.append("national_identity_number", userNidNumber);
@@ -649,6 +662,7 @@ export default function AddEmployee() {
                     )}
                   />
                 </Stack>
+                {/* united state  */}
                 {selectedCountry === 232 && (
                   <>
                     <TextField
@@ -664,6 +678,32 @@ export default function AddEmployee() {
                       name="user_region"
                       defaultValue={userRegion}
                       onChange={(e) => setUserRegion(e.target.value)}
+                    />
+                  </>
+                )}
+                {/* india  */}
+                {selectedCountry === 100 && (
+                  <>
+                    <TextField
+                      required
+                      label="Enter UAN No"
+                      name="uan_no"
+                      defaultValue={uanNo}
+                      onChange={(e) => setUanNo(e.target.value)}
+                    />
+                    <TextField
+                      required
+                      label="Enter PF No"
+                      name="pf_no"
+                      defaultValue={pfNo}
+                      onChange={(e) => setPfNo(e.target.value)}
+                    />
+                    <TextField
+                      required
+                      label="Enter ESI No"
+                      name="esi_no"
+                      defaultValue={esiNo}
+                      onChange={(e) => setEsiNo(e.target.value)}
                     />
                   </>
                 )}
@@ -949,7 +989,6 @@ export default function AddEmployee() {
                   color="secondary"
                   onClick={() => setValue(1)}
                   disabled={
-                    userImage === null ||
                     userName === "" ||
                     accountEmail === "" ||
                     dob === "" ||
@@ -1068,6 +1107,7 @@ export default function AddEmployee() {
                   <MenuItem value={2}>French</MenuItem>
                   <MenuItem value={3}>UK</MenuItem>
                   <MenuItem value={4}>USA</MenuItem>
+                  <MenuItem value={5}>India</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>
@@ -1281,7 +1321,8 @@ export default function AddEmployee() {
                   bankName === "" ||
                   swiftCode === "" ||
                   accountNumber === "" ||
-                  ordinaryTimeRate === null
+                  ordinaryTimeRate === null ||
+                  loader
                 }
               >
                 {t("Save")}
@@ -1379,6 +1420,7 @@ export default function AddEmployee() {
               color="success"
               onClick={handleAddEmployee}
               className="flex items-center gap-4"
+              disabled={loader}
             >
               {t("Save")}
               {loader && (
@@ -1470,6 +1512,7 @@ export default function AddEmployee() {
               color="success"
               onClick={handleAddEmployee}
               className="flex items-center gap-4"
+              disabled={loader}
             >
               {t("Save")}
               {loader && (
@@ -1574,6 +1617,7 @@ export default function AddEmployee() {
               color="success"
               onClick={handleAddEmployee}
               className="flex items-center gap-4"
+              disabled={loader}
             >
               {t("Save")}
               {loader && (

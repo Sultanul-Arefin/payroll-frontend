@@ -41,15 +41,14 @@
 
     <script>
       (function () {
-        // Replace with your API endpoint
-        const apiEndpoint = `https://tellpe.com/api/v1/site-settings`;
-        // const apiEndpoint = `https://api.login.unayhr.com/api/v1/site-settings`;
+        // omada unayhr staffmatters
+        const apiEndpoint = `https://tellpe.com/api/v1/site-settings?domain=staffmatters`;
 
         fetch(apiEndpoint)
           .then((response) => response.json())
           .then((data) => {
             // Set the app title
-            document.title = data?.data?.data?.title || "Default Title";
+            document.title = data?.data?.data?.title || "Payroll";
 
             // Set the favicon
             const favicon = document.getElementById("favicon");

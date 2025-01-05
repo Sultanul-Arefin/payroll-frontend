@@ -7,6 +7,7 @@ import ViewPayslip from '../payroll/ViewPayslip';
 import FrenchPayslip from '../payroll/FrenchPayslip';
 import UkPayslip from '../payroll/UkPayslip';
 import UsPayslip from '../payroll/UsPayslip';
+import IndianPayslip from '../payroll/IndianPayslip';
 
 const SignInConfig = {
   settings: {
@@ -73,6 +74,14 @@ const SignInConfig = {
       element: (
         <PrivateRoute>
           <UsPayslip />
+        </PrivateRoute>
+      ),
+    },
+    {
+      path: "/payroll/indian-payslip/:id",
+      element: (
+        <PrivateRoute>
+          <IndianPayslip />
         </PrivateRoute>
       ),
     },

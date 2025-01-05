@@ -1,5 +1,3 @@
-import { json } from "react-router-dom";
-import { CountryWiseItemConfig } from "./navConfigFiles/CountryWiseItemConfig";
 import { FreePayroll } from "./navConfigFiles/FreePayroll";
 import { HRPayrollAdmin } from "./navConfigFiles/HRPayrollAdmin";
 import { HRPayrollDeptManager } from "./navConfigFiles/HRPayrollDeptManager";
@@ -15,10 +13,6 @@ let navigationConfig = [];
 
 const packageId = localStorage.getItem("packageId");
 const role = localStorage.getItem("role");
-const userInfo = localStorage.getItem("userInfo");
-const { user_email } = JSON.parse(userInfo);
-console.log(user_email);
-
 
 // classic package payroll
 if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && (role == 1 || role == 4)) {
@@ -53,10 +47,6 @@ else if ((packageId == 23 || packageId == 24 || packageId == 25 || packageId == 
 }
 else if (packageId == 14  && role == 1) {
   navigationConfig = FreePayroll;
-}
-
-if(user_email === 'bfin@bobosohomail.com'){
-  navigationConfig = CountryWiseItemConfig
 }
 
 export default navigationConfig;

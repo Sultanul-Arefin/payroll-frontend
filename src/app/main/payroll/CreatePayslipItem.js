@@ -429,51 +429,13 @@ export default function CreatePayslipItems() {
 
         <div className="mt-16">
           {serviceId === 7 || serviceId === 8 ? (
-            <>
-              {/* Amount field for serviceId 7 or 8 */}
-              <div className="flex gap-16 mt-16">
-                <TextField
-                  name="amount"
-                  onChange={(e) => setAmount(e.target.value)}
-                  label="Enter Amount"
-                  fullWidth
-                />
-              </div>
-              {/* Checkboxes for Amount and Percentage for serviceId 7 or 8 */}
-              <div className="flex gap-4 text-[14px] mt-16">
-                <div className="flex items-center gap-4">
-                  <input
-                    checked={isAmount}
-                    type="checkbox"
-                    id="amount-checkbox"
-                    name="amount-checkbox"
-                    onChange={(e) => {
-                      setIsAmount(e.target.checked);
-                      setIsPercentage(!e.target.checked);
-                    }}
-                  />
-                  <p>Amount</p>
-                </div>
-                <div className="flex items-center gap-4">
-                  <input
-                    checked={isPercentage}
-                    type="checkbox"
-                    id="percentage-checkbox"
-                    name="percentage-checkbox"
-                    onChange={(e) => {
-                      setIsPercentage(e.target.checked);
-                      setIsAmount(!e.target.checked);
-                    }}
-                  />
-                  <p>Percentage</p>
-                </div>
-              </div>
-            </>
+            <></>
           ) : (
             <>
               {(serviceId !== 5 || (serviceId === 5 && taxType !== "")) && (
                 <>
                   <div className="flex gap-16 mt-16">
+                    {/* Amount field will be visible only when serviceId is not 7 or 8 */}
                     <TextField
                       name="amount"
                       onChange={(e) => setAmount(e.target.value)}
@@ -482,6 +444,7 @@ export default function CreatePayslipItems() {
                     />
                   </div>
                   <div className="flex gap-4 text-[14px] mt-16">
+                    {/* Checkboxes for Amount and Percentage */}
                     {taxType !== "threshold" && (
                       <div className="flex items-center gap-4">
                         <input

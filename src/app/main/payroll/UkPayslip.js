@@ -169,7 +169,7 @@ export default function UkPayslip() {
             </div>
 
             <div className="flex gap-8 mt-12">
-              <div className="w-2/3 shadow p-6 bg-white">
+              <div className="w-2/3 shadow p-12 bg-white">
                 <p className="font-semibold text-center text-3xl">
                   Running Totals
                 </p>
@@ -280,8 +280,8 @@ export default function UkPayslip() {
                   </table>
                 </div>
               </div>
-              <div className="w-1/3 flex flex-col bg-white justify-between">
-                <table className="shadow p-6">
+              <div className="w-1/3 flex flex-col bg-white justify-between p-12">
+                <table className="">
                   <tr>
                     <td className="font-semibold text-center" colSpan={2}>
                       Amount Paid
@@ -315,7 +315,7 @@ export default function UkPayslip() {
                   </tr>
                 </table>
 
-                <table className="shadow p-6">
+                <table className="">
                   <tr>
                     <td className="font-semibold text-center" colSpan={2}>
                       Employer's Contribution
@@ -327,14 +327,14 @@ export default function UkPayslip() {
                   </tr>
                 </table>
 
-                <table className="shadow p-6">
+                <table className="">
                   <tr>
                     <td className="font-semibold">Annual Salary</td>
                     <td>NA</td>
                   </tr>
                 </table>
 
-                <table className="shadow p-6">
+                <table className="">
                   <tr>
                     <td className="font-semibold">NI Number</td>
                     <td>NA</td>

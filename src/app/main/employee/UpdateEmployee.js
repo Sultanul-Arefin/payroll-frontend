@@ -269,7 +269,6 @@ export default function UpdateEmployee() {
   const [accountNumber, setAccountNumber] = useState("");
   //wages setup states
   const [fixed, isFixed] = useState(true);
-  console.log(fixed);
   const [wages, setWages] = useState(null);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
   const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
@@ -281,6 +280,14 @@ export default function UpdateEmployee() {
   const [bonus, setBonus] = useState(null);
   const [overTimeRate, setOverTimeRate] = useState(null);
   const [holidayRate, setHolidayRate] = useState(null);
+
+  // for us
+  const [userState, setUserState] = useState("");
+  const [userRegion, setUserRegion] = useState("");
+  // for india
+  const [uanNo, setUanNo] = useState("");
+  const [pfNo, setPfNo] = useState("");
+  const [esiNo, setEsiNo] = useState("");
 
   //get calculation values
   const companyInfoLS = JSON.parse(localStorage.getItem("companyInfo"));
@@ -364,7 +371,14 @@ export default function UpdateEmployee() {
     visaNumber && formData.append("visa_number", visaNumber);
     workNumber && formData.append("work_permit_number", workNumber);
     otherNumbersList.length > 0 &&
-      formData.append("others_number", JSON.stringify(otherNumbersList));
+    formData.append("others_number", JSON.stringify(otherNumbersList));
+
+    formData.append("state", userState);
+    formData.append("region", userRegion);
+
+    formData.append("uan_no", uanNo);
+    formData.append("pf_no", pfNo);
+    formData.append("esi_no", esiNo);
 
     //company information
     companyId && formData.append("company_id", companyId);
@@ -762,6 +776,51 @@ export default function UpdateEmployee() {
                       )}
                     />
                   </Stack>
+                  {/* united state  */}
+                  {user_details?.country_id === 232 && (
+                    <>
+                      <TextField
+                        required
+                        label="Enter State"
+                        name="user_state"
+                        defaultValue={user_details?.state}
+                        onChange={(e) => setUserState(e.target.value)}
+                      />
+                      <TextField
+                        required
+                        label="Enter Region"
+                        name="user_region"
+                        defaultValue={user_details?.region}
+                        onChange={(e) => setUserRegion(e.target.value)}
+                      />
+                    </>
+                  )}
+                  {/* india  */}
+                  {user_details?.country_id === 100 && (
+                    <>
+                      <TextField
+                        required
+                        label="Enter UAN No"
+                        name="uan_no"
+                        defaultValue={user_details?.uan_no}
+                        onChange={(e) => setUanNo(e.target.value)}
+                      />
+                      <TextField
+                        required
+                        label="Enter PF No"
+                        name="pf_no"
+                        defaultValue={user_details?.pf_no}
+                        onChange={(e) => setPfNo(e.target.value)}
+                      />
+                      <TextField
+                        required
+                        label="Enter ESI No"
+                        name="esi_no"
+                        defaultValue={user_details?.esi_no}
+                        onChange={(e) => setEsiNo(e.target.value)}
+                      />
+                    </>
+                  )}
                   <TextField
                     required
                     label={t("EnterArea")}
@@ -1200,6 +1259,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={2}>French</MenuItem>
                     <MenuItem value={3}>UK</MenuItem>
                     <MenuItem value={4}>USA</MenuItem>
+                    <MenuItem value={5}>India</MenuItem>
                   </Select>
                 </FormControl>
 
@@ -1428,6 +1488,7 @@ export default function UpdateEmployee() {
                   color="success"
                   onClick={handleUpdateEmployee}
                   className="flex gap-4 items-center"
+                  disabled={updateLoading}
                 >
                   {t("Update")}
                   {updateLoading && <MoonLoader size={14} color="#ffffff" />}
@@ -1552,6 +1613,7 @@ export default function UpdateEmployee() {
                 color="success"
                 onClick={handleUpdateEmployee}
                 className="flex gap-4 items-center"
+                disabled={updateLoading}
               >
                 {t("Update")}
                 {updateLoading && <MoonLoader size={14} color="#ffffff" />}
@@ -1674,6 +1736,7 @@ export default function UpdateEmployee() {
                 color="success"
                 onClick={handleUpdateEmployee}
                 className="flex gap-4 items-center"
+                disabled={updateLoading}
               >
                 {t("Update")}
                 {updateLoading && <MoonLoader size={14} color="#ffffff" />}
@@ -1795,6 +1858,7 @@ export default function UpdateEmployee() {
                 color="success"
                 onClick={handleUpdateEmployee}
                 className="flex gap-4 items-center"
+                disabled={updateLoading}
               >
                 {t("Update")}
                 {updateLoading && <MoonLoader size={14} color="#ffffff" />}
