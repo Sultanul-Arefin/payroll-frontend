@@ -1,43 +1,76 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {
-  FormControl,
-  InputLabel,
-  MenuItem,
-  Paper,
-  Select,
-  TextField,
-  Typography,
-} from "@mui/material";
-import Loader from "src/components/Loader";
+import React, { useContext, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useTranslation } from "react-i18next";
+import Loader from "src/components/Loader";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import {
+  Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Slide,
+  TextField, 
+} from "@mui/material";
+import BorderColorIcon from "@mui/icons-material/BorderColor";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { MoonLoader } from "react-spinners";
+import { AuthContext } from "src/app/context/AuthProvider";
 
-export default function EmployeProfile() {
-  const {t} = useTranslation();
-  const id = localStorage.getItem("userId");
+const Transition = React.forwardRef(function Transition(props, ref) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
+
+export default function EmployeeDetails() {
+  const  id  = localStorage.getItem("userId");
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
+  const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
-  const {
-    assign_to_name,
-    company_id,
-    department_name,
-    designation_name,
-    email,
-    name,
-    user_details,
-  } = employee;
-  //get employee data
+  const [updatedAmount, setUpdatedAmount] = useState("");
+  //manage dialog
+  const [modalData, setModalData] = useState({});
+  const [open, setOpen] = useState(false);
+  const { videos } = useContext(AuthContext);
+  const handleClickOpen = (data) => {
+    setOpen(true);
+    setModalData(data);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  //manage confirm box
+  const [openModal, setOpenModal] = useState(false);
+  const [confirmBoxData, setConfirmBoxData] = useState({});
+  const handleOpenModal = (data) => {
+    setOpenModal(true);
+    setConfirmBoxData(data);
+  };
+  const handleCloseModal = () => setOpenModal(false);
+
+  // get employee data
   useEffect(() => {
+    setLoading(true);
     const fetchData = async () => {
-      setLoading(true);
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/user/${id}`, {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/user/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
         const jsonData = await response.json();
         if (response.status === 401) {
           navigate("/sign-in");
@@ -54,133 +87,436 @@ export default function EmployeProfile() {
           return;
         }
         setEmployee(jsonData.data);
+        setLoading(false);
       } catch (error) {
         console.error(error);
       }
-      setLoading(false);
     };
 
     fetchData();
-  }, []);
+  }, [updateLoading]);
+
+  // handle update
+  const handleUpdate = () => {
+    setUpdateLoading(true);
+    const payload = {
+      _method: "PATCH",
+      amount: updatedAmount,
+    };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/salary-item-amount/${modalData?.employee_salary_item_id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          setUpdateLoading(false);
+          setOpen(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  // handle delete
+  const handleDelete = (id) => {
+    const payload = {
+      _method: "DELETE",
+    };
+    const formData = new URLSearchParams(payload).toString();
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/salary-item-amount/${id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          window.location.reload();
+          setOpenModal(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   return (
-    <Paper className="p-24 m-24">
+    <section className="p-24 min-h-screen">
       {loading ? (
         <Loader />
       ) : (
-        <>
-          <div>
-            <Typography variant="h6" className="font-semibold mb-16">
-              {t("PersonalInformation")}
-            </Typography>
-            <div className="grid sm:grid-cols-2 gap-16">
-              <p>
-                <span className="font-semibold">{t("Name")}:</span>
-                {name}
-              </p>
-              <p>
-                <span className="font-semibold">{t("DateOfBirth")}:</span>
-                {user_details?.date_of_birth}
-              </p>
-              <p>
-                <span className="font-semibold">{t("Gender")}:</span>
-              </p>
-              <p>
-                <span className="font-semibold">{t("Phone")}:</span>
-                {user_details?.user_phone}
-              </p>
-              <p>
-                <span className="font-semibold">{t("Area")}:</span>
-                {user_details?.user_area}
-              </p>
-              <p>
-                <span className="font-semibold">{t("City")}:</span>
-                {user_details?.user_city}
-              </p>
-              <p>
-                <span className="font-semibold">{t("ZipCode")}:</span>
-                {user_details?.zip_code}
-              </p>
-              <p>
-                <span className="font-semibold">{t("CountryId")}:</span>
-                {user_details?.country_id}
-              </p>
-              <p>
-                <span className="font-semibold">{t("PassportNo")}:</span>
-                {user_details?.passport}
-              </p>
-              <p>
-                <span className="font-semibold">{t("NIDNo")}:</span>
-                {user_details?.nid}
-              </p>
-              <p>
-                <span className="font-semibold">{t("TINNo")}:</span>
-                {user_details?.tin}
-              </p>
+        <div className="flex flex-col gap-16">
+          <div className="flex flex-col gap-16">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
+              <Paper className="p-12 flex flex-col gap-5 justify-center items-center">
+                <img
+                  src={employee?.user_details?.user_image}
+                  alt="Employee_Image"
+                  className="rounded-full border h-[150px] w-[150px]"
+                />
+                <p className="font-semibold">{employee?.name}</p>
+                <p>{employee?.customer_id}</p>
+                <Link
+                  className="px-8 py-4 bg-navy rounded shadow"
+                  to={`/company/profile-review/${employee?.id}`}
+                >
+                  <span className="text-white">Review</span>
+                </Link>
+              </Paper>
+              <Paper className="p-24 flex flex-col gap-5">
+                <p className="text-xl font-semibold">Basic Information</p>
+                <hr />
+                <p>
+                  {" "}
+                  <span className="font-semibold">Name:</span> {employee?.name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Date of Birth:</span>{" "}
+                  {employee?.user_details?.date_of_birth}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Mobile:</span>{" "}
+                  {employee?.user_details?.user_phone}
+                </p>
+
+                <p>
+                  {" "}
+                  <span className="font-semibold">Email:</span>{" "}
+                  {employee?.email}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Gender:</span>{" "}
+                  {employee?.user_details?.gender_value}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Country:</span>{" "}
+                  {employee?.user_details?.country_id}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Postal Code:</span>{" "}
+                  {employee?.user_details?.zip_code}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">City:</span>{" "}
+                  {employee?.user_details?.user_city}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Area:</span>{" "}
+                  {employee?.user_details?.user_area}
+                </p>
+
+                {employee?.user_details?.national_identity_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">
+                      National Identity Number:
+                    </span>{" "}
+                    {employee?.user_details?.national_identity_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.pension_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">Pension Number:</span>{" "}
+                    {employee?.user_details?.pension_number}
+                  </p>
+                )}
+                {employee?.user_details?.social_security_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">
+                      Social Security Number:
+                    </span>{" "}
+                    {employee?.user_details?.social_security_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.tax_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">Tax Number:</span>{" "}
+                    {employee?.user_details?.tax_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.visa_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">Visa Number:</span>{" "}
+                    {employee?.user_details?.visa_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.work_permit_number && (
+                  <p>
+                    {" "}
+                    <span className="font-semibold">
+                      Work Permit Number:
+                    </span>{" "}
+                    {employee?.user_details?.work_permit_number}
+                  </p>
+                )}
+
+                {employee?.user_details?.others?.length > 0 && (
+                  <>
+                    {employee?.user_details?.others?.map((udo, i) => (
+                      <p key={i}>
+                        {" "}
+                        <span className="font-semibold">{udo?.type}:</span>{" "}
+                        {udo?.value}
+                      </p>
+                    ))}
+                  </>
+                )}
+              </Paper>
+              <Paper className="p-24 flex flex-col gap-5">
+                <p className="text-xl font-semibold">Office Details</p>
+                <hr />
+                <p>
+                  {" "}
+                  <span className="font-semibold">Name:</span>{" "}
+                  {employee?.assign_to_name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Department:</span>{" "}
+                  {employee?.department_name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Designation:</span>{" "}
+                  {employee?.designation_name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Joining Date:</span>{" "}
+                  {employee?.user_details?.joining_date}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Bank Name:</span>{" "}
+                  {employee?.user_details?.bank_name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Branch Name:</span>{" "}
+                  {employee?.user_details?.bank_name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Account Number:</span>{" "}
+                  {employee?.user_details?.bank_iban_or_account_no}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">BIC/SWIFT Number:</span>{" "}
+                  {employee?.user_details?.bank_bic_or_swift_code}
+                </p>
+              </Paper>
             </div>
-          </div>
-          <div>
-            <Typography variant="h6" className="font-semibold my-16">
-              {t("CompanyInformation")}
-            </Typography>
-            <div className="grid sm:grid-cols-2 gap-16">
-              <p>
-                <span className="font-semibold">{t("CompnayId")}:</span>
-                {company_id}
-              </p>
-              <p>
-                <span className="font-semibold">{t("Department")}:</span>
-                {department_name}
-              </p>
-              <p>
-                <span className="font-semibold">{t("Designation")}:</span>
-                {designation_name}
-              </p>
-              <p>
-                <span className="font-semibold">{t("AssignTo")}:</span>
-                {assign_to_name}
-              </p>
-              <p>
-                <span className="font-semibold">{t("JoiningDate")}:</span>
-                {user_details?.joining_date}
-              </p>
+            <div className="flex items-center gap-8">
+              <p className="text-xl font-semibold">Salary Details</p>
+              {videos !== null && (
+                <Button
+                  target="_blank"
+                  component={Link}
+                  to={videos[3]?.video_link}
+                >
+                  <YouTubeIcon color="error" />
+                </Button>
+              )}
             </div>
+            <TableContainer component={Paper} className="p-24">
+              <Table
+                sx={{ minWidth: 650 }}
+                aria-label="simple table"
+                className="mt-12"
+              >
+                <TableHead>
+                  <TableRow>
+                    <TableCell className="border">Categorey</TableCell>
+                    <TableCell className="border">Salary Name</TableCell>
+                    <TableCell className="border">Salary AMT/%</TableCell>
+                    <TableCell className="border">Time MTH/HR</TableCell>
+                    <TableCell className="border">Time Per</TableCell>
+                    <TableCell className="border">Govt Amount</TableCell>
+                    <TableCell className="border">Employee Amount</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {employee?.salary_items?.map((row, i) => (
+                    <TableRow key={i}>
+                      <TableCell className="border">{row?.category}</TableCell>
+                      <TableCell className="border">{row?.name}</TableCell>
+                      <TableCell className="border">{row?.amount}</TableCell>
+                      <TableCell className="border">
+                        {row?.time_month_hour}
+                      </TableCell>
+                      <TableCell className="border">{row?.time_per}</TableCell>
+                      <TableCell className="border">
+                        {row?.govt_amount}
+                      </TableCell>
+                      <TableCell className="border">
+                        {row?.employee_amount}
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
           </div>
-          <div>
-            <Typography variant="h6" className="font-semibold my-16">
-              {t("AccountInformation")}
-            </Typography>
-            <div className="grid sm:grid-cols-2 gap-16">
-              <p>
-                <span className="font-semibold">{t("Email")}:</span>
-                {email}
-              </p>
-              <p>
-                <span className="font-semibold">{t("PaymentType")}:</span>
-                {/* {user_details?.payment_type} */} {t("Monthly")}
-              </p>
-            </div>
-          </div>
-          <div>
-            <Typography variant="h6" className="font-semibold my-16">
-              {t("BankInformation")}
-            </Typography>
-            <div className="grid sm:grid-cols-2 gap-16">
-              <p>
-                <span className="font-semibold">{t("BankName")}:</span>
-                {user_details?.bank_name}
-              </p>
-              <p>
-                <span className="font-semibold">{t("SwiftCode")}:</span>
-                {user_details?.bank_bic_or_swift_code}
-              </p>
-              <p>
-                <span className="font-semibold">{t("AccountNo")}:</span>
-                {user_details?.bank_iban_or_account_no}
-              </p>
-            </div>
-          </div>
-        </>
+        </div>
       )}
-    </Paper>
+      {/* update dialog box  */}
+      <Dialog
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Update Salary Items</DialogTitle>
+        <DialogContent className="p-24 grid grid-cols-2 gap-8">
+          <div>
+            <p>Employee Name</p>
+            <TextField
+              fullWidth
+              disabled
+              defaultValue={modalData?.user?.name}
+              className="mt-8"
+            />
+          </div>
+          <div>
+            <p>Categorey Name</p>
+            <TextField
+              fullWidth
+              disabled
+              defaultValue={modalData?.category}
+              className="mt-8"
+            />
+          </div>
+          <div>
+            <p>Item Name</p>
+            <TextField
+              fullWidth
+              disabled
+              defaultValue={modalData?.name}
+              className="mt-8"
+            />
+          </div>
+
+          <div>
+            <p>Salary Amount</p>
+            <TextField
+              onChange={(e) => setUpdatedAmount(e.target.value)}
+              fullWidth
+              type="number"
+              defaultValue={modalData?.amount}
+              className="mt-8"
+            />
+          </div>
+        </DialogContent>
+        <DialogActions>
+          <Button
+            variant="contained"
+            color="error"
+            size="small"
+            onClick={handleClose}
+          >
+            Close
+          </Button>
+          <Button
+            variant="contained"
+            color="secondary"
+            size="small"
+            onClick={handleUpdate}
+            autoFocus
+            className="flex gap-2"
+          >
+            Update
+            {updateLoading && (
+              <MoonLoader
+                color="#ffffff"
+                size={14}
+                aria-label="Loading Spinner"
+                data-testid="loader"
+              />
+            )}
+          </Button>
+        </DialogActions>
+      </Dialog>
+      {/* confirm box  */}
+      <Dialog
+        open={openModal}
+        TransitionComponent={Transition}
+        onClose={handleCloseModal}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <DialogContent className="flex flex-col items-center gap-16">
+          <p className="text-xl font-semibold">Are you sure?</p>
+          <p>
+            You want to delete salary item{" "}
+            <span className="font-semibold">{confirmBoxData?.name}</span>
+          </p>
+          <div className="flex gap-4">
+            <Button
+              onClick={() =>
+                handleDelete(confirmBoxData?.employee_salary_item_id)
+              }
+              size="small"
+              variant="contained"
+              color="secondary"
+            >
+              Confirm
+            </Button>
+            <Button
+              onClick={handleCloseModal}
+              size="small"
+              variant="contained"
+              color="error"
+            >
+              Cancel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
   );
 }

@@ -1,7 +1,15 @@
 import React, { useContext, useEffect, useState } from "react";
 import Loader from "../../../components/Loader";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, FormControl, InputLabel, Select } from "@mui/material";
+import {
+  Button,
+  FormControl,
+  InputLabel,
+  Select,
+  Typography,
+  Popover,
+  MenuItem,
+} from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
@@ -12,15 +20,30 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import EditIcon from "@mui/icons-material/Edit";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import EarbudsIcon from "@mui/icons-material/Earbuds";
 import UnpublishedIcon from "@mui/icons-material/Unpublished";
 import SearchIcon from "@mui/icons-material/Search";
-import { Popover, MenuItem } from "@mui/material";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import DeleteIcon from "@mui/icons-material/Delete";
 import Visibility from "@mui/icons-material/Visibility";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { AuthContext } from "src/app/context/AuthProvider";
+import Box from "@mui/material/Box";
+import Modal from "@mui/material/Modal";
+import axios from "axios";
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 600,
+  bgcolor: "background.paper",
+  boxShadow: 24,
+  borderRadius: "8px",
+  p: 4,
+};
 
 export default function Employee() {
   const { t } = useTranslation();
@@ -32,8 +55,34 @@ export default function Employee() {
   const accessToken = localStorage.getItem("accessToken");
   const [adminAccess, setAdminAccess] = useState(false);
   const [update, setUpdate] = useState("");
+  const [logs, setLogs] = useState([]);
   const navigate = useNavigate();
   const { videos } = useContext(AuthContext);
+
+  //manage modal
+  const [openModal, setOpenModal] = React.useState(false);
+  // Function to open the modal and fetch logs based on selectedId
+  const handleOpenModal = async (selectedId) => {
+    try {
+      const url = `${process.env.REACT_APP_API_ROOT}/activity-logs/${selectedId}`;
+
+      const response = await axios.get(url, {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      });
+      if (response?.data?.status === "success") {
+        setLogs(response?.data?.data);
+        setOpenModal(true);
+        setAnchorEl(false);
+      } else {
+        console.error("Failed to fetch logs:", response);
+      }
+    } catch (error) {
+      console.error("Error fetching logs:", error);
+    }
+  };
+  const handleCloseModal = () => setOpenModal(false);
 
   //basic popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -213,7 +262,7 @@ export default function Employee() {
                   <TableCell className="text-white">{t("Email")} </TableCell>
                   <TableCell className="text-white">{t("Address")} </TableCell>
                   <TableCell className="text-white">{t("Phone")} </TableCell>
-                  <TableCell className="text-white">{t("Edit")} </TableCell>
+                  <TableCell className="text-white">{t("Action")} </TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -262,6 +311,7 @@ export default function Employee() {
                           vertical: "bottom",
                           horizontal: "right",
                         }}
+                        sx={{ boxShadow: 0 }}
                       >
                         {d.status === 1 ? (
                           <>
@@ -309,6 +359,13 @@ export default function Employee() {
                             {t("Active")}
                           </MenuItem>
                         )}
+                        <MenuItem
+                          className="p-8"
+                          onClick={() => handleOpenModal(selectedId)}
+                        >
+                          <EarbudsIcon className="mr-5 text-orange-500" />
+                          Log
+                        </MenuItem>
                       </Popover>
                     </TableCell>
                   </TableRow>
@@ -353,6 +410,37 @@ export default function Employee() {
           </div>
         </>
       )}
+
+      {/* modal jsx  */}
+      <Modal
+        open={openModal}
+        onClose={handleCloseModal}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box sx={style} className="h-[400px] overflow-y-scroll">
+          <Typography className="font-semibold text-xl">Logs:</Typography>
+          {logs.length > 0 ? (
+            <>
+              {logs?.map((log, index) => (
+                <Paper key={index} className="mt-8 p-8">
+                  <Typography className="px-4 py-2 bg-navy text-white rounded w-fit uppercase">
+                    {log?.properties?.type}
+                  </Typography>
+                  <Typography className="font-semibold">
+                    {log?.properties?.title}
+                  </Typography>
+                  <Typography>{log?.properties?.description}</Typography>
+                </Paper>
+              ))}
+            </>
+          ) : (
+            <Typography className="text-center text-xl text-red">
+              No logs found
+            </Typography>
+          )}
+        </Box>
+      </Modal>
     </div>
   );
 }

@@ -56,6 +56,7 @@ import OwnPayslip from "../main/payroll/OwnPayslip";
 import HelpCenter from "../main/helpcenter/HelpCenter";
 import HelpArticleDetails from "../main/helpcenter/HelpArticleDetails";
 import CountrywiseSalaryItem from "../main/payroll/CountrywiseSalaryItem";
+import ProfileReview from "../main/employee/ProfileReview";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -198,6 +199,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <UpdateEmployee />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/company/profile-review/:id",
+    element: (
+      <PrivateRoute>
+        <ProfileReview />
       </PrivateRoute>
     ),
   },

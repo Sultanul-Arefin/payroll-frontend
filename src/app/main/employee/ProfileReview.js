@@ -1,0 +1,1888 @@
+import React, { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import CameraAltIcon from "@mui/icons-material/CameraAlt";
+import DeleteIcon from "@mui/icons-material/Delete";
+import UploadFileIcon from "@mui/icons-material/UploadFile";
+import { t } from "i18next";
+import {
+  Box,
+  Paper,
+  Tab,
+  Tabs,
+  FormControl,
+  InputLabel,
+  Select,
+  TextField,
+  MenuItem,
+  Typography,
+  Button,
+  Stack,
+  Autocomplete,
+  FormGroup,
+  FormControlLabel,
+  Switch,
+  Modal,
+  TableContainer,
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+} from "@mui/material";
+import PropTypes from "prop-types";
+import Loader from "src/components/Loader";
+import { toast } from "react-toastify";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import { CircleLoader, MoonLoader } from "react-spinners";
+
+function CustomTabPanel(props) {
+  const { children, value, index, ...other } = props;
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box sx={{ p: 3 }}>
+          <Typography component="div">{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
+}
+
+CustomTabPanel.propTypes = {
+  children: PropTypes.node,
+  index: PropTypes.number.isRequired,
+  value: PropTypes.number.isRequired,
+};
+
+function a11yProps(index) {
+  return {
+    id: `simple-tab-${index}`,
+    "aria-controls": `simple-tabpanel-${index}`,
+  };
+}
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 600,
+  padding: 2,
+  bgcolor: "background.paper",
+  borderRadius: "16px",
+  boxShadow: 24,
+};
+
+export default function ProfileReview() {
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [value, setValue] = React.useState(0);
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+  const [loading, setLoading] = useState(false);
+  const [updateLoading, setUpdateLoading] = useState(false);
+  const accessToken = localStorage.getItem("accessToken");
+  const [employee, setEmployee] = useState({});
+  const [managers, setManagers] = useState([]);
+
+  const [salaryItems, setSalaryItems] = useState([]);
+  const { department_id, designation_id, name, user_details } = employee;
+  const [coutnries, setCountries] = useState([]);
+  const country = coutnries.find(
+    (country) => country.id === user_details?.country_id
+  );
+  const [selectedCountry, setSelectedCountry] = useState(null);
+
+  const handleCountryChange = (event, newValue) => {
+    const selectedCountry = coutnries.find(
+      (country) => country.name === newValue
+    );
+    setSelectedCountry(selectedCountry ? selectedCountry.id : null);
+  };
+
+  // attachments array
+  const [contractDocs, setContractDocs] = useState([]);
+  const [officialDocs, setOfficialDocs] = useState([]);
+  const [otherDocs, setOtherDocs] = useState([]);
+
+  useEffect(() => {
+    if (employee) {
+      // Filter user_attachments based on heading_type
+      const contractDocuments = employee.user_attachments?.filter(
+        (doc) => doc.heading_type === 1
+      );
+      const officialDocuments = employee.user_attachments?.filter(
+        (doc) => doc.heading_type === 2
+      );
+      const otherDocuments = employee.user_attachments?.filter(
+        (doc) => doc.heading_type === 3
+      );
+
+      // Set the filtered arrays
+      setContractDocs(contractDocuments);
+      setOfficialDocs(officialDocuments);
+      setOtherDocs(otherDocuments);
+    }
+  }, [employee]);
+  //dynamic data states
+  const [designations, setDesignations] = useState([]);
+  const [departments, setDepartments] = useState([]);
+  //personal information states
+  const [userImage, setUserImage] = useState(null);
+  const [userName, setUserName] = useState("");
+  const [email, setEmail] = useState("");
+  const [emailSuccessMsg, setEmailSuccessMsg] = useState("");
+  const [emailErrorMsg, setEmailErrorMsg] = useState("");
+  const [userEmail, setUserEmail] = useState("");
+
+  const handleBlur = async () => {
+    // if (email) {
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_ROOT}/validate-employee-email`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({ email }),
+        }
+      );
+      if (!response.ok) {
+        throw new Error("Network response was not ok");
+      }
+
+      const data = await response.json();
+      if (data.status === "success") {
+        setEmailSuccessMsg(data.message);
+        setEmailErrorMsg("");
+        setUserEmail(email);
+      } else if (data.status === "error") {
+        setEmailSuccessMsg("");
+        setEmailErrorMsg(data.message);
+        setUserEmail("");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+    // }
+  };
+  const [dob, setDob] = useState("");
+  const [updatedGender, setUpdatedGender] = useState("");
+  const [userPhone, setUserPhone] = useState("");
+  const [userArea, setUserArea] = useState("");
+  const [userCity, setUserCity] = useState("");
+  const [userZipCode, setUserZipCide] = useState("");
+
+  const [userNidNumber, setUserNidNumber] = useState("");
+  const [taxNumber, setTaxNumber] = useState("");
+  const [visaNumber, setVisaNumber] = useState("");
+  const [socialNumber, setSocialNumber] = useState("");
+  const [pensionNumber, setPensionNumber] = useState("");
+  const [workNumber, setWorkNumber] = useState("");
+
+  // Toggle states based on user_details
+  const [openNID, setOpenNID] = useState(false);
+  const [openTaxNumber, setOpenTaxNumber] = useState(false);
+  const [openVisaNumber, setOpenVisaNumber] = useState(false);
+  const [openSocialNumber, setOpenSocialNumber] = useState(false);
+  const [openPensionNumber, setOpenPensionNumber] = useState(false);
+  const [openWorkNumber, setOpenWorkNumber] = useState(false);
+  const [openOtherNumber, setOpenOtherNumber] = useState(false);
+  const [otherNumberName, setOtherNumberName] = useState("");
+  const [otherNumber, setOtherNumber] = useState("");
+  const [otherNumbersList, setOtherNumbersList] = useState([]);
+
+  const handleAddNumber = () => {
+    // Create a new object with the current input values
+    const newNumber = {
+      type: otherNumberName,
+      value: otherNumber,
+    };
+
+    // Add the new object to the list
+    setOtherNumbersList([...otherNumbersList, newNumber]);
+
+    // Clear the input fields after adding
+    setOtherNumberName("");
+    setOtherNumber("");
+  };
+
+  const handleRemoveNumber = (index) => {
+    // Filter out the object at the specified index
+    const updatedList = otherNumbersList.filter((_, i) => i !== index);
+
+    // Update the state with the new list
+    setOtherNumbersList(updatedList);
+  };
+
+  // Use useEffect to update states based on user_details
+  useEffect(() => {
+    if (user_details) {
+      setUserNidNumber(user_details.national_identity_number || "");
+      setOpenNID(user_details.national_identity_number !== null);
+
+      setTaxNumber(user_details.tax_number || "");
+      setOpenTaxNumber(user_details.tax_number !== null);
+
+      setVisaNumber(user_details.visa_number || "");
+      setOpenVisaNumber(user_details.visa_number !== null);
+
+      setSocialNumber(user_details.social_security_number || "");
+      setOpenSocialNumber(user_details.social_security_number !== null);
+
+      setPensionNumber(user_details.pension_number || "");
+      setOpenPensionNumber(user_details.pension_number !== null);
+
+      setWorkNumber(user_details.work_permit_number || "");
+      setOpenWorkNumber(user_details.work_permit_number !== null);
+
+      setOtherNumbersList(user_details.others || []);
+      setOpenOtherNumber(user_details.others !== null);
+    }
+  }, [user_details]); // Dependency array ensures this runs when user_details changes
+  //office information
+  const [companyId, setCompanyId] = useState("");
+  const [joiningDate, setJoiningDate] = useState("");
+  const [department, setDepartment] = useState("");
+  const [designation, setDesignation] = useState("");
+  const [assign, setAssign] = useState("");
+  const [payslipType, setPayslipType] = useState("");
+  const [attendanceType, setAttendanceType] = useState("");
+  const [employeeType, setEmployeeType] = useState("");
+  // bank information
+  const [paymentType, setPaymentType] = useState("");
+  const [bankName, setBankName] = useState("");
+  const [swiftCode, setSwiftCode] = useState("");
+  const [accountNumber, setAccountNumber] = useState("");
+  //wages setup states
+  const [fixed, isFixed] = useState(true);
+  const [wages, setWages] = useState(null);
+  const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
+  const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
+  const [paidSickLeaveRate, setPaidSickLeaveRate] = useState(null);
+  const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState(null);
+  const [absent, setAbsent] = useState(null);
+  const [doubleOverTimeRate, setDoubleOverTimeRate] = useState(null);
+  const [recuperatedHours, setRecuperatedHours] = useState(null);
+  const [bonus, setBonus] = useState(null);
+  const [overTimeRate, setOverTimeRate] = useState(null);
+  const [holidayRate, setHolidayRate] = useState(null);
+
+  // for us
+  const [userState, setUserState] = useState("");
+  const [userRegion, setUserRegion] = useState("");
+  // for india
+  const [uanNo, setUanNo] = useState("");
+  const [pfNo, setPfNo] = useState("");
+  const [esiNo, setEsiNo] = useState("");
+
+  //get calculation values
+  const companyInfoLS = JSON.parse(localStorage.getItem("companyInfo"));
+  const workDays = companyInfoLS.no_of_working_days_per_week;
+  const workHours = companyInfoLS.working_hours_per_day;
+
+  let payHour = ((workDays * workHours * 52) / 12).toFixed(0);
+
+  useEffect(() => {
+    // Check if wages is updated and fixed is true
+    if (wages !== null && fixed) {
+      // Update other states based on 10% of wages
+      setOrdinaryTimeRate((wages / payHour).toFixed(2));
+      setMaternityLeaveRate((wages / payHour).toFixed(2));
+      setPaidSickLeaveRate((wages / payHour).toFixed(2));
+      setUnPaidSickLeaveRate((wages / payHour).toFixed(2));
+      setAbsent((wages / payHour).toFixed(2));
+      setDoubleOverTimeRate(((wages / payHour) * 2).toFixed(2));
+      setRecuperatedHours((wages / payHour).toFixed(2));
+      setBonus((wages / payHour).toFixed(2));
+      setOverTimeRate(((wages / payHour) * 1.5).toFixed(2));
+      setHolidayRate((wages / payHour).toFixed(2));
+    }
+    // Check if fixed is default and user updated the value of ordinary time rate
+    else if (!fixed && ordinaryTimeRate !== null) {
+      // Update other states based on 10 times more the ordinary time rate
+      setOrdinaryTimeRate(ordinaryTimeRate * 1);
+      setMaternityLeaveRate(ordinaryTimeRate * 1);
+      setPaidSickLeaveRate(ordinaryTimeRate * 1);
+      setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
+      setAbsent(ordinaryTimeRate * 1);
+      setDoubleOverTimeRate(ordinaryTimeRate * 2);
+      setRecuperatedHours(ordinaryTimeRate * 1);
+      setBonus(ordinaryTimeRate * 1);
+      setOverTimeRate(ordinaryTimeRate * 1.5);
+      setHolidayRate(ordinaryTimeRate * 1);
+    }
+  }, [wages, fixed, ordinaryTimeRate]);
+
+  //contract docs
+  const [contractLetter, setContractLetter] = useState(null);
+  const [nid, setNid] = useState(null);
+  const [changeContractLetter, setChangeContractLetter] = useState(null);
+  const [cv, setCv] = useState(null);
+  //official docs
+  const [passport, setPassport] = useState(null);
+  const [visa, setVisa] = useState(null);
+  const [permit, setPermit] = useState(null);
+  const [immigration, setImmigration] = useState(null);
+  //other documents
+  const [otherDocs1, setOtherDocs1] = useState(null);
+  const [otherDocs2, setOtherDocs2] = useState(null);
+  const [otherDocs3, setOtherDocs3] = useState(null);
+  const [otherDocs4, setOtherDocs4] = useState(null);
+  const [otherDocs5, setOtherDocs5] = useState(null);
+  const handleImageChange = (setStateFunction, file) => {
+    setStateFunction(file);
+  };
+  const handleImageDelete = (setStateFunction) => {
+    setStateFunction(null);
+  };
+  //update employee
+  const handleUpdateEmployee = (e) => {
+    setUpdateLoading(true);
+    const formData = new FormData();
+    //user information
+    userImage && formData.append("user_image", userImage);
+    userName && formData.append("name", userName);
+    userEmail && formData.append("email", userEmail);
+    dob && formData.append("date_of_birth", dob);
+    updatedGender && formData.append("gender", updatedGender);
+    userPhone && formData.append("user_phone", userPhone);
+    userArea && formData.append("user_area", userArea);
+    userCity && formData.append("user_city", userCity);
+    userZipCode && formData.append("zip_code", userZipCode);
+    selectedCountry && formData.append("country_id", selectedCountry);
+    userNidNumber && formData.append("national_identity_number", userNidNumber);
+    taxNumber && formData.append("tax_number", taxNumber);
+    socialNumber && formData.append("social_security_number", socialNumber);
+    pensionNumber && formData.append("pension_number", pensionNumber);
+    visaNumber && formData.append("visa_number", visaNumber);
+    workNumber && formData.append("work_permit_number", workNumber);
+    otherNumbersList.length > 0 &&
+      formData.append("others_number", JSON.stringify(otherNumbersList));
+
+    formData.append("state", userState);
+    formData.append("region", userRegion);
+
+    formData.append("uan_no", uanNo);
+    formData.append("pf_no", pfNo);
+    formData.append("esi_no", esiNo);
+
+    //company information
+    companyId && formData.append("company_id", companyId);
+    joiningDate && formData.append("joining_date", joiningDate);
+    department && formData.append("department_id", department);
+    designation && formData.append("designation_id", designation);
+    assign && formData.append("assign_to", assign);
+    payslipType && formData.append("payslip_type", payslipType);
+    attendanceType && formData.append("attendance_type", attendanceType);
+    employeeType && formData.append("employee_type", employeeType);
+
+    //bank information
+    bankName && formData.append("bank_name", bankName);
+    swiftCode && formData.append("bank_bic_or_swift_code", swiftCode);
+    accountNumber && formData.append("bank_iban_or_account_no", accountNumber);
+
+    //wages setup states
+    if (fixed === true) {
+      formData.append("wages", wages);
+    } else {
+      formData.append("wages", null);
+    }
+    formData.append("ordinary_time_rate", ordinaryTimeRate);
+    formData.append("maternity_time_rate", maternityLeaveRate);
+    formData.append("paid_sick_leave_rate", paidSickLeaveRate);
+    formData.append("unpaid_sick_leave_rate", unPaidSickLeaveRate);
+    formData.append("absent", absent);
+    formData.append("double_overtime_rate", doubleOverTimeRate);
+    formData.append("recuperated_hour", recuperatedHours);
+    formData.append("bonus", bonus);
+    formData.append("overtime_rate", overTimeRate);
+    formData.append("holiday_rate", holidayRate);
+
+    //contarct docs
+    contractLetter && formData.append("contract_letter", contractLetter);
+    changeContractLetter &&
+      formData.append("change_contract_letter", changeContractLetter);
+    nid && formData.append("national_id_card", nid);
+    cv && formData.append("cv", cv);
+    //official docs
+    passport && formData.append("passport_file", passport);
+    visa && formData.append("visa", visa);
+    permit && formData.append("work_permit", permit);
+    immigration && formData.append("immigration_application", immigration);
+    //other docs
+    otherDocs1 && formData.append("other_docs_1", otherDocs1);
+    otherDocs2 && formData.append("other_docs_2", otherDocs2);
+    otherDocs3 && formData.append("other_docs_3", otherDocs3);
+    otherDocs4 && formData.append("other_docs_4", otherDocs4);
+    otherDocs5 && formData.append("other_docs_5", otherDocs5);
+
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: formData,
+    };
+    fetch(`${process.env.REACT_APP_API_ROOT}/user/update/${id}`, requestOptions)
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          toast.success(jsonResponse.message);
+          navigate("/company/employee");
+          setUpdateLoading(false);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+            setUpdateLoading(false);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  //get manager
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/user?is_manager=1`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        setManagers(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  // get country list
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/country-list`
+        );
+        const jsonData = await response.json();
+        setCountries(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get individual employee data
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/user/${id}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+
+        setEmployee(jsonData.data);
+        setDepartment(jsonData.data.department_id);
+        setDesignation(jsonData.data.designation_id);
+        setAssign(jsonData.data.assign_to);
+        setUpdatedGender(jsonData.data.user_details.gender);
+        setSalaryItems(jsonData.data.salary_items);
+        setWages(jsonData.data.salary_items[0]?.amount);
+        isFixed(jsonData.data.is_fixed === 1 ? true : false);
+        setOrdinaryTimeRate(jsonData.data.salary_items[1]?.amount);
+      } catch (error) {
+        console.error(error);
+      }
+      setLoading(false);
+    };
+
+    fetchData();
+  }, []);
+
+  //get designation
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/designation`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        setDesignations(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get department
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+        const jsonData = await response.json();
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+        setDepartments(jsonData.data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+  return (
+    <div className="p-24 min-h-screen">
+      {loading ? (
+        <Loader />
+      ) : (
+        <Box sx={{ width: "100%" }} component={Paper}>
+          <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+            <Tabs
+              value={value}
+              onChange={handleChange}
+              textColor="secondary"
+              indicatorColor="secondary"
+              aria-label="basic tabs example"
+              variant="fullWidth"
+            >
+              <Tab label={t("EmployeeInfo")} {...a11yProps(0)} />
+              <Tab label={t("OfficeInfo")} {...a11yProps(1)} />
+              <Tab label={t("ContractDocs")} {...a11yProps(2)} />
+              <Tab label={t("OfficialDocs")} {...a11yProps(3)} />
+              <Tab label={t("OtherDocs")} {...a11yProps(4)} />
+            </Tabs>
+          </Box>
+          {/* personal information data field */}
+          <CustomTabPanel value={value} index={0}>
+            <div>
+              <div className="relative bg-gray-500 rounded-full border h-[150px] w-[150px] overflow-hidden">
+                <img
+                  src={user_details?.user_image}
+                  alt="preview_image"
+                  className="w-full h-full"
+                />
+              </div>
+              <div>
+                <Typography variant="h6" className="font-semibold my-16">
+                  {t("PersonalInformation")}
+                </Typography>
+                <div className="grid sm:grid-cols-2 gap-16">
+                  <TextField
+                    required
+                    label={t("EnterName")}
+                    name="name"
+                    defaultValue={userName ? userName : name}
+                    onChange={(e) => setUserName(e.target.value)}
+                  />
+                  <TextField required value={employee?.customer_id} disabled />
+                  <TextField
+                    required
+                    name="date_of_birth"
+                    type="date"
+                    label={t("EnterDOB")}
+                    defaultValue={dob ? dob : user_details?.date_of_birth}
+                    onChange={(e) => setDob(e.target.value)}
+                    InputLabelProps={{
+                      shrink: true,
+                    }}
+                  />
+                  <FormControl fullWidth>
+                    <InputLabel id="gender-label">Select Gender</InputLabel>
+                    <Select
+                      defaultValue={
+                        updatedGender ? updatedGender : user_details?.gender
+                      }
+                      onChange={(e) => setUpdatedGender(e.target.value)}
+                      labelId="gender-label"
+                      name="gender"
+                      id="gender"
+                      label={t("SelectGender")}
+                    >
+                      <MenuItem value={0}>Female</MenuItem>
+                      <MenuItem value={1}>Male</MenuItem>
+                    </Select>
+                  </FormControl>
+                  <TextField
+                    required
+                    label={t("EnterPhoneNumber")}
+                    name="user_phone"
+                    defaultValue={
+                      userPhone ? userPhone : user_details?.user_phone
+                    }
+                    onChange={(e) => setUserPhone(e.target.value)}
+                  />
+                  <div>
+                    <TextField
+                      required
+                      label="Enter Email"
+                      name="user_email"
+                      defaultValue={email ? email : employee?.email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      onBlur={handleBlur}
+                      fullWidth
+                    />
+                    {emailSuccessMsg !== "" && (
+                      <p className="mt-8 ml-8 text-navy font-semibold">
+                        {" "}
+                        {emailSuccessMsg}{" "}
+                      </p>
+                    )}
+                    {emailErrorMsg !== "" && (
+                      <p className="mt-8 ml-8 text-red-500 font-semibold">
+                        {" "}
+                        {emailErrorMsg}{" "}
+                      </p>
+                    )}
+                  </div>
+                  <Stack spacing={2}>
+                    <Autocomplete
+                      freeSolo
+                      id="free-solo-2-demo"
+                      disableClearable
+                      required
+                      value={
+                        selectedCountry ? selectedCountry.name : country?.name
+                      }
+                      options={coutnries?.map((option) => option.name)}
+                      onChange={handleCountryChange}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          label="Select Country"
+                          InputProps={{
+                            ...params.InputProps,
+                            type: "search",
+                          }}
+                        />
+                      )}
+                    />
+                  </Stack>
+                  {/* united state  */}
+                  {user_details?.country_id === 232 && (
+                    <>
+                      <TextField
+                        required
+                        label="Enter State"
+                        name="user_state"
+                        defaultValue={user_details?.state}
+                        onChange={(e) => setUserState(e.target.value)}
+                      />
+                      <TextField
+                        required
+                        label="Enter Region"
+                        name="user_region"
+                        defaultValue={user_details?.region}
+                        onChange={(e) => setUserRegion(e.target.value)}
+                      />
+                    </>
+                  )}
+                  {/* india  */}
+                  {user_details?.country_id === 100 && (
+                    <>
+                      <TextField
+                        required
+                        label="Enter UAN No"
+                        name="uan_no"
+                        defaultValue={user_details?.uan_no}
+                        onChange={(e) => setUanNo(e.target.value)}
+                      />
+                      <TextField
+                        required
+                        label="Enter PF No"
+                        name="pf_no"
+                        defaultValue={user_details?.pf_no}
+                        onChange={(e) => setPfNo(e.target.value)}
+                      />
+                      <TextField
+                        required
+                        label="Enter ESI No"
+                        name="esi_no"
+                        defaultValue={user_details?.esi_no}
+                        onChange={(e) => setEsiNo(e.target.value)}
+                      />
+                    </>
+                  )}
+                  <TextField
+                    required
+                    label={t("EnterArea")}
+                    name="user_area"
+                    defaultValue={userArea ? userArea : user_details?.user_area}
+                    onChange={(e) => setUserArea(e.target.value)}
+                  />
+                  <TextField
+                    required
+                    label={t("EnterCity")}
+                    name="user_city"
+                    defaultValue={userCity ? userCity : user_details?.user_city}
+                    onChange={(e) => setUserCity(e.target.value)}
+                  />
+                  <TextField
+                    required
+                    label={t("EnterZipCode")}
+                    name="zip_code"
+                    defaultValue={
+                      userZipCode ? userZipCode : user_details?.zip_code
+                    }
+                    onChange={(e) => setUserZipCide(e.target.value)}
+                  />
+                  {/* <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openNID}
+                            onChange={(e) => setOpenNID(e.target.checked)}
+                          />
+                        }
+                        label={t("EnterNIDNumber")}
+                      />
+                    </FormGroup>
+                    {openNID && (
+                      <TextField
+                        label={t("EnterNIDNumber")}
+                        name="nid"
+                        defaultValue={
+                          userNidNumber !== ""
+                            ? userNidNumber
+                            : user_details?.national_identity_number
+                        }
+                        onChange={(e) => setUserNidNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div> */}
+
+                  <TextField
+                    label={t("EnterNIDNumber")}
+                    name="nid"
+                    defaultValue={user_details?.national_identity_number}
+                    onChange={(e) => setUserNidNumber(e.target.value)}
+                    fullWidth
+                  />
+
+                  {/* <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openWorkNumber}
+                            onChange={(e) =>
+                              setOpenWorkNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Work Permit Number"
+                      />
+                    </FormGroup>
+                    {openWorkNumber && (
+                      <TextField
+                        label="Enter Work Permit Number"
+                        defaultValue={
+                          workNumber !== ""
+                            ? workNumber
+                            : user_details?.work_permit_number
+                        }
+                        onChange={(e) => setWorkNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div> */}
+                  <TextField
+                    label="Enter Work Permit Number"
+                    defaultValue={user_details?.work_permit_number}
+                    onChange={(e) => setWorkNumber(e.target.value)}
+                    fullWidth
+                  />
+                  {/* <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openTaxNumber}
+                            onChange={(e) => setOpenTaxNumber(e.target.checked)}
+                          />
+                        }
+                        label="Enter Tax Number"
+                      />
+                    </FormGroup>
+                    {openTaxNumber && (
+                      <TextField
+                        label="Enter Tax Number"
+                        defaultValue={
+                          taxNumber !== ""
+                            ? taxNumber
+                            : user_details?.tax_number
+                        }
+                        onChange={(e) => setTaxNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div> */}
+                  <TextField
+                    label="Enter Tax Number"
+                    defaultValue={user_details?.tax_number}
+                    onChange={(e) => setTaxNumber(e.target.value)}
+                    fullWidth
+                  />
+
+                  {/* <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openVisaNumber}
+                            onChange={(e) =>
+                              setOpenVisaNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Visa Number"
+                      />
+                    </FormGroup>
+                    {openVisaNumber && (
+                      <TextField
+                        label="Enter Visa Number"
+                        value={
+                          visaNumber !== ""
+                            ? visaNumber
+                            : user_details?.visa_number
+                        }
+                        onChange={(e) => setVisaNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div> */}
+
+                  <TextField
+                    label="Enter Visa Number"
+                    value={user_details?.visa_number}
+                    onChange={(e) => setVisaNumber(e.target.value)}
+                    fullWidth
+                  />
+
+                  {/* Social Security Number */}
+                  {/* <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openSocialNumber}
+                            onChange={(e) =>
+                              setOpenSocialNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Social Security Number"
+                      />
+                    </FormGroup>
+                    {openSocialNumber && (
+                      <TextField
+                        label="Enter Social Security Number"
+                        value={
+                          socialNumber !== ""
+                            ? socialNumber
+                            : user_details?.social_security_number
+                        }
+                        onChange={(e) => setSocialNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div> */}
+                  <TextField
+                    label="Enter Social Security Number"
+                    value={user_details?.social_security_number}
+                    onChange={(e) => setSocialNumber(e.target.value)}
+                    fullWidth
+                  />
+
+                  {/* Pension Number */}
+                  {/* <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openPensionNumber}
+                            onChange={(e) =>
+                              setOpenPensionNumber(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Pension Number"
+                      />
+                    </FormGroup>
+                    {openPensionNumber && (
+                      <TextField
+                        label="Enter Pension Number"
+                        value={
+                          pensionNumber !== ""
+                            ? pensionNumber
+                            : user_details?.pension_number
+                        }
+                        onChange={(e) => setPensionNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div> */}
+
+                  <TextField
+                    label="Enter Pension Number"
+                    value={
+                      pensionNumber !== ""
+                        ? pensionNumber
+                        : user_details?.pension_number
+                    }
+                    onChange={(e) => setPensionNumber(e.target.value)}
+                    fullWidth
+                  />
+
+                  {/* <div className="flex flex-col gap-8">
+                    <div className="flex justify-between">
+                      <FormGroup>
+                        <FormControlLabel
+                          control={
+                            <Switch
+                              checked={openOtherNumber}
+                              onChange={(e) =>
+                                setOpenOtherNumber(e.target.checked)
+                              }
+                            />
+                          }
+                          label="If you have any extra documents number, please enter here."
+                        />
+                      </FormGroup>
+                      <Button
+                        onClick={handleOpen}
+                        variant="contained"
+                        disabled={otherNumbersList?.length === 0}
+                        color="secondary"
+                        size="small"
+                      >
+                        View
+                      </Button>
+                    </div>
+
+                    {openOtherNumber && (
+                      <div className="flex gap-8 items-center">
+                        <TextField
+                          required
+                          label="Enter Other Document Name"
+                          value={otherNumberName}
+                          onChange={(e) => setOtherNumberName(e.target.value)}
+                          fullWidth
+                        />
+                        <TextField
+                          required
+                          label="Enter Other Document Number"
+                          value={otherNumber}
+                          onChange={(e) => setOtherNumber(e.target.value)}
+                          fullWidth
+                        />
+                        <Button
+                          variant="contained"
+                          color="secondary"
+                          type="submit"
+                          onClick={handleAddNumber}
+                          disabled={
+                            otherNumber === "" || otherNumberName === ""
+                          }
+                        >
+                          Add
+                        </Button>
+                      </div>
+                    )}
+
+                    <Modal
+                      open={open}
+                      onClose={handleClose}
+                      aria-labelledby="modal-modal-title"
+                      aria-describedby="modal-modal-description"
+                    >
+                      <Box sx={style}>
+                        <p className="font-semibold">
+                          Extra documents name & numbers
+                        </p>
+                        <TableContainer className="rounded-xl my-8">
+                          <Table
+                            aria-label="simple table"
+                            className="rounded-xl"
+                          >
+                            <TableHead className="bg-navy">
+                              <TableRow>
+                                <TableCell className="text-white">SL</TableCell>
+                                <TableCell className="text-white">
+                                  Document name
+                                </TableCell>
+                                <TableCell className="text-white">
+                                  Document number
+                                </TableCell>
+                                <TableCell className="text-white">
+                                  Action
+                                </TableCell>
+                              </TableRow>
+                            </TableHead>
+                            <TableBody>
+                              {otherNumbersList?.map((row, i) => (
+                                <TableRow key={i}>
+                                  <TableCell className="border-b border-navy">
+                                    {i + 1}
+                                  </TableCell>
+                                  <TableCell className="border-b border-navy">
+                                    {row.type}
+                                  </TableCell>
+                                  <TableCell className="border-b border-navy">
+                                    {row.value}
+                                  </TableCell>
+                                  <TableCell className="border-b border-navy">
+                                    <Button
+                                      variant="contained"
+                                      color="error"
+                                      size="small"
+                                      onClick={() => handleRemoveNumber(i)}
+                                    >
+                                      Remove
+                                    </Button>
+                                  </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                          </Table>
+                        </TableContainer>
+                        <Button
+                          variant="contained"
+                          color="error"
+                          onClick={handleClose}
+                          size="small"
+                        >
+                          Close
+                        </Button>
+                      </Box>
+                    </Modal>
+                  </div> */}
+                </div>
+                <div className="flex justify-center mt-24">
+                  <Button
+                    variant="contained"
+                    color="secondary"
+                    onClick={() => setValue(1)}
+                    disabled={emailErrorMsg !== ""}
+                  >
+                    {t("Next")}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </CustomTabPanel>
+          {/* office information data field */}
+          <CustomTabPanel value={value} index={1}>
+            <div>
+              <Typography variant="h6" className="font-semibold mb-16">
+                {t("CompanyInformation")}
+              </Typography>
+              <div className="grid sm:grid-cols-2 gap-16">
+                <TextField
+                  name="joining_date"
+                  type="date"
+                  label={t("EnterJoiningDate")}
+                  defaultValue={
+                    joiningDate ? joiningDate : user_details?.joining_date
+                  }
+                  onChange={(e) => setJoiningDate(e.target.value)}
+                />
+                <FormControl fullWidth>
+                  <InputLabel id="department-label">
+                    {t("EnterDepartment")}
+                  </InputLabel>
+                  <Select
+                    labelId="department-label"
+                    id="department_id"
+                    label={t("EnterDepartment")}
+                    defaultValue={department ? department : department_id}
+                    onChange={(e) => setDepartment(e.target.value)}
+                  >
+                    {departments.map((e, i) => (
+                      <MenuItem key={i} value={e.id}>
+                        {e.department_name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="department-label">
+                    {"Select Payslip Type"}
+                  </InputLabel>
+                  <Select
+                    labelId="department-label"
+                    id="department_id"
+                    label={"Select Payslip Type"}
+                    defaultValue={
+                      employee?.employee_type
+                        ? employee?.employee_type
+                        : employeeType
+                    }
+                    onChange={(e) => setEmployeeType(e.target.value)}
+                  >
+                    <MenuItem value={"1"}>Full Time</MenuItem>
+                    <MenuItem value={"2"}>Part Time</MenuItem>
+                    <MenuItem value={"3"}>Flexible Time</MenuItem>
+                    <MenuItem value={"4"}>Contractual</MenuItem>
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="designation-label">
+                    {t("EnterDesignation")}
+                  </InputLabel>
+                  <Select
+                    defaultValue={designation ? designation : designation_id}
+                    labelId="designation-label"
+                    id="designation_id"
+                    label={t("EnterDesignation")}
+                    onChange={(e) => setDesignation(e.target.value)}
+                  >
+                    {designations.map((e, i) => (
+                      <MenuItem key={i} value={e.id}>
+                        {e.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="assign-label">Line Manager</InputLabel>
+                  <Select
+                    value={assign}
+                    onChange={(e) => setAssign(e.target.value)}
+                    labelId="assign-label"
+                    id="assign_to"
+                    label="Line Manager"
+                  >
+                    {managers.map((e, i) => (
+                      <MenuItem key={i} value={e.id}>
+                        {e.name}
+                      </MenuItem>
+                    ))}
+                  </Select>
+                </FormControl>
+                <FormControl fullWidth>
+                  <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
+                  <Select
+                    defaultValue={
+                      payslipType ? payslipType : user_details?.payslip_type
+                    }
+                    onChange={(e) => setPayslipType(e.target.value)}
+                    labelId="payslip-label"
+                    name="payslip"
+                    id="payslip"
+                    label={t("PayslipType")}
+                    required
+                  >
+                    <MenuItem value={1}>Universal</MenuItem>
+                    <MenuItem value={2}>French</MenuItem>
+                    <MenuItem value={3}>UK</MenuItem>
+                    <MenuItem value={4}>USA</MenuItem>
+                    <MenuItem value={5}>India</MenuItem>
+                  </Select>
+                </FormControl>
+
+                <FormControl fullWidth>
+                  <InputLabel id="attendance-label">Attendance Type</InputLabel>
+                  <Select
+                    defaultValue={
+                      attendanceType
+                        ? attendanceType
+                        : user_details?.attendance_type
+                    }
+                    onChange={(e) => setAttendanceType(e.target.value)}
+                    labelId="attendance-label"
+                    name="attendance"
+                    id="attendance"
+                    label="Attendance Type"
+                    required
+                  >
+                    <MenuItem value={1}>Web</MenuItem>
+                    <MenuItem value={2}>Machine</MenuItem>
+                  </Select>
+                </FormControl>
+              </div>
+              <div>
+                <Typography variant="h6" className="font-semibold my-16">
+                  {t("BankInformation")}
+                </Typography>
+                <div className="grid sm:grid-cols-2 gap-16">
+                  {/* <FormControl fullWidth>
+                    <InputLabel id="payment-type-label">
+                      Payment Type
+                    </InputLabel>
+                    <Select
+                      defaultValue={paymentType ? paymentType : 0}
+                      // user_details?.payment_type
+                      onChange={(e) => setPaymentType(e.target.value)}
+                      labelId="payment-type-label"
+                      name="payment_type"
+                      id="payment_type"
+                      label="Payment Type"
+                    >
+                      <MenuItem value={0}>Hourly</MenuItem>
+                      <MenuItem value={1}>Weekly</MenuItem>
+                      <MenuItem value={2}>Monthly</MenuItem>
+                    </Select>
+                  </FormControl> */}
+                  <TextField
+                    label={t("EnterBankName")}
+                    name="bank_name"
+                    defaultValue={bankName ? bankName : user_details?.bank_name}
+                    onChange={(e) => setBankName(e.target.value)}
+                  />
+                  <TextField
+                    label={t("EnterSwiftCode")}
+                    name="bank_bic_or_swift_code"
+                    defaultValue={
+                      swiftCode
+                        ? swiftCode
+                        : user_details?.bank_bic_or_swift_code
+                    }
+                    onChange={(e) => setSwiftCode(e.target.value)}
+                  />
+                  <TextField
+                    label={t("EnterAccountNumber")}
+                    name="bank_iban_or_account_no"
+                    defaultValue={
+                      accountNumber
+                        ? accountNumber
+                        : user_details?.bank_iban_or_account_no
+                    }
+                    onChange={(e) => setAccountNumber(e.target.value)}
+                  />
+                </div>
+              </div>
+              {/* wages setup start here  */}
+              <div>
+                <Typography variant="h6" className="font-semibold my-16">
+                  {t("WagesSetup")}
+                </Typography>
+                <div className="flex flex-col sm:flex-row gap-16 text-[14px] mb-16">
+                  <div className="flex items-center gap-4 w-1/2">
+                    <input
+                      checked={fixed}
+                      type="checkbox"
+                      id="role"
+                      name="role"
+                      onChange={(e) => isFixed(e.target.checked)}
+                    />
+                    <p>{t("WagesSetup(FixedPay)")}</p>
+                  </div>
+                  {fixed && (
+                    <TextField
+                      label="Enter Amount"
+                      className="w-full sm:w-1/2"
+                      value={wages}
+                      onChange={(e) => setWages(e.target.value)}
+                      type="number"
+                    />
+                  )}
+                </div>
+                <div className="grid sm:grid-cols-2 gap-16">
+                  <TextField
+                    label={t("Ordinary")}
+                    name="Ordinary Time Rate (Per HR)"
+                    value={
+                      ordinaryTimeRate
+                        ? ordinaryTimeRate
+                        : salaryItems[1]?.amount
+                    }
+                    onChange={(e) => setOrdinaryTimeRate(e.target.value)}
+                    type="number"
+                  />
+                  <TextField
+                    label={t("Maternity")}
+                    name="MATERNITY LEAVE RATE (PER HR)"
+                    value={
+                      maternityLeaveRate
+                        ? maternityLeaveRate
+                        : salaryItems[2]?.amount
+                    }
+                    type="number"
+                    onChange={(e) => setMaternityLeaveRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("PaidSick")}
+                    name="PAID SICK LEAVE RATE (PER HR)"
+                    value={
+                      paidSickLeaveRate
+                        ? paidSickLeaveRate
+                        : salaryItems[3]?.amount
+                    }
+                    type="number"
+                    onChange={(e) => setPaidSickLeaveRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("UnPaidSick")}
+                    name="UNPAID SICK LEAVE RATE (PER HR)"
+                    value={
+                      unPaidSickLeaveRate
+                        ? unPaidSickLeaveRate
+                        : salaryItems[4]?.amount
+                    }
+                    type="number"
+                    onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("Absent")}
+                    name="ABSENT"
+                    value={absent ? absent : salaryItems[6]?.amount}
+                    type="number"
+                    onChange={(e) => setAbsent(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("DoubleOvertime")}
+                    name="DOUBLE OVERTIME RATE (PER HR)"
+                    value={
+                      doubleOverTimeRate
+                        ? doubleOverTimeRate
+                        : salaryItems[9]?.amount
+                    }
+                    type="number"
+                    onChange={(e) => setDoubleOverTimeRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("RecuperatedHours")}
+                    name="RECUPERATED HOURS (PER HR)"
+                    value={
+                      recuperatedHours
+                        ? recuperatedHours
+                        : salaryItems[10]?.amount
+                    }
+                    type="number"
+                    onChange={(e) => setRecuperatedHours(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("Bonus")}
+                    name="BONUS (PER HR)"
+                    value={bonus ? bonus : salaryItems[7]?.amount}
+                    type="number"
+                    onChange={(e) => setBonus(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("Overtime")}
+                    name="OVERTIME RATE (PER HR)"
+                    value={overTimeRate ? overTimeRate : salaryItems[8]?.amount}
+                    type="number"
+                    onChange={(e) => setOverTimeRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                  <TextField
+                    label={t("HolidayRate")}
+                    name="HOLIDAY RATE (PER HR)"
+                    value={holidayRate ? holidayRate : salaryItems[5]?.amount}
+                    type="number"
+                    onChange={(e) => setHolidayRate(e.target.value)}
+                    // inputProps={{ readOnly: true }}
+                  />
+                </div>
+              </div>
+              <div className="flex justify-center mt-24 gap-8">
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => setValue(0)}
+                >
+                  {t("Prev")}
+                </Button>
+                <Button
+                  variant="contained"
+                  color="secondary"
+                  onClick={() => setValue(2)}
+                >
+                  {t("Next")}
+                </Button>
+              </div>
+              {/* <div className="flex justify-end">
+                <Button
+                  variant="contained"
+                  color="success"
+                  onClick={handleUpdateEmployee}
+                  className="flex gap-4 items-center"
+                  disabled={updateLoading}
+                >
+                  {t("Update")}
+                  {updateLoading && <MoonLoader size={14} color="#ffffff" />}
+                </Button>
+              </div> */}
+            </div>
+          </CustomTabPanel>
+          {/* contract documents */}
+          <CustomTabPanel value={value} index={2}>
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+              {[
+                {
+                  state: nid,
+                  setState: setNid,
+                  label: t("NationalIDCard"),
+                  data: contractDocs?.find((c) => c.item_type === 2),
+                },
+                {
+                  state: cv,
+                  setState: setCv,
+                  label: t("CV/Resume"),
+                  data: contractDocs?.find((c) => c.item_type === 3),
+                },
+                {
+                  state: contractLetter,
+                  setState: setContractLetter,
+                  label: t("ContractLetter"),
+                  data: contractDocs?.find((c) => c.item_type === 1),
+                },
+                {
+                  state: changeContractLetter,
+                  setState: setChangeContractLetter,
+                  label: t("ChangeContractLetter"),
+                  data: contractDocs?.find((c) => c.item_type === 4),
+                },
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col gap-8 p-8 items-center"
+                >
+                  <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
+                    {item.state ? (
+                      <>
+                        {!(
+                          item.state?.name?.endsWith(".pdf") ||
+                          item.state?.name?.endsWith(".doc") ||
+                          item.state?.name?.endsWith(".docx")
+                        ) && <img src={URL.createObjectURL(item.state)} />}
+                      </>
+                    ) : (
+                      <>
+                        {!(
+                          item.data?.file_name?.endsWith(".pdf") ||
+                          item.data?.file_name?.endsWith(".doc") ||
+                          item.data?.file_name?.endsWith(".docx")
+                        ) && <img src={item.data?.file_name} />}
+                      </>
+                    )}
+                    <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                      <div className="flex gap-2 items-center">
+                        {item.data?.file_name && (
+                          <Link
+                            to={item.data?.file_name}
+                            target="_blank"
+                            className="p-4 rounded-full"
+                          >
+                            <VisibilityIcon className="text-navy" />
+                          </Link>
+                        )}
+
+                        <label
+                          htmlFor={`image_${index}`}
+                          className="p-4 rounded-full shadow bg-orange-200"
+                        >
+                          <UploadFileIcon className="cursor-pointer text-orange-500" />
+                        </label>
+                        {!item.data?.file_name && (
+                          <button
+                            onClick={() => handleImageDelete(item.setState)}
+                            className="p-4 rounded-full shadow bg-red-200"
+                          >
+                            <DeleteIcon className="text-red-600" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <input
+                      type="file"
+                      id={`image_${index}`}
+                      accept="image/jpeg, image/jpg, image/png, .doc, .docx, .pdf"
+                      onChange={(e) =>
+                        handleImageChange(item.setState, e.target.files[0])
+                      }
+                      name="user_image"
+                      className="hidden"
+                    />
+                  </div>
+                  {item?.state?.name && <p>{item?.state?.name}</p>}
+                  <p className="font-semibold">{item.label}</p>
+                </div>
+              ))}
+            </section>
+            <div className="flex justify-center mt-24 gap-8">
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => setValue(1)}
+              >
+                {t("Prev")}
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => setValue(3)}
+              >
+                {t("Next")}
+              </Button>
+            </div>
+            {/* <div className="flex justify-end">
+              <Button
+                variant="contained"
+                color="success"
+                onClick={handleUpdateEmployee}
+                className="flex gap-4 items-center"
+                disabled={updateLoading}
+              >
+                {t("Update")}
+                {updateLoading && <MoonLoader size={14} color="#ffffff" />}
+              </Button>
+            </div> */}
+          </CustomTabPanel>
+          {/* officials documents */}
+          <CustomTabPanel value={value} index={3}>
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+              {[
+                {
+                  state: passport,
+                  setState: setPassport,
+                  label: t("Passport"),
+                  data: officialDocs?.find((c) => c.item_type === 1),
+                },
+                {
+                  state: visa,
+                  setState: setVisa,
+                  label: t("Visa"),
+                  data: officialDocs?.find((c) => c.item_type === 2),
+                },
+                {
+                  state: permit,
+                  setState: setPermit,
+                  label: t("Permit"),
+                  data: officialDocs?.find((c) => c.item_type === 3),
+                },
+                {
+                  state: immigration,
+                  setState: setImmigration,
+                  label: t("Immigration"),
+                  data: officialDocs?.find((c) => c.item_type === 4),
+                },
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col gap-8 p-8 items-center"
+                >
+                  <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
+                    {item.state ? (
+                      <>
+                        {!(
+                          item.state?.name?.endsWith(".pdf") ||
+                          item.state?.name?.endsWith(".doc") ||
+                          item.state?.name?.endsWith(".docx")
+                        ) && <img src={URL.createObjectURL(item.state)} />}
+                      </>
+                    ) : (
+                      <>
+                        {!(
+                          item.data?.file_name?.endsWith(".pdf") ||
+                          item.data?.file_name?.endsWith(".doc") ||
+                          item.data?.file_name?.endsWith(".docx")
+                        ) && <img src={item.data?.file_name} />}
+                      </>
+                    )}
+                    <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                      <div className="flex gap-2 items-center">
+                        {item.data?.file_name && (
+                          <Link
+                            to={item.data?.file_name}
+                            target="_blank"
+                            className="p-4 rounded-full"
+                          >
+                            <VisibilityIcon className="text-navy" />
+                          </Link>
+                        )}
+                        <label
+                          htmlFor={`image_${index}`}
+                          className="p-4 rounded-full shadow bg-orange-200"
+                        >
+                          <UploadFileIcon className="cursor-pointer text-orange-500" />
+                        </label>
+                        {!item.data?.file_name && (
+                          <button
+                            onClick={() => handleImageDelete(item.setState)}
+                            className="p-4 rounded-full shadow bg-red-200"
+                          >
+                            <DeleteIcon className="text-red-600" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <input
+                      type="file"
+                      id={`image_${index}`}
+                      accept="image/jpeg, image/jpg, image/png, .doc, .docx, .pdf"
+                      onChange={(e) =>
+                        handleImageChange(item.setState, e.target.files[0])
+                      }
+                      name="user_image"
+                      className="hidden"
+                    />
+                  </div>
+                  {item?.state?.name && <p>{item?.state?.name}</p>}
+                  <p className="font-semibold">{item.label}</p>
+                </div>
+              ))}
+            </section>
+            <div className="flex justify-center mt-24 gap-8">
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => setValue(2)}
+              >
+                {t("Prev")}
+              </Button>
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => setValue(4)}
+              >
+                {t("Next")}
+              </Button>
+            </div>
+            {/* <div className="flex justify-end">
+              <Button
+                variant="contained"
+                color="success"
+                onClick={handleUpdateEmployee}
+                className="flex gap-4 items-center"
+                disabled={updateLoading}
+              >
+                {t("Update")}
+                {updateLoading && <MoonLoader size={14} color="#ffffff" />}
+              </Button>
+            </div> */}
+          </CustomTabPanel>
+          {/* Other documents */}
+          <CustomTabPanel value={value} index={4}>
+            <section className="grid grid-cols-1 sm:grid-cols-3 gap-16">
+              {[
+                {
+                  state: otherDocs1,
+                  setState: setOtherDocs1,
+                  label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 1),
+                },
+                {
+                  state: otherDocs2,
+                  setState: setOtherDocs2,
+                  label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 2),
+                },
+                {
+                  state: otherDocs3,
+                  setState: setOtherDocs3,
+                  label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 3),
+                },
+                {
+                  state: otherDocs4,
+                  setState: setOtherDocs4,
+                  label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 4),
+                },
+                {
+                  state: otherDocs5,
+                  setState: setOtherDocs5,
+                  label: t("OtherDocument"),
+                  data: otherDocs?.find((c) => c.item_type === 5),
+                },
+              ].map((item, index) => (
+                <div
+                  key={index}
+                  className="flex flex-col gap-8 p-8 items-center"
+                >
+                  <div className="relative bg-gray-400 h-[200px] w-[200px] overflow-hidden shadow">
+                    {item.state ? (
+                      <>
+                        {!(
+                          item.state?.name?.endsWith(".pdf") ||
+                          item.state?.name?.endsWith(".doc") ||
+                          item.state?.name?.endsWith(".docx")
+                        ) && <img src={URL.createObjectURL(item.state)} />}
+                      </>
+                    ) : (
+                      <>
+                        {!(
+                          item.data?.file_name?.endsWith(".pdf") ||
+                          item.data?.file_name?.endsWith(".doc") ||
+                          item.data?.file_name?.endsWith(".docx")
+                        ) && <img src={item.data?.file_name} />}
+                      </>
+                    )}
+                    <div className="absolute top-0 h-full w-full flex justify-center items-center">
+                      <div className="flex gap-2 items-center">
+                        {item.data?.file_name && (
+                          <Link
+                            to={item.data?.file_name}
+                            target="_blank"
+                            className="p-4 rounded-full"
+                          >
+                            <VisibilityIcon className="text-navy" />
+                          </Link>
+                        )}
+                        <label
+                          htmlFor={`image_${index}`}
+                          className="p-4 rounded-full shadow bg-orange-200"
+                        >
+                          <UploadFileIcon className="cursor-pointer text-orange-500" />
+                        </label>
+                        {!item.data?.file_name && (
+                          <button
+                            onClick={() => handleImageDelete(item.setState)}
+                            className="p-4 rounded-full shadow bg-red-200"
+                          >
+                            <DeleteIcon className="text-red-600" />
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <input
+                      type="file"
+                      id={`image_${index}`}
+                      accept="image/jpeg, image/jpg, image/png, .doc, .docx, .pdf"
+                      onChange={(e) =>
+                        handleImageChange(item.setState, e.target.files[0])
+                      }
+                      name="user_image"
+                      className="hidden"
+                    />
+                  </div>
+                  {item?.state?.name && <p>{item?.state?.name}</p>}
+                  <p className="font-semibold">{item.label}</p>
+                </div>
+              ))}
+            </section>
+            <div className="flex justify-center mt-24 gap-8">
+              <Button
+                variant="contained"
+                color="secondary"
+                onClick={() => setValue(3)}
+              >
+                {t("Prev")}
+              </Button>
+            </div>
+            {/* <div className="flex justify-end">
+              <Button
+                variant="contained"
+                color="success"
+                onClick={handleUpdateEmployee}
+                className="flex gap-4 items-center"
+                disabled={updateLoading}
+              >
+                {t("Update")}
+                {updateLoading && <MoonLoader size={14} color="#ffffff" />}
+              </Button>
+            </div> */}
+          </CustomTabPanel>
+        </Box>
+      )}
+    </div>
+  );
+}

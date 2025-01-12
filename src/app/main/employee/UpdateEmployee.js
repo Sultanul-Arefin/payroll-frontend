@@ -659,7 +659,7 @@ export default function UpdateEmployee() {
                     alt="preview_image"
                   />
                 ) : (
-                  <img src={user_details?.user_image} alt="preview_image" />
+                  <img src={user_details?.user_image} alt="preview_image" className="w-full h-full" />
                 )}
                 <div className="absolute top-0 h-full w-full flex justify-center items-center">
                   <div className="flex gap-2">

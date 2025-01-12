@@ -312,6 +312,11 @@ export default function EmployeeDetails() {
                 <hr />
                 <p>
                   {" "}
+                  <span className="font-semibold">Name:</span>{" "}
+                  {employee?.assign_to_name}
+                </p>
+                <p>
+                  {" "}
                   <span className="font-semibold">Department:</span>{" "}
                   {employee?.department_name}
                 </p>
