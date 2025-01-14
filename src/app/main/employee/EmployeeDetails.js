@@ -17,7 +17,7 @@ import {
   DialogContent,
   DialogTitle,
   Slide,
-  TextField, 
+  TextField,
 } from "@mui/material";
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -187,10 +187,9 @@ export default function EmployeeDetails() {
                 <p className="font-semibold">{employee?.name}</p>
                 <p>{employee?.customer_id}</p>
                 <Link
-                  className="px-8 py-4 bg-navy rounded shadow"
                   to={`/company/update-employee/${employee?.id}`}
                 >
-                  <span className="text-white">Update</span>
+                  <Button variant="contained" color="secondary" size="small">Update</Button>
                 </Link>
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">
@@ -313,7 +312,7 @@ export default function EmployeeDetails() {
                 <p>
                   {" "}
                   <span className="font-semibold">Name:</span>{" "}
-                  {employee?.assign_to_name}
+                  {employee?.company_name}
                 </p>
                 <p>
                   {" "}
@@ -352,17 +351,24 @@ export default function EmployeeDetails() {
                 </p>
               </Paper>
             </div>
-            <div className="flex items-center gap-8">
-              <p className="text-xl font-semibold">Salary Details</p>
-              {videos !== null && (
-                <Button
-                  target="_blank"
-                  component={Link}
-                  to={videos[3]?.video_link}
-                >
-                  <YouTubeIcon color="error" />
+            <div className="flex justify-between">
+              <div className="flex items-center gap-8">
+                <p className="text-xl font-semibold">Salary Details</p>
+                {videos !== null && (
+                  <Button
+                    target="_blank"
+                    component={Link}
+                    to={videos[3]?.video_link}
+                  >
+                    <YouTubeIcon color="error" />
+                  </Button>
+                )}
+              </div>
+              <Link to="/payroll/create-payslip-item">
+                <Button variant="contained" color="secondary">
+                  Create Payslip Item
                 </Button>
-              )}
+              </Link>
             </div>
             <TableContainer component={Paper} className="p-24">
               <Table

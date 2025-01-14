@@ -21,8 +21,8 @@ export default function CreatePayslipItems() {
   const [isPercentage, setIsPercentage] = useState(false);
   const [serviceId, setServiceId] = useState("");
   const [taxType, setTaxType] = useState("");
-  const [startPercentage, setStartPercentage] = useState("");
-  const [endPercentage, setEndPercentage] = useState("");
+  const [startPercentage, setStartPercentage] = useState(null);
+  const [endPercentage, setEndPercentage] = useState(null);
   const [amount, setAmount] = useState(null);
   const [companyDeduction, setCompanyDeduction] = useState(null);
   const [employeeDeduction, setEmployeeDeduction] = useState(null);
@@ -54,7 +54,7 @@ export default function CreatePayslipItems() {
     if (!serviceId) return;
     let url = `${process.env.REACT_APP_API_ROOT}/salary-items/${serviceId}`;
     if (selectedCountry !== "") {
-      url = `${process.env.REACT_APP_API_ROOT}/salary-items/${serviceId}?country_id=${selectedCountry}`;
+      url = `${process.env.REACT_APP_API_ROOT}/salary-items/${serviceId}&country_id=${selectedCountry}`;
     }
     if (serviceId === 5 && taxType !== "") {
       url = `${url}?tax_type=${taxType}`;
@@ -236,8 +236,6 @@ export default function CreatePayslipItems() {
       };
     }
 
-    console.log(postData);
-
     const requestOptions = {
       method: "POST",
       headers: {
@@ -393,7 +391,6 @@ export default function CreatePayslipItems() {
             </FormControl>
           </div>
         </div>
-
         {serviceId === 5 && taxType === "threshold" && (
           <div className="flex flex-col sm:flex-row gap-16 mt-16">
             <TextField
@@ -412,24 +409,38 @@ export default function CreatePayslipItems() {
             />
           </div>
         )}
-
-        <div className="flex gap-4 text-[14px] mt-16">
-          <p>{t("IssuedTo")}</p>
-          <div className="flex items-center gap-4">
-            <input
-              checked={isGeneral}
-              type="checkbox"
-              id="role"
-              name="role"
-              onChange={(e) => setIsGeneral(e.target.checked)}
-            />
-            <p>{t("GeneralorIndividual")}</p>
-          </div>
-        </div>
+        
 
         <div className="mt-16">
           {serviceId === 7 || serviceId === 8 ? (
-            <></>
+            <div className="flex gap-4 text-[14px] mt-16">
+              <div className="flex items-center gap-4">
+                <input
+                  checked={isAmount}
+                  type="checkbox"
+                  id="amount-checkbox"
+                  name="amount-checkbox"
+                  onChange={(e) => {
+                    setIsAmount(e.target.checked);
+                    setIsPercentage(!e.target.checked);
+                  }}
+                />
+                <p>Amount</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <input
+                  checked={isPercentage}
+                  type="checkbox"
+                  id="percentage-checkbox"
+                  name="percentage-checkbox"
+                  onChange={(e) => {
+                    setIsPercentage(e.target.checked);
+                    setIsAmount(!e.target.checked);
+                  }}
+                />
+                <p>Percentage</p>
+              </div>
+            </div>
           ) : (
             <>
               {(serviceId !== 5 || (serviceId === 5 && taxType !== "")) && (
@@ -482,6 +493,20 @@ export default function CreatePayslipItems() {
           )}
         </div>
 
+        <div className="flex gap-4 text-[14px] mt-16">
+          <p>{t("IssuedTo")}</p>
+          <div className="flex items-center gap-4">
+            <input
+              checked={isGeneral}
+              type="checkbox"
+              id="role"
+              name="role"
+              onChange={(e) => setIsGeneral(e.target.checked)}
+            />
+            <p>{t("GeneralorIndividual")}</p>
+          </div>
+        </div>
+
         {isGeneral === false && (
           <div className="flex flex-col sm:flex-row gap-16 mt-16">
             <FormControl fullWidth className="">
@@ -524,7 +549,6 @@ export default function CreatePayslipItems() {
             </FormControl>
           </div>
         )}
-
         <div className="flex flex-col sm:flex-row gap-16 mt-16">
           {(serviceId === 7 || serviceId === 8) && (
             <TextField
@@ -556,7 +580,6 @@ export default function CreatePayslipItems() {
             />
           )}
         </div>
-
         <div className="mt-16 flex gap-8 items-center">
           <Button
             variant="contained"

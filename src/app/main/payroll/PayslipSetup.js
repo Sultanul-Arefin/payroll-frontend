@@ -31,7 +31,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `${process.env.REACT_APP_API_ROOT}/employee-salary-items?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
+          `${process.env.REACT_APP_API_ROOT}/employee-salary-items?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}&working_hours=${payslipUser.working_hours}&maternity_leave=${payslipUser.maternity_leave}&sick_leave=${payslipUser.sick_leave}&absent=${payslipUser.absent}&overtime=${payslipUser.overtime}&double_overtime=${payslipUser.double_overtime}&bonus=${payslipUser.bonus}&annual_leave=${payslipUser.annual_leave}&recuperated_hours=${payslipUser.recuperated_hours}&unpaid_sick_leave=${payslipUser.unpaid_sick_leave}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -59,7 +59,7 @@ export default function PayslipSetup() {
       setLoading(true);
       try {
         const response = await fetch(
-          `${process.env.REACT_APP_API_ROOT}/employee-salary-items-calculation?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}`,
+          `${process.env.REACT_APP_API_ROOT}/employee-salary-items-calculation?employee_id=${id}&from_date=${payslipUser.from_date}&to_date=${payslipUser.to_date}&payment_date=${payslipUser.payment_date}&working_hours=${payslipUser.working_hours}&maternity_leave=${payslipUser.maternity_leave}&sick_leave=${payslipUser.sick_leave}&absent=${payslipUser.absent}&overtime=${payslipUser.overtime}&double_overtime=${payslipUser.double_overtime}&bonus=${payslipUser.bonus}&annual_leave=${payslipUser.annual_leave}&recuperated_hours=${payslipUser.recuperated_hours}&unpaid_sick_leave=${payslipUser.unpaid_sick_leave}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,

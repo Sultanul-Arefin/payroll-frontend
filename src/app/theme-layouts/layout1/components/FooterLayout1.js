@@ -27,13 +27,13 @@ function FooterLayout1(props) {
           Copyright BFIN IT Company
         </Toolbar> */}
 
-        <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
-          Copyright Staff Matters
-        </Toolbar>
-
         {/* <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
-          Copyright Unay HR Soft
+          Copyright Staff Matters
         </Toolbar> */}
+
+        <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
+          Copyright Unay HR Soft
+        </Toolbar>
       </AppBar>
     </ThemeProvider>
   );

@@ -51,37 +51,108 @@ export default function UkPayslip() {
     fetchData();
   }, []);
   return (
-    <section className="p-12 md:p-24 md:container md:mx-auto">
+    <section className="p-12 md:p-24 md:mx-auto md:container">
       {loader ? (
         <Loader />
       ) : (
         <>
           <div className="mx-12 md:mx-24">
-            <table className="min-w-full mt-12 overflow-x-scroll">
-              <thead className="bg-blue-gray-A700">
-                <tr>
-                  <td className="text-white p-6 text-center ">
-                    {" "}
-                    {viewsData?.others?.id}{" "}
-                  </td>
-                  <td className="text-white p-6 text-center ">
-                    {viewsData?.user_info?.name}
-                  </td>
-                  <td className="text-white p-6 text-center ">
-                    {viewsData?.others?.payment_date}
-                  </td>
-                </tr>
-              </thead>
-              <tbody className="bg-white">
-                <tr className="border-b-2">
-                  <td className="p-6 text-center border-l-2">
-                    {viewsData?.company_info?.company_name}
-                  </td>
-                  <td className="p-6 text-center border-l-2">Tax Week 12</td>
-                  <td className="p-6 text-center border-x-2">CN Payroll</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="flex gap-8 mt-12">
+              <div className="w-1/2 bg-white  shadow p-16">
+                <h5 className="text-xl font-semibold">Company Information</h5>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Company Name:</span>{" "}
+                  {viewsData?.company_info?.company_name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Company Email:</span>{" "}
+                  {viewsData?.company_info?.company_email}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Company Address:</span>{" "}
+                  {viewsData?.company_info?.company_address}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Pay Method:</span> BACS
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Pay Date:</span>{" "}
+                  {viewsData?.others?.payment_date}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Pay Period:</span>{" "}
+                  {viewsData?.user_info?.pay_period}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Tax Code:</span>{" "}
+                  {viewsData?.user_info?.tax_number}{" "}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">NI Number:</span>{" "}
+                  {viewsData?.user_info?.national_insurance_number}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">NI Categorey:</span>{" "}
+                </p>
+              </div>
+              <div className="w-1/2 bg-white  shadow p-16">
+                <h5 className="text-xl font-semibold">Employee Information</h5>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Name:</span>{" "}
+                  {viewsData?.user_info?.name}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">ID:</span>{" "}
+                  {viewsData?.user_info?.customer_id}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Department:</span>{" "}
+                  {viewsData?.user_info?.department}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Designation:</span>{" "}
+                  {viewsData?.user_info?.designation}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Type:</span>{" "}
+                  {viewsData?.user_info?.employee_type}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Email:</span>{" "}
+                  {viewsData?.user_info?.email}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Phone:</span>{" "}
+                  {viewsData?.user_info?.user_phone}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">Area:</span>{" "}
+                  {viewsData?.user_info?.user_area}
+                </p>
+                <p>
+                  {" "}
+                  <span className="font-semibold">City:</span>{" "}
+                  {viewsData?.user_info?.user_city}
+                </p>
+              </div>
+            </div>
 
             <div className="flex gap-8 mt-12">
               <div className="w-1/2">
@@ -118,10 +189,10 @@ export default function UkPayslip() {
                       </td>
                       <td className="p-6 text-center"></td>
                       <td className="p-6 text-center">
-                        {viewsData?.payslip_info?.total_net_pay}
+                        {viewsData?.payslip_info?.pay_due_before_deduction}
                       </td>
                       <td className="p-6 text-center font-semibold">
-                        {viewsData?.payslip_info?.total_net_pay}
+                        {viewsData?.payslip_info?.pay_due_before_deduction}
                       </td>
                     </tr>
                   </tbody>
@@ -137,21 +208,23 @@ export default function UkPayslip() {
                   </thead>
                   <tbody className="bg-white">
                     <tr className="">
-                      <td className="p-6 text-center">Tax(Code 4321A)</td>
-                      <td className="p-6 text-center">233.33</td>
+                      <td className="p-6 text-center">Employee Amount</td>
+                      <td className="p-6 text-center">
+                        {
+                          viewsData?.payslip_info?.deduction_details
+                            ?.deduction_details[0]?.employee_amount
+                        }
+                      </td>
                     </tr>
-                    <tr className="">
-                      <td className="p-6 text-center">NI(Category A)</td>
-                      <td className="p-6 text-center">169.40</td>
-                    </tr>
-                    <tr className="">
-                      <td className="p-6 text-center">Pension</td>
-                      <td className="p-6 text-center">50</td>
-                    </tr>
-                    <tr className="">
-                      <td className="p-6 text-center">Student Loan Plan X</td>
-                      <td className="p-6 text-center">10</td>
-                    </tr>
+                    {/* <tr className="">
+                      <td className="p-6 text-center">Government Amount</td>
+                      <td className="p-6 text-center">
+                        {
+                          viewsData?.payslip_info?.deduction_details
+                            ?.deduction_details[0]?.government_or_company_amount
+                        }
+                      </td>
+                    </tr> */}
                     <tr className="">
                       <td className="p-6 text-center font-semibold">
                         Total Deductions
@@ -183,19 +256,13 @@ export default function UkPayslip() {
                     <tr>
                       <td>Gross Pay</td>
                       <td>
-                        {
-                          viewsData?.payslip_info?.overall_calculation
-                            ?.monthly[0]?.total_gross_pay
-                        }
+                        {viewsData?.payslip_info?.year_to_date?.gross_pay}
                       </td>
                     </tr>
                     <tr>
                       <td>Taxable Pay</td>
                       <td>
-                        {
-                          viewsData?.payslip_info?.overall_calculation
-                            ?.monthly[0]?.taxable_gross_pay
-                        }
+                        {viewsData?.payslip_info?.year_to_date?.taxable_gross}
                       </td>
                     </tr>
                     <tr>
@@ -232,19 +299,13 @@ export default function UkPayslip() {
                     <tr>
                       <td>Gross Pay</td>
                       <td>
-                        {
-                          viewsData?.payslip_info?.overall_calculation
-                            ?.yearly[0]?.total_gross_pay
-                        }
+                        {viewsData?.payslip_info?.year_to_date?.gross_pay}
                       </td>
                     </tr>
                     <tr>
                       <td>Taxable Pay</td>
                       <td>
-                        {
-                          viewsData?.payslip_info?.overall_calculation
-                            ?.yearly[0]?.taxable_gross_pay
-                        }
+                        {viewsData?.payslip_info?.year_to_date?.taxable_gross}
                       </td>
                     </tr>
                     <tr>
@@ -280,7 +341,7 @@ export default function UkPayslip() {
                   </table>
                 </div>
               </div>
-              <div className="w-1/3 flex flex-col bg-white justify-between p-12">
+              <div className="w-1/3 flex flex-col shadow bg-white justify-between p-12">
                 <table className="">
                   <tr>
                     <td className="font-semibold text-center" colSpan={2}>
@@ -330,14 +391,21 @@ export default function UkPayslip() {
                 <table className="">
                   <tr>
                     <td className="font-semibold">Annual Salary</td>
-                    <td>NA</td>
+                    <td>{viewsData?.payslip_info?.year_to_date?.gross_pay}</td>
                   </tr>
                 </table>
 
                 <table className="">
                   <tr>
                     <td className="font-semibold">NI Number</td>
-                    <td>NA</td>
+                    <td>{viewsData?.user_info?.national_insurance_number}</td>
+                  </tr>
+                </table>
+
+                <table className="">
+                  <tr>
+                    <td className="font-semibold">Amount Piad</td>
+                    <td>{viewsData?.payslip_info?.total_net_pay}</td>
                   </tr>
                 </table>
               </div>

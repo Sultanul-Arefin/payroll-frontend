@@ -96,15 +96,16 @@ export default function AddEmployee() {
   const [userPhone, setUserPhone] = useState("");
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
-  // for us
+  const [userZipCode, setUserZipCode] = useState("");
   const [userState, setUserState] = useState("");
   const [userRegion, setUserRegion] = useState("");
+  const [nationalInsuranceNumber, setNationalInsuranceNumber] = useState("");
+  const [niCategory, setNiCategory] = useState("");
   // for india
   const [uanNo, setUanNo] = useState("");
   const [pfNo, setPfNo] = useState("");
   const [esiNo, setEsiNo] = useState("");
 
-  const [userZipCide, setUserZipCide] = useState("");
   const [openNID, setOpenNID] = useState(false);
   const [userNidNumber, setUserNidNumber] = useState("");
 
@@ -278,13 +279,12 @@ export default function AddEmployee() {
     formData.append("user_phone", userPhone);
     formData.append("user_area", userArea);
     formData.append("user_city", userCity);
-    formData.append("zip_code", userZipCide);
+    formData.append("zip_code", userZipCode);
     formData.append("country_id", selectedCountry);
-
-    if (selectedCountry === 232) {
-      formData.append("state", userState);
-      formData.append("region", userRegion);
-    }
+    formData.append("state", userState);
+    formData.append("region", userRegion);
+    formData.append("national_insurance_number", nationalInsuranceNumber);
+    formData.append("ni_category", niCategory);
 
     if (selectedCountry === 100) {
       formData.append("uan_no", uanNo);
@@ -662,25 +662,35 @@ export default function AddEmployee() {
                     )}
                   />
                 </Stack>
-                {/* united state  */}
-                {selectedCountry === 232 && (
-                  <>
-                    <TextField
-                      required
-                      label="Enter State"
-                      name="user_state"
-                      defaultValue={userState}
-                      onChange={(e) => setUserState(e.target.value)}
-                    />
-                    <TextField
-                      required
-                      label="Enter Region"
-                      name="user_region"
-                      defaultValue={userRegion}
-                      onChange={(e) => setUserRegion(e.target.value)}
-                    />
-                  </>
-                )}
+
+                <TextField
+                  label="Enter State"
+                  name="user_state"
+                  defaultValue={userState}
+                  onChange={(e) => setUserState(e.target.value)}
+                />
+
+                <TextField
+                  label="Enter Region"
+                  name="user_region"
+                  defaultValue={userRegion}
+                  onChange={(e) => setUserRegion(e.target.value)}
+                />
+
+                <TextField
+                  label="Enter IN Number"
+                  name="national_insurance_number"
+                  defaultValue={nationalInsuranceNumber}
+                  onChange={(e) => setNationalInsuranceNumber(e.target.value)}
+                />
+
+                <TextField
+                  label="Enter NI Categorey"
+                  name="ni_category"
+                  defaultValue={niCategory}
+                  onChange={(e) => setNiCategory(e.target.value)}
+                />
+
                 {/* india  */}
                 {selectedCountry === 100 && (
                   <>
@@ -725,8 +735,8 @@ export default function AddEmployee() {
                   required
                   label={t("EnterZipCode")}
                   name="zip_code"
-                  defaultValue={userZipCide}
-                  onChange={(e) => setUserZipCide(e.target.value)}
+                  defaultValue={userZipCode}
+                  onChange={(e) => setUserZipCode(e.target.value)}
                 />
 
                 <div className="flex flex-col gap-8">
@@ -996,7 +1006,7 @@ export default function AddEmployee() {
                     userPhone === "" ||
                     userArea === "" ||
                     userCity === "" ||
-                    userZipCide === "" ||
+                    userZipCode === "" ||
                     selectedCountry === ""
                   }
                 >

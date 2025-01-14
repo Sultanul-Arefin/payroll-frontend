@@ -17,7 +17,7 @@ function SignInPage() {
   const [logo, setLogo] = useState("");
   // omada unayhr staffmatters
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=staffmatters`)
+    fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=unayhr`)
       .then((res) => res.json())
       .then((data) => {
         setLogo(data?.data?.data?.logo);
@@ -274,22 +274,22 @@ function SignInPage() {
           </div> */}
 
 
-          <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
+          {/* <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
             If you need support or have any query, contact us at
             staffmatters@gmail.com. We will reply you with in 24
             hours from Sunday to Thursday and with in 48 hours from Friday to
             Saturday. While getting response from us you can check the FAQ
             section.
-          </div>
+          </div> */}
 
 
-          {/* <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
+          <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
             If you need support or have any query, contact us at
             unayhrsoft@gmail.com. We will reply you with in 24
             hours from Sunday to Thursday and with in 48 hours from Friday to
             Saturday. While getting response from us you can check the FAQ
             section.
-          </div> */}
+          </div>
 
         </div>
       </Box>

@@ -184,7 +184,11 @@ export default function UpdateEmployee() {
   const [userPhone, setUserPhone] = useState("");
   const [userArea, setUserArea] = useState("");
   const [userCity, setUserCity] = useState("");
-  const [userZipCode, setUserZipCide] = useState("");
+  const [userZipCode, setUserZipCode] = useState("");
+  const [userState, setUserState] = useState("");
+  const [userRegion, setUserRegion] = useState("");
+  const [nationalInsuranceNumber, setNationalInsuranceNumber] = useState("");
+  const [niCategory, setNiCategory] = useState("");
 
   const [userNidNumber, setUserNidNumber] = useState("");
   const [taxNumber, setTaxNumber] = useState("");
@@ -280,10 +284,6 @@ export default function UpdateEmployee() {
   const [bonus, setBonus] = useState(null);
   const [overTimeRate, setOverTimeRate] = useState(null);
   const [holidayRate, setHolidayRate] = useState(null);
-
-  // for us
-  const [userState, setUserState] = useState("");
-  const [userRegion, setUserRegion] = useState("");
   // for india
   const [uanNo, setUanNo] = useState("");
   const [pfNo, setPfNo] = useState("");
@@ -364,6 +364,11 @@ export default function UpdateEmployee() {
     userCity && formData.append("user_city", userCity);
     userZipCode && formData.append("zip_code", userZipCode);
     selectedCountry && formData.append("country_id", selectedCountry);
+    userState && formData.append("state", userState);
+    userRegion && formData.append("region", userRegion);
+    nationalInsuranceNumber &&
+      formData.append("national_insurance_number", nationalInsuranceNumber);
+    niCategory && formData.append("ni_category", niCategory);
     userNidNumber && formData.append("national_identity_number", userNidNumber);
     taxNumber && formData.append("tax_number", taxNumber);
     socialNumber && formData.append("social_security_number", socialNumber);
@@ -371,7 +376,7 @@ export default function UpdateEmployee() {
     visaNumber && formData.append("visa_number", visaNumber);
     workNumber && formData.append("work_permit_number", workNumber);
     otherNumbersList.length > 0 &&
-    formData.append("others_number", JSON.stringify(otherNumbersList));
+      formData.append("others_number", JSON.stringify(otherNumbersList));
 
     formData.append("state", userState);
     formData.append("region", userRegion);
@@ -659,7 +664,11 @@ export default function UpdateEmployee() {
                     alt="preview_image"
                   />
                 ) : (
-                  <img src={user_details?.user_image} alt="preview_image" className="w-full h-full" />
+                  <img
+                    src={user_details?.user_image}
+                    alt="preview_image"
+                    className="w-full h-full"
+                  />
                 )}
                 <div className="absolute top-0 h-full w-full flex justify-center items-center">
                   <div className="flex gap-2">
@@ -776,44 +785,47 @@ export default function UpdateEmployee() {
                       )}
                     />
                   </Stack>
-                  {/* united state  */}
-                  {user_details?.country_id === 232 && (
-                    <>
-                      <TextField
-                        required
-                        label="Enter State"
-                        name="user_state"
-                        defaultValue={user_details?.state}
-                        onChange={(e) => setUserState(e.target.value)}
-                      />
-                      <TextField
-                        required
-                        label="Enter Region"
-                        name="user_region"
-                        defaultValue={user_details?.region}
-                        onChange={(e) => setUserRegion(e.target.value)}
-                      />
-                    </>
-                  )}
+                  <TextField
+                    label="Enter State"
+                    name="user_state"
+                    defaultValue={user_details?.state}
+                    onChange={(e) => setUserState(e.target.value)}
+                  />
+                  <TextField
+                    label="Enter Region"
+                    name="user_region"
+                    defaultValue={user_details?.region}
+                    onChange={(e) => setUserRegion(e.target.value)}
+                  />
+                  <TextField
+                    label="Enter IN Number"
+                    name="national_insurance_number"
+                    defaultValue={user_details?.national_insurance_number}
+                    onChange={(e) => setNationalInsuranceNumber(e.target.value)}
+                  />
+                  <TextField
+                    label="Enter NI Categorey"
+                    name="ni_category"
+                    defaultValue={user_details?.ni_category}
+                    onChange={(e) => setNiCategory(e.target.value)}
+                  />
                   {/* india  */}
-                  {user_details?.country_id === 100 && (
+                  {(user_details?.country_id === 100 ||
+                    selectedCountry === 100) && (
                     <>
                       <TextField
-                        required
                         label="Enter UAN No"
                         name="uan_no"
                         defaultValue={user_details?.uan_no}
                         onChange={(e) => setUanNo(e.target.value)}
                       />
                       <TextField
-                        required
                         label="Enter PF No"
                         name="pf_no"
                         defaultValue={user_details?.pf_no}
                         onChange={(e) => setPfNo(e.target.value)}
                       />
                       <TextField
-                        required
                         label="Enter ESI No"
                         name="esi_no"
                         defaultValue={user_details?.esi_no}
@@ -822,27 +834,24 @@ export default function UpdateEmployee() {
                     </>
                   )}
                   <TextField
-                    required
                     label={t("EnterArea")}
                     name="user_area"
                     defaultValue={userArea ? userArea : user_details?.user_area}
                     onChange={(e) => setUserArea(e.target.value)}
                   />
                   <TextField
-                    required
                     label={t("EnterCity")}
                     name="user_city"
                     defaultValue={userCity ? userCity : user_details?.user_city}
                     onChange={(e) => setUserCity(e.target.value)}
                   />
                   <TextField
-                    required
                     label={t("EnterZipCode")}
                     name="zip_code"
                     defaultValue={
                       userZipCode ? userZipCode : user_details?.zip_code
                     }
-                    onChange={(e) => setUserZipCide(e.target.value)}
+                    onChange={(e) => setUserZipCode(e.target.value)}
                   />
                   <div className="flex flex-col gap-8">
                     <FormGroup>

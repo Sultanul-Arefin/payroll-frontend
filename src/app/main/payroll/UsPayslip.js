@@ -100,7 +100,7 @@ export default function UsPayslip() {
                     DISTRICT/PAY LOCATION
                   </td>
                   <td className="text-white p-6 text-center">CONTACT</td>
-                  <td className="text-white p-6 text-center" colSpan={5}>
+                  <td className="text-white p-6 text-center" colSpan={6}>
                     LEAVE BALANCE
                   </td>
                 </tr>
@@ -119,25 +119,47 @@ export default function UsPayslip() {
                     SICK
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    PER BUS
+                    Taken
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    PER NECES
+                    Balance
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    VAC
+                    Annual
                   </td>
                   <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
-                    AS OF
+                    Taken
+                  </td>
+                  <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
+                    Balance
                   </td>
                 </tr>
                 <tr className="border-b-2">
                   <td className="border-l-2 p-6 text-center" colSpan={2}></td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-x-2 p-6 text-center">10</td>
+                  <td className="border-l-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
+                  </td>
+                  <td className="border-l-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
+                  </td>
+                  <td className="border-l-2 p-6 text-center">
+                    {
+                      viewsData?.payslip_info?.annual_leave
+                        ?.remaining_sick_leave
+                    }
+                  </td>
+                  <td className="border-l-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_quota}
+                  </td>
+                  <td className="border-x-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}
+                  </td>
+                  <td className="border-x-2 p-6 text-center">
+                    {
+                      viewsData?.payslip_info?.annual_leave
+                        ?.remaining_annual_leave
+                    }
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -356,7 +378,7 @@ export default function UsPayslip() {
                     DISTRICT/PAY LOCATION
                   </td>
                   <td className="text-white p-6 text-center">CONTACT</td>
-                  <td className="text-white p-6 text-center" colSpan={5}>
+                  <td className="text-white p-6 text-center" colSpan={6}>
                     LEAVE BALANCE
                   </td>
                 </tr>
@@ -375,25 +397,47 @@ export default function UsPayslip() {
                     SICK
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    PER BUS
+                    Taken
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    PER NECES
+                    Balance
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    VAC
+                    Annual
                   </td>
                   <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
-                    AS OF
+                    Taken
+                  </td>
+                  <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
+                    Balance
                   </td>
                 </tr>
                 <tr className="border-b-2">
                   <td className="border-l-2 p-6 text-center" colSpan={2}></td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-l-2 p-6 text-center">10</td>
-                  <td className="border-x-2 p-6 text-center">10</td>
+                  <td className="border-l-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
+                  </td>
+                  <td className="border-l-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
+                  </td>
+                  <td className="border-l-2 p-6 text-center">
+                    {
+                      viewsData?.payslip_info?.annual_leave
+                        ?.remaining_sick_leave
+                    }
+                  </td>
+                  <td className="border-l-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_quota}
+                  </td>
+                  <td className="border-x-2 p-6 text-center">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}
+                  </td>
+                  <td className="border-x-2 p-6 text-center">
+                    {
+                      viewsData?.payslip_info?.annual_leave
+                        ?.remaining_annual_leave
+                    }
+                  </td>
                 </tr>
               </tbody>
             </table>

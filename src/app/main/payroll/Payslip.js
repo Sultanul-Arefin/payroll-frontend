@@ -27,22 +27,72 @@ import { toast } from "react-toastify";
 export default function Payslip() {
   const { t } = useTranslation();
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+  const companyInfo = JSON.parse(localStorage.getItem("companyInfo"));
   const userId = localStorage.getItem("userId");
+  const navigate = useNavigate();
+  const accessToken = localStorage.getItem("accessToken");
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
   const [employees, setEmployees] = useState([]);
   const [employeeId, setEmployeeId] = useState("");
   const [payslips, setPayslips] = useState([]);
-  const accessToken = localStorage.getItem("accessToken");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [leaveData, setLeaveData] = useState("");
+  const [workingHours, setWorkingHours] = useState(
+    leaveData?.working_hours || ""
+  );
+  const [maternityLeave, setMaternityLeave] = useState(
+    leaveData?.maternity_leave || ""
+  );
+  const [sickLeave, setSickLeave] = useState(leaveData?.sick_leave || "");
+  const [absent, setAbsent] = useState(leaveData?.absent || "");
+  const [overtime, setOvertime] = useState(leaveData?.overtime || "");
+  const [doubleOvertime, setDoubleOvertime] = useState(
+    leaveData?.double_overtime || ""
+  );
+  const [bonus, setBonus] = useState(leaveData?.bonus || "");
+  const [holiday, setHoliday] = useState(leaveData?.annual_leave || "");
+  const [recuperatedHours, setRecuperatedHours] = useState(
+    leaveData?.recuperated_hours || ""
+  );
+  const [unpaidSickLeave, setUnpaidSickLeave] = useState(
+    leaveData?.unpaid_sick_leave || ""
+  );
+
+  // Example: UseEffect to track changes in leaveData
+  useEffect(() => {
+    setWorkingHours(leaveData?.working_hours || '');
+    setMaternityLeave(leaveData?.maternity_leave || '');
+    setSickLeave(leaveData?.sick_leave || '');
+    setAbsent(leaveData?.absent || '');
+    setOvertime(leaveData?.overtime || '');
+    setDoubleOvertime(leaveData?.double_overtime || '');
+    setBonus(leaveData?.bonus || '');
+    setHoliday(leaveData?.annual_leave || '');
+    setRecuperatedHours(leaveData?.recuperated_hours || '');
+    setUnpaidSickLeave(leaveData?.unpaid_sick_leave || '');
+  }, [leaveData]);
+  
+  const [payFrequency, setPayFrequency] = useState("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
   const [paginationMeta, setPaginationMeta] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(15);
   const [cursor, setCursor] = useState("");
   const [confirmBox, setConfirmBox] = useState({});
 
+  useEffect(() => {
+    const selectedEmployee = employees.find(
+      (employee) => employee.id === employeeId
+    );
+    if (selectedEmployee) {
+      setPayFrequency(selectedEmployee.pay_frequency);
+    }
+  }, [employeeId, employees]);
+
   const [month, setMonth] = React.useState("");
+
   const months = [
     { key: "January", value: "January" },
     { key: "February", value: "February" },
@@ -61,10 +111,6 @@ export default function Payslip() {
   const handleChange = (event) => {
     setMonth(event.target.value);
   };
-
-  //handle from and to date for create payslip modal
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
 
   const handleFromDateChange = (event) => {
     setFromDate(event.target.value);
@@ -222,12 +268,25 @@ export default function Payslip() {
     const from_date = fromDate;
     const to_date = toDate;
     const payment_date = e.target.payment_date.value;
+
+    // Using the state variables instead of leaveData object
     const postData = {
       employee_id,
       from_date,
       to_date,
       payment_date,
+      working_hours: workingHours,
+      maternity_leave: maternityLeave,
+      sick_leave: sickLeave,
+      absent: absent,
+      overtime: overtime,
+      double_overtime: doubleOvertime,
+      bonus: bonus,
+      annual_leave: holiday,
+      recuperated_hours: recuperatedHours,
+      unpaid_sick_leave: unpaidSickLeave,
     };
+
     fetch(`${process.env.REACT_APP_API_ROOT}/request-for-payslip`, {
       method: "POST",
       headers: {
@@ -250,6 +309,7 @@ export default function Payslip() {
         }
       });
   };
+
   //handle Run Department Payslip
   const handleRunDepartmentPayslip = (e) => {
     e.preventDefault();
@@ -319,6 +379,43 @@ export default function Payslip() {
       })
       .catch((error) => console.error(error));
   };
+
+  // get leave data
+  useEffect(() => {
+    if (fromDate && toDate && employeeId) {
+      const postData = {
+        employee_id: employeeId,
+        from_date: fromDate,
+        to_date: toDate,
+      };
+
+      fetch(`${process.env.REACT_APP_API_ROOT}/leaves-data`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(postData),
+      })
+        .then((res) => res.json())
+        .then((jsonResponse) => {
+          setLeaveData(jsonResponse?.data);
+
+          if (jsonResponse.status === "success") {
+            console.log("Leave data successfully posted.");
+          } else if (jsonResponse.status === "error") {
+            if (jsonResponse.message === "Unauthenticated Request!") {
+              navigate("/sign-in");
+            } else {
+              console.error(jsonResponse.message);
+            }
+          }
+        })
+        .catch((error) => {
+          console.error("Error posting leave data:", error);
+        });
+    }
+  }, [fromDate, toDate, employeeId]);
 
   // Handle previous and next page navigation
   const handlePrevPage = (cursor) => {
@@ -394,6 +491,7 @@ export default function Payslip() {
                   ))}
                 </Select>
               </FormControl>
+
               <FormControl fullWidth className="mt-16">
                 <InputLabel id="select-employee-label">
                   {t("SelectEmployee")}
@@ -413,6 +511,23 @@ export default function Payslip() {
                   ))}
                 </Select>
               </FormControl>
+
+              <FormControl fullWidth className="mt-16">
+                <InputLabel id="select-employee-label">
+                  Pay Frequency
+                </InputLabel>
+                <Select
+                  labelId="pay-frequency"
+                  id="pay-frequency"
+                  label={"Pay Frequency"}
+                  value={payFrequency}
+                  onChange={(e) => setPayFrequency(e.target.value)}
+                >
+                  <MenuItem value={"Hourly"}>Hourly</MenuItem>
+                  <MenuItem value={"Monthly"}>Monthly</MenuItem>
+                </Select>
+              </FormControl>
+
               <div className="flex mt-16 gap-8">
                 <div className="w-1/2">
                   <p>{t("From")}</p>
@@ -435,12 +550,109 @@ export default function Payslip() {
                   />
                 </div>
               </div>
+
               <div className="mt-16">
                 <p>{t("PaymentDate")}</p>
                 <TextField
                   type="date"
                   name="payment_date"
                   className="w-1/2 mt-4"
+                />
+              </div>
+
+              <div className="mt-16">
+                <p className="font-semibold">
+                  Provide Exact Hours To Below Inputs(ex:1 day = {companyInfo.working_hours_per_day} hours
+                  per day).
+                </p>
+                <p className="text-red font-semibold">
+                  Select From, & To Date of payslip. These fields will populate
+                  automatically
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-8 mt-16">
+                {payFrequency === "Hourly" && (
+                  <TextField
+                    fullWidth
+                    label="Ordinary Time"
+                    placeholder="Enter Ordinary Time"
+                    className="mt-4"
+                    value={workingHours}
+                    onChange={(e) => setWorkingHours(e.target.value)} // Update state on change
+                  />
+                )}
+                <TextField
+                  fullWidth
+                  label="Maternity Leave"
+                  placeholder="Enter Maternity Leave"
+                  className="mt-4"
+                  value={maternityLeave}
+                  onChange={(e) => setMaternityLeave(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Sick Leave"
+                  placeholder="Enter Sick Leave"
+                  className="mt-4"
+                  value={sickLeave}
+                  onChange={(e) => setSickLeave(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Absent LOP"
+                  placeholder="Enter Absent LOP"
+                  className="mt-4"
+                  value={absent}
+                  onChange={(e) => setAbsent(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Overtime"
+                  placeholder="Enter Overtime"
+                  className="mt-4"
+                  value={overtime}
+                  onChange={(e) => setOvertime(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Double Overtime"
+                  placeholder="Enter Double Overtime"
+                  className="mt-4"
+                  value={doubleOvertime}
+                  onChange={(e) => setDoubleOvertime(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Bonus"
+                  placeholder="Enter Bonus"
+                  className="mt-4"
+                  value={bonus}
+                  onChange={(e) => setBonus(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Holiday"
+                  placeholder="Enter Holiday"
+                  className="mt-4"
+                  value={holiday}
+                  onChange={(e) => setHoliday(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Recuperated Hours"
+                  placeholder="Enter Recuperated Hours"
+                  className="mt-4"
+                  value={recuperatedHours}
+                  onChange={(e) => setRecuperatedHours(e.target.value)}
+                />
+                <TextField
+                  fullWidth
+                  label="Unpaid Sick Leave"
+                  placeholder="Enter Unpaid Sick Leave"
+                  className="mt-4"
+                  value={unpaidSickLeave}
+                  onChange={(e) => setUnpaidSickLeave(e.target.value)}
                 />
               </div>
             </DialogContent>
@@ -500,6 +712,7 @@ export default function Payslip() {
                     onChange={handleFromDateChange}
                   />
                 </div>
+
                 <div className="w-1/2">
                   <p>{t("To")}</p>
                   <TextField
@@ -511,6 +724,7 @@ export default function Payslip() {
                   />
                 </div>
               </div>
+
               <div className="mt-16">
                 <p>{t("PaymentDate")}</p>
                 <TextField

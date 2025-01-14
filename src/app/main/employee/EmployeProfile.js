@@ -186,10 +186,9 @@ export default function EmployeeDetails() {
                 <p className="font-semibold">{employee?.name}</p>
                 <p>{employee?.customer_id}</p>
                 <Link
-                  className="px-8 py-4 bg-navy rounded shadow"
                   to={`/company/profile-review/${employee?.id}`}
                 >
-                  <span className="text-white">Review</span>
+                  <Button variant="contained" color="secondary" size="small">Review</Button>
                 </Link>
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">
@@ -312,7 +311,7 @@ export default function EmployeeDetails() {
                 <p>
                   {" "}
                   <span className="font-semibold">Name:</span>{" "}
-                  {employee?.assign_to_name}
+                  {employee?.company_name}
                 </p>
                 <p>
                   {" "}

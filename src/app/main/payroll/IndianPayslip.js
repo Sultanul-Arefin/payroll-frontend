@@ -8,7 +8,7 @@ export default function IndianPayslip() {
   const [loader, setLoader] = useState(false);
   const navigate = useNavigate();
   const [viewsData, setViewsData] = useState({});
-  console.log(viewsData);
+  // console.log(viewsData);
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
@@ -52,7 +52,7 @@ export default function IndianPayslip() {
   }, []);
 
   return (
-    <section className="p-12 md:p-24 md:container md:mx-auto">
+    <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
       {loader ? (
         <Loader />
       ) : (
@@ -76,7 +76,7 @@ export default function IndianPayslip() {
               <tr className="text-center border">
                 <td colspan="4">
                   <p className="py-6 text-lg font-medium">
-                    Pay Slip for {viewsData?.others?.payment_date}
+                    Pay Slip for {viewsData?.user_info?.month}
                   </p>
                 </td>
               </tr>
