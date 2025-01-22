@@ -442,14 +442,14 @@ export default function Payslip() {
                 color="secondary"
                 onClick={handleClickOpen2}
               >
-                {t("AutoPayslip")}
+                {t("AutoPayslip")} (Attendance Based)
               </Button>
               <Button
                 variant="contained"
                 color="secondary"
                 onClick={handleClickOpen}
               >
-                {t("CreateNewPayslip")}
+                {t("CreateNewPayslip")} (Manual Input)
               </Button>
             </div>
           )}

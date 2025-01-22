@@ -75,36 +75,36 @@ export default function HelpCenter() {
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <CallIcon style={{ fontSize: "40px" }} />
           <p>Call Us</p>
-          <p>Skype: bfin.ltd</p>
-          {/* <p>+234 803 624 0116</p> */}
+          {/* <p>Skype: bfin.ltd</p> */}
+          <p>+234 803 624 0116</p>
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <EmailIcon style={{ fontSize: "40px" }} />
           <p>Email Us</p>
-          <p>finbco@gmail.com</p>
-          {/* <p>support@staffmatters.ng</p> */}
+          {/* <p>finbco@gmail.com</p> */}
+          <p>support@staffmatters.ng</p>
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <YouTubeIcon style={{ fontSize: "40px" }} color="error" />
           <p>Browse Video Tutorials</p>
-          <Link
+          {/* <Link
             to={`https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH`}
             target="_blank"
           >
             <Button variant="contained" color="secondary" size="small">
               View
             </Button>
-          </Link>
+          </Link> */}
 
           {/* staff matters video  */}
-          {/* <Link
+          <Link
             to={`https://youtube.com/playlist?list=PLF-ORj4TJbAOGvrJd7xQfFc-bzTAk9mNz&si=EectM--vpi_SZEoW`}
             target="_blank"
           >
             <Button variant="contained" color="secondary" size="small">
               View
             </Button>
-          </Link> */}
+          </Link>
         </div>
       </div>
 
