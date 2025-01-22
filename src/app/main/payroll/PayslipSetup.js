@@ -189,6 +189,28 @@ export default function PayslipSetup() {
                 <p>{calculations[1]?.category_name}</p>
                 <p>{calculations[1]?.amount}</p>
               </div>
+              
+              {calculationsTotal?.category_one_other_values?.bonus !== null && (
+                <div className="flex justify-between">
+                  <p>Bonus</p>
+                  <p>{calculationsTotal?.category_one_other_values?.bonus}</p>
+                </div>
+              )}
+
+              {calculationsTotal?.category_one_other_values?.overtime !== null && (
+                <div className="flex justify-between">
+                  <p>Overtime</p>
+                  <p>{calculationsTotal?.category_one_other_values?.overtime}</p>
+                </div>
+              )}
+
+              {calculationsTotal?.category_one_other_values?.double_overtime !== null && (
+                <div className="flex justify-between">
+                  <p>Double Overtime</p>
+                  <p>{calculationsTotal?.category_one_other_values?.double_overtime}</p>
+                </div>
+              )}
+              
               <div className="flex justify-between">
                 <p className="font-semibold">Total Pay</p>
                 <p className="font-semibold">{calculationsTotal?.total_pay}</p>

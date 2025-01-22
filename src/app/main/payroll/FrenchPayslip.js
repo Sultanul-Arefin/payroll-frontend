@@ -8,6 +8,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
@@ -83,101 +84,7 @@ export default function FrenchPayslip() {
           <p className="text-xl font-bold dark:text-white">
             EMPLOYEE PAYSLIP (FRENCH)
           </p>
-          <div className="mt-24 flex gap-16">
-            <Paper className="p-24">
-              <p className="font-semibold">Employee Details</p>
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                <p>
-                  {" "}
-                  <span className="font-semibold">Name:</span> {user_info?.name}
-                </p>
-                <p>
-                  {" "}
-                  <span className="font-semibold">Id:</span> {user_info?.id}
-                </p>
-                <p>
-                  {" "}
-                  <span className="font-semibold">Email:</span>{" "}
-                  {user_info?.email}
-                </p>
-                {/* <p>
-              {" "}
-              <span className="font-semibold">Contact:</span> {employee.contact}
-            </p> */}
-                {/* <p>
-              {" "}
-              <span className="font-semibold">Address:</span> {employee.address}
-            </p> */}
-                <p>
-                  {" "}
-                  <span className="font-semibold">Designation:</span>{" "}
-                  {user_info?.designation}
-                </p>
-                <p>
-                  {" "}
-                  <span className="font-semibold">Department:</span>{" "}
-                  {user_info?.department}
-                </p>
-                {/* <p>
-              {" "}
-              <span className="font-semibold">Employee Type:</span>{" "}
-              {employee.type}
-            </p>
-            <p>
-              {" "}
-              <span className="font-semibold">Entry Date: </span>
-              {employee.entry_date}
-            </p>
-            <p>
-              {" "}
-              <span className="font-semibold">Month:</span> {employee.month}
-            </p>
-            <p>
-              {" "}
-              <span className="font-semibold">Pay Period:</span>{" "}
-              {employee.pay_period}
-            </p>
-            <p>
-              {" "}
-              <span className="font-semibold">Social No:</span>{" "}
-              {employee.social_no}
-            </p>
-            <p>
-              {" "}
-              <span className="font-semibold">Tax No:</span> {employee.tax_no}
-            </p> */}
-              </div>
-            </Paper>
-            <Paper className="p-24">
-              <p className="font-semibold">Company Details</p>
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                <p>
-                  <span className="font-semibold">Name:</span>{" "}
-                  {company_info?.company_name}
-                </p>
-                <p>
-                  <span className="font-semibold">Email:</span>{" "}
-                  {company_info?.company_email}
-                </p>
-                <p>
-                  <span className="font-semibold">Registration No:</span>{" "}
-                  {company_info?.company_registration_no}
-                </p>
-                <p>
-                  <span className="font-semibold">Government No:</span>{" "}
-                  {company_info?.government_employee_no}
-                </p>
-                <p>
-                  <span className="font-semibold">Website:</span>{" "}
-                  {company_info?.company_website}
-                </p>
-                <p>
-                  <span className="font-semibold">Address:</span>{" "}
-                  {company_info?.company_address}
-                </p>
-              </div>
-            </Paper>
-          </div>
+          <PayslipInformation viewsData={viewsData} />
           <div>
             <p className="font-semibold mt-24 text-xl">
               Government Employment Convention Regulation References:

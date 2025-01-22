@@ -40,38 +40,38 @@ export default function Payslip() {
   const [toDate, setToDate] = useState("");
   const [leaveData, setLeaveData] = useState("");
   const [workingHours, setWorkingHours] = useState(
-    leaveData?.working_hours || ""
+    leaveData?.working_hours || null
   );
   const [maternityLeave, setMaternityLeave] = useState(
-    leaveData?.maternity_leave || ""
+    leaveData?.maternity_leave || null
   );
-  const [sickLeave, setSickLeave] = useState(leaveData?.sick_leave || "");
-  const [absent, setAbsent] = useState(leaveData?.absent || "");
-  const [overtime, setOvertime] = useState(leaveData?.overtime || "");
+  const [sickLeave, setSickLeave] = useState(leaveData?.sick_leave || null);
+  const [absent, setAbsent] = useState(leaveData?.absent || null);
+  const [overtime, setOvertime] = useState(leaveData?.overtime || null);
   const [doubleOvertime, setDoubleOvertime] = useState(
-    leaveData?.double_overtime || ""
+    leaveData?.double_overtime || null
   );
-  const [bonus, setBonus] = useState(leaveData?.bonus || "");
-  const [holiday, setHoliday] = useState(leaveData?.annual_leave || "");
+  const [bonus, setBonus] = useState(leaveData?.bonus || null);
+  const [holiday, setHoliday] = useState(leaveData?.annual_leave || null);
   const [recuperatedHours, setRecuperatedHours] = useState(
-    leaveData?.recuperated_hours || ""
+    leaveData?.recuperated_hours || null
   );
   const [unpaidSickLeave, setUnpaidSickLeave] = useState(
-    leaveData?.unpaid_sick_leave || ""
+    leaveData?.unpaid_sick_leave || null
   );
 
   // Example: UseEffect to track changes in leaveData
   useEffect(() => {
-    setWorkingHours(leaveData?.working_hours || '');
-    setMaternityLeave(leaveData?.maternity_leave || '');
-    setSickLeave(leaveData?.sick_leave || '');
-    setAbsent(leaveData?.absent || '');
-    setOvertime(leaveData?.overtime || '');
-    setDoubleOvertime(leaveData?.double_overtime || '');
-    setBonus(leaveData?.bonus || '');
-    setHoliday(leaveData?.annual_leave || '');
-    setRecuperatedHours(leaveData?.recuperated_hours || '');
-    setUnpaidSickLeave(leaveData?.unpaid_sick_leave || '');
+    setWorkingHours(leaveData?.working_hours || null);
+    setMaternityLeave(leaveData?.maternity_leave || null);
+    setSickLeave(leaveData?.sick_leave || null);
+    setAbsent(leaveData?.absent || null);
+    setOvertime(leaveData?.overtime || null);
+    setDoubleOvertime(leaveData?.double_overtime || null);
+    setBonus(leaveData?.bonus || null);
+    setHoliday(leaveData?.annual_leave || null);
+    setRecuperatedHours(leaveData?.recuperated_hours || null);
+    setUnpaidSickLeave(leaveData?.unpaid_sick_leave || null);
   }, [leaveData]);
   
   const [payFrequency, setPayFrequency] = useState("");
@@ -578,6 +578,7 @@ export default function Payslip() {
                     label="Ordinary Time"
                     placeholder="Enter Ordinary Time"
                     className="mt-4"
+                    type="number"
                     value={workingHours}
                     onChange={(e) => setWorkingHours(e.target.value)} // Update state on change
                   />
@@ -587,6 +588,7 @@ export default function Payslip() {
                   label="Maternity Leave"
                   placeholder="Enter Maternity Leave"
                   className="mt-4"
+                  type="number"
                   value={maternityLeave}
                   onChange={(e) => setMaternityLeave(e.target.value)}
                 />
@@ -595,6 +597,7 @@ export default function Payslip() {
                   label="Sick Leave"
                   placeholder="Enter Sick Leave"
                   className="mt-4"
+                  type="number"
                   value={sickLeave}
                   onChange={(e) => setSickLeave(e.target.value)}
                 />
@@ -603,6 +606,7 @@ export default function Payslip() {
                   label="Absent LOP"
                   placeholder="Enter Absent LOP"
                   className="mt-4"
+                  type="number"
                   value={absent}
                   onChange={(e) => setAbsent(e.target.value)}
                 />
@@ -611,6 +615,7 @@ export default function Payslip() {
                   label="Overtime"
                   placeholder="Enter Overtime"
                   className="mt-4"
+                  type="number"
                   value={overtime}
                   onChange={(e) => setOvertime(e.target.value)}
                 />
@@ -619,6 +624,7 @@ export default function Payslip() {
                   label="Double Overtime"
                   placeholder="Enter Double Overtime"
                   className="mt-4"
+                  type="number"
                   value={doubleOvertime}
                   onChange={(e) => setDoubleOvertime(e.target.value)}
                 />
@@ -627,6 +633,7 @@ export default function Payslip() {
                   label="Bonus"
                   placeholder="Enter Bonus"
                   className="mt-4"
+                  type="number"
                   value={bonus}
                   onChange={(e) => setBonus(e.target.value)}
                 />
@@ -635,6 +642,7 @@ export default function Payslip() {
                   label="Holiday"
                   placeholder="Enter Holiday"
                   className="mt-4"
+                  type="number"
                   value={holiday}
                   onChange={(e) => setHoliday(e.target.value)}
                 />
@@ -643,6 +651,7 @@ export default function Payslip() {
                   label="Recuperated Hours"
                   placeholder="Enter Recuperated Hours"
                   className="mt-4"
+                  type="number"
                   value={recuperatedHours}
                   onChange={(e) => setRecuperatedHours(e.target.value)}
                 />
@@ -651,6 +660,7 @@ export default function Payslip() {
                   label="Unpaid Sick Leave"
                   placeholder="Enter Unpaid Sick Leave"
                   className="mt-4"
+                  type="number"
                   value={unpaidSickLeave}
                   onChange={(e) => setUnpaidSickLeave(e.target.value)}
                 />

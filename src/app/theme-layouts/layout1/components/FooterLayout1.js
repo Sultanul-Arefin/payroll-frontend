@@ -23,17 +23,17 @@ function FooterLayout1(props) {
         }}
       >
 
-        {/* <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
+        <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
           Copyright BFIN IT Company
-        </Toolbar> */}
+        </Toolbar>
 
         {/* <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
           Copyright Staff Matters
         </Toolbar> */}
 
-        <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
+        {/* <Toolbar className="min-h-48 md:min-h-64 px-8 sm:px-12 py-0 flex items-center overflow-x-auto">
           Copyright Unay HR Soft
-        </Toolbar>
+        </Toolbar> */}
       </AppBar>
     </ThemeProvider>
   );

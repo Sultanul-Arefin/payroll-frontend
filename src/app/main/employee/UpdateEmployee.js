@@ -834,7 +834,7 @@ export default function UpdateEmployee() {
                     </>
                   )}
                   <TextField
-                    label={t("EnterArea")}
+                    label="Enter Street Address"
                     name="user_area"
                     defaultValue={userArea ? userArea : user_details?.user_area}
                     onChange={(e) => setUserArea(e.target.value)}

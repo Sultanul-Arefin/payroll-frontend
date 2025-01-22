@@ -719,7 +719,7 @@ export default function AddEmployee() {
                 )}
                 <TextField
                   required
-                  label={t("EnterArea")}
+                  label="Enter Street Address"
                   name="user_area"
                   defaultValue={userArea}
                   onChange={(e) => setUserArea(e.target.value)}

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { useReactToPrint } from "react-to-print";
 import { useNavigate, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
+import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 
 export default function IndianPayslip() {
   const { id } = useParams();
@@ -52,76 +53,14 @@ export default function IndianPayslip() {
   }, []);
 
   return (
-    <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
+    <section className="p-12 md:p-24 md:mx-auto md:container">
       {loader ? (
         <Loader />
       ) : (
         <>
           <div className="mx-12 md:mx-24">
-            <table border="1" className="w-full">
-              <tr className="text-center border">
-                <td colspan="4">
-                  <p className="py-6 text-lg font-bold">
-                    {viewsData?.company_info?.company_name}
-                  </p>
-                </td>
-              </tr>
-              <tr className="text-center border">
-                <td colspan="4">
-                  <p className="py-6 text-lg font-medium">
-                    {viewsData?.company_info?.company_address}
-                  </p>
-                </td>
-              </tr>
-              <tr className="text-center border">
-                <td colspan="4">
-                  <p className="py-6 text-lg font-medium">
-                    Pay Slip for {viewsData?.user_info?.month}
-                  </p>
-                </td>
-              </tr>
-
-              <tr className="border">
-                <td className="border-r p-6">Name of the Employee</td>
-                <td className="border-r p-6">{viewsData?.user_info?.name}</td>
-                <td className="border-r p-6">UAN</td>
-                <td className="p-6">{viewsData?.user_info?.uan_no || "N/A"}</td>
-              </tr>
-              <tr className="border">
-                <td className="border-r p-6">Employee ID</td>
-                <td className="border-r p-6">
-                  {viewsData?.user_info?.customer_id}
-                </td>
-                <td className="border-r p-6">PF No</td>
-                <td className="p-6">{viewsData?.user_info?.pf_no || "N/A"}</td>
-              </tr>
-              <tr className="border">
-                <td className="border-r p-6">Designation</td>
-                <td className="border-r p-6">
-                  {viewsData?.user_info?.designation}
-                </td>
-                <td className="border-r p-6">ESI No</td>
-                <td className="p-6">{viewsData?.user_info?.esi_no || "N/A"}</td>
-              </tr>
-              <tr className="border">
-                <td className="border-r p-6">Department</td>
-                <td className="border-r p-6">
-                  {viewsData?.user_info?.department}
-                </td>
-                <td className="border-r p-6">Bank Name</td>
-                <td className="p-6">{viewsData?.user_info?.bank_name}</td>
-              </tr>
-              <tr className="border">
-                <td className="border-r p-6">DOJ</td>
-                <td className="border-r p-6">
-                  {viewsData?.user_info?.joining_date}
-                </td>
-                <td className="border-r p-6">Bank A/C No</td>
-                <td className="p-6">
-                  {viewsData?.user_info?.bank_iban_or_account_no}
-                </td>
-              </tr>
-
+            <PayslipInformation viewsData={viewsData} />
+            <table border="1" className="w-full mt-10">
               <tr className="border">
                 <td className="border-r p-6">Total Working Days</td>
                 <td className="border-r p-6">
@@ -142,12 +81,28 @@ export default function IndianPayslip() {
                   {viewsData?.payslip_info?.attendance?.leaves_taken}
                 </td>
               </tr>
+
               <tr className="border">
-                <td colspan="2" className="border-r p-6 text-center">
+                <td className="p-6 border-r">
                   <strong>Earnings</strong>
                 </td>
-                <td colspan="2" className="p-6 text-center">
+                <td className="p-6 border-r">
+                  <strong>Unit</strong>
+                </td>
+                <td className="p-6 border-r">
+                  <strong>Rate</strong>
+                </td>
+                <td className="p-6 border-r">
+                  <strong>Amount</strong>
+                </td>
+                <td className="p-6 border-r">
                   <strong>Deductions</strong>
+                </td>
+                <td className="p-6 border-r">
+                  <strong>Employee</strong>
+                </td>
+                <td className="p-6">
+                  <strong>Company</strong>
                 </td>
               </tr>
 
@@ -157,26 +112,29 @@ export default function IndianPayslip() {
                 const earnings =
                   viewsData?.payslip_info?.items_details?.payslip_details || [];
                 const socialDeductions =
-                  viewsData?.payslip_info?.social_decution || [];
+                  viewsData?.payslip_info?.social_decution?.deductions || [];
                 const otherDeductions =
-                  viewsData?.payslip_info?.other_decution || [];
+                  viewsData?.payslip_info?.other_decution?.deductions || [];
                 const deductions = [...socialDeductions, ...otherDeductions];
 
                 const maxRows = Math.max(earnings.length, deductions.length);
 
                 const rows = Array.from({ length: maxRows }, (_, index) => {
-                  const earning = earnings[index] || {}; // Fallback to empty object if no earning at this index
-                  const deduction = deductions[index] || {}; // Fallback to empty object if no deduction at this index
+                  const earning = earnings[index] || {};
+                  const deduction = deductions[index] || {};
                   return (
                     <tr key={index} className="border">
                       <td className="border-r p-6">
                         {earning?.pay_details || ""}
                       </td>
+                      <td className="border-r p-6">{earning?.base_amount_or_hours || ""}</td>
                       <td className="border-r p-6">{earning?.rate || ""}</td>
+                      <td className="border-r p-6">{earning?.amount || ""}</td>
                       <td className="border-r p-6">{deduction?.title || ""}</td>
-                      <td className="p-6">
+                      <td className="border-r p-6">
                         {deduction?.employee_amount || ""}
                       </td>
+                      <td className="p-6">{deduction?.company_amount || ""}</td>
                     </tr>
                   );
                 });
@@ -189,13 +147,22 @@ export default function IndianPayslip() {
                   <strong>Total Earnings</strong>
                 </td>
                 <td className="border-r p-6">
+                  
+                </td>
+                <td className="border-r p-6">
+                  
+                </td>
+                <td className="border-r p-6">
                   <strong>{viewsData?.payslip_info?.total_earnings}</strong>
                 </td>
                 <td className="border-r p-6">
                   <strong>Total Deductions</strong>
                 </td>
                 <td className="p-6">
-                  <strong>{viewsData?.payslip_info?.total_deductions}</strong>
+                  <strong>{viewsData?.payslip_info?.total_company_deduction?.total_employee_amount}</strong>
+                </td>
+                <td className="p-6 border-l">
+                  <strong>{viewsData?.payslip_info?.total_company_deduction?.total_company_amount}</strong>
                 </td>
               </tr>
               <tr className="border">

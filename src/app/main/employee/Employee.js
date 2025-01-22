@@ -427,7 +427,7 @@ export default function Employee() {
                   <Typography className="px-4 py-2 bg-navy text-white rounded w-fit uppercase">
                     {log?.properties?.type}
                   </Typography>
-                  <Typography className="font-semibold">
+                  <Typography className="font-semibold my-5">
                     {log?.properties?.title}
                   </Typography>
                   <Typography>{log?.properties?.description}</Typography>
