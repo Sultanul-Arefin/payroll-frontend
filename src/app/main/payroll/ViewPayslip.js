@@ -40,7 +40,7 @@ export default function ViewPayslip() {
           navigate("/sign-in");
         } else {
           const jsonData = await response.json();
-          
+
           setViewsData(jsonData.data);
           setLoader(false);
         }
@@ -53,19 +53,19 @@ export default function ViewPayslip() {
     fetchData();
   }, []);
   return (
-    <section className="p-12 md:p-24 md:mx-auto md:container">
+    <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
       {loader ? (
         <Loader />
       ) : (
         <>
-          <div className="mx-12 md:mx-24">
+          <div ref={componentRef} className="mx-12 md:mx-24">
             <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
             <PayslipInformation viewsData={viewsData} />
             <div>
               <p className="font-semibold mt-24">
                 Government Employment Convention Regulation References:
               </p>
-              <table className="min-w-full mt-12 overflow-x-scroll">
+              <table className="min-w-full mt-12 overflow-x-scroll bg-white">
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="text-white text-sm text-center p-6">
@@ -208,7 +208,7 @@ export default function ViewPayslip() {
                 </tbody>
               </table>
               {/* social deduction  */}
-              <table className="min-w-full mt-12 overflow-x-scroll">
+              <table className="min-w-full mt-12 overflow-x-scroll bg-white">
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="p-6 text-white text-sm text-center">
@@ -252,7 +252,9 @@ export default function ViewPayslip() {
 
                     return (
                       <tr className="border-b-2" key={i}>
-                        <td className="border-l-2">{s?.title}</td>
+                        <td className="p-6 text-sm text-center border-l-2">
+                          {s?.title}
+                        </td>
                         <td className="p-6 text-sm text-center border-l-2">
                           {s?.base}
                         </td>
@@ -304,7 +306,7 @@ export default function ViewPayslip() {
                 </tbody>
               </table>
               {/* other deduction  */}
-              <table className="min-w-full mt-12 overflow-x-scroll">
+              <table className="min-w-full mt-12 overflow-x-scroll bg-white">
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="p-6 text-white text-sm text-center">
@@ -326,7 +328,7 @@ export default function ViewPayslip() {
                 </thead>
                 <tbody>
                   <tr className="border-b-2">
-                    <td className="border-l-2"></td>
+                    <td className="p-6 text-sm text-center border-l-2"></td>
                     <td className="p-6 text-sm text-center border-l-2">Base</td>
                     <td className="p-6 text-sm text-center border-l-2">
                       Rate/Percentage
@@ -349,7 +351,9 @@ export default function ViewPayslip() {
 
                     return (
                       <tr className="border-b-2" key={i}>
-                        <td className="border-l-2">{s?.title}</td>
+                        <td className="p-6 text-sm text-center border-l-2">
+                          {s?.title}
+                        </td>
                         <td className="p-6 text-sm text-center border-l-2">
                           {s?.base}
                         </td>
@@ -403,8 +407,8 @@ export default function ViewPayslip() {
                   </tr>
                 </tbody>
               </table>
-
-              <table className="min-w-full mt-12 overflow-x-scroll">
+              {/* time calculations  */}
+              <table className="min-w-full mt-12 overflow-x-scroll bg-white">
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td></td>
@@ -681,7 +685,7 @@ export default function ViewPayslip() {
           </div>
 
           {/* Print View */}
-          <div ref={componentRef} className="mx-12 md:mx-24 hidden print:block">
+          <div className="mx-12 md:mx-24 hidden print:block">
             <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
             <PayslipInformation viewsData={viewsData} />
             <div>

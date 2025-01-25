@@ -46,12 +46,12 @@ export default function UkPayslip() {
     fetchData();
   }, []);
   return (
-    <section className="p-12 md:p-24 md:mx-auto md:container">
+    <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
       {loader ? (
         <Loader />
       ) : (
         <>
-          <div className="mx-12 md:mx-24">
+          <div ref={componentRef} className="mx-12 md:mx-24">
             <PayslipInformation viewsData={viewsData} />
             <div className="flex gap-8 mt-12">
               <div className="w-1/2">
@@ -351,7 +351,7 @@ export default function UkPayslip() {
           </div>
 
           {/* Print View */}
-          <div ref={componentRef} className="mx-12 md:mx-24 hidden print:block">
+          <div className="mx-12 md:mx-24 hidden print:block">
             <PayslipInformation viewsData={viewsData} />
             <div className="flex gap-8 mt-12">
               <div className="w-1/2">

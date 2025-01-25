@@ -45,20 +45,16 @@ export default function UsPayslip() {
     fetchData();
   }, []);
   return (
-    <section className="p-12 md:p-24 md:mx-auto md:container">
+    <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
       {loader ? (
         <Loader />
       ) : (
         <>
-          <div className="mx-12 md:mx-24">
+          <div ref={componentRef} className="mx-12 md:mx-24">
             <PayslipInformation viewsData={viewsData} />
-            <table className="mt-24 min-w-full">
+            <table className="mt-24 min-w-full bg-white">
               <thead className="bg-navy">
                 <tr>
-                  <td className="text-white p-6 text-center">
-                    DISTRICT/PAY LOCATION
-                  </td>
-                  <td className="text-white p-6 text-center">CONTACT</td>
                   <td className="text-white p-6 text-center" colSpan={6}>
                     LEAVE BALANCE
                   </td>
@@ -66,14 +62,6 @@ export default function UsPayslip() {
               </thead>
               <tbody>
                 <tr className="border-b-2">
-                  <td className="border-l-2 p-6 text-center">
-                    {" "}
-                    {viewsData?.company_info?.company_name} <br />{" "}
-                    {viewsData?.company_info?.company_address}{" "}
-                  </td>
-                  <td className="border-l-2 p-6 text-center">
-                    {viewsData?.company_info?.company_phone}
-                  </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
                     SICK
                   </td>
@@ -94,7 +82,6 @@ export default function UsPayslip() {
                   </td>
                 </tr>
                 <tr className="border-b-2">
-                  <td className="border-l-2 p-6 text-center" colSpan={2}></td>
                   <td className="border-l-2 p-6 text-center">
                     {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
                   </td>
@@ -124,7 +111,7 @@ export default function UsPayslip() {
             </table>
 
             <div className="flex gap-16">
-              <table className="mt-24 w-1/2 h-fit">
+              <table className="mt-24 w-1/2 h-fit bg-white">
                 <thead className="bg-navy">
                   <tr>
                     <td className="text-white p-6 text-center">TYPE</td>
@@ -163,7 +150,7 @@ export default function UsPayslip() {
                   </tr>
                 </tbody>
               </table>
-              <table className="mt-24 w-1/2 h-fit">
+              <table className="mt-24 w-1/2 h-fit bg-white">
                 <thead className="bg-navy">
                   <tr>
                     <td className="text-white p-6 text-center">DEDUCTIONS</td>
@@ -252,7 +239,7 @@ export default function UsPayslip() {
                   </h5>
                 </div>
               </div>
-              <table className="mt-24 w-1/2">
+              <table className="mt-24 w-1/2 bg-white">
                 <thead className="bg-navy">
                   <tr>
                     <td className="text-white p-6 text-center">SUMMARY</td>
@@ -302,7 +289,7 @@ export default function UsPayslip() {
           </div>
 
           {/* Print View */}
-          <div ref={componentRef} className="mx-12 md:mx-24 hidden print:block">
+          <div className="mx-12 md:mx-24 hidden print:block">
             <PayslipInformation viewsData={viewsData} />
             <table className="mt-24 min-w-full">
               <thead className="bg-navy">
