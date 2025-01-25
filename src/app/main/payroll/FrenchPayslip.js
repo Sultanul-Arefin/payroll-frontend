@@ -18,11 +18,20 @@ export default function FrenchPayslip() {
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
-  const { payslip_info, user_info, company_info } = viewsData;
+  
+  // const { payslip_info, user_info, company_info } = viewsData;
+  const { payslip_info } = viewsData;
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
   });
+
+  // total amount
+  let totalEmployeeAmount = 0;
+  let totalCompanyAmount = 0;
+  let totalEmployeeAmountOtherDeduction = 0;
+  let totalCompanyAmountOtherDeduction = 0;
+  
   // get views data
   useEffect(() => {
     setLoader(true);
@@ -42,6 +51,7 @@ export default function FrenchPayslip() {
           navigate("/sign-in");
         } else {
           const jsonData = await response.json();
+
           setViewsData(jsonData.data);
           setLoader(false);
         }
@@ -80,7 +90,9 @@ export default function FrenchPayslip() {
       {loader ? (
         <Loader />
       ) : (
-        <div ref={componentRef}>
+        <>
+        {/* <div ref={componentRef}> */}
+        <div className="mx-12 md:mx-24">
           <p className="text-xl font-bold dark:text-white">
             EMPLOYEE PAYSLIP (FRENCH)
           </p>
@@ -116,106 +128,252 @@ export default function FrenchPayslip() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b-2">
-                    <td className="text-center border-l-2">Fixed Pay</td>
-                    <td className="  border-l-2">
-                      1 month
-                    </td>
-                    <td className="  border-l-2">
-                      20000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">
-                      20000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2"></td>
-                  </tr>
-                  <tr className="border-b-2">
-                    <td className="text-center border-l-2">
-                      Gross Pay Before Tax
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">
-                      20000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2"></td>
-                  </tr>
-                  <tr className="border-b-2 border-l-2">
-                    <td className="text-center">Income Tax</td>
-                    <td className="text-center border-l-2">0</td>
-                    <td className="text-center border-l-2">0</td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">
-                      20000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2"></td>
-                  </tr>
-                  <tr className="border-b-2">
-                    <td className="text-center border-l-2">
-                      Gross After Before Tax
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">
-                      20000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2"></td>
-                  </tr>
-                  <tr className="border-b-2">
-                    <td className="text-center border-l-2">
-                      Transport Bill
-                    </td>
-                    <td className="text-center border-l-2">
-                      1 month
-                    </td>
-                    <td className="text-center border-l-2">
-                      3000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">
-                      3000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2"></td>
-                  </tr>
-                  <tr className="border-b-2">
-                    <td className="text-center border-l-2">
-                      Non Taxable Allowance
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">
-                      23000
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2"></td>
-                  </tr>
-                  <tr className="border-b-2">
-                    <td className="text-center border-l-2">
-                      Total social & other deduction:
-                    </td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2">0</td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-l-2"></td>
-                    <td className="text-center border-x-2">0</td>
-                  </tr>
+                    {/* Category 1,2,3 loop starts */}
+                    {payslip_info?.items_details
+                      ?.filter((row) => [1,2,3].includes(row?.category_id))
+                      ?.map((row, i) => (
+                      <tr
+                        key={i}
+                        sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                        className="border-b-2 p-6"
+                      >
+                        <td className="text-center border-l-2">
+                        {row?.pay_details}
+                        </td>
+                        <td className="  border-l-2">
+                        {row?.base_amount_or_hours}
+                        </td>
+                        <td className="  border-l-2">
+                        {row?.rate}
+                        </td>
+                        <td className="text-center border-l-2">
+                        {row?.category_id === 2 ? row?.amount : " "}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.amount}
+                        </td>
+                        <td className="text-center border-l-2"></td>
+                        <td className="text-center border-l-2"></td>
+                        <td className="text-center border-x-2"></td>
+                      </tr>
+                    ))}
+                    {/* Category 1,2,3 loop ends */}
+
+                    {/* Gross Pay Before Tax */}
+                    <tr className="border-b-2">
+                      <td className="text-center font-bold border-l-2">
+                        Gross Pay Before Tax
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center font-bold border-l-2">
+                      { Number(payslip_info?.total_fixed_pay) + Number(payslip_info?.taxable_allowance) }
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-x-2"></td>
+                    </tr>
+                    {/* Gross Pay Before Tax */}
+
+                    {/* Category 5,6 loop starts */}
+                    {payslip_info?.items_details
+                      ?.filter((row) => [5,6].includes(row?.category_id))
+                      ?.map((row, i) => (
+                        <tr
+                        key={i}
+                        sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                        className="border-b-2 p-6"
+                      >
+                        <td className="text-center border-l-2">
+                        {row?.pay_details}
+                        </td>
+                        <td className="  border-l-2">
+                        {row?.base_amount_or_hours}
+                        </td>
+                        <td className="  border-l-2">
+                        {row?.rate}
+                        </td>
+                        <td className="text-center border-l-2">
+                        {row?.category_id === 2 ? row?.amount : " "}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.amount}
+                        </td>
+                        <td className="text-center border-l-2"></td>
+                        <td className="text-center border-l-2"></td>
+                        <td className="text-center border-x-2"></td>
+                      </tr>
+                    ))}
+                    {/* Category 5,6 loop ends */}
+
+                    {/* Gross Pay After Tax */}
+                    <tr className="border-b-2">
+                      <td className="text-center font-bold border-l-2">
+                        Gross Pay After Tax
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center font-bold border-l-2">
+                      { Number(payslip_info?.gross_pay_after_tax) }
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-x-2"></td>
+                    </tr>
+                    {/* Gross Pay After Tax */}
+
+                    {/* Category 4 loop starts */}
+                    {payslip_info?.items_details
+                      ?.filter((row) => [4].includes(row?.category_id))
+                      ?.map((row, i) => (
+                        <tr
+                        key={i}
+                        sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                        className="border-b-2 p-6"
+                      >
+                        <td className="text-center border-l-2">
+                        {row?.pay_details}
+                        </td>
+                        <td className="  border-l-2">
+                        {row?.base_amount_or_hours}
+                        </td>
+                        <td className="  border-l-2">
+                        {row?.rate}
+                        </td>
+                        <td className="text-center border-l-2">
+                        {row?.category_id === 2 ? row?.amount : " "}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.amount}
+                        </td>
+                        <td className="text-center border-l-2"></td>
+                        <td className="text-center border-l-2"></td>
+                        <td className="text-center border-x-2"></td>
+                      </tr>
+                    ))}
+                    {/* Category 4 loop ends */}
+
+                    {/* Plus Non Taxable Allowances */}
+                    <tr className="border-b-2">
+                      <td className="text-center font-bold border-l-2">
+                        Plus Non Taxable Allowances
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center font-bold border-l-2">
+                      { Number(payslip_info?.pay_due_before_deduction) }
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-x-2"></td>
+                    </tr>
+                    {/* Plus Non Taxable Allowances */}
+
+                    {/* Category 7,8 social deduction loop starts */}
+                    {payslip_info?.social_deduction
+                      ?.map((row, i) => (
+                        <tr
+                        key={i}
+                        sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                        className="border-b-2 p-6"
+                      >
+                        <td className="text-center border-l-2">
+                          {row?.title}
+                        </td>
+                        <td className="  border-l-2">
+                          {row?.base}
+                        </td>
+                        <td className="  border-l-2">
+                          {row?.employee_rate}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.employee_amount}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.category_id === 2 ? row?.employee_amount : " "}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.base}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.employee_rate}
+                        </td>
+                        <td className="text-center border-x-2">
+                          {row?.employee_amount}
+                        </td>
+                      </tr>
+                    ))}
+                    {/* Category 7,8 loop ends */}
+
+                    {/* Category 7,8 other deduction loop starts */}
+                    {payslip_info?.other_deduction
+                      ?.map((row, i) => (
+                        <tr
+                        key={i}
+                        sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                        className="border-b-2 p-6"
+                      >
+                        <td className="text-center border-l-2">
+                          {row?.title}
+                        </td>
+                        <td className="  border-l-2">
+                          {row?.base}
+                        </td>
+                        <td className="  border-l-2">
+                          {row?.employee_rate}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.employee_amount}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.category_id === 2 ? row?.employee_amount : " "}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.base}
+                        </td>
+                        <td className="text-center border-l-2">
+                          {row?.employee_rate}
+                        </td>
+                        <td className="text-center border-x-2">
+                          {row?.employee_amount}
+                        </td>
+                      </tr>
+                    ))}
+                    {/* Category 7,8 loop ends */}
+
+                    {/* Total Social & Other Deduction */}
+                    <tr className="border-b-2">
+                      <td className="text-center font-bold border-l-2">
+                        Total Social & Other Deduction
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center font-bold border-l-2">
+                      { Number(payslip_info?.staff_social_charges).toFixed(2) }
+                      </td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center border-l-2"></td>
+                      <td className="text-center font-bold border-x-2">
+                      { Number(payslip_info?.staff_social_charges).toFixed(2) }
+                      </td>
+                    </tr>
+                    {/* Total Social & Other Deduction */}
+
+                    {/* Total */}
+                    <tr className="border-b-2">
+                      <td className="text-center font-bold border-l-2">
+                        Total
+                      </td>
+                      <td className="text-center font-bold border-l-2" colSpan={7}>
+                      { Number(payslip_info?.total_net_pay) }
+                      </td>
+                    </tr>
+                    {/* Total */}
+                  
                 </tbody>
               </table>
 
@@ -499,8 +657,8 @@ export default function FrenchPayslip() {
               </table>
           </div>
         </div>
+        </>
       )}
-
       {!loader && (
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>

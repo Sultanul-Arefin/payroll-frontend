@@ -40,6 +40,7 @@ export default function ViewPayslip() {
           navigate("/sign-in");
         } else {
           const jsonData = await response.json();
+          
           setViewsData(jsonData.data);
           setLoader(false);
         }
