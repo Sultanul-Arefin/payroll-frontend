@@ -54,7 +54,58 @@ export default function IndianPayslip() {
         <>
           <div className="mx-12 md:mx-24">
             <PayslipInformation viewsData={viewsData} />
-            <table border="1" className="w-full mt-10">
+
+            <div className="mt-12">
+              <p className="font-semibold">Leave Balance</p>
+              <table className="mt-12 min-w-full">
+                <thead className="bg-blue-gray-A700">
+                  <tr className="border">
+                    <td className="p-6 border-l text-white">Sick</td>
+                    <td className="p-6 border-l text-white">Taken</td>
+                    <td className="p-6 border-l text-white">Balance</td>
+                    <td className="p-6 border-l text-white">Annual</td>
+                    <td className="p-6 border-l text-white">Taken</td>
+                    <td className="p-6 border-x text-white">Balance</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b">
+                    <td className="p-6 border-l bg-white">
+                      {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {
+                        viewsData?.payslip_info?.annual_leave
+                          ?.remaining_sick_leave
+                      }
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {
+                        viewsData?.payslip_info?.annual_leave
+                          ?.annual_leave_quota
+                      }
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {
+                        viewsData?.payslip_info?.annual_leave
+                          ?.annual_leave_taken
+                      }
+                    </td>
+                    <td className="p-6 border-x bg-white">
+                      {
+                        viewsData?.payslip_info?.annual_leave
+                          ?.remaining_annual_leave
+                      }
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <table border="1" className="w-full mt-10 bg-white">
               <tr className="border">
                 <td className="border-r p-6">Total Working Days</td>
                 <td className="border-r p-6">
@@ -328,7 +379,7 @@ export default function IndianPayslip() {
           </div>
         </>
       )}
-      
+
       {!loader && (
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
