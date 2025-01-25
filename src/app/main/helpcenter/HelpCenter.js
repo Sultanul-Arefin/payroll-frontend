@@ -87,6 +87,7 @@ export default function HelpCenter() {
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <YouTubeIcon style={{ fontSize: "40px" }} color="error" />
           <p>Browse Video Tutorials</p>
+          {/* unayhr, omada video */}
           {/* <Link
             to={`https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH`}
             target="_blank"
