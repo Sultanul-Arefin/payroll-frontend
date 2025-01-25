@@ -18,6 +18,8 @@ function SignInPage() {
   // omada unayhr staffmatters
   useEffect(() => {
     fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=staffmatters`)
+    // fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=unayhr`)
+    // fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=omada`)
       .then((res) => res.json())
       .then((data) => {
         setLogo(data?.data?.data?.logo);
