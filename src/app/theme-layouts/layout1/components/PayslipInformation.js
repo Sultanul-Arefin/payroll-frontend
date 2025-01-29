@@ -2,8 +2,8 @@ import React from "react";
 
 export default function PayslipInformation({ viewsData }) {
   return (
-    <div className="flex gap-8 mt-12">
-      <div className="w-1/2 bg-white shadow p-16">
+    <div className="flex flex-col sm:flex-row gap-8 mt-12">
+      <div className="sm:w-1/2 bg-white shadow p-16">
         <h5 className="text-xl font-semibold">Company Information</h5>
 
         <div className="grid mt-8 grid-cols-2 gap-8">
@@ -106,7 +106,7 @@ export default function PayslipInformation({ viewsData }) {
         </div>
       </div>
 
-      <div className="w-1/2 bg-white shadow p-16">
+      <div className="sm:w-1/2 bg-white shadow p-16">
         <h5 className="text-xl font-semibold">Employee Information</h5>
 
         <div className="grid mt-8 grid-cols-2 gap-8">
@@ -253,6 +253,13 @@ export default function PayslipInformation({ viewsData }) {
             <p>
               <span className="font-semibold">Pay Period:</span>{" "}
               {viewsData?.user_info?.pay_period}
+            </p>
+          )}
+
+          {viewsData?.payslip_info?.payment_date && (
+            <p>
+              <span className="font-semibold">Payment Date:</span>{" "}
+              {viewsData?.payslip_info?.payment_date}
             </p>
           )}
 

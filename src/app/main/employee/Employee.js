@@ -32,6 +32,7 @@ import { AuthContext } from "src/app/context/AuthProvider";
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import axios from "axios";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 const style = {
   position: "absolute",
@@ -226,6 +227,13 @@ export default function Employee() {
           </Button>
         </div>
         <div className="flex gap-4 mt-8 sm:mt-0 justify-between">
+          <Button
+            component={Link}
+            variant="contained"
+            to="/company/employee-setup"
+          >
+            <QuestionMarkIcon color="error" />
+          </Button>
           {videos !== null && (
             <MenuItem
               target="_blank"

@@ -98,7 +98,7 @@ export default function FrenchPayslip() {
                 <tbody>
                   {/* Category 1,2,3 loop starts */}
                   {payslip_info?.items_details
-                    ?.filter((row) => [1, 2, 3].includes(row?.category_id))
+                    ?.filter((row) => [1, 2, 3, "1_additional"].includes(row?.category_id))
                     ?.map((row, i) => (
                       <tr
                         key={i}

@@ -57,6 +57,8 @@ import HelpCenter from "../main/helpcenter/HelpCenter";
 import HelpArticleDetails from "../main/helpcenter/HelpArticleDetails";
 import CountrywiseSalaryItem from "../main/payroll/CountrywiseSalaryItem";
 import ProfileReview from "../main/employee/ProfileReview";
+import CompanySetupDocs from "../main/configuration/CompanySetupDocs";
+import EmployeeSetupDocs from "../main/employee/EmployeeSetupDocs";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -138,6 +140,14 @@ const routes = [
     ),
   },
   {
+    path: "/company/setup",
+    element: (
+      <PrivateRoute>
+        <CompanySetupDocs />
+      </PrivateRoute>
+    ),
+  },
+  {
     path: "/company/update",
     element: (
       <PrivateRoute>
@@ -158,6 +168,14 @@ const routes = [
     element: (
       <PrivateRoute>
         <Employee />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/company/employee-setup",
+    element: (
+      <PrivateRoute>
+        <EmployeeSetupDocs />
       </PrivateRoute>
     ),
   },

@@ -176,7 +176,7 @@ export default function EmployeeDetails() {
       ) : (
         <div className="flex flex-col gap-16">
           <div className="flex flex-col gap-16">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-16">
+            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
               <Paper className="p-12 flex flex-col gap-5 justify-center items-center">
                 <img
                   src={employee?.user_details?.user_image}

@@ -22,6 +22,9 @@ import QuickPanelToggleButton from "../../shared-components/quickPanel/QuickPane
 import ChatPanelToggleButton from "../../shared-components/chatPanel/ChatPanelToggleButton";
 import { useTranslation } from "react-i18next";
 import TranslationButtons from "app/theme-layouts/shared-components/TranslationButtons";
+import { Link } from "react-router-dom";
+import { Button } from "@mui/material";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 
 function ToolbarLayout1(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
@@ -70,7 +73,7 @@ function ToolbarLayout1(props) {
 
           <div className="flex items-center px-8 h-full overflow-x-auto">
             {/* <LanguageSwitcher /> */}
-            <TranslationButtons/>
+            <TranslationButtons />
             {/* <AdjustFontSize /> */}
 
             {/* <FullScreenToggle /> */}
@@ -82,7 +85,13 @@ function ToolbarLayout1(props) {
             </Hidden> */}
 
             {/* <QuickPanelToggleButton /> */}
-
+            <Button
+              target="_blank"
+              component={Link}
+              to={"https://www.youtube.com/watch?v=rjarqKFpDNc"}
+            >
+              <YouTubeIcon color="error" />
+            </Button>
             <NotificationPanelToggleButton />
 
             <UserMenu />

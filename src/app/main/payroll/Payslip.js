@@ -825,31 +825,31 @@ export default function Payslip() {
                       <TableCell
                         component="th"
                         scope="row"
-                        className="border-l-2"
+                        className=""
                       >
                         {p.employee.email}
                       </TableCell>
-                      <TableCell className="border-l-2">
+                      <TableCell className="">
                         {p.department}
                       </TableCell>
                       <TableCell
                         component="th"
                         scope="row"
-                        className="border-l-2"
+                        className=""
                       >
                         {p.month}
                       </TableCell>
                       <TableCell
                         component="th"
                         scope="row"
-                        className="border-l-2"
+                        className=""
                       >
                         {p.payment_date.slice(0, 10)}
                       </TableCell>
                       <TableCell
                         component="th"
                         scope="row"
-                        className="flex gap-4 border-l-2"
+                        className="flex gap-4"
                       >
                         {p.employee_payslip_type === 1 && (
                           <Link to={`/payroll/view-payslip/${p.id}`}>

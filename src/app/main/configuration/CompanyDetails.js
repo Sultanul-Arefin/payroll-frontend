@@ -2,10 +2,11 @@ import Loader from "../../../components/Loader";
 import React, { useContext, useEffect, useState } from "react";
 import logo from "../../../images/company_logo.jpg";
 import { Link, useNavigate } from "react-router-dom";
-import { Button, MenuItem, Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function CompanyDetails() {
@@ -75,136 +76,146 @@ export default function CompanyDetails() {
   }, []);
   return (
     <div className="p-24">
+      <div className="flex justify-center items-center gap-8">
+        <p className="text-3xl font-semibold">Company Profile</p>
+        {userInfo.user_role !== "EMPLOYEE" &&
+          userInfo.user_role !== "DEPARTMENT_MANAGER" && (
+            <div className="flex items-center gap-8">
+              {videos !== null && (
+                <Button
+                  target="_blank"
+                  component={Link}
+                  to={videos[1]?.video_link}
+                >
+                  <YouTubeIcon color="error" />
+                </Button>
+              )}
+
+              <Button component={Link} variant="contained" to="/company/setup">
+                <QuestionMarkIcon color="error" />
+              </Button>
+            </div>
+          )}
+      </div>
       {loading ? (
         <Loader />
       ) : (
-        <div className="p-24 rounded-lg bg-white">
-          <div className="flex items-center justify-between">
+        <div className="flex flex-col-reverse md:flex-row gap-8 mt-16">
+          <div className="md:w-3/4 p-24 bg-white rounded-xl">
+            <Typography variant="h6" className="font-semibold my-24">
+              {t("CompanyInformation")}
+            </Typography>
+            <div className="mt-16 grid gap-16 sm:grid-cols-2">
+              <p>
+                <span className="font-semibold">{t("CompanyName")}:</span>
+                <br /> {company_name}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyEmail")}:</span>
+                <br /> {company_email}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyPhone")}:</span>
+                <br /> {company_phone}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyAddress")}:</span>{" "}
+                <br /> {company_address}
+              </p>
+              <p>
+                <span className="font-semibold">
+                  {t("CompanyRegistration")}:
+                </span>
+                <br /> {company_registration_no}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyWebsite")}:</span>
+                <br /> {company_website}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyEmployeeNo")}:</span>
+                <br /> {government_employee_no}
+              </p>
+            </div>
+            <Typography variant="h6" className="font-semibold my-24">
+              {t("CompanyBankInformation")}
+            </Typography>
+            <div className="mt-16 grid gap-16 sm:grid-cols-2">
+              <p>
+                <span className="font-semibold">{t("CompanyBankName")}:</span>
+                <br /> {bank_name}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyAccountNo")}:</span>
+                <br /> {bank_iban_or_account_no}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanySwiftCode")}:</span>
+                <br /> {bank_bic_or_swift_code}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyCreatedAt")}:</span>
+                <br /> {created_at}
+              </p>
+            </div>
+            <Typography variant="h6" className="font-semibold my-24">
+              {t("CompanyUserInformation")}
+            </Typography>
+            <div className="mt-16 grid gap-16 sm:grid-cols-2">
+              <p>
+                <span className="font-semibold">{t("CompanyFiscalFrom")}:</span>
+                <br /> {fiscal_year_from}
+              </p>
+              <p>
+                <span className="font-semibold">{t("CompanyFiscalTo")}:</span>
+                <br /> {fiscal_year_to}
+              </p>
+              <p>
+                <span className="font-semibold">
+                  {t("CompanyContactPersonName")}:
+                </span>
+                <br /> {contact_person_name}
+              </p>
+              <p>
+                <span className="font-semibold">
+                  {t("CompanyContactPersonEmail")}:
+                </span>
+                <br /> {contact_person_email}
+              </p>
+              <p>
+                <span className="font-semibold">
+                  {t("CompanyContactPersonPhone")}:
+                </span>
+                <br /> {contact_person_phone}
+              </p>
+            </div>
+          </div>
+          <div className="md:w-1/4 h-fit p-24 bg-white rounded-xl flex flex-col items-center gap-8">
             {company_logo ? (
               <img
                 src={company_logo}
                 alt="company_logo"
-                className="h-[100px] w-[100px] rounded-full"
+                className="h-[150px] w-[150px] shadow rounded"
               />
             ) : (
               <img
                 src={logo}
                 alt="company_logo_default"
-                className="h-[100px] w-[100px] rounded-full"
+                className="h-[150px] w-[150px] shadow rounded"
               />
             )}
 
+            <p> {company_name}</p>
+            <p> {company_phone}</p>
+
             {userInfo.user_role !== "EMPLOYEE" &&
               userInfo.user_role !== "DEPARTMENT_MANAGER" && (
-                <div className="flex items-center gap-8">
-                  {videos !== null && (
-                    <Button
-                      target="_blank"
-                      component={Link}
-                      to={videos[1]?.video_link}
-                    >
-                      <YouTubeIcon color="error" />
-                    </Button>
-                  )}
-
-                  <Link to="/company/update">
-                    <Button variant="contained" color="secondary">
-                      {t("CompanyUpdateButton")}
-                    </Button>
-                  </Link>
-                </div>
+                <Link to="/company/update">
+                  <Button variant="contained" color="secondary">
+                    {t("CompanyUpdateButton")}
+                  </Button>
+                </Link>
               )}
-
-            {/* <Link to="/company/update">
-              <Button variant="contained" color="secondary">
-                {t("CompanyUpdateButton")}
-              </Button>
-            </Link> */}
-          </div>
-          <Typography variant="h6" className="font-semibold my-24">
-            {t("CompanyInformation")}
-          </Typography>
-          <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <p>
-              <span className="font-semibold">{t("CompanyName")}:</span>
-              <br /> {company_name}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyEmail")}:</span>
-              <br /> {company_email}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyPhone")}:</span>
-              <br /> {company_phone}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyAddress")}:</span>{" "}
-              <br /> {company_address}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyRegistration")}:</span>
-              <br /> {company_registration_no}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyWebsite")}:</span>
-              <br /> {company_website}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyEmployeeNo")}:</span>
-              <br /> {government_employee_no}
-            </p>
-          </div>
-          <Typography variant="h6" className="font-semibold my-24">
-            {t("CompanyBankInformation")}
-          </Typography>
-          <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <p>
-              <span className="font-semibold">{t("CompanyBankName")}:</span>
-              <br /> {bank_name}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyAccountNo")}:</span>
-              <br /> {bank_iban_or_account_no}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanySwiftCode")}:</span>
-              <br /> {bank_bic_or_swift_code}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyCreatedAt")}:</span>
-              <br /> {created_at}
-            </p>
-          </div>
-          <Typography variant="h6" className="font-semibold my-24">
-            {t("CompanyUserInformation")}
-          </Typography>
-          <div className="mt-16 grid gap-16 sm:grid-cols-2">
-            <p>
-              <span className="font-semibold">{t("CompanyFiscalFrom")}:</span>
-              <br /> {fiscal_year_from}
-            </p>
-            <p>
-              <span className="font-semibold">{t("CompanyFiscalTo")}:</span>
-              <br /> {fiscal_year_to}
-            </p>
-            <p>
-              <span className="font-semibold">
-                {t("CompanyContactPersonName")}:
-              </span>
-              <br /> {contact_person_name}
-            </p>
-            <p>
-              <span className="font-semibold">
-                {t("CompanyContactPersonEmail")}:
-              </span>
-              <br /> {contact_person_email}
-            </p>
-            <p>
-              <span className="font-semibold">
-                {t("CompanyContactPersonPhone")}:
-              </span>
-              <br /> {contact_person_phone}
-            </p>
           </div>
         </div>
       )}
