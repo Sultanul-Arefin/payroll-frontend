@@ -270,6 +270,20 @@ export default function PayslipInformation({ viewsData }) {
             </p>
           )}
 
+          {viewsData?.user_info?.social_security_number && (
+            <p>
+              <span className="font-semibold">Social Security Number:</span>{" "}
+              {viewsData?.user_info?.social_security_number}
+            </p>
+          )}
+
+          {viewsData?.user_info?.pension_number && (
+            <p>
+              <span className="font-semibold">Pension Number:</span>{" "}
+              {viewsData?.user_info?.pension_number}
+            </p>
+          )}
+
           {viewsData?.user_info?.ni_category && (
             <p>
               <span className="font-semibold">NI Category:</span>{" "}

@@ -382,5 +382,11 @@
   "PaymentType": "Payment type",
   "SwiftCode": "Swift Code",
   "AccountNo": "Account No",
-  "DateOfBirth":"Date Of Birth"
+  "DateOfBirth": "Date Of Birth",
+  "CompanyProfile": "Company Profile",
+  "Archived": "Archived",
+  "Terminate": "Terminate",
+  "PayFrequency": "Pay Frequency",
+  "Hourly": "Hourly",
+  "Monthly": "Monthly"
 }

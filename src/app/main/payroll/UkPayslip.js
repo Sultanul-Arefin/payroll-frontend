@@ -92,6 +92,8 @@ export default function UkPayslip() {
                   <thead className=" bg-blue-gray-A700">
                     <tr>
                       <td className="p-6 text-white">Deductions</td>
+                      <td className="p-6 text-white">Unit</td>
+                      <td className="p-6 text-white">Rate</td>
                       <td className="p-6 text-white">Amount</td>
                     </tr>
                   </thead>
@@ -100,6 +102,8 @@ export default function UkPayslip() {
                       (data, index) => (
                         <tr key={index}>
                           <td className="p-6">{data?.title}</td>
+                          <td className="p-6">{data?.base}</td>
+                          <td className="p-6">{data?.employee_rate}</td>
                           <td className="p-6">{data?.employee_amount}</td>
                         </tr>
                       )
@@ -109,6 +113,8 @@ export default function UkPayslip() {
                       (data, index) => (
                         <tr key={index}>
                           <td className="p-6">{data?.title}</td>
+                          <td className="p-6">{data?.base}</td>
+                          <td className="p-6">{data?.employee_rate}</td>
                           <td className="p-6">{data?.employee_amount}</td>
                         </tr>
                       )
@@ -116,6 +122,8 @@ export default function UkPayslip() {
 
                     <tr className="">
                       <td className="p-6 font-semibold">Total Deductions</td>
+                      <td className="p-6 font-semibold"></td>
+                      <td className="p-6 font-semibold"></td>
                       <td className="p-6 font-semibold">
                         {
                           viewsData?.payslip_info?.total_deductions_all
@@ -243,41 +251,53 @@ export default function UkPayslip() {
                   </tr>
                 </table>
 
-                <table className="">
-                  <tr>
-                    <td className="font-semibold text-center" colSpan={2}>
+                <table className="min-w-full my-8">
+                  <thead className=" bg-blue-gray-A700">
+                    <td className="font-semibold text-center text-white" colSpan={4}>
                       Employer's Contribution
                     </td>
-                  </tr>
-                  {viewsData?.payslip_info?.other_deduction?.deductions?.map(
-                    (data, index) => (
-                      <tr key={index}>
-                        <td className="p-6">{data?.title}</td>
-                        <td className="p-6">{data?.company_amount}</td>
-                      </tr>
-                    )
-                  )}
+                    <tr>
+                      <td className="p-6 text-white">Deductions</td>
+                      <td className="p-6 text-white">Unit</td>
+                      <td className="p-6 text-white">Rate</td>
+                      <td className="p-6 text-white">Amount</td>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white">
+                    {viewsData?.payslip_info?.other_deduction?.deductions?.map(
+                      (data, index) => (
+                        <tr key={index}>
+                          <td className="p-6">{data?.title}</td>
+                          <td className="p-6">{data?.base}</td>
+                          <td className="p-6">{data?.company_rate}</td>
+                          <td className="p-6">{data?.company_amount}</td>
+                        </tr>
+                      )
+                    )}
 
-                  {viewsData?.payslip_info?.social_deduction?.deductions?.map(
-                    (data, index) => (
-                      <tr key={index}>
-                        <td className="p-6">{data?.title}</td>
-                        <td className="p-6">{data?.company_amount}</td>
-                      </tr>
-                    )
-                  )}
+                    {viewsData?.payslip_info?.social_deduction?.deductions?.map(
+                      (data, index) => (
+                        <tr key={index}>
+                          <td className="p-6">{data?.title}</td>
+                          <td className="p-6">{data?.base}</td>
+                          <td className="p-6">{data?.company_rate}</td>
+                          <td className="p-6">{data?.company_amount}</td>
+                        </tr>
+                      )
+                    )}
 
-                  {/* <tr className="">
-                    <td className="">
-                      {viewsData?.payslip_info?.social_deduction[0]?.title}
-                    </td>
-                    <td className="">
-                      {
-                        viewsData?.payslip_info?.social_deduction[0]
-                          ?.company_amount
-                      }
-                    </td>
-                  </tr> */}
+                    <tr className="">
+                      <td className="p-6 font-semibold">Total Deductions</td>
+                      <td className="p-6 font-semibold"></td>
+                      <td className="p-6 font-semibold"></td>
+                      <td className="p-6 font-semibold">
+                        {
+                          viewsData?.payslip_info?.total_deductions_all
+                            ?.total_employee_amount
+                        }
+                      </td>
+                    </tr>
+                  </tbody>
                 </table>
 
                 <table className="">
@@ -292,7 +312,7 @@ export default function UkPayslip() {
                   </tr>
 
                   <tr>
-                    <td className="font-semibold">Amount Piad</td>
+                    <td className="font-semibold">Amount Paid</td>
                     <td>{viewsData?.payslip_info?.total_net_pay}</td>
                   </tr>
                 </table>

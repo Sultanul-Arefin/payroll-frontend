@@ -154,7 +154,10 @@ export default function UsPayslip() {
                 <thead className="bg-navy">
                   <tr>
                     <td className="text-white p-6 text-center">DEDUCTIONS</td>
+                    <td className="text-white p-6 text-center">UNIT</td>
+                    <td className="text-white p-6 text-center">RATE</td>
                     <td className="text-white p-6 text-center">EMPLOYEE</td>
+                    <td className="text-white p-6 text-center">RATE</td>
                     <td className="text-white p-6 text-center">EMPLOYER</td>
                   </tr>
                 </thead>
@@ -165,12 +168,19 @@ export default function UsPayslip() {
                         <td className="p-6 border-l-2 text-center">
                           {data?.pay_details}
                         </td>
-                        <td className="p-6 border-x-2 text-center">
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.base_amount_or_hours}
+                        </td>
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.rate}
+                        </td>
+                        <td className="p-6 border-l-2 text-center">
                           {data?.amount}
                         </td>
-                        <td className="p-6 border-r-2 text-center">
+                        <td className="p-6 border-l-2 text-center">
                           {data?.government_or_company_amount}
                         </td>
+                        <td className="p-6 border-x-2 text-center"></td>
                       </tr>
                     )
                   )}
@@ -181,10 +191,19 @@ export default function UsPayslip() {
                         <td className="p-6 border-l-2 text-center">
                           {data?.title}
                         </td>
-                        <td className="p-6 border-x-2 text-center">
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.base}
+                        </td>
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.employee_rate}
+                        </td>
+                        <td className="p-6 border-l-2 text-center">
                           {data?.employee_amount}
                         </td>
-                        <td className="p-6 border-r-2 text-center">
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.company_rate}
+                        </td>
+                        <td className="p-6 border-x-2 text-center">
                           {data?.company_amount}
                         </td>
                       </tr>
@@ -197,10 +216,19 @@ export default function UsPayslip() {
                         <td className="p-6 border-l-2 text-center">
                           {data?.title}
                         </td>
-                        <td className="p-6 border-x-2 text-center">
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.base}
+                        </td>
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.employee_rate}
+                        </td>
+                        <td className="p-6 border-l-2 text-center">
                           {data?.employee_amount}
                         </td>
-                        <td className="p-6 border-r-2 text-center">
+                        <td className="p-6 border-l-2 text-center">
+                          {data?.company_rate}
+                        </td>
+                        <td className="p-6 border-x-2 text-center">
                           {data?.company_amount}
                         </td>
                       </tr>
@@ -209,13 +237,16 @@ export default function UsPayslip() {
 
                   <tr className="border-b-2">
                     <td className="p-6 border-l-2 text-center">Total</td>
-                    <td className="p-6 border-x-2 text-center">
+                    <td className="p-6 border-l-2 text-center"></td>
+                    <td className="p-6 border-l-2 text-center"></td>
+                    <td className="p-6 border-l-2 text-center">
                       {
                         viewsData?.payslip_info?.total_deductions
                           ?.combined_total
                       }
                     </td>
-                    <td className="p-6 border-r-2 text-center">
+                    <td className="p-6 border-l-2 text-center"></td>
+                    <td className="p-6 border-x-2 text-center">
                       {
                         viewsData?.payslip_info?.total_company_deduction
                           ?.total_company_amount

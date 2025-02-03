@@ -59,6 +59,8 @@ import CountrywiseSalaryItem from "../main/payroll/CountrywiseSalaryItem";
 import ProfileReview from "../main/employee/ProfileReview";
 import CompanySetupDocs from "../main/configuration/CompanySetupDocs";
 import EmployeeSetupDocs from "../main/employee/EmployeeSetupDocs";
+import PayslipSetupDocs from "../main/payroll/PayslipSetupDocs";
+import RerunPayslip from "../main/payroll/RerunPayslip";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -265,6 +267,22 @@ const routes = [
     element: (
       <PrivateRoute>
         <Payslip />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/rerun-payslip/:id",
+    element: (
+      <PrivateRoute>
+        <RerunPayslip />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/payslip-setup-docs",
+    element: (
+      <PrivateRoute>
+        <PayslipSetupDocs />
       </PrivateRoute>
     ),
   },

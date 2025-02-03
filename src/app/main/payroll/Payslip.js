@@ -11,6 +11,8 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import CloseIcon from "@mui/icons-material/Close";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+import YouTubeIcon from "@mui/icons-material/YouTube";
 import {
   Button,
   Card,
@@ -73,7 +75,7 @@ export default function Payslip() {
     setRecuperatedHours(leaveData?.recuperated_hours || null);
     setUnpaidSickLeave(leaveData?.unpaid_sick_leave || null);
   }, [leaveData]);
-  
+
   const [payFrequency, setPayFrequency] = useState("");
   const [loading, setLoading] = useState(false);
   const [paginationMeta, setPaginationMeta] = useState({});
@@ -438,6 +440,22 @@ export default function Payslip() {
           userInfo.user_role !== "DEPARTMENT_MANAGER" && (
             <div className="flex gap-6">
               <Button
+                target="_blank"
+                component={Link}
+                to={
+                  "https://www.youtube.com/watch?v=8A0Qo58AHHM&list=PLYTfDVksLwOBEhey_cPfF1ZgyWTaWHkNL&index=4"
+                }
+              >
+                <YouTubeIcon color="error" />
+              </Button>
+              <Button
+                component={Link}
+                variant="contained"
+                to="/payroll/payslip-setup-docs"
+              >
+                <QuestionMarkIcon color="error" />
+              </Button>
+              <Button
                 variant="contained"
                 color="secondary"
                 onClick={handleClickOpen2}
@@ -514,17 +532,17 @@ export default function Payslip() {
 
               <FormControl fullWidth className="mt-16">
                 <InputLabel id="select-employee-label">
-                  Pay Frequency
+                  {t("PayFrequency")}
                 </InputLabel>
                 <Select
                   labelId="pay-frequency"
                   id="pay-frequency"
-                  label={"Pay Frequency"}
+                  label={t("PayFrequency")}
                   value={payFrequency}
                   onChange={(e) => setPayFrequency(e.target.value)}
                 >
-                  <MenuItem value={"Hourly"}>Hourly</MenuItem>
-                  <MenuItem value={"Monthly"}>Monthly</MenuItem>
+                  <MenuItem value={"Hourly"}>{t("Hourly")}</MenuItem>
+                  <MenuItem value={"Monthly"}>{t("Monthly")}</MenuItem>
                 </Select>
               </FormControl>
 
@@ -562,8 +580,8 @@ export default function Payslip() {
 
               <div className="mt-16">
                 <p className="font-semibold">
-                  Provide Exact Hours To Below Inputs(ex:1 day = {companyInfo.working_hours_per_day} hours
-                  per day).
+                  Provide Exact Hours To Below Inputs(ex:1 day ={" "}
+                  {companyInfo.working_hours_per_day} hours per day).
                 </p>
                 <p className="text-red font-semibold">
                   Select From, & To Date of payslip. These fields will populate
@@ -575,18 +593,16 @@ export default function Payslip() {
                 {payFrequency === "Hourly" && (
                   <TextField
                     fullWidth
-                    label="Ordinary Time"
-                    placeholder="Enter Ordinary Time"
+                    label={t("Ordinary")}
                     className="mt-4"
                     type="number"
                     value={workingHours}
-                    onChange={(e) => setWorkingHours(e.target.value)} // Update state on change
+                    onChange={(e) => setWorkingHours(e.target.value)}
                   />
                 )}
                 <TextField
                   fullWidth
-                  label="Maternity Leave"
-                  placeholder="Enter Maternity Leave"
+                  label={t("Maternity")}
                   className="mt-4"
                   type="number"
                   value={maternityLeave}
@@ -594,8 +610,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Sick Leave"
-                  placeholder="Enter Sick Leave"
+                  label={t("PaidSick")}
                   className="mt-4"
                   type="number"
                   value={sickLeave}
@@ -603,8 +618,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Absent LOP"
-                  placeholder="Enter Absent LOP"
+                  label={t("Absent")}
                   className="mt-4"
                   type="number"
                   value={absent}
@@ -612,8 +626,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Overtime"
-                  placeholder="Enter Overtime"
+                  label={t("Overtime")}
                   className="mt-4"
                   type="number"
                   value={overtime}
@@ -621,8 +634,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Double Overtime"
-                  placeholder="Enter Double Overtime"
+                  label={t("DoubleOvertime")}
                   className="mt-4"
                   type="number"
                   value={doubleOvertime}
@@ -630,8 +642,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Bonus"
-                  placeholder="Enter Bonus"
+                  label={t("Bonus")}
                   className="mt-4"
                   type="number"
                   value={bonus}
@@ -639,8 +650,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Holiday"
-                  placeholder="Enter Holiday"
+                  label={t("HolidayRate")}
                   className="mt-4"
                   type="number"
                   value={holiday}
@@ -648,8 +658,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Recuperated Hours"
-                  placeholder="Enter Recuperated Hours"
+                  label={t("RecuperatedHours")}
                   className="mt-4"
                   type="number"
                   value={recuperatedHours}
@@ -657,8 +666,7 @@ export default function Payslip() {
                 />
                 <TextField
                   fullWidth
-                  label="Unpaid Sick Leave"
-                  placeholder="Enter Unpaid Sick Leave"
+                  label={t("UnPaidSick")}
                   className="mt-4"
                   type="number"
                   value={unpaidSickLeave}
@@ -683,7 +691,7 @@ export default function Payslip() {
           <form onSubmit={handleRunDepartmentPayslip}>
             <DialogContent>
               <div className="flex justify-between">
-                <p className="text-[18px] font-bold">{t("CreateNewPayslip")}</p>
+                <p className="text-[18px] font-bold"> Run Auto Payslip </p>
                 <Button
                   onClick={handleClose2}
                   variant="contained"
@@ -743,6 +751,12 @@ export default function Payslip() {
                   className="w-1/2 mt-4"
                 />
               </div>
+
+              <p className="text-red mt-16 font-semibold">
+                *** If any employee is hourly paid, & didn't give attendance,
+                his/her payslip will be calculated with 0 values for worked
+                hour!
+              </p>
             </DialogContent>
             <DialogActions>
               <Button type="submit" variant="contained" color="secondary">
@@ -822,28 +836,14 @@ export default function Payslip() {
                       <TableCell component="th" scope="row">
                         {p.employee.name}
                       </TableCell>
-                      <TableCell
-                        component="th"
-                        scope="row"
-                        className=""
-                      >
+                      <TableCell component="th" scope="row" className="">
                         {p.employee.email}
                       </TableCell>
-                      <TableCell className="">
-                        {p.department}
-                      </TableCell>
-                      <TableCell
-                        component="th"
-                        scope="row"
-                        className=""
-                      >
+                      <TableCell className="">{p.department}</TableCell>
+                      <TableCell component="th" scope="row" className="">
                         {p.month}
                       </TableCell>
-                      <TableCell
-                        component="th"
-                        scope="row"
-                        className=""
-                      >
+                      <TableCell component="th" scope="row" className="">
                         {p.payment_date.slice(0, 10)}
                       </TableCell>
                       <TableCell
@@ -893,8 +893,8 @@ export default function Payslip() {
 
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
-                            <Button variant="contained" color="secondary">
-                              {t("Return")}
+                            <Button component={Link} to={`/payroll/rerun-payslip/${p.id}`} variant="contained" color="secondary">
+                              Rerun
                             </Button>
                             <Button
                               variant="contained"

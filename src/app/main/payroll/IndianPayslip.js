@@ -144,7 +144,16 @@ export default function IndianPayslip() {
                   <strong>Deductions</strong>
                 </td>
                 <td className="p-6 border-r">
+                  <strong>Unit</strong>
+                </td>
+                <td className="p-6 border-r">
+                  <strong>Rate</strong>
+                </td>
+                <td className="p-6 border-r">
                   <strong>Employee</strong>
+                </td>
+                <td className="p-6 border-r">
+                  <strong>Rate</strong>
                 </td>
                 <td className="p-6">
                   <strong>Company</strong>
@@ -178,10 +187,13 @@ export default function IndianPayslip() {
                       <td className="border-r p-6">{earning?.rate || ""}</td>
                       <td className="border-r p-6">{earning?.amount || ""}</td>
                       <td className="border-r p-6">{deduction?.title || ""}</td>
+                      <td className="border-r p-6">{deduction?.base || ""}</td>
+                      <td className="border-r p-6">{deduction?.employee_rate || ""}</td>
                       <td className="border-r p-6">
                         {deduction?.employee_amount || ""}
                       </td>
-                      <td className="p-6">{deduction?.company_amount || ""}</td>
+                      <td className="border-r p-6">{deduction?.company_rate || ""}</td>
+                      <td className="border-x p-6">{deduction?.company_amount || ""}</td>
                     </tr>
                   );
                 });
@@ -201,19 +213,22 @@ export default function IndianPayslip() {
                 <td className="border-r p-6">
                   <strong>Total Deductions</strong>
                 </td>
+                <td className="border-r p-6"></td>
+                <td className="border-r p-6"></td>
                 <td className="p-6">
                   <strong>
                     {
                       viewsData?.payslip_info?.total_company_deduction
-                        ?.total_employee_amount
+                        ?.total_employee_amount?.toFixed(2)
                     }
                   </strong>
                 </td>
-                <td className="p-6 border-l">
+                <td className="border-x p-6"></td>
+                <td className="p-6">
                   <strong>
                     {
                       viewsData?.payslip_info?.total_company_deduction
-                        ?.total_company_amount
+                        ?.total_company_amount?.toFixed(2)
                     }
                   </strong>
                 </td>
@@ -241,7 +256,7 @@ export default function IndianPayslip() {
           </div>
 
           {/* Print View */}
-          <div  className="mx-12 md:mx-24 hidden print:block">
+          <div className="mx-12 md:mx-24 hidden print:block">
             <PayslipInformation viewsData={viewsData} />
             <table border="1" className="w-full mt-10">
               <tr className="border">

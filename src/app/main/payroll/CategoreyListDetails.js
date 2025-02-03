@@ -31,6 +31,7 @@ export default function CategoreyListDetails() {
   const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
+  const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const [categoreiersDetailsData, setCategoreiersDetailsData] = useState([]);
@@ -38,6 +39,10 @@ export default function CategoreyListDetails() {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(15);
   const [cursor, setCursor] = useState("");
+  const [departments, setDepartments] = useState([]);
+  const [departmentId, setDepartmentId] = useState(null);
+  const [employees, setEmployees] = useState([]);
+  const [employeeId, setEmployeeId] = useState(null);
 
   //modal data
   const [modalData, setModalData] = React.useState({});
@@ -47,6 +52,9 @@ export default function CategoreyListDetails() {
   const [companyDeduction, setCompanyDeduction] = React.useState("");
   const [employeeContribution, setEmployeeContribution] = React.useState("");
   const [employeeDeduction, setEmployeeDeduction] = React.useState("");
+  const [isGeneral, setIsGeneral] = useState(false);
+  const [isAmount, setIsAmount] = useState(true);
+  const [isPercentage, setIsPercentage] = useState(false);
 
   //manage popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -54,6 +62,9 @@ export default function CategoreyListDetails() {
   const handleClick = (event, data) => {
     setAnchorEl(event.currentTarget);
     setModalData(data);
+    setIsGeneral(data?.is_general === 1 ? true : false);
+    setIsPercentage(data?.is_percentage === 1 ? true : false);
+    setIsAmount(data?.is_percentage === 1 ? false : true);
   };
 
   const handleClose = () => {
@@ -83,6 +94,7 @@ export default function CategoreyListDetails() {
   const handleCloseDeleteModal = () => {
     setOpenDeleteModal(false);
   };
+
   // get cetegories details data
   useEffect(() => {
     setLoading(true);
@@ -92,7 +104,7 @@ export default function CategoreyListDetails() {
           `${process.env.REACT_APP_API_ROOT}/salary-items-value-against-category?salary_items_category_id=${id}&rows=${perPage}&cursor=${cursor}`,
           {
             headers: {
-              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+              Authorization: `Bearer ${accessToken}`,
             },
           }
         );
@@ -122,23 +134,38 @@ export default function CategoreyListDetails() {
       payload = {
         company_deduction: companyDeduction,
         employee_contribution: employeeContribution,
+        is_general: isGeneral,
+        is_percentage: isPercentage,
+        employee_id: isGeneral === false ? employeeId : null,
         _method: "PATCH",
       };
     } else if (id === "8") {
       payload = {
         company_deduction: companyDeduction,
         employee_deduction: employeeDeduction,
+        is_general: isGeneral,
+        is_percentage: isPercentage,
+        employee_id: isGeneral === false ? employeeId : null,
         _method: "PATCH",
       };
     } else if (id === "5" && modalData.is_threshold === 1) {
       payload = {
         start_percentage_after: startPercentage,
         end_percentage_at: endPercentage,
+        is_general: isGeneral,
+        is_percentage: isPercentage,
+        employee_id: isGeneral === false ? employeeId : null,
         amount: updatedAmount,
         _method: "PATCH",
       };
     } else {
-      payload = { amount: updatedAmount, _method: "PATCH" };
+      payload = {
+        amount: updatedAmount,
+        is_general: isGeneral,
+        is_percentage: isPercentage,
+        employee_id: isGeneral === false ? employeeId : null,
+        _method: "PATCH",
+      };
     }
     const formData = new URLSearchParams(payload).toString();
     const requestOptions = {
@@ -221,6 +248,51 @@ export default function CategoreyListDetails() {
     setCurrentPage((prevPage) => prevPage + 1);
     setCursor(cursor);
   };
+
+  // get departments data
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setDepartments(jsonData.data);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  //get employees data
+  useEffect(() => {
+    if (departmentId) {
+      fetch(
+        `${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      )
+        .then((res) => res.json())
+        .then((data) => setEmployees(data.data));
+    }
+  }, [departmentId]);
+
   return (
     <section className="p-24">
       {loading ? (
@@ -378,6 +450,8 @@ export default function CategoreyListDetails() {
             onClose={handleCloseModal}
             aria-labelledby="alert-dialog-title"
             aria-describedby="alert-dialog-description"
+            fullWidth
+            maxWidth={"md"}
           >
             <DialogTitle id="alert-dialog-title">
               {t("UpdateSalaryAmount")}
@@ -532,6 +606,96 @@ export default function CategoreyListDetails() {
                   </div>
                 )}
               </div>
+
+              <div className="mt-16">
+                <div className="flex gap-4 text-[14px] mt-16">
+                  {/* Checkboxes for Amount and Percentage */}
+                  <div className="flex items-center gap-4">
+                    <input
+                      checked={isAmount}
+                      type="checkbox"
+                      id="amount-checkbox"
+                      name="amount-checkbox"
+                      onChange={(e) => {
+                        setIsAmount(e.target.checked);
+                        setIsPercentage(!e.target.checked);
+                      }}
+                    />
+                    <p>Amount</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <input
+                      checked={isPercentage}
+                      type="checkbox"
+                      id="percentage-checkbox"
+                      name="percentage-checkbox"
+                      onChange={(e) => {
+                        setIsPercentage(e.target.checked);
+                        setIsAmount(!e.target.checked);
+                      }}
+                    />
+                    <p>Percentage</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex gap-4 text-[14px] mt-16">
+                <p>{t("IssuedTo")}</p>
+                <div className="flex items-center gap-4">
+                  <input
+                    checked={isGeneral}
+                    type="checkbox"
+                    id="role"
+                    name="role"
+                    onChange={(e) => setIsGeneral(e.target.checked)}
+                  />
+                  <p>{t("GeneralorIndividual")}</p>
+                </div>
+              </div>
+
+              {isGeneral === false && (
+                <div className="flex flex-col sm:flex-row gap-16 mt-16">
+                  <FormControl fullWidth className="">
+                    <InputLabel id="department-name-label">
+                      {t("SelectDepartmentName")}
+                    </InputLabel>
+                    <Select
+                      defaultValue=""
+                      labelId="department-name-label"
+                      id="department_name"
+                      name="department_name"
+                      label={t("SelectDepartmentName")}
+                      onChange={(e) => setDepartmentId(e.target.value)}
+                    >
+                      {departments.map((d, i) => (
+                        <MenuItem key={i} value={d.id}>
+                          {d.department_name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                  <FormControl fullWidth className="">
+                    <InputLabel id="employee-label">
+                      {t("SelectEmployeeName")}
+                    </InputLabel>
+                    <Select
+                      defaultValue=""
+                      labelId="employee-label"
+                      id="employee_name"
+                      name="employee_id"
+                      label="Select Employee Name"
+                      disabled={employees.length === 0}
+                      onChange={(e) => setEmployeeId(e.target.value)}
+                    >
+                      {employees.map((e, i) => (
+                        <MenuItem key={i} value={e.id}>
+                          {e.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </FormControl>
+                </div>
+              )}
             </DialogContent>
             <DialogActions className="p-24">
               <Button

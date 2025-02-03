@@ -329,7 +329,7 @@ export default function Employee() {
                               to={`/company/view-employee/${selectedId}`}
                             >
                               <Visibility className="mr-5 text-navy" />
-                              View
+                              {t("View")}
                             </MenuItem>
                             {update === 1 && (
                               <MenuItem
@@ -347,7 +347,7 @@ export default function Employee() {
                               onClick={() => handleUserStatus(0)}
                             >
                               <UnpublishedIcon className="mr-5 text-green-500" />
-                              Archived
+                              {t("Archived")}
                             </MenuItem>
                             <MenuItem
                               className="p-8"
@@ -355,7 +355,7 @@ export default function Employee() {
                               to={`/company/terminate-employee/${selectedId}`}
                             >
                               <DeleteIcon className="mr-5 text-red-500" />
-                              Terminate
+                              {t("Terminate")}
                             </MenuItem>
                           </>
                         ) : (
@@ -372,7 +372,7 @@ export default function Employee() {
                           onClick={() => handleOpenModal(selectedId)}
                         >
                           <EarbudsIcon className="mr-5 text-orange-500" />
-                          Log
+                          {t("Log")}
                         </MenuItem>
                       </Popover>
                     </TableCell>

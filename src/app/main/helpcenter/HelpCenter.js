@@ -88,24 +88,28 @@ export default function HelpCenter() {
           <YouTubeIcon style={{ fontSize: "40px" }} color="error" />
           <p>Browse Video Tutorials</p>
           {/* unayhr, omada video */}
-          <Link
+          <Button
+            component={Link}
             to={`https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH`}
             target="_blank"
+            variant="contained"
+            color="secondary"
+            size="small"
           >
-            <Button variant="contained" color="secondary" size="small">
-              View
-            </Button>
-          </Link>
+            View
+          </Button>
 
           {/* staff matters video  */}
-          {/* <Link
+          {/* <Button
+            component={Link}
             to={`https://youtube.com/playlist?list=PLF-ORj4TJbAOGvrJd7xQfFc-bzTAk9mNz&si=EectM--vpi_SZEoW`}
             target="_blank"
+            variant="contained"
+            color="secondary"
+            size="small"
           >
-            <Button variant="contained" color="secondary" size="small">
-              View
-            </Button>
-          </Link> */}
+            View
+          </Button> */}
         </div>
       </div>
 

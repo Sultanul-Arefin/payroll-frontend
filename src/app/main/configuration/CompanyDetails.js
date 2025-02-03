@@ -77,7 +77,7 @@ export default function CompanyDetails() {
   return (
     <div className="p-24">
       <div className="flex justify-center items-center gap-8">
-        <p className="text-3xl font-semibold">Company Profile</p>
+        <p className="text-3xl font-semibold">{t("CompanyProfile")}</p>
         {userInfo.user_role !== "EMPLOYEE" &&
           userInfo.user_role !== "DEPARTMENT_MANAGER" && (
             <div className="flex items-center gap-8">

@@ -277,12 +277,13 @@ export default function PayslipSetup() {
                 <p className="font-semibold">{t("NetPay")}</p>
                 <p className="font-semibold">{calculationsTotal?.net_pay}</p>
               </div>
+              <Divider className="my-8" />
               <div className="flex justify-between">
                 <p className="font-semibold">
                   Total Company Government contribution
                 </p>
                 <p className="font-semibold">
-                  {calculations[7]?.amount?.company_government_contribution}
+                  {calculations[7]?.amount?.company_other_complimentary_contribution}
                 </p>
               </div>
               <div className="flex justify-between">
@@ -292,7 +293,7 @@ export default function PayslipSetup() {
                 <p className="font-semibold">
                   {
                     calculations[7]?.amount
-                      ?.company_other_complimentary_contribution
+                      ?.company_government_contribution
                   }
                 </p>
               </div>
