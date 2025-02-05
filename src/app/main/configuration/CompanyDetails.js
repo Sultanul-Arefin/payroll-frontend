@@ -85,7 +85,7 @@ export default function CompanyDetails() {
                 <Button
                   target="_blank"
                   component={Link}
-                  to={videos[1]?.video_link}
+                  to={videos[0]?.video_link}
                 >
                   <YouTubeIcon color="error" />
                 </Button>

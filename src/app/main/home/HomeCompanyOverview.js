@@ -1,17 +1,21 @@
-import { Paper } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import { Button, Paper } from "@mui/material";
+import React, { useContext, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Loader from "src/components/Loader";
-import PeopleIcon from "@mui/icons-material/People";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AuthContext } from "src/app/context/AuthProvider";
+import { Link } from "react-router-dom";
 
 export default function HomeCompanyOverview() {
   const { t } = useTranslation();
+  const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const accessToken = localStorage.getItem("accessToken");
   const [loading, setLoading] = useState(false);
   const [employessCount, setEmployessCount] = useState({});
   const [departmentsCount, setDepartmentsCount] = useState({});
   const [paidSalary, setPaidSalary] = useState({});
   const [staffCost, setStaffCost] = useState({});
+  const { videos } = useContext(AuthContext);
   // get employees count
   useEffect(() => {
     const fetchData = async () => {
@@ -130,7 +134,36 @@ export default function HomeCompanyOverview() {
         <Loader />
       ) : (
         <div>
-          <p className="font-semibold text-[24px]">{t("HomeCompany")}</p>
+          <div className="flex justify-between">
+            <p className="font-semibold text-[24px]">{t("HomeCompany")}</p>
+            {(userInfo.user_role === "ADMIN" || userInfo.user_role === "MANAGER") && (
+              <>
+                {videos !== null && (
+                  <Button
+                    target="_blank"
+                    component={Link}
+                    to={videos[6]?.video_link}
+                  >
+                    <YouTubeIcon color="error" />
+                  </Button>
+                )}
+              </>
+            )}
+
+            {userInfo.user_role === "DEPARTMENT_MANAGER" && (
+              <>
+                {videos !== null && (
+                  <Button
+                    target="_blank"
+                    component={Link}
+                    to={videos[7]?.video_link}
+                  >
+                    <YouTubeIcon color="error" />
+                  </Button>
+                )}
+              </>
+            )}
+          </div>
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-24 mt-24">
             <Paper className="p-16 rounded-[5px] flex justify-between">
               <div>
@@ -171,7 +204,9 @@ export default function HomeCompanyOverview() {
                 <p className="text-[36px] font-bold text-navy">
                   {paidSalary?.total_paid_salary}
                 </p>
-                <p className="text-[16px] font-semibold">{t("TotalPaidSalary")}</p>
+                <p className="text-[16px] font-semibold">
+                  {t("TotalPaidSalary")}
+                </p>
               </div>
 
               <img
@@ -186,9 +221,11 @@ export default function HomeCompanyOverview() {
                 <p className="text-[36px] font-bold text-navy">
                   {staffCost?.total_staff_cost}
                 </p>
-                <p className="text-[16px] font-semibold">{t("TotalStaffCost")}</p>
+                <p className="text-[16px] font-semibold">
+                  {t("TotalStaffCost")}
+                </p>
               </div>
-              
+
               <img
                 width="64"
                 height="64"

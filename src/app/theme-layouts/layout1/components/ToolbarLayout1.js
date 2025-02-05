@@ -3,7 +3,7 @@ import AppBar from "@mui/material/AppBar";
 import Hidden from "@mui/material/Hidden";
 import Toolbar from "@mui/material/Toolbar";
 import clsx from "clsx";
-import { memo } from "react";
+import { memo, useContext } from "react";
 import { useSelector } from "react-redux";
 import {
   selectFuseCurrentLayoutConfig,
@@ -25,11 +25,13 @@ import TranslationButtons from "app/theme-layouts/shared-components/TranslationB
 import { Link } from "react-router-dom";
 import { Button } from "@mui/material";
 import YouTubeIcon from "@mui/icons-material/YouTube";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 function ToolbarLayout1(props) {
   const config = useSelector(selectFuseCurrentLayoutConfig);
   const navbar = useSelector(selectFuseNavbar);
   const toolbarTheme = useSelector(selectToolbarTheme);
+  const { videos } = useContext(AuthContext);
 
   return (
     <ThemeProvider theme={toolbarTheme}>
@@ -85,13 +87,15 @@ function ToolbarLayout1(props) {
             </Hidden> */}
 
             {/* <QuickPanelToggleButton /> */}
-            <Button
-              target="_blank"
-              component={Link}
-              to={"https://www.youtube.com/watch?v=rjarqKFpDNc"}
-            >
-              <YouTubeIcon color="error" />
-            </Button>
+            {videos !== null && (
+              <Button
+                target="_blank"
+                component={Link}
+                to={videos[9]?.video_link}
+              >
+                <YouTubeIcon color="error" />
+              </Button>
+            )}
             <NotificationPanelToggleButton />
 
             <UserMenu />

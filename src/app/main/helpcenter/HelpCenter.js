@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import CallIcon from "@mui/icons-material/Call";
 import EmailIcon from "@mui/icons-material/Email";
 import YouTubeIcon from "@mui/icons-material/YouTube";
@@ -15,11 +15,13 @@ import {
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function HelpCenter() {
   const [data, setData] = useState([]);
   const [modules, setModules] = useState([]);
   const [loader, setLoader] = useState(false);
+  const { videos } = useContext(AuthContext);
   //get modules
   useEffect(() => {
     const fetchData = async () => {
@@ -62,35 +64,32 @@ export default function HelpCenter() {
       <div className="flex items-center gap-2">
         <h2 className="text-xl font-bold">Help Center</h2>
 
-        {/* <Button
-          variant="text"
-          component={Link}
-          target="_blank"
-          to={"https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH"}
-        >
-          <YouTubeIcon color="error" />
-        </Button> */}
+        {videos !== null && (
+          <Button target="_blank" component={Link} to={videos[0]?.video_link}>
+            <YouTubeIcon color="error" />
+          </Button>
+        )}
       </div>
       <div className="grid grid-cols-2 mt-16 gap-8 sm:grid-cols-3">
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <CallIcon style={{ fontSize: "40px" }} />
           <p>Call Us</p>
-          <p>Skype: bfin.ltd</p>
-          {/* <p>+234 803 624 0116</p> */}
+          {/* <p>Skype: bfin.ltd</p> */}
+          <p>+234 803 624 0116</p>
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <EmailIcon style={{ fontSize: "40px" }} />
           <p>Email Us</p>
-          <p>finbco@gmail.com</p>
-          {/* <p>support@staffmatters.ng</p> */}
+          {/* <p>finbco@gmail.com</p> */}
+          <p>support@staffmatters.ng</p>
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <YouTubeIcon style={{ fontSize: "40px" }} color="error" />
           <p>Browse Video Tutorials</p>
-          {/* unayhr, omada video */}
+          {/* staff matters video  */}
           <Button
             component={Link}
-            to={`https://youtu.be/uGVQOkJ30JE?si=mO79b-TCdciBUDHH`}
+            to={`https://www.youtube.com/playlist?list=PLYTfDVksLwOBEhey_cPfF1ZgyWTaWHkNL`}
             target="_blank"
             variant="contained"
             color="secondary"
@@ -98,18 +97,6 @@ export default function HelpCenter() {
           >
             View
           </Button>
-
-          {/* staff matters video  */}
-          {/* <Button
-            component={Link}
-            to={`https://youtube.com/playlist?list=PLF-ORj4TJbAOGvrJd7xQfFc-bzTAk9mNz&si=EectM--vpi_SZEoW`}
-            target="_blank"
-            variant="contained"
-            color="secondary"
-            size="small"
-          >
-            View
-          </Button> */}
         </div>
       </div>
 

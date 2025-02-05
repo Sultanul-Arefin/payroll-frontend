@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -25,6 +25,7 @@ import Loader from "src/components/Loader";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function Payslip() {
   const { t } = useTranslation();
@@ -32,6 +33,7 @@ export default function Payslip() {
   const companyInfo = JSON.parse(localStorage.getItem("companyInfo"));
   const userId = localStorage.getItem("userId");
   const navigate = useNavigate();
+  const {videos} = useContext(AuthContext);
   const accessToken = localStorage.getItem("accessToken");
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
@@ -439,15 +441,15 @@ export default function Payslip() {
         {userInfo.user_role !== "EMPLOYEE" &&
           userInfo.user_role !== "DEPARTMENT_MANAGER" && (
             <div className="flex gap-6">
-              <Button
-                target="_blank"
-                component={Link}
-                to={
-                  "https://www.youtube.com/watch?v=8A0Qo58AHHM&list=PLYTfDVksLwOBEhey_cPfF1ZgyWTaWHkNL&index=4"
-                }
-              >
-                <YouTubeIcon color="error" />
-              </Button>
+              {videos !== null && (
+                <Button
+                  target="_blank"
+                  component={Link}
+                  to={videos[3]?.video_link}
+                >
+                  <YouTubeIcon color="error" />
+                </Button>
+              )}
               <Button
                 component={Link}
                 variant="contained"
@@ -893,7 +895,12 @@ export default function Payslip() {
 
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
-                            <Button component={Link} to={`/payroll/rerun-payslip/${p.id}`} variant="contained" color="secondary">
+                            <Button
+                              component={Link}
+                              to={`/payroll/rerun-payslip/${p.id}`}
+                              variant="contained"
+                              color="secondary"
+                            >
                               Rerun
                             </Button>
                             <Button

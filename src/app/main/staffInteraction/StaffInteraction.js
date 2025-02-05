@@ -154,7 +154,7 @@ export default function StaffInteraction() {
             <Button
               target="_blank"
               component={Link}
-              to={videos[0]?.video_link}
+              to={videos[5]?.video_link}
             >
               <YouTubeIcon color="error" />
             </Button>

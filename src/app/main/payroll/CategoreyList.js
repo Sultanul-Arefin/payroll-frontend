@@ -168,7 +168,12 @@ export default function CategoreyList() {
 
         <div className="flex items-center gap-4">
           {videos !== null && (
-            <Button target="_blank" component={Link} to={videos[3]?.video_link}>
+            <Button target="_blank" component={Link} to={videos[2]?.video_link}>
+              <YouTubeIcon color="error" />
+            </Button>
+          )}
+          {videos !== null && (
+            <Button target="_blank" component={Link} to={videos[4]?.video_link}>
               <YouTubeIcon color="error" />
             </Button>
           )}

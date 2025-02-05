@@ -16,6 +16,9 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  FormControl,
+  InputLabel,
+  Select,
   Slide,
   TextField,
 } from "@mui/material";
@@ -24,6 +27,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { MoonLoader } from "react-spinners";
 import { MenuItem } from "@mui/base";
 import { AuthContext } from "src/app/context/AuthProvider";
+import { useTranslation } from "react-i18next";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -32,11 +36,19 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function EmployeeDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [updateLoading, setUpdateLoading] = useState(false);
   const accessToken = localStorage.getItem("accessToken");
   const [employee, setEmployee] = useState({});
   const [updatedAmount, setUpdatedAmount] = useState("");
+  const [isAmount, setIsAmount] = useState(true);
+  const [isPercentage, setIsPercentage] = useState(false);
+  const [companyDeduction, setCompanyDeduction] = React.useState("");
+  const [employeeContribution, setEmployeeContribution] = React.useState("");
+  const [employeeDeduction, setEmployeeDeduction] = React.useState("");
+  const [startPercentage, setStartPercentage] = React.useState("");
+  const [endPercentage, setEndPercentage] = React.useState("");
   //manage dialog
   const [modalData, setModalData] = useState({});
   const [open, setOpen] = useState(false);
@@ -44,6 +56,8 @@ export default function EmployeeDetails() {
   const handleClickOpen = (data) => {
     setOpen(true);
     setModalData(data);
+    setIsPercentage(data?.is_percentage === 1 ? true : false);
+    setIsAmount(data?.is_percentage === 1 ? false : true);
   };
 
   const handleClose = () => {
@@ -99,11 +113,36 @@ export default function EmployeeDetails() {
 
   // handle update
   const handleUpdate = () => {
-    setUpdateLoading(true);
-    const payload = {
-      _method: "PATCH",
-      amount: updatedAmount,
-    };
+    let payload = {};
+    if (modalData?.category_id === 7) {
+      payload = {
+        company_deduction: companyDeduction,
+        employee_contribution: employeeContribution,
+        is_percentage: isPercentage,
+        _method: "PATCH",
+      };
+    } else if (modalData?.category_id === 8) {
+      payload = {
+        company_deduction: companyDeduction,
+        employee_deduction: employeeDeduction,
+        is_percentage: isPercentage,
+        _method: "PATCH",
+      };
+    } else if (modalData?.category_id === 5 && modalData.is_threshold === 1) {
+      payload = {
+        start_percentage_after: startPercentage,
+        end_percentage_at: endPercentage,
+        is_percentage: isPercentage,
+        amount: updatedAmount,
+        _method: "PATCH",
+      };
+    } else {
+      payload = {
+        amount: updatedAmount,
+        is_percentage: isPercentage,
+        _method: "PATCH",
+      };
+    }
     const formData = new URLSearchParams(payload).toString();
     const requestOptions = {
       method: "PATCH",
@@ -122,7 +161,7 @@ export default function EmployeeDetails() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          setUpdateLoading(false);
+          setUpdateLoading(true);
           setOpen(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -170,6 +209,7 @@ export default function EmployeeDetails() {
       })
       .catch((error) => console.error(error));
   };
+
   return (
     <section className="p-24 min-h-screen">
       {loading ? (
@@ -186,10 +226,10 @@ export default function EmployeeDetails() {
                 />
                 <p className="font-semibold">{employee?.name}</p>
                 <p>{employee?.customer_id}</p>
-                <Link
-                  to={`/company/update-employee/${employee?.id}`}
-                >
-                  <Button variant="contained" color="secondary" size="small">Update</Button>
+                <Link to={`/company/update-employee/${employee?.id}`}>
+                  <Button variant="contained" color="secondary" size="small">
+                    Update
+                  </Button>
                 </Link>
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">
@@ -358,7 +398,16 @@ export default function EmployeeDetails() {
                   <Button
                     target="_blank"
                     component={Link}
-                    to={videos[3]?.video_link}
+                    to={videos[2]?.video_link}
+                  >
+                    <YouTubeIcon color="error" />
+                  </Button>
+                )}
+                {videos !== null && (
+                  <Button
+                    target="_blank"
+                    component={Link}
+                    to={videos[4]?.video_link}
                   >
                     <YouTubeIcon color="error" />
                   </Button>
@@ -430,44 +479,178 @@ export default function EmployeeDetails() {
         aria-describedby="alert-dialog-description"
       >
         <DialogTitle id="alert-dialog-title">Update Salary Items</DialogTitle>
-        <DialogContent className="p-24 grid grid-cols-2 gap-8">
-          <div>
-            <p>Employee Name</p>
-            <TextField
-              fullWidth
-              disabled
-              defaultValue={modalData?.user?.name}
-              className="mt-8"
-            />
-          </div>
-          <div>
-            <p>Categorey Name</p>
-            <TextField
-              fullWidth
-              disabled
-              defaultValue={modalData?.category}
-              className="mt-8"
-            />
-          </div>
-          <div>
-            <p>Item Name</p>
-            <TextField
-              fullWidth
-              disabled
-              defaultValue={modalData?.name}
-              className="mt-8"
-            />
+        <DialogContent className="p-24">
+          <div className="grid grid-cols-2 gap-8">
+            <div>
+              <p>Employee Name</p>
+              <TextField
+                fullWidth
+                disabled
+                defaultValue={modalData?.user?.name}
+                className="mt-8"
+              />
+            </div>
+
+            <div>
+              <p>Categorey Name</p>
+              <TextField
+                fullWidth
+                disabled
+                defaultValue={modalData?.category}
+                className="mt-8"
+              />
+            </div>
+
+            <div>
+              <p>Item Name</p>
+              <TextField
+                fullWidth
+                disabled
+                defaultValue={modalData?.name}
+                className="mt-8"
+              />
+            </div>
+
+            {modalData?.category_id !== 7 &&
+              modalData?.category_id !== 8 &&
+              modalData?.category_id !== 5 && (
+                <div>
+                  <p>Salary Amount</p>
+                  <TextField
+                    onChange={(e) => setUpdatedAmount(e.target.value)}
+                    fullWidth
+                    type="number"
+                    defaultValue={modalData?.amount}
+                    className="mt-8"
+                  />
+                </div>
+              )}
           </div>
 
-          <div>
-            <p>Salary Amount</p>
-            <TextField
-              onChange={(e) => setUpdatedAmount(e.target.value)}
-              fullWidth
-              type="number"
-              defaultValue={modalData?.amount}
-              className="mt-8"
-            />
+          {modalData?.category_id === 7 && (
+            <div className="grid md:grid-cols-2 gap-8 mt-8">
+              <div>
+                <p>{t("CompanyDeduction")}</p>
+                <TextField
+                  onChange={(e) => setCompanyDeduction(e.target.value)}
+                  fullWidth
+                  defaultValue={modalData?.govt_amount}
+                  className="mt-8"
+                />
+              </div>
+              <div>
+                <p>{t("EmployeeContribution")}</p>
+                <TextField
+                  onChange={(e) => setEmployeeContribution(e.target.value)}
+                  fullWidth
+                  defaultValue={modalData?.employee_amount}
+                  className="mt-8"
+                />
+              </div>
+            </div>
+          )}
+
+          {modalData?.category_id === 8 && (
+            <div className="grid md:grid-cols-2 gap-8 mt-8">
+              <div>
+                <p>{t("CompanyDeduction")}</p>
+                <TextField
+                  onChange={(e) => setCompanyDeduction(e.target.value)}
+                  fullWidth
+                  defaultValue={modalData?.govt_amount}
+                  className="mt-8"
+                />
+              </div>
+              <div>
+                <p>{t("EmployeeDeduction")}</p>
+                <TextField
+                  onChange={(e) => setEmployeeDeduction(e.target.value)}
+                  fullWidth
+                  defaultValue={modalData?.employee_amount}
+                  className="mt-8"
+                />
+              </div>
+            </div>
+          )}
+
+          {modalData?.category_id === 5 && (
+            <>
+              {modalData.is_threshold === 1 ? (
+                <div className="grid md:grid-cols-2 gap-8 mt-8">
+                  <div>
+                    <p>Start Pencentage</p>
+                    <TextField
+                      onChange={(e) => setStartPercentage(e.target.value)}
+                      fullWidth
+                      defaultValue={
+                        modalData?.threshold_value?.start_percentage_after
+                      }
+                      className="mt-8"
+                    />
+                  </div>
+                  <div>
+                    <p>End Pencentage</p>
+                    <TextField
+                      onChange={(e) => setEndPercentage(e.target.value)}
+                      fullWidth
+                      defaultValue={
+                        modalData?.threshold_value?.end_percentage_at
+                      }
+                      className="mt-8"
+                    />
+                  </div>
+                  <div>
+                    <p>{t("SalaryAmount")}</p>
+                    <TextField
+                      onChange={(e) => setUpdatedAmount(e.target.value)}
+                      fullWidth
+                      defaultValue={modalData?.amount}
+                      className="mt-8"
+                    />
+                  </div>
+                </div>
+              ) : (
+                <div className="mt-8">
+                  <p>{t("SalaryAmount")}</p>
+                  <TextField
+                    onChange={(e) => setUpdatedAmount(e.target.value)}
+                    fullWidth
+                    defaultValue={modalData?.amount}
+                    className="mt-8"
+                  />
+                </div>
+              )}
+            </>
+          )}
+
+          <div className="flex gap-4 mt-16">
+            {/* Checkboxes for Amount and Percentage */}
+            <div className="flex items-center gap-4">
+              <input
+                checked={isAmount}
+                type="checkbox"
+                id="amount-checkbox"
+                name="amount-checkbox"
+                onChange={(e) => {
+                  setIsAmount(e.target.checked);
+                  setIsPercentage(!e.target.checked);
+                }}
+              />
+              <p>Amount</p>
+            </div>
+            <div className="flex items-center gap-4">
+              <input
+                checked={isPercentage}
+                type="checkbox"
+                id="percentage-checkbox"
+                name="percentage-checkbox"
+                onChange={(e) => {
+                  setIsPercentage(e.target.checked);
+                  setIsAmount(!e.target.checked);
+                }}
+              />
+              <p>Percentage</p>
+            </div>
           </div>
         </DialogContent>
         <DialogActions>
@@ -488,14 +671,14 @@ export default function EmployeeDetails() {
             className="flex gap-2"
           >
             Update
-            {updateLoading && (
+            {/* {updateLoading && (
               <MoonLoader
                 color="#ffffff"
                 size={14}
                 aria-label="Loading Spinner"
                 data-testid="loader"
               />
-            )}
+            )} */}
           </Button>
         </DialogActions>
       </Dialog>

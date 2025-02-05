@@ -1,17 +1,21 @@
 import { Button, Typography } from "@mui/material";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import NewBoardItem from "./NewBoardItem";
 import Loader from "../../../components/Loader";
 import ProjectItem from "./ProjectItem";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { AuthContext } from "src/app/context/AuthProvider";
+import YouTubeIcon from "@mui/icons-material/YouTube";
+
 
 export default function Projects() {
   const { t } = useTranslation();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(2);
+  const { videos } = useContext(AuthContext);
 
   const navigate = useNavigate();
   //get projects
@@ -57,13 +61,19 @@ export default function Projects() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, transition: { delay: 0.1 } }}
+        className="flex items-center gap-8"
       >
-        <Typography className="mt-16 text-3xl md:text-6xl font-extrabold tracking-tight leading-7 sm:leading-10 text-center">
+        <Typography className="text-3xl md:text-6xl font-extrabold tracking-tight leading-7 sm:leading-10 text-center">
           {t("ProjectManagement")}
         </Typography>
+        {videos !== null && (
+          <Button target="_blank" component={Link} to={videos[10]?.video_link}>
+            <YouTubeIcon color="error" />
+          </Button>
+        )}
       </motion.div>
 
-      <div className="w-full flex justify-end gap-8 mt-32 md:mt-64">
+      <div className="w-full flex justify-center gap-8 mt-32 md:mt-64">
         <Button
           onClick={() => setStatus(2)}
           className={`hover:bg-navy hover:text-white ${

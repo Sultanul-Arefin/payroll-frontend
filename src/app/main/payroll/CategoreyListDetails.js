@@ -607,94 +607,95 @@ export default function CategoreyListDetails() {
                 )}
               </div>
 
-              <div className="mt-16">
-                <div className="flex gap-4 text-[14px] mt-16">
-                  {/* Checkboxes for Amount and Percentage */}
-                  <div className="flex items-center gap-4">
-                    <input
-                      checked={isAmount}
-                      type="checkbox"
-                      id="amount-checkbox"
-                      name="amount-checkbox"
-                      onChange={(e) => {
-                        setIsAmount(e.target.checked);
-                        setIsPercentage(!e.target.checked);
-                      }}
-                    />
-                    <p>Amount</p>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <input
-                      checked={isPercentage}
-                      type="checkbox"
-                      id="percentage-checkbox"
-                      name="percentage-checkbox"
-                      onChange={(e) => {
-                        setIsPercentage(e.target.checked);
-                        setIsAmount(!e.target.checked);
-                      }}
-                    />
-                    <p>Percentage</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex gap-4 text-[14px] mt-16">
-                <p>{t("IssuedTo")}</p>
+              <div className="flex gap-4 mt-16">
+                {/* Checkboxes for Amount and Percentage */}
                 <div className="flex items-center gap-4">
                   <input
-                    checked={isGeneral}
+                    checked={isAmount}
                     type="checkbox"
-                    id="role"
-                    name="role"
-                    onChange={(e) => setIsGeneral(e.target.checked)}
+                    id="amount-checkbox"
+                    name="amount-checkbox"
+                    onChange={(e) => {
+                      setIsAmount(e.target.checked);
+                      setIsPercentage(!e.target.checked);
+                    }}
                   />
-                  <p>{t("GeneralorIndividual")}</p>
+                  <p>Amount</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <input
+                    checked={isPercentage}
+                    type="checkbox"
+                    id="percentage-checkbox"
+                    name="percentage-checkbox"
+                    onChange={(e) => {
+                      setIsPercentage(e.target.checked);
+                      setIsAmount(!e.target.checked);
+                    }}
+                  />
+                  <p>Percentage</p>
                 </div>
               </div>
 
-              {isGeneral === false && (
-                <div className="flex flex-col sm:flex-row gap-16 mt-16">
-                  <FormControl fullWidth className="">
-                    <InputLabel id="department-name-label">
-                      {t("SelectDepartmentName")}
-                    </InputLabel>
-                    <Select
-                      defaultValue=""
-                      labelId="department-name-label"
-                      id="department_name"
-                      name="department_name"
-                      label={t("SelectDepartmentName")}
-                      onChange={(e) => setDepartmentId(e.target.value)}
-                    >
-                      {departments.map((d, i) => (
-                        <MenuItem key={i} value={d.id}>
-                          {d.department_name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                  <FormControl fullWidth className="">
-                    <InputLabel id="employee-label">
-                      {t("SelectEmployeeName")}
-                    </InputLabel>
-                    <Select
-                      defaultValue=""
-                      labelId="employee-label"
-                      id="employee_name"
-                      name="employee_id"
-                      label="Select Employee Name"
-                      disabled={employees.length === 0}
-                      onChange={(e) => setEmployeeId(e.target.value)}
-                    >
-                      {employees.map((e, i) => (
-                        <MenuItem key={i} value={e.id}>
-                          {e.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                </div>
+              {id !== "1" && id !== "2" && (
+                <>
+                  <div className="flex gap-4 mt-16">
+                    <p>{t("IssuedTo")}</p>
+                    <div className="flex items-center gap-4">
+                      <input
+                        checked={isGeneral}
+                        type="checkbox"
+                        id="role"
+                        name="role"
+                        onChange={(e) => setIsGeneral(e.target.checked)}
+                      />
+                      <p>{t("GeneralorIndividual")}</p>
+                    </div>
+                  </div>
+                  {isGeneral === false && (
+                    <div className="flex flex-col sm:flex-row gap-16 mt-16">
+                      <FormControl fullWidth className="">
+                        <InputLabel id="department-name-label">
+                          {t("SelectDepartmentName")}
+                        </InputLabel>
+                        <Select
+                          defaultValue=""
+                          labelId="department-name-label"
+                          id="department_name"
+                          name="department_name"
+                          label={t("SelectDepartmentName")}
+                          onChange={(e) => setDepartmentId(e.target.value)}
+                        >
+                          {departments.map((d, i) => (
+                            <MenuItem key={i} value={d.id}>
+                              {d.department_name}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                      <FormControl fullWidth className="">
+                        <InputLabel id="employee-label">
+                          {t("SelectEmployeeName")}
+                        </InputLabel>
+                        <Select
+                          defaultValue=""
+                          labelId="employee-label"
+                          id="employee_name"
+                          name="employee_id"
+                          label="Select Employee Name"
+                          disabled={employees.length === 0}
+                          onChange={(e) => setEmployeeId(e.target.value)}
+                        >
+                          {employees.map((e, i) => (
+                            <MenuItem key={i} value={e.id}>
+                              {e.name}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                    </div>
+                  )}
+                </>
               )}
             </DialogContent>
             <DialogActions className="p-24">

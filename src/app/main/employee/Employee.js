@@ -235,13 +235,13 @@ export default function Employee() {
             <QuestionMarkIcon color="error" />
           </Button>
           {videos !== null && (
-            <MenuItem
+            <Button
               target="_blank"
               component={Link}
-              to={videos[2]?.video_link}
+              to={videos[1]?.video_link}
             >
               <YouTubeIcon color="error" />
-            </MenuItem>
+            </Button>
           )}
           <div className="flex gap-2 pl-8 p-1 items-center bg-navy rounded-full">
             <SearchIcon className="text-white text-3xl" />

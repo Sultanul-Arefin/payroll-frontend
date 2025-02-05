@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import HomeChart from "./HomeChart";
 // import HomeCalendar from "./HomeCalendar";
 import HomeCompanyOverview from "./HomeCompanyOverview";
@@ -10,6 +10,7 @@ import { Button } from "@mui/material";
 import { Link } from "react-router-dom";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useTranslation } from "react-i18next";
+import { AuthContext } from "src/app/context/AuthProvider";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -18,6 +19,7 @@ export default function Home() {
   const [chartFormat, setChartFormat] = useState(2);
   //reload site for get permission
   const [shouldReload, setShouldReload] = useState(true);
+  const { videos } = useContext(AuthContext);
 
   useEffect(() => {
     if (shouldReload) {
@@ -64,16 +66,11 @@ export default function Home() {
     <section className="p-24">
       {userInfo.user_role === "EMPLOYEE" ? (
         <>
-          <Button
-            variant="text"
-            component={Link}
-            target="_blank"
-            to={
-              "https://www.youtube.com/watch?v=SW2-wzMBqPs&list=PLF-ORj4TJbAOIpn6LOqNJJ0o6LKBtKwlg&index=6"
-            }
-          >
-            <YouTubeIcon color="error" />
-          </Button>
+          {videos !== null && (
+            <Button target="_blank" component={Link} to={videos[8]?.video_link}>
+              <YouTubeIcon color="error" />
+            </Button>
+          )}
           <HomeEmployeeAction />
           <div className="">
             <HomeAgenda />

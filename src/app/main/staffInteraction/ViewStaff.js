@@ -236,7 +236,7 @@ export default function ViewStaff() {
             <Button
               target="_blank"
               component={Link}
-              to={videos[4]?.video_link}
+              to={videos[6]?.video_link}
             >
               <YouTubeIcon color="error" />
             </Button>

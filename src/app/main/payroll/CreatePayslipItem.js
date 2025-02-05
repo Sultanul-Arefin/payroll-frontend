@@ -273,7 +273,12 @@ export default function CreatePayslipItems() {
           {t("CreatePayslipItem")}
         </p>
         {videos !== null && (
-          <Button target="_blank" component={Link} to={videos[3]?.video_link}>
+          <Button target="_blank" component={Link} to={videos[2]?.video_link}>
+            <YouTubeIcon color="error" />
+          </Button>
+        )}
+        {videos !== null && (
+          <Button target="_blank" component={Link} to={videos[4]?.video_link}>
             <YouTubeIcon color="error" />
           </Button>
         )}
@@ -409,7 +414,6 @@ export default function CreatePayslipItems() {
             />
           </div>
         )}
-        
 
         <div className="mt-16">
           {serviceId === 7 || serviceId === 8 ? (
@@ -549,7 +553,7 @@ export default function CreatePayslipItems() {
             </FormControl>
           </div>
         )}
-        
+
         <div className="flex flex-col sm:flex-row gap-16 mt-16">
           {(serviceId === 7 || serviceId === 8) && (
             <TextField
