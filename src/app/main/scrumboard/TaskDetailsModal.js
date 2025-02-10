@@ -1,6 +1,5 @@
 import {
   Autocomplete,
-  Avatar,
   Dialog,
   DialogActions,
   DialogContent,
@@ -11,18 +10,17 @@ import {
   FormControl,
   Select,
   MenuItem,
-  Input,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import CloseIcon from "@mui/icons-material/Close";
 import { toast } from "react-toastify";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import TextsmsIcon from "@mui/icons-material/Textsms";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import FitbitIcon from "@mui/icons-material/Fitbit";
 import AttachmentIcon from "@mui/icons-material/Attachment";
-import { Delete, RemoveRedEye } from "@mui/icons-material";
+import { Delete } from "@mui/icons-material";
 
 export default function TaskDetailsModal({
   taskDetails,

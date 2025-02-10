@@ -259,10 +259,10 @@ export default function FrenchPayslip() {
                       </td>
                       <td className="text-center border-l-2">{row?.base}</td>
                       <td className="text-center border-l-2">
-                        {row?.employee_rate}
+                        {row?.company_rate}
                       </td>
                       <td className="text-center border-x-2">
-                        {row?.employee_amount}
+                        {row?.company_amount}
                       </td>
                     </tr>
                   ))}
@@ -286,10 +286,10 @@ export default function FrenchPayslip() {
                       </td>
                       <td className="text-center border-l-2">{row?.base}</td>
                       <td className="text-center border-l-2">
-                        {row?.employee_rate}
+                        {row?.company_rate}
                       </td>
                       <td className="text-center border-x-2">
-                        {row?.employee_amount}
+                        {row?.company_amount}
                       </td>
                     </tr>
                   ))}
@@ -309,7 +309,7 @@ export default function FrenchPayslip() {
                     <td className="text-center border-l-2"></td>
                     <td className="text-center border-l-2"></td>
                     <td className="text-center font-bold border-x-2">
-                      {Number(payslip_info?.staff_social_charges).toFixed(2)}
+                      {Number(payslip_info?.company_social_charges).toFixed(2)}
                     </td>
                   </tr>
                   {/* Total Social & Other Deduction */}
@@ -318,7 +318,7 @@ export default function FrenchPayslip() {
                   <tr className="border-b-2">
                     <td className="text-center font-bold border-l-2">Total</td>
                     <td
-                      className="text-center font-bold border-l-2"
+                      className="text-center font-bold border-x-2"
                       colSpan={7}
                     >
                       {Number(payslip_info?.total_net_pay)}
@@ -588,7 +588,7 @@ export default function FrenchPayslip() {
                   <tr className="border-b-2">
                     <td
                       className="text-normal text-center border-x-2"
-                      colSpan={12}
+                      colSpan={13}
                     >
                       Dans votre interet, et pour vous aider a faire valoir vos
                       droits,conservez ce bulletin de paie sans limitation de

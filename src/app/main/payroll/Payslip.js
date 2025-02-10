@@ -20,12 +20,14 @@ import {
   InputLabel,
   MenuItem,
   Select,
+  Autocomplete,
 } from "@mui/material";
 import Loader from "src/components/Loader";
 import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { AuthContext } from "src/app/context/AuthProvider";
+import { BeatLoader } from "react-spinners";
 
 export default function Payslip() {
   const { t } = useTranslation();
@@ -33,7 +35,9 @@ export default function Payslip() {
   const companyInfo = JSON.parse(localStorage.getItem("companyInfo"));
   const userId = localStorage.getItem("userId");
   const navigate = useNavigate();
-  const {videos} = useContext(AuthContext);
+  const [getLoader, setGetLoader] = useState(false);
+  const [postLoader, setPostLoader] = useState(false);
+  const { videos } = useContext(AuthContext);
   const accessToken = localStorage.getItem("accessToken");
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
@@ -43,6 +47,14 @@ export default function Payslip() {
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
   const [leaveData, setLeaveData] = useState("");
+  const [selectedUsers, setSelectedUsers] = useState([]);
+  const [selectedIDs, setSelectedIDs] = useState([]);
+  //handle assigned members to projects
+  const handleSelect = (event, values) => {
+    const selectedIDs = values.map((value) => value.id);
+    setSelectedIDs(selectedIDs);
+    setSelectedUsers(values);
+  };
   const [workingHours, setWorkingHours] = useState(
     leaveData?.working_hours || null
   );
@@ -203,6 +215,7 @@ export default function Payslip() {
   // get employees data
   useEffect(() => {
     if (departmentId) {
+      setGetLoader(true);
       fetch(
         `${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`,
         {
@@ -222,6 +235,7 @@ export default function Payslip() {
         .then((data) => {
           if (data) {
             setEmployees(data.data);
+            setGetLoader(false);
           }
         })
         .catch((error) => {
@@ -267,6 +281,7 @@ export default function Payslip() {
 
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {
+    setPostLoader(true);
     e.preventDefault();
     const employee_id = employeeId;
     const from_date = fromDate;
@@ -316,6 +331,7 @@ export default function Payslip() {
 
   //handle Run Department Payslip
   const handleRunDepartmentPayslip = (e) => {
+    setPostLoader(true);
     e.preventDefault();
     const department_id = departmentId;
     const from_date = fromDate;
@@ -326,6 +342,7 @@ export default function Payslip() {
       from_date,
       to_date,
       payment_date,
+      employee_ids:selectedIDs
     };
     fetch(`${process.env.REACT_APP_API_ROOT}/run-department-wise-payslip`, {
       method: "POST",
@@ -513,23 +530,36 @@ export default function Payslip() {
               </FormControl>
 
               <FormControl fullWidth className="mt-16">
-                <InputLabel id="select-employee-label">
-                  {t("SelectEmployee")}
-                </InputLabel>
-                <Select
-                  labelId="select-employee-label"
-                  id="select-employee"
-                  label={t("SelectEmployee")}
-                  defaultValue=""
-                  disabled={employees.length === 0}
-                  onChange={(e) => setEmployeeId(e.target.value)}
-                >
-                  {employees.map((e, i) => (
-                    <MenuItem key={i} value={e.id}>
-                      {e.name}
-                    </MenuItem>
-                  ))}
-                </Select>
+                {getLoader ? (
+                  <div className="h-48 bg-gray-100 rounded flex justify-center items-center">
+                    <BeatLoader
+                      color="#000080"
+                      size={16}
+                      aria-label="Loading Spinner"
+                      data-testid="loader"
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <InputLabel id="select-employee-label">
+                      {t("SelectEmployee")}
+                    </InputLabel>
+                    <Select
+                      labelId="select-employee-label"
+                      id="select-employee"
+                      label={t("SelectEmployee")}
+                      defaultValue=""
+                      disabled={employees.length === 0}
+                      onChange={(e) => setEmployeeId(e.target.value)}
+                    >
+                      {employees.map((e, i) => (
+                        <MenuItem key={i} value={e.id}>
+                          {e.name}
+                        </MenuItem>
+                      ))}
+                    </Select>
+                  </>
+                )}
               </FormControl>
 
               <FormControl fullWidth className="mt-16">
@@ -577,6 +607,7 @@ export default function Payslip() {
                   type="date"
                   name="payment_date"
                   className="w-1/2 mt-4"
+                  defaultValue={fromDate}
                 />
               </div>
 
@@ -591,93 +622,122 @@ export default function Payslip() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-8 mt-16">
+              <div className="grid grid-cols-2 gap-16 mt-16">
                 {payFrequency === "Hourly" && (
+                  <div>
+                    <p>{t("Ordinary")}</p>
+                    <TextField
+                      fullWidth
+                      type="number"
+                      value={workingHours}
+                      onChange={(e) => setWorkingHours(e.target.value)}
+                      className="mt-8"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <p>{t("Maternity")}</p>
                   <TextField
                     fullWidth
-                    label={t("Ordinary")}
-                    className="mt-4"
                     type="number"
-                    value={workingHours}
-                    onChange={(e) => setWorkingHours(e.target.value)}
+                    value={maternityLeave}
+                    onChange={(e) => setMaternityLeave(e.target.value)}
+                    className="mt-8"
                   />
-                )}
-                <TextField
-                  fullWidth
-                  label={t("Maternity")}
-                  className="mt-4"
-                  type="number"
-                  value={maternityLeave}
-                  onChange={(e) => setMaternityLeave(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("PaidSick")}
-                  className="mt-4"
-                  type="number"
-                  value={sickLeave}
-                  onChange={(e) => setSickLeave(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("Absent")}
-                  className="mt-4"
-                  type="number"
-                  value={absent}
-                  onChange={(e) => setAbsent(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("Overtime")}
-                  className="mt-4"
-                  type="number"
-                  value={overtime}
-                  onChange={(e) => setOvertime(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("DoubleOvertime")}
-                  className="mt-4"
-                  type="number"
-                  value={doubleOvertime}
-                  onChange={(e) => setDoubleOvertime(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("Bonus")}
-                  className="mt-4"
-                  type="number"
-                  value={bonus}
-                  onChange={(e) => setBonus(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("HolidayRate")}
-                  className="mt-4"
-                  type="number"
-                  value={holiday}
-                  onChange={(e) => setHoliday(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("RecuperatedHours")}
-                  className="mt-4"
-                  type="number"
-                  value={recuperatedHours}
-                  onChange={(e) => setRecuperatedHours(e.target.value)}
-                />
-                <TextField
-                  fullWidth
-                  label={t("UnPaidSick")}
-                  className="mt-4"
-                  type="number"
-                  value={unpaidSickLeave}
-                  onChange={(e) => setUnpaidSickLeave(e.target.value)}
-                />
+                </div>
+
+                <div>
+                  <p>{t("PaidSick")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={sickLeave}
+                    onChange={(e) => setSickLeave(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("Absent")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={absent}
+                    onChange={(e) => setAbsent(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("Overtime")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={overtime}
+                    onChange={(e) => setOvertime(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("DoubleOvertime")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={doubleOvertime}
+                    onChange={(e) => setDoubleOvertime(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("Bonus")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={bonus}
+                    onChange={(e) => setBonus(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("HolidayRate")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={holiday}
+                    onChange={(e) => setHoliday(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("RecuperatedHours")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={recuperatedHours}
+                    onChange={(e) => setRecuperatedHours(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
+
+                <div>
+                  <p>{t("UnPaidSick")}</p>
+                  <TextField
+                    fullWidth
+                    type="number"
+                    value={unpaidSickLeave}
+                    onChange={(e) => setUnpaidSickLeave(e.target.value)}
+                    className="mt-8"
+                  />
+                </div>
               </div>
             </DialogContent>
             <DialogActions>
-              <Button type="submit" variant="contained" color="secondary">
+              <Button disabled={postLoader} type="submit" variant="contained" color="secondary">
                 {t("ViewPayslip")}
               </Button>
             </DialogActions>
@@ -703,7 +763,7 @@ export default function Payslip() {
                   <CloseIcon />
                 </Button>
               </div>
-              <FormControl fullWidth className="mt-16">
+              <FormControl fullWidth className="my-16">
                 <InputLabel id="select-department-label">
                   {t("SelectDepartment")}
                 </InputLabel>
@@ -721,6 +781,34 @@ export default function Payslip() {
                   ))}
                 </Select>
               </FormControl>
+
+              {getLoader ? (
+                <div className="h-48 bg-gray-100 rounded flex justify-center items-center">
+                  <BeatLoader
+                    color="#000080"
+                    size={16}
+                    aria-label="Loading Spinner"
+                    data-testid="loader"
+                  />
+                </div>
+              ) : (
+                <Autocomplete
+                  multiple
+                  onChange={handleSelect}
+                  options={employees}
+                  value={selectedUsers}
+                  getOptionLabel={(member) => member.name}
+                  filterSelectedOptions
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Select Employees"
+                      placeholder="Select Employees"
+                    />
+                  )}
+                />
+              )}
+
               <div className="flex mt-16 gap-8">
                 <div className="w-1/2">
                   <p>{t("From")}</p>
@@ -751,6 +839,7 @@ export default function Payslip() {
                   type="date"
                   name="payment_date"
                   className="w-1/2 mt-4"
+                  defaultValue={toDate}
                 />
               </div>
 
@@ -761,7 +850,7 @@ export default function Payslip() {
               </p>
             </DialogContent>
             <DialogActions>
-              <Button type="submit" variant="contained" color="secondary">
+              <Button disabled={postLoader} type="submit" variant="contained" color="secondary">
                 Run Payslip
               </Button>
             </DialogActions>

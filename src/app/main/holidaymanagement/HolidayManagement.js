@@ -22,6 +22,7 @@ import TimeManagementReport from "./timemanagement/TimeManagementReport";
 import AttendanceReport from "./timemanagement/AttendanceReport";
 import { useTranslation } from "react-i18next";
 import { t } from "i18next";
+import AddOvertime from "./timemanagement/AddOvertime";
 
 function CustomTabPanel(props) {
   const {t} = useTranslation();
@@ -77,27 +78,32 @@ export default function HolidayManagement() {
             <Tab label={t("IndividualRequest")} {...a11yProps(1)} />
             <Tab label={t("ManagementReports")} {...a11yProps(2)} />
             <Tab label={t("AttendanceReports")} {...a11yProps(3)} />
-            <Tab label={t("CalendarOverview")} {...a11yProps(4)} />
+            <Tab label={"Add Overtime/Double Overtime/Bonus"} {...a11yProps(4)} />
+            <Tab label={t("CalendarOverview")} {...a11yProps(5)} />
           </Tabs>
         </Box>
-        {/* personal information data field */}
+        {/* Add Leave Requests */}
         <CustomTabPanel value={value} index={0}>
           <AddLeaveRequest/>
         </CustomTabPanel>
-        {/* office information data field */}
+        {/* Holiday Time Management */}
         <CustomTabPanel value={value} index={1}>
           <HolidayTimeManagement/>
         </CustomTabPanel>
-        {/* contract documents */}
+        {/* Time Management Report */}
         <CustomTabPanel value={value} index={2}>
           <TimeManagementReport/>
         </CustomTabPanel>
-        {/* officials documents */}
+        {/* Attendance Report */}
         <CustomTabPanel value={value} index={3}>
           <AttendanceReport/>
         </CustomTabPanel>
-        {/* Other documents */}
+        {/* Add Overtime */}
         <CustomTabPanel value={value} index={4}>
+          <AddOvertime/>
+        </CustomTabPanel>
+        {/* Calendar Overview */}
+        <CustomTabPanel value={value} index={5}>
           <CalendarOverview/>
         </CustomTabPanel>
       </Box>
