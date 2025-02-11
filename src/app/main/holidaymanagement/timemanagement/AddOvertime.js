@@ -5,6 +5,7 @@ import {
   MenuItem,
   Select,
   TextField,
+  Tooltip,
 } from "@mui/material";
 import Radio from "@mui/material/Radio";
 import RadioGroup from "@mui/material/RadioGroup";
@@ -216,21 +217,32 @@ export default function AddOvertime() {
                     name="row-radio-buttons-group"
                     onChange={(e) => setBonusType(e.target.value)}
                   >
-                    <FormControlLabel
-                      value={0}
-                      control={<Radio />}
-                      label="Hourly"
-                    />
-                    <FormControlLabel
-                      value={1}
-                      control={<Radio />}
-                      label="Salary Basic"
-                    />
-                    <FormControlLabel
-                      value={2}
-                      control={<Radio />}
-                      label="Direct Amount"
-                    />
+                    <Tooltip title="How much hour want to give bonus" arrow>
+                      <FormControlLabel
+                        value={0}
+                        control={<Radio />}
+                        label="Hourly"
+                      />
+                    </Tooltip>
+
+                    <Tooltip
+                      title="Percentage of Basic Salary"
+                      arrow
+                    >
+                      <FormControlLabel
+                        value={1}
+                        control={<Radio />}
+                        label="Salary Basic"
+                      />
+                    </Tooltip>
+
+                    <Tooltip title="How much amount want to give bonus" arrow>
+                      <FormControlLabel
+                        value={2}
+                        control={<Radio />}
+                        label="Direct Amount"
+                      />
+                    </Tooltip>
                   </RadioGroup>
                 </FormControl>
               </div>

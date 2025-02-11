@@ -9,9 +9,12 @@ import Paper from "@mui/material/Paper";
 import {
   Button,
   FormControl,
+  FormControlLabel,
   InputLabel,
   MenuItem,
   Popover,
+  Radio,
+  RadioGroup,
   Select,
   TextField,
 } from "@mui/material";
@@ -26,29 +29,39 @@ import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
 import Slide from "@mui/material/Slide";
-import { useQuery } from "@tanstack/react-query";
 import { MoonLoader } from "react-spinners";
 import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import { MoreVert } from "@mui/icons-material";
-import Typography from "@mui/material/Typography";
-import { truncate } from "lodash";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
 
 export default function Attendance() {
+  const { t } = useTranslation();
   const [loader, setLoader] = useState(false);
+  const [getLoader, setGetLoader] = useState(false);
   const [edit, setEdit] = useState({
     state: false,
     id: null,
   });
   const accessToken = localStorage.getItem("accessToken");
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-  const { t } = useTranslation();
   const navigate = useNavigate();
   const [modalData, setModalData] = useState({});
+  const [attendances, setAttendances] = useState([]);
+  const [metaData, setMetaData] = useState({});
+  const [officeHours, setOfficeHours] = useState("");
+  const [activeOfficeHours, setActiveOfficeHours] = useState("");
+  const [inTime, setInTime] = useState("09:00");
+  const [outTime, setOutTime] = useState("");
+  const [overTimeType, setOverTimeType] = useState("");
+
+  const handleOverTime = (e) => {
+    setOverTimeType(e.target.value);
+  };
+
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
   const [employees, setEmployees] = useState([]);
@@ -58,6 +71,60 @@ export default function Attendance() {
   const handleFromDateChange = (event) => {
     setFromDate(event.target.value);
   };
+
+  // Function to calculate outTime based on officeHours (as a float)
+  useEffect(() => {
+    const calculateOutTime = () => {
+      const inTimeDate = new Date(`1970-01-01T${inTime}:00`);
+
+      const hours = Math.floor(officeHours);
+      const minutes = (officeHours % 1) * 60;
+
+      // Add office hours and minutes to inTime
+      inTimeDate.setHours(inTimeDate.getHours() + hours);
+      inTimeDate.setMinutes(inTimeDate.getMinutes() + minutes);
+
+      const outTimeString = inTimeDate.toTimeString().slice(0, 5);
+      setOutTime(outTimeString);
+    };
+
+    calculateOutTime();
+  }, [officeHours]);
+
+  const handleInTimeChange = (e) => {
+    setInTime(e.target.value);
+  };
+
+  const handleOutTimeChange = (e) => {
+    setOutTime(e.target.value);
+  };
+
+  // function to calculate the difference and update state
+  const handleTimeChange = (inTime, outTime) => {
+    const inDate = new Date(`1970-01-01T${inTime}:00`);
+    const outDate = new Date(`1970-01-01T${outTime}:00`);
+    const timeDifferenceInMs = outDate - inDate;
+    const hours = timeDifferenceInMs / 3600000;
+    setActiveOfficeHours(hours);
+  };
+
+  useEffect(() => {
+    handleTimeChange(inTime, outTime);
+  }, [inTime, outTime]);
+
+  // Function to calculate the difference between activeOfficeHours and officeHours
+  const calculateDifference = () => {
+    if (activeOfficeHours > officeHours) {
+      return activeOfficeHours - officeHours;
+    } else if (activeOfficeHours < officeHours) {
+      return officeHours - activeOfficeHours;
+    } else {
+      return 0;
+    }
+  };
+
+  const difference = calculateDifference();
+
   //manage updated time
   const [updatedInTime, setUpdatedInTime] = useState("");
   const [updatedOutTime, setUpdatedOutTime] = useState("");
@@ -201,35 +268,36 @@ export default function Attendance() {
   const days = ["S", "M", "T", "W", "T", "F", "S"];
 
   //get attendance
-  const { isLoading, isError, data, refetch } = useQuery(
-    ["attendance"],
-    fetchGetData
-  );
-  async function fetchGetData() {
-    const response = await fetch(
-      `${process.env.REACT_APP_API_ROOT}/attendance`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
+  useEffect(() => {
+    const fetchData = async () => {
+      setGetLoader(true);
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/attendance`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
+
+        if (response.status === 401) {
+          // Handle 401 Unauthorized
+          navigate("/sign-in");
+        } else {
+          const jsonData = await response.json();
+          setAttendances(jsonData.data);
+          setMetaData(jsonData.meta);
+          setOfficeHours(jsonData.meta.total_office_hours);
+          setGetLoader(false);
+        }
+      } catch (error) {
+        console.error(error);
       }
-    );
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-    if (response.status === 401) {
-      navigate("/sign-in");
-    }
-    return response.json();
-  }
+    };
 
-  if (isLoading) {
-    return <Loader />;
-  }
-
-  if (isError) {
-    return console.error(isError.message);
-  }
+    fetchData();
+  }, []);
 
   //add attendance
   const handleAddAttendance = (e) => {
@@ -243,6 +311,8 @@ export default function Attendance() {
       in_time: in_time,
       out_time: out_time,
       office_type: officeType,
+      is_overtime: overTimeType,
+      hour: difference,
     };
     const requestOptions = {
       method: "POST",
@@ -257,7 +327,6 @@ export default function Attendance() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           e.target.reset();
-          refetch();
           toast.success(jsonResponse.message);
           setLoader(false);
         } else if (jsonResponse.status === "error") {
@@ -303,7 +372,6 @@ export default function Attendance() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           e.target.reset();
-          refetch();
           toast.success(jsonResponse.message);
           setLoader(false);
         } else if (jsonResponse.status === "error") {
@@ -343,7 +411,6 @@ export default function Attendance() {
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
-          refetch();
           setSelectedRowIndex(null);
           toast.success(jsonResponse.message);
           setLoader(false);
@@ -380,7 +447,6 @@ export default function Attendance() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
-          refetch();
           handleCloseModal();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -395,508 +461,585 @@ export default function Attendance() {
 
   return (
     <div className="p-24">
-      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
-        <div>
-          <p className="font-semibold">{t("AttendanceStatus")}</p>
-          <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
-            <div className="flex flex-col gap-8 items-center ">
-              <div style={{ width: 120, height: 120 }}>
-                <CircularProgressbar
-                  value={percentage}
-                  text={`${percentage}%`}
-                  background
-                  backgroundPadding={6}
-                  styles={buildStyles({
-                    backgroundColor: "#3730A3",
-                    textColor: "#fff",
-                    pathColor: "#fff",
-                    trailColor: "transparent",
-                  })}
-                />
-              </div>
-              <p className="text-gray-600 font-semibold">{t("OnTime")}</p>
-            </div>
-            <div className="flex flex-col gap-8 items-center">
-              <div style={{ width: 120, height: 120 }}>
-                <CircularProgressbar
-                  value={percentage}
-                  text={`${percentage}%`}
-                  background
-                  backgroundPadding={6}
-                  styles={buildStyles({
-                    backgroundColor: "#3730A3",
-                    textColor: "#fff",
-                    pathColor: "#fff",
-                    trailColor: "transparent",
-                  })}
-                />
-              </div>
-              <p className="text-gray-600 font-semibold">{t("AverageTime")}</p>
-            </div>
-          </div>
-        </div>
-        <div>
-          <p className="font-semibold">{t("Timings")}</p>
-          <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">
-            <div className="flex justify-between items-center space-x-4">
-              {days.map((day, index) => (
-                <div
-                  key={index}
-                  className={`w-[40px] h-[40px] font-semibold rounded-full flex justify-center items-center text-white ${
-                    currentDay === index ? "bg-navy" : "bg-gray-400"
-                  }`}
-                >
-                  {day}
+      {getLoader ? (
+        <Loader />
+      ) : (
+        <>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
+            <div>
+              <p className="font-semibold">{t("AttendanceStatus")}</p>
+              <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
+                <div className="flex flex-col gap-8 items-center ">
+                  <div style={{ width: 120, height: 120 }}>
+                    <CircularProgressbar
+                      value={percentage}
+                      text={`${percentage}%`}
+                      background
+                      backgroundPadding={6}
+                      styles={buildStyles({
+                        backgroundColor: "#3730A3",
+                        textColor: "#fff",
+                        pathColor: "#fff",
+                        trailColor: "transparent",
+                      })}
+                    />
+                  </div>
+                  <p className="text-gray-600 font-semibold">{t("OnTime")}</p>
                 </div>
-              ))}
-            </div>
-            <div className="h-8 w-full bg-navy rounded-full"></div>
-            <p className="text-gray-600">{toDate}</p>
-          </div>
-        </div>
-        {data?.meta?.attendance_type_key === 1 ? (
-          <div>
-            <p className="font-semibold">{t("Action")}</p>
-            <form
-              onSubmit={
-                userInfo?.user_role === "ADMIN"
-                  ? handleAddAdminAttendance
-                  : handleAddAttendance
-              }
-              className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
-            >
-              <div className="flex justify-between items-center">
-                <p className="text-xl font-semibold text-navy">{currentTime}</p>
-                <p className="font-semibold">
-                  {userInfo?.user_role === "ADMIN" &&
-                    "Past Attendance by Admin"}
-                </p>
-
-                <p className="text-xl font-semibold text-navy">{currentDate}</p>
-              </div>
-
-              {userInfo?.user_role === "ADMIN" ? (
-                <div className="grid grid-cols-2 gap-8 my-16">
-                  <FormControl fullWidth>
-                    <InputLabel id="select-department-label">
-                      {t("SelectDepartment")}
-                    </InputLabel>
-                    <Select
-                      labelId="select-department-label"
-                      id="select-department"
-                      label={t("SelectDepartment")}
-                      defaultValue=""
-                      onChange={(e) => setDepartmentId(e.target.value)}
-                    >
-                      {departments.map((d, i) => (
-                        <MenuItem key={i} value={d.id}>
-                          {d.department_name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                  <FormControl fullWidth>
-                    <InputLabel id="select-employee-label">
-                      {t("SelectEmployee")}
-                    </InputLabel>
-                    <Select
-                      labelId="select-employee-label"
-                      id="select-employee"
-                      label={t("SelectEmployee")}
-                      defaultValue=""
-                      disabled={employees.length === 0}
-                      onChange={(e) => setEmployeeId(e.target.value)}
-                    >
-                      {employees.map((e, i) => (
-                        <MenuItem key={i} value={e.id}>
-                          {e.name}
-                        </MenuItem>
-                      ))}
-                    </Select>
-                  </FormControl>
-                  <TextField
-                    type="date"
-                    fullWidth
-                    value={fromDate}
-                    onChange={handleFromDateChange}
-                  />
-                  <FormControl fullWidth>
-                    <InputLabel id="office-type">
-                      {t("SelectOfficeType")}
-                    </InputLabel>
-                    <Select
-                      labelId="office-type"
-                      id="demo-simple-select"
-                      value={officeType}
-                      label={t("SelectOfficeType")}
-                      onChange={handleChange}
-                    >
-                      <MenuItem value={1}>From Office</MenuItem>
-                      <MenuItem value={2}>From Home</MenuItem>
-                    </Select>
-                  </FormControl>
-                  <div className="w-full">
-                    <TextField type="time" fullWidth name="in_time" required />
-                    <p className="mt-4 ml-4 font-semibold">{t("InTime")}</p>
+                <div className="flex flex-col gap-8 items-center">
+                  <div style={{ width: 120, height: 120 }}>
+                    <CircularProgressbar
+                      value={percentage}
+                      text={`${percentage}%`}
+                      background
+                      backgroundPadding={6}
+                      styles={buildStyles({
+                        backgroundColor: "#3730A3",
+                        textColor: "#fff",
+                        pathColor: "#fff",
+                        trailColor: "transparent",
+                      })}
+                    />
                   </div>
-                  <div className="w-full">
-                    <TextField type="time" fullWidth name="out_time" required />
-                    <p className="mt-4 ml-4 font-semibold">{t("OutTime")}</p>
-                  </div>
-                </div>
-              ) : (
-                <>
-                  <div className="my-16">
-                    <FormControl fullWidth>
-                      <InputLabel id="office-type">
-                        {t("SelectOfficeType")}
-                      </InputLabel>
-                      <Select
-                        labelId="office-type"
-                        id="demo-simple-select"
-                        value={officeType}
-                        label={t("SelectOfficeType")}
-                        onChange={handleChange}
-                      >
-                        <MenuItem value={1}>From Office</MenuItem>
-                        <MenuItem value={2}>From Home</MenuItem>
-                      </Select>
-                    </FormControl>
-                  </div>
-                  <div className="flex gap-8 my-16">
-                    <div className="w-full">
-                      <TextField
-                        type="time"
-                        fullWidth
-                        name="in_time"
-                        required
-                      />
-                      <p className="mt-4 ml-4 font-semibold">{t("InTime")}</p>
-                    </div>
-                    <div className="w-full">
-                      <TextField
-                        type="time"
-                        fullWidth
-                        name="out_time"
-                        required
-                      />
-                      <p className="mt-4 ml-4 font-semibold">{t("OutTime")}</p>
-                    </div>
-                  </div>
-                  <p className="text-red my-16 font-semibold">
-                    {t("AttendanceText")}
+                  <p className="text-gray-600 font-semibold">
+                    {t("AverageTime")}
                   </p>
-                </>
-              )}
-
-              <Button type="submit" variant="contained" color="secondary">
-                {loader ? (
-                  <MoonLoader
-                    color={"#ffffff"}
-                    size={18}
-                    aria-label="Loading Spinner"
-                    data-testid="loader"
-                  />
-                ) : (
-                  <>{t("AddAttendance")}</>
-                )}
-              </Button>
-            </form>
-          </div>
-        ) : (
-          <div>
-            <p className="font-semibold">{t("MachineAttendance")}</p>
-            <div className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow list-decimal text-red font-semibold text-justify">
-              <p>* {t("MachineAttendanceText1")}</p>
-              <p>* {t("MachineAttendanceText2")}</p>
-              <p>* {t("MachineAttendanceText3")}</p>
+                </div>
+              </div>
             </div>
-          </div>
-        )}
-      </div>
-      <p className="mt-16 font-semibold">{t("Log")}</p>
-      <TableContainer component={Paper} className="mt-16">
-        <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
-          <TableHead className="bg-navy">
-            <TableRow>
-              <TableCell className="text-white font-semibold">
-                {t("Date")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("GivenTime")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("InTime")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("OutTime")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("OfficeType")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("WorkTime")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("LunchTime")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("OfficeHour")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("WorkedHour")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("Status")}
-              </TableCell>
-              <TableCell className="text-white font-semibold">
-                {t("Action")}
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {data?.data?.map((a, i) => (
-              <TableRow key={i} className="border-b-2">
-                <TableCell>{a?.date}</TableCell>
-                <TableCell className="border-l-2">{a?.created_at}</TableCell>
-                <TableCell className="border-l-2">
-                  {a?.details[0]?.in_time}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  {a?.details[0]?.out_time}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  {a?.details[0]?.office_type}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  {a?.working_hours_per_day}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  {a?.lunch_and_others_per_day}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  {a?.total_office_hours}
-                </TableCell>
-                <TableCell className="border-l-2">{a?.hours_worked}</TableCell>
-                <TableCell className="uppercase border-l-2">
-                  {a?.status}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  <button
-                    aria-describedby={id}
-                    variant="contained"
-                    onClick={(e) => handlePopoverClick(e, a)}
-                  >
-                    <MoreVert />
-                  </button>
-                  <Popover
-                    id={id}
-                    open={open}
-                    anchorEl={anchorEl}
-                    onClose={handlePopoverClose}
-                    anchorOrigin={{
-                      vertical: "bottom",
-                      horizontal: "left",
-                    }}
-                  >
-                    <>
-                      <MenuItem onClick={() => handleClickOpen(i)}>
-                        <VisibilityIcon className="text-navy mr-5" />
-                        {t("Details")}
-                      </MenuItem>
-                      {modalData?.is_deletable === 1 && (
-                        <MenuItem
-                          onClick={() => {
-                            handleOpenModal(modalData);
-                          }}
-                        >
-                          <DeleteIcon className="text-red-500 mr-5" />
-                          {t("Delete")}
-                        </MenuItem>
-                      )}
-                    </>
-                  </Popover>
-                </TableCell>
-                <Dialog
-                  open={selectedRowIndex === i}
-                  TransitionComponent={Transition}
-                  keepMounted
-                  onClose={handleClose}
-                  aria-describedby="alert-dialog-slide-description"
-                  fullWidth={true}
-                  maxWidth={"md"}
-                >
-                  <DialogTitle>{t("Details")}</DialogTitle>
-                  <DialogContent>
-                    <Table className="rounded shadow">
-                      <TableHead className="bg-navy">
-                        <TableRow>
-                          <TableCell className="text-white">
-                            {t("OfficeType")}
-                          </TableCell>
-                          <TableCell className="text-white">
-                            {t("InTime")}
-                          </TableCell>
-                          <TableCell className="text-white">
-                            {t("OutTime")}
-                          </TableCell>
-                          {modalData?.is_editable === 1 && (
-                            <TableCell className="text-white">
-                              {t("Action")}
-                            </TableCell>
-                          )}
-                        </TableRow>
-                      </TableHead>
-                      <TableBody>
-                        {modalData?.details?.map((ad, i) => (
-                          <TableRow key={i}>
-                            <TableCell>{ad.office_type}</TableCell>
-                            <TableCell>
-                              {edit.state && edit.id === ad?.id ? (
-                                <TextField
-                                  type="time"
-                                  fullWidth
-                                  name="in_time"
-                                  onChange={(e) =>
-                                    setUpdatedInTime(e.target.value)
-                                  }
-                                  required
-                                />
-                              ) : (
-                                <>{ad.in_time}</>
-                              )}
-                            </TableCell>
-                            <TableCell>
-                              {edit.state && edit.id === ad?.id ? (
-                                <TextField
-                                  type="time"
-                                  fullWidth
-                                  name="out_time"
-                                  onChange={(e) =>
-                                    setUpdatedOutTime(e.target.value)
-                                  }
-                                  required
-                                />
-                              ) : (
-                                <>{ad.out_time}</>
-                              )}
-                            </TableCell>
-                            {modalData?.is_editable === 1 && (
-                              <TableCell>
-                                {edit.state && edit.id === ad?.id ? (
-                                  <div className="flex gap-4">
-                                    <Button
-                                      onClick={() =>
-                                        setEdit({
-                                          state: false,
-                                          id: null,
-                                        })
-                                      }
-                                      size="small"
-                                      variant="contained"
-                                      color="error"
-                                    >
-                                      {t("Cancel")}
-                                    </Button>
-                                    <Button
-                                      onClick={handleUpdateAttendance}
-                                      size="small"
-                                      variant="contained"
-                                      color="secondary"
-                                      disabled={
-                                        updatedInTime === "" ||
-                                        updatedOutTime === ""
-                                      }
-                                    >
-                                      {loader ? (
-                                        <MoonLoader
-                                          color={"#ffffff"}
-                                          size={14}
-                                          aria-label="Loading Spinner"
-                                          data-testid="loader"
-                                        />
-                                      ) : (
-                                        "Update"
-                                      )}
-                                    </Button>
-                                  </div>
-                                ) : (
-                                  <Button
-                                    onClick={() =>
-                                      setEdit({
-                                        state: true,
-                                        id: ad?.id,
-                                      })
-                                    }
-                                    size="small"
-                                    variant="contained"
-                                    color="secondary"
-                                  >
-                                    {" "}
-                                    {t("Edit")}
-                                  </Button>
-                                )}
-                              </TableCell>
-                            )}
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </DialogContent>
-                  <DialogActions className="p-24">
-                    <Button
-                      onClick={handleClose}
-                      size="small"
-                      variant="contained"
-                      color="error"
+            <div>
+              <p className="font-semibold">{t("Timings")}</p>
+              <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">
+                <div className="flex justify-between items-center space-x-4">
+                  {days.map((day, index) => (
+                    <div
+                      key={index}
+                      className={`w-[40px] h-[40px] font-semibold rounded-full flex justify-center items-center text-white ${
+                        currentDay === index ? "bg-navy" : "bg-gray-400"
+                      }`}
                     >
-                      {t("Close")}
-                    </Button>
-                  </DialogActions>
-                </Dialog>
-                {/* confirm box  */}
-                <Dialog
-                  open={openModal}
-                  TransitionComponent={Transition}
-                  onClose={handleCloseModal}
-                  aria-labelledby="modal-modal-title"
-                  aria-describedby="modal-modal-description"
-                >
-                  <DialogContent className="flex flex-col items-center gap-16">
-                    <p className="text-xl font-semibold">Are you sure?</p>
-                    <p>
-                      You want to delete attendance of{" "}
-                      <span className="font-semibold">
-                        {confirmBoxData?.date}
-                      </span>
-                    </p>
-                    <div className="flex gap-4">
-                      <Button
-                        onClick={() =>
-                          handleDeleteAttendance(confirmBoxData?.id)
-                        }
-                        size="small"
-                        variant="contained"
-                        color="secondary"
-                      >
-                        {t("Confirm")}
-                      </Button>
-                      <Button
-                        onClick={handleCloseModal}
-                        size="small"
-                        variant="contained"
-                        color="error"
-                      >
-                        {t("Cancel")}
-                      </Button>
+                      {day}
                     </div>
-                  </DialogContent>
-                </Dialog>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+                  ))}
+                </div>
+                <div className="h-8 w-full bg-navy rounded-full"></div>
+                <p className="text-gray-600">{toDate}</p>
+              </div>
+            </div>
+            {metaData?.attendance_type_key === 1 ? (
+              <div>
+                <p className="font-semibold">{t("Action")}</p>
+                <form
+                  onSubmit={
+                    userInfo?.user_role === "ADMIN"
+                      ? handleAddAdminAttendance
+                      : handleAddAttendance
+                  }
+                  className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow"
+                >
+                  <div className="flex justify-between items-center">
+                    <p className="text-xl font-semibold text-navy">
+                      {currentTime}
+                    </p>
+                    <p className="font-semibold">
+                      {userInfo?.user_role === "ADMIN" &&
+                        "Past Attendance by Admin"}
+                    </p>
+
+                    <p className="text-xl font-semibold text-navy">
+                      {currentDate}
+                    </p>
+                  </div>
+
+                  {userInfo?.user_role === "ADMIN" ? (
+                    <div className="grid grid-cols-2 gap-8 my-16">
+                      <FormControl fullWidth>
+                        <InputLabel id="select-department-label">
+                          {t("SelectDepartment")}
+                        </InputLabel>
+                        <Select
+                          labelId="select-department-label"
+                          id="select-department"
+                          label={t("SelectDepartment")}
+                          defaultValue=""
+                          onChange={(e) => setDepartmentId(e.target.value)}
+                        >
+                          {departments.map((d, i) => (
+                            <MenuItem key={i} value={d.id}>
+                              {d.department_name}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                      <FormControl fullWidth>
+                        <InputLabel id="select-employee-label">
+                          {t("SelectEmployee")}
+                        </InputLabel>
+                        <Select
+                          labelId="select-employee-label"
+                          id="select-employee"
+                          label={t("SelectEmployee")}
+                          defaultValue=""
+                          disabled={employees.length === 0}
+                          onChange={(e) => setEmployeeId(e.target.value)}
+                        >
+                          {employees.map((e, i) => (
+                            <MenuItem key={i} value={e.id}>
+                              {e.name}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormControl>
+                      <TextField
+                        type="date"
+                        fullWidth
+                        value={fromDate}
+                        onChange={handleFromDateChange}
+                      />
+                      <FormControl fullWidth>
+                        <InputLabel id="office-type">
+                          {t("SelectOfficeType")}
+                        </InputLabel>
+                        <Select
+                          labelId="office-type"
+                          id="demo-simple-select"
+                          value={officeType}
+                          label={t("SelectOfficeType")}
+                          onChange={handleChange}
+                        >
+                          <MenuItem value={1}>From Office</MenuItem>
+                          <MenuItem value={2}>From Home</MenuItem>
+                        </Select>
+                      </FormControl>
+                      <div className="w-full">
+                        <TextField
+                          type="time"
+                          fullWidth
+                          name="in_time"
+                          required
+                        />
+                        <p className="mt-4 ml-4 font-semibold">{t("InTime")}</p>
+                      </div>
+                      <div className="w-full">
+                        <TextField
+                          type="time"
+                          fullWidth
+                          name="out_time"
+                          required
+                        />
+                        <p className="mt-4 ml-4 font-semibold">
+                          {t("OutTime")}
+                        </p>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="my-16">
+                        <FormControl fullWidth>
+                          <InputLabel id="office-type">
+                            {t("SelectOfficeType")}
+                          </InputLabel>
+                          <Select
+                            labelId="office-type"
+                            id="demo-simple-select"
+                            value={officeType}
+                            label={t("SelectOfficeType")}
+                            onChange={handleChange}
+                          >
+                            <MenuItem value={1}>From Office</MenuItem>
+                            <MenuItem value={2}>From Home</MenuItem>
+                          </Select>
+                        </FormControl>
+                      </div>
+                      <div className="flex gap-8 my-16">
+                        <div className="w-full">
+                          <TextField
+                            type="time"
+                            fullWidth
+                            name="in_time"
+                            value={inTime}
+                            onChange={handleInTimeChange}
+                            required
+                          />
+                          <p className="mt-4 ml-4 font-semibold">
+                            {t("InTime")}
+                          </p>
+                        </div>
+                        <div className="w-full">
+                          <TextField
+                            type="time"
+                            fullWidth
+                            name="out_time"
+                            value={outTime}
+                            onChange={handleOutTimeChange}
+                            required
+                          />
+                          <p className="mt-4 ml-4 font-semibold">
+                            {t("OutTime")}
+                          </p>
+                        </div>
+                      </div>
+
+                      {metaData?.employee_type === "full_time" &&
+                        activeOfficeHours !== officeHours && (
+                          <FormControl>
+                            <p className="mt-4 ml-4 font-semibold">
+                              Total {difference.toFixed(2)} Hours
+                            </p>
+                            <RadioGroup
+                              row
+                              aria-labelledby="demo-row-radio-buttons-group-label"
+                              name="row-radio-buttons-group"
+                              onChange={handleOverTime}
+                            >
+                              <FormControlLabel
+                                value={0}
+                                control={<Radio />}
+                                label="Overtme"
+                                disabled={activeOfficeHours < officeHours}
+                              />
+                              <FormControlLabel
+                                value={1}
+                                control={<Radio />}
+                                label="Double Overtme"
+                                disabled={activeOfficeHours < officeHours}
+                              />
+                              <FormControlLabel
+                                value={2}
+                                control={<Radio />}
+                                label="Recuperated Hour"
+                                disabled={activeOfficeHours < officeHours}
+                              />
+                              <FormControlLabel
+                                value={3}
+                                control={<Radio />}
+                                label="Early Day Departure"
+                                disabled={activeOfficeHours > officeHours}
+                              />
+                            </RadioGroup>
+                          </FormControl>
+                        )}
+
+                      <p className="text-red my-16 font-semibold">
+                        {t("AttendanceText")}
+                      </p>
+                    </>
+                  )}
+
+                  <Button type="submit" variant="contained" color="secondary">
+                    {loader ? (
+                      <MoonLoader
+                        color={"#ffffff"}
+                        size={18}
+                        aria-label="Loading Spinner"
+                        data-testid="loader"
+                      />
+                    ) : (
+                      <>{t("AddAttendance")}</>
+                    )}
+                  </Button>
+                </form>
+              </div>
+            ) : (
+              <div>
+                <p className="font-semibold">{t("MachineAttendance")}</p>
+                <div className="min-h-[180px] mt-16 p-16 rounded-xl bg-white shadow list-decimal text-red font-semibold text-justify">
+                  <p>* {t("MachineAttendanceText1")}</p>
+                  <p>* {t("MachineAttendanceText2")}</p>
+                  <p>* {t("MachineAttendanceText3")}</p>
+                </div>
+              </div>
+            )}
+          </div>
+          <p className="mt-16 font-semibold">{t("Log")}</p>
+          <TableContainer component={Paper} className="mt-16">
+            <Table sx={{ minWidth: 650 }} aria-label="attaendance table">
+              <TableHead className="bg-navy">
+                <TableRow>
+                  <TableCell className="text-white font-semibold">
+                    {t("Date")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("GivenTime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("InTime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("OutTime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("OfficeType")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("WorkTime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("LunchTime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("OfficeHour")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("WorkedHour")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("Status")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("Action")}
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {attendances?.map((a, i) => (
+                  <TableRow key={i} className="border-b-2">
+                    <TableCell>{a?.date}</TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.created_at}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.details[0]?.in_time}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.details[0]?.out_time}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.details[0]?.office_type}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.working_hours_per_day}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.lunch_and_others_per_day}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.total_office_hours}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {a?.hours_worked}
+                    </TableCell>
+                    <TableCell className="uppercase border-l-2">
+                      {a?.status}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      <button
+                        aria-describedby={id}
+                        variant="contained"
+                        onClick={(e) => handlePopoverClick(e, a)}
+                      >
+                        <MoreVert />
+                      </button>
+                      <Popover
+                        id={id}
+                        open={open}
+                        anchorEl={anchorEl}
+                        onClose={handlePopoverClose}
+                        anchorOrigin={{
+                          vertical: "bottom",
+                          horizontal: "left",
+                        }}
+                      >
+                        <>
+                          <MenuItem onClick={() => handleClickOpen(i)}>
+                            <VisibilityIcon className="text-navy mr-5" />
+                            {t("Details")}
+                          </MenuItem>
+                          {modalData?.is_deletable === 1 && (
+                            <MenuItem
+                              onClick={() => {
+                                handleOpenModal(modalData);
+                              }}
+                            >
+                              <DeleteIcon className="text-red-500 mr-5" />
+                              {t("Delete")}
+                            </MenuItem>
+                          )}
+                        </>
+                      </Popover>
+                    </TableCell>
+                    <Dialog
+                      open={selectedRowIndex === i}
+                      TransitionComponent={Transition}
+                      keepMounted
+                      onClose={handleClose}
+                      aria-describedby="alert-dialog-slide-description"
+                      fullWidth={true}
+                      maxWidth={"md"}
+                    >
+                      <DialogTitle>{t("Details")}</DialogTitle>
+                      <DialogContent>
+                        <Table className="rounded shadow">
+                          <TableHead className="bg-navy">
+                            <TableRow>
+                              <TableCell className="text-white">
+                                {t("OfficeType")}
+                              </TableCell>
+                              <TableCell className="text-white">
+                                {t("InTime")}
+                              </TableCell>
+                              <TableCell className="text-white">
+                                {t("OutTime")}
+                              </TableCell>
+                              {modalData?.is_editable === 1 && (
+                                <TableCell className="text-white">
+                                  {t("Action")}
+                                </TableCell>
+                              )}
+                            </TableRow>
+                          </TableHead>
+                          <TableBody>
+                            {modalData?.details?.map((ad, i) => (
+                              <TableRow key={i}>
+                                <TableCell>{ad.office_type}</TableCell>
+                                <TableCell>
+                                  {edit.state && edit.id === ad?.id ? (
+                                    <TextField
+                                      type="time"
+                                      fullWidth
+                                      name="in_time"
+                                      onChange={(e) =>
+                                        setUpdatedInTime(e.target.value)
+                                      }
+                                      required
+                                    />
+                                  ) : (
+                                    <>{ad.in_time}</>
+                                  )}
+                                </TableCell>
+                                <TableCell>
+                                  {edit.state && edit.id === ad?.id ? (
+                                    <TextField
+                                      type="time"
+                                      fullWidth
+                                      name="out_time"
+                                      onChange={(e) =>
+                                        setUpdatedOutTime(e.target.value)
+                                      }
+                                      required
+                                    />
+                                  ) : (
+                                    <>{ad.out_time}</>
+                                  )}
+                                </TableCell>
+                                {modalData?.is_editable === 1 && (
+                                  <TableCell>
+                                    {edit.state && edit.id === ad?.id ? (
+                                      <div className="flex gap-4">
+                                        <Button
+                                          onClick={() =>
+                                            setEdit({
+                                              state: false,
+                                              id: null,
+                                            })
+                                          }
+                                          size="small"
+                                          variant="contained"
+                                          color="error"
+                                        >
+                                          {t("Cancel")}
+                                        </Button>
+                                        <Button
+                                          onClick={handleUpdateAttendance}
+                                          size="small"
+                                          variant="contained"
+                                          color="secondary"
+                                          disabled={
+                                            updatedInTime === "" ||
+                                            updatedOutTime === ""
+                                          }
+                                        >
+                                          {loader ? (
+                                            <MoonLoader
+                                              color={"#ffffff"}
+                                              size={14}
+                                              aria-label="Loading Spinner"
+                                              data-testid="loader"
+                                            />
+                                          ) : (
+                                            "Update"
+                                          )}
+                                        </Button>
+                                      </div>
+                                    ) : (
+                                      <Button
+                                        onClick={() =>
+                                          setEdit({
+                                            state: true,
+                                            id: ad?.id,
+                                          })
+                                        }
+                                        size="small"
+                                        variant="contained"
+                                        color="secondary"
+                                      >
+                                        {" "}
+                                        {t("Edit")}
+                                      </Button>
+                                    )}
+                                  </TableCell>
+                                )}
+                              </TableRow>
+                            ))}
+                          </TableBody>
+                        </Table>
+                      </DialogContent>
+                      <DialogActions className="p-24">
+                        <Button
+                          onClick={handleClose}
+                          size="small"
+                          variant="contained"
+                          color="error"
+                        >
+                          {t("Close")}
+                        </Button>
+                      </DialogActions>
+                    </Dialog>
+                    {/* confirm box  */}
+                    <Dialog
+                      open={openModal}
+                      TransitionComponent={Transition}
+                      onClose={handleCloseModal}
+                      aria-labelledby="modal-modal-title"
+                      aria-describedby="modal-modal-description"
+                    >
+                      <DialogContent className="flex flex-col items-center gap-16">
+                        <p className="text-xl font-semibold">Are you sure?</p>
+                        <p>
+                          You want to delete attendance of{" "}
+                          <span className="font-semibold">
+                            {confirmBoxData?.date}
+                          </span>
+                        </p>
+                        <div className="flex gap-4">
+                          <Button
+                            onClick={() =>
+                              handleDeleteAttendance(confirmBoxData?.id)
+                            }
+                            size="small"
+                            variant="contained"
+                            color="secondary"
+                          >
+                            {t("Confirm")}
+                          </Button>
+                          <Button
+                            onClick={handleCloseModal}
+                            size="small"
+                            variant="contained"
+                            color="error"
+                          >
+                            {t("Cancel")}
+                          </Button>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </>
+      )}
     </div>
   );
 }

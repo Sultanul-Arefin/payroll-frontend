@@ -293,7 +293,7 @@ export default function UkPayslip() {
                       <td className="p-6 font-semibold">
                         {
                           viewsData?.payslip_info?.total_deductions_all
-                            ?.total_employee_amount
+                            ?.total_company_amount
                         }
                       </td>
                     </tr>
@@ -302,18 +302,18 @@ export default function UkPayslip() {
 
                 <table className="">
                   <tr>
-                    <td className="font-semibold">Annual Salary</td>
-                    <td>{viewsData?.payslip_info?.year_to_date?.gross_pay}</td>
+                    <td className="font-semibold p-6">Annual Salary</td>
+                    <td className="p-6">{viewsData?.payslip_info?.year_to_date?.gross_pay}</td>
                   </tr>
 
                   <tr>
-                    <td className="font-semibold">NI Number</td>
-                    <td>{viewsData?.user_info?.national_insurance_number}</td>
+                    <td className="font-semibold p-6">NI Number</td>
+                    <td className="p-6">{viewsData?.user_info?.national_insurance_number}</td>
                   </tr>
 
                   <tr>
-                    <td className="font-semibold">Amount Paid</td>
-                    <td>{viewsData?.payslip_info?.total_net_pay}</td>
+                    <td className="font-semibold p-6">Amount Paid</td>
+                    <td className="p-6">{viewsData?.payslip_info?.total_net_pay}</td>
                   </tr>
                 </table>
               </div>

@@ -46,9 +46,16 @@ export default function Payslip() {
   const [payslips, setPayslips] = useState([]);
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
+  const [paymentDate, setPaymentDate] = useState("");
   const [leaveData, setLeaveData] = useState("");
   const [selectedUsers, setSelectedUsers] = useState([]);
   const [selectedIDs, setSelectedIDs] = useState([]);
+  //manage payment dates
+  useEffect(() => {
+    if (!paymentDate) {
+      setPaymentDate(toDate);
+    }
+  }, [toDate]);
   //handle assigned members to projects
   const handleSelect = (event, values) => {
     const selectedIDs = values.map((value) => value.id);
@@ -286,14 +293,13 @@ export default function Payslip() {
     const employee_id = employeeId;
     const from_date = fromDate;
     const to_date = toDate;
-    const payment_date = e.target.payment_date.value;
 
     // Using the state variables instead of leaveData object
     const postData = {
       employee_id,
       from_date,
       to_date,
-      payment_date,
+      payment_date:paymentDate,
       working_hours: workingHours,
       maternity_leave: maternityLeave,
       sick_leave: sickLeave,
@@ -336,13 +342,12 @@ export default function Payslip() {
     const department_id = departmentId;
     const from_date = fromDate;
     const to_date = toDate;
-    const payment_date = e.target.payment_date.value;
     const postData = {
       department_id,
       from_date,
       to_date,
-      payment_date,
-      employee_ids:selectedIDs
+      payment_date: paymentDate,
+      employee_ids: selectedIDs,
     };
     fetch(`${process.env.REACT_APP_API_ROOT}/run-department-wise-payslip`, {
       method: "POST",
@@ -607,7 +612,8 @@ export default function Payslip() {
                   type="date"
                   name="payment_date"
                   className="w-1/2 mt-4"
-                  defaultValue={fromDate}
+                  value={paymentDate}
+                  onChange={e => setPaymentDate(e.target.value)}
                 />
               </div>
 
@@ -737,7 +743,12 @@ export default function Payslip() {
               </div>
             </DialogContent>
             <DialogActions>
-              <Button disabled={postLoader} type="submit" variant="contained" color="secondary">
+              <Button
+                disabled={postLoader}
+                type="submit"
+                variant="contained"
+                color="secondary"
+              >
                 {t("ViewPayslip")}
               </Button>
             </DialogActions>
@@ -782,6 +793,10 @@ export default function Payslip() {
                 </Select>
               </FormControl>
 
+              <p className="text-red mb-16 font-semibold">
+                ***If you select no employees, "Run Payslip" button will run the
+                payslip for all of the employees of this department.
+              </p>
               {getLoader ? (
                 <div className="h-48 bg-gray-100 rounded flex justify-center items-center">
                   <BeatLoader
@@ -839,7 +854,8 @@ export default function Payslip() {
                   type="date"
                   name="payment_date"
                   className="w-1/2 mt-4"
-                  defaultValue={toDate}
+                  value={paymentDate}
+                  onChange={e => setPaymentDate(e.target.value)}
                 />
               </div>
 
@@ -850,7 +866,12 @@ export default function Payslip() {
               </p>
             </DialogContent>
             <DialogActions>
-              <Button disabled={postLoader} type="submit" variant="contained" color="secondary">
+              <Button
+                disabled={postLoader}
+                type="submit"
+                variant="contained"
+                color="secondary"
+              >
                 Run Payslip
               </Button>
             </DialogActions>
