@@ -638,19 +638,21 @@ export default function EmployeeDetails() {
               />
               <p>Amount</p>
             </div>
-            <div className="flex items-center gap-4">
-              <input
-                checked={isPercentage}
-                type="checkbox"
-                id="percentage-checkbox"
-                name="percentage-checkbox"
-                onChange={(e) => {
-                  setIsPercentage(e.target.checked);
-                  setIsAmount(!e.target.checked);
-                }}
-              />
-              <p>Percentage</p>
-            </div>
+            {modalData?.category_id !== 1 && modalData?.category_id !== 2 && (
+              <div className="flex items-center gap-4">
+                <input
+                  checked={isPercentage}
+                  type="checkbox"
+                  id="percentage-checkbox"
+                  name="percentage-checkbox"
+                  onChange={(e) => {
+                    setIsPercentage(e.target.checked);
+                    setIsAmount(!e.target.checked);
+                  }}
+                />
+                <p>Percentage</p>
+              </div>
+            )}
           </div>
         </DialogContent>
         <DialogActions>

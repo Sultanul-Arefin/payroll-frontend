@@ -609,32 +609,38 @@ export default function CategoreyListDetails() {
 
               <div className="flex gap-4 mt-16">
                 {/* Checkboxes for Amount and Percentage */}
-                <div className="flex items-center gap-4">
-                  <input
-                    checked={isAmount}
-                    type="checkbox"
-                    id="amount-checkbox"
-                    name="amount-checkbox"
-                    onChange={(e) => {
-                      setIsAmount(e.target.checked);
-                      setIsPercentage(!e.target.checked);
-                    }}
-                  />
-                  <p>Amount</p>
-                </div>
-                <div className="flex items-center gap-4">
-                  <input
-                    checked={isPercentage}
-                    type="checkbox"
-                    id="percentage-checkbox"
-                    name="percentage-checkbox"
-                    onChange={(e) => {
-                      setIsPercentage(e.target.checked);
-                      setIsAmount(!e.target.checked);
-                    }}
-                  />
-                  <p>Percentage</p>
-                </div>
+                {modalData?.is_threshold !== 1 && (
+                  <div className="flex items-center gap-4">
+                    <input
+                      checked={isAmount}
+                      type="checkbox"
+                      id="amount-checkbox"
+                      name="amount-checkbox"
+                      onChange={(e) => {
+                        setIsAmount(e.target.checked);
+                        setIsPercentage(!e.target.checked);
+                      }}
+                    />
+                    <p>Amount</p>
+                  </div>
+                )}
+
+                {modalData?.category_id !== 1 &&
+                  modalData?.category_id !== 2 && (
+                    <div className="flex items-center gap-4">
+                      <input
+                        checked={isPercentage}
+                        type="checkbox"
+                        id="percentage-checkbox"
+                        name="percentage-checkbox"
+                        onChange={(e) => {
+                          setIsPercentage(e.target.checked);
+                          setIsAmount(!e.target.checked);
+                        }}
+                      />
+                      <p>Percentage</p>
+                    </div>
+                  )}
               </div>
 
               {id !== "1" && id !== "2" && (

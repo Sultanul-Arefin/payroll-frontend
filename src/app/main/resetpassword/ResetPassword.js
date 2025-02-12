@@ -91,7 +91,7 @@ export default function ResetPassword() {
       <Paper className="h-full sm:h-auto w-full sm:w-auto py-8 px-16 sm:p-48 sm:rounded-2xl sm:shadow md:shadow-none ltr:border-r-1 rtl:border-l-1">
         <div className="w-full max-w-320 sm:w-320 mx-auto sm:mx-0">
           <img
-            src="https://tellpe.com/storage/uploads/company/logo/omada-logo.jpeg"
+            src="https://api.omada-clasico.com/storage/uploads/company/logo/omada-logo.jpeg"
             alt="logo"
           />
 
