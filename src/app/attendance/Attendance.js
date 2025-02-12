@@ -41,6 +41,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function Attendance() {
   const { t } = useTranslation();
   const [loader, setLoader] = useState(false);
+  const [updateLoader, setUpdateLoader] = useState(false);
   const [getLoader, setGetLoader] = useState(false);
   const [edit, setEdit] = useState({
     state: false,
@@ -50,23 +51,34 @@ export default function Attendance() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const navigate = useNavigate();
   const [modalData, setModalData] = useState({});
+
   const [attendances, setAttendances] = useState([]);
   const [metaData, setMetaData] = useState({});
   const [officeHours, setOfficeHours] = useState("");
   const [activeOfficeHours, setActiveOfficeHours] = useState("");
   const [inTime, setInTime] = useState("09:00");
   const [outTime, setOutTime] = useState("");
-  const [overTimeType, setOverTimeType] = useState("");
-
-  const handleOverTime = (e) => {
-    setOverTimeType(e.target.value);
-  };
-
+  const [overTimeType, setOverTimeType] = useState(null);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
   const [employees, setEmployees] = useState([]);
   const [employeeId, setEmployeeId] = useState("");
   const [fromDate, setFromDate] = useState("");
+  //manage updated time
+  const [updatedInTime, setUpdatedInTime] = useState("");
+  const [updatedOutTime, setUpdatedOutTime] = useState("");
+  //progress bar
+  const percentage = 50;
+  //update current date and time
+  const [currentDate, setCurrentDate] = useState("");
+  const [currentTime, setCurrentTime] = useState("");
+  const [selectedRowIndex, setSelectedRowIndex] = useState(null);
+  const [officeType, setOfficeType] = React.useState("");
+
+  const [toDate, setToDate] = useState("");
+  const handleOverTime = (e) => {
+    setOverTimeType(e.target.value);
+  };
 
   const handleFromDateChange = (event) => {
     setFromDate(event.target.value);
@@ -91,14 +103,6 @@ export default function Attendance() {
     calculateOutTime();
   }, [officeHours]);
 
-  const handleInTimeChange = (e) => {
-    setInTime(e.target.value);
-  };
-
-  const handleOutTimeChange = (e) => {
-    setOutTime(e.target.value);
-  };
-
   // function to calculate the difference and update state
   const handleTimeChange = (inTime, outTime) => {
     const inDate = new Date(`1970-01-01T${inTime}:00`);
@@ -113,29 +117,21 @@ export default function Attendance() {
   }, [inTime, outTime]);
 
   // Function to calculate the difference between activeOfficeHours and officeHours
+  const [difference, setDifference] = useState(null);
   const calculateDifference = () => {
+    let calculatedDifference = 0;
+
     if (activeOfficeHours > officeHours) {
-      return activeOfficeHours - officeHours;
+      calculatedDifference = activeOfficeHours - officeHours;
     } else if (activeOfficeHours < officeHours) {
-      return officeHours - activeOfficeHours;
-    } else {
-      return 0;
+      calculatedDifference = officeHours - activeOfficeHours;
     }
+    setDifference(calculatedDifference);
   };
 
-  const difference = calculateDifference();
-
-  //manage updated time
-  const [updatedInTime, setUpdatedInTime] = useState("");
-  const [updatedOutTime, setUpdatedOutTime] = useState("");
-  //progress bar
-  const percentage = 50;
-  //update current date and time
-  const [currentDate, setCurrentDate] = useState("");
-  const [currentTime, setCurrentTime] = useState("");
-  const [selectedRowIndex, setSelectedRowIndex] = useState(null);
-
-  const [toDate, setToDate] = useState("");
+  useEffect(() => {
+    calculateDifference();
+  }, [activeOfficeHours, officeHours]);
 
   useEffect(() => {
     const today = new Date();
@@ -143,8 +139,6 @@ export default function Attendance() {
     const formattedDate = today.toLocaleDateString("en-GB", options); // "en-GB" ensures the day comes before the month
     setToDate(formattedDate);
   }, []);
-
-  const [officeType, setOfficeType] = React.useState("");
 
   //manage popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -328,7 +322,7 @@ export default function Attendance() {
         if (jsonResponse.status === "success") {
           e.target.reset();
           toast.success(jsonResponse.message);
-          setLoader(false);
+          window.location.reload();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -343,6 +337,7 @@ export default function Attendance() {
       })
       .catch((error) => console.error(error));
   };
+
   //add admin attendance
   const handleAddAdminAttendance = (e) => {
     setLoader(true);
@@ -391,10 +386,12 @@ export default function Attendance() {
 
   //update attendance
   const handleUpdateAttendance = () => {
-    setLoader(true);
+    setUpdateLoader(true);
     const payload = {
-      in_time: updatedInTime,
-      out_time: updatedOutTime,
+      in_time: updatedInTime === "" ? modalData?.in_time : updatedInTime,
+      out_time: updatedOutTime === "" ? modalData?.out_time : updatedOutTime,
+      is_overtime: overTimeType,
+      hour: difference,
     };
     const requestOptions = {
       method: "POST",
@@ -413,17 +410,17 @@ export default function Attendance() {
         if (jsonResponse.status === "success") {
           setSelectedRowIndex(null);
           toast.success(jsonResponse.message);
-          setLoader(false);
+          window.location.reload();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
-            setLoader(false);
+            setUpdateLoader(false);
           }
         } else if (jsonResponse.status === "warning") {
           toast.error(jsonResponse.message);
-          setLoader(false);
+          setUpdateLoader(false);
         }
       })
       .catch((error) => console.error(error));
@@ -448,6 +445,7 @@ export default function Attendance() {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
           handleCloseModal();
+          window.location.reload();
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
@@ -658,7 +656,7 @@ export default function Attendance() {
                             fullWidth
                             name="in_time"
                             value={inTime}
-                            onChange={handleInTimeChange}
+                            onChange={(e) => setInTime(e.target.value)}
                             required
                           />
                           <p className="mt-4 ml-4 font-semibold">
@@ -671,7 +669,7 @@ export default function Attendance() {
                             fullWidth
                             name="out_time"
                             value={outTime}
-                            onChange={handleOutTimeChange}
+                            onChange={(e) => setOutTime(e.target.value)}
                             required
                           />
                           <p className="mt-4 ml-4 font-semibold">
@@ -681,10 +679,12 @@ export default function Attendance() {
                       </div>
 
                       {metaData?.employee_type === "full_time" &&
-                        activeOfficeHours !== officeHours && (
+                        activeOfficeHours !== officeHours &&
+                        edit.state === false &&
+                        edit.id === null && (
                           <FormControl>
                             <p className="mt-4 ml-4 font-semibold">
-                              Total {difference.toFixed(2)} Hours
+                              Total {difference} Hours
                             </p>
                             <RadioGroup
                               row
@@ -726,16 +726,22 @@ export default function Attendance() {
                     </>
                   )}
 
-                  <Button type="submit" variant="contained" color="secondary">
-                    {loader ? (
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    color="secondary"
+                    disabled={loader}
+                    size="small"
+                    className="flex items-center gap-8"
+                  >
+                    {t("AddAttendance")}
+                    {loader && (
                       <MoonLoader
                         color={"#ffffff"}
                         size={18}
                         aria-label="Loading Spinner"
                         data-testid="loader"
                       />
-                    ) : (
-                      <>{t("AddAttendance")}</>
                     )}
                   </Button>
                 </form>
@@ -881,6 +887,14 @@ export default function Attendance() {
                               <TableCell className="text-white">
                                 {t("OutTime")}
                               </TableCell>
+
+                              {edit.state &&
+                                activeOfficeHours !== officeHours && (
+                                  <TableCell className="text-white">
+                                    Overtime
+                                  </TableCell>
+                                )}
+
                               {modalData?.is_editable === 1 && (
                                 <TableCell className="text-white">
                                   {t("Action")}
@@ -898,13 +912,15 @@ export default function Attendance() {
                                       type="time"
                                       fullWidth
                                       name="in_time"
-                                      onChange={(e) =>
-                                        setUpdatedInTime(e.target.value)
-                                      }
+                                      defaultValue={ad.in_time}
+                                      onChange={(e) => {
+                                        setUpdatedInTime(e.target.value);
+                                        setInTime(e.target.value);
+                                      }}
                                       required
                                     />
                                   ) : (
-                                    <>{ad.in_time}</>
+                                    <> {ad.in_time} </>
                                   )}
                                 </TableCell>
                                 <TableCell>
@@ -913,15 +929,67 @@ export default function Attendance() {
                                       type="time"
                                       fullWidth
                                       name="out_time"
-                                      onChange={(e) =>
-                                        setUpdatedOutTime(e.target.value)
-                                      }
+                                      defaultValue={ad.out_time}
+                                      onChange={(e) => {
+                                        setUpdatedOutTime(e.target.value);
+                                        setOutTime(e.target.value);
+                                      }}
                                       required
                                     />
                                   ) : (
-                                    <>{ad.out_time}</>
+                                    <> {ad.out_time} </>
                                   )}
                                 </TableCell>
+                                {edit.state &&
+                                  edit.id === ad?.id &&
+                                  activeOfficeHours !== officeHours && (
+                                    <TableCell>
+                                      <p className="mt-4 ml-4 font-semibold">
+                                        Total {difference} Hours
+                                      </p>
+                                      <FormControl>
+                                        <RadioGroup
+                                          aria-labelledby="demo-radio-buttons-group-label"
+                                          name="radio-buttons-group"
+                                          onChange={handleOverTime}
+                                        >
+                                          <FormControlLabel
+                                            value={0}
+                                            control={<Radio />}
+                                            label="Overtime"
+                                            disabled={
+                                              activeOfficeHours < officeHours
+                                            }
+                                          />
+                                          <FormControlLabel
+                                            value={1}
+                                            control={<Radio />}
+                                            label="Double Overtime"
+                                            disabled={
+                                              activeOfficeHours < officeHours
+                                            }
+                                          />
+                                          <FormControlLabel
+                                            value={2}
+                                            control={<Radio />}
+                                            label="Recuperated Hour"
+                                            disabled={
+                                              activeOfficeHours < officeHours
+                                            }
+                                          />
+                                          <FormControlLabel
+                                            value={3}
+                                            control={<Radio />}
+                                            label="Early Day Departure"
+                                            disabled={
+                                              activeOfficeHours > officeHours
+                                            }
+                                          />
+                                        </RadioGroup>
+                                      </FormControl>
+                                    </TableCell>
+                                  )}
+
                                 {modalData?.is_editable === 1 && (
                                   <TableCell>
                                     {edit.state && edit.id === ad?.id ? (
@@ -944,20 +1012,21 @@ export default function Attendance() {
                                           size="small"
                                           variant="contained"
                                           color="secondary"
+                                          className="flex items-center gap-8"
                                           disabled={
-                                            updatedInTime === "" ||
-                                            updatedOutTime === ""
+                                            (updatedInTime === "" &&
+                                              updatedOutTime === "") ||
+                                              updateLoader
                                           }
                                         >
-                                          {loader ? (
+                                          Update
+                                          {updateLoader && (
                                             <MoonLoader
                                               color={"#ffffff"}
                                               size={14}
                                               aria-label="Loading Spinner"
                                               data-testid="loader"
                                             />
-                                          ) : (
-                                            "Update"
                                           )}
                                         </Button>
                                       </div>
