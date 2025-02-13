@@ -28,7 +28,7 @@ export default function InternalReport() {
   const [employees, setEmployees] = useState([]);
   const [reports, setReports] = useState([]);
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 15 }, (_, index) => currentYear - index);
+  const years = Array.from({ length: 5 }, (_, index) => currentYear - index);
   const months = [
     "January",
     "February",

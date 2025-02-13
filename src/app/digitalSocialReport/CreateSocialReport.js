@@ -51,7 +51,8 @@ export default function CreateSocialReport() {
     "November",
     "December",
   ];
-  const years = ["2020", "2021", "2022", "2023", "2024"];
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 5 }, (_, index) => currentYear - index);
   //get company data
   useEffect(() => {
     localStorage.removeItem("TAX_DATA");

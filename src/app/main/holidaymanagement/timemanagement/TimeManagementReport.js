@@ -28,7 +28,8 @@ export default function TimeManagementReport() {
   const [department, setDepartment] = useState("");
   const [year, setYear] = useState("");
 
-  const years = Array.from({ length: 10 }, (_, index) => 2024 - index);
+  const currentYear = new Date().getFullYear();
+  const years = Array.from({ length: 5 }, (_, index) => currentYear - index);
 
   const handleYearChange = (event) => {
     setYear(event.target.value);
