@@ -257,7 +257,7 @@
   "PayslipHistoryContent": "Search with Employee and Date range",
   "PayslipList": "Payslip List",
   "ChooseDedicatedPayslip": "Choose your own Dedicated Payslip",
-  "DedicatedPayslipContent": "Upload your dedicated payslip here,clicking upload will send it to softdrive on receipt. Softdrive will install your dedicated country payslip into your software. SoftDrive will update you on the installation progress by email.",
+  "DedicatedPayslipContent": "Upload your dedicated payslip here,clicking upload will send it to Omada on receipt. Omada will install your dedicated country payslip into your software. Omada will update you on the installation progress by email.",
   "DedicatedPayslipContent2": "User name and Password will be emailed to the employee.",
   "ProjectOverview": "Project overview",
   "ProjectManager": "Project manager",

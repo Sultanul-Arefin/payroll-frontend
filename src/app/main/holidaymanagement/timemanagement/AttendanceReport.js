@@ -223,7 +223,7 @@ export default function AttendanceReport() {
 
       {bonusReport.length > 0 && (
         <>
-          <p className="text-xl font-semibold mt-24">Bonus Report</p>
+          <p className="text-xl font-semibold mt-24 text-center">Bonus Report</p>
           <TableContainer component={Paper} className="mt-12">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
