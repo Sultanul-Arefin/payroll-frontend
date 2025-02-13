@@ -13,16 +13,40 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
+import DeleteIcon from "@mui/icons-material/Delete";
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import Modal from "@mui/material/Modal";
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  boxShadow: 24,
+  p: 4,
+};
 
 export default function AttendanceReport() {
   const accessToken = localStorage.getItem("accessToken");
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
 
   const [loader, setLoader] = useState(false);
+  const [postLoader, setPostLoader] = useState(false);
   const [data, setData] = useState([]);
-
+  const [bonusReport, setBonusReport] = useState([]);
+  //manage modal
+  const [modalData, setModalData] = React.useState({});
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = (data) => {
+    setOpen(true);
+    setModalData(data);
+  };
+  const handleClose = () => setOpen(false);
   //get data
   const handleGetData = () => {
     setLoader(true);
@@ -52,6 +76,7 @@ export default function AttendanceReport() {
           return;
         }
         setData(jsonData.data);
+        setBonusReport(jsonData.meta.bonus_report);
         setLoader(false);
       } catch (error) {
         console.error(error);
@@ -59,20 +84,72 @@ export default function AttendanceReport() {
     };
     fetchData();
   };
+
+  const handleDeleteBonus = (bonusId) => {
+    setPostLoader(true);
+    const deleteData = async () => {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/delete-bonus/${bonusId}`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        const jsonData = await response.json();
+
+        if (response.status === 401) {
+          navigate("/sign-in");
+          return;
+        }
+
+        if (response.status === 403) {
+          navigate("/company/details");
+          toast.error(jsonData.message);
+          return;
+        }
+
+        if (response.status === 409) {
+          navigate("/company/company_payslip_settings");
+          toast.error(jsonData.message);
+          return;
+        }
+
+        if (response.status === 200) {
+          toast.success("Bonus deleted successfully");
+          setBonusReport((prevBonusReport) =>
+            prevBonusReport.filter((item) => item.id !== bonusId)
+          );
+          setOpen(false);
+          setPostLoader(false);
+        }
+      } catch (error) {
+        console.error(error);
+        toast.error("Something went wrong!");
+        setPostLoader(false);
+      }
+    };
+    deleteData();
+  };
+
   return (
     <section>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
-        <p>
-          {t("SelectFromDate")}
-        </p>
+        <p>{t("SelectFromDate")}</p>
         <TextField type="date" onChange={(e) => setFrom(e.target.value)} />
 
-        <p>
-          {t("SelectToDate")}
-        </p>
+        <p>{t("SelectToDate")}</p>
         <TextField type="date" onChange={(e) => setTo(e.target.value)} />
 
-        <Button onClick={handleGetData} variant="contained" color="secondary">
+        <Button
+          onClick={handleGetData}
+          variant="contained"
+          color="secondary"
+          disabled={loader}
+        >
           {loader ? (
             <MoonLoader
               color={"#ffffff"}
@@ -85,58 +162,170 @@ export default function AttendanceReport() {
           )}
         </Button>
       </div>
-      <TableContainer component={Paper} className="mt-24">
-        <Table sx={{ minWidth: 650 }} aria-label="simple table">
-          <TableHead className="bg-navy">
-            <TableRow>
-              <TableCell className="text-white">{t("Name")}</TableCell>
-              <TableCell className="text-white">{t("Department")}</TableCell>
-              <TableCell className="text-white">{t("PresentDays")}</TableCell>
-              <TableCell className="text-white">{t("Overtime")}</TableCell>
-              <TableCell className="text-white">
-                {t("EarlyDeparture")}
-              </TableCell>
-              <TableCell className="text-white">
-                {t("DoubleOvertime")}
-              </TableCell>
-              <TableCell className="text-white">{t("AnnualLeave")}</TableCell>
-              <TableCell className="text-white">{t("SickLeave")}</TableCell>
-              <TableCell className="text-white">
-                {t("UnpaidSickLeave")}
-              </TableCell>
-              <TableCell className="text-white">
-                {t("RecuperatedHour")}
-              </TableCell>
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {data?.map((d, i) => (
-              <TableRow key={i} className="border-b-2">
-                <TableCell>{d?.name}</TableCell>
-                <TableCell className="border-l-2">
-                  {d?.department_name}
+      {data.length > 0 && (
+        <TableContainer component={Paper} className="mt-24">
+          <Table sx={{ minWidth: 650 }} aria-label="simple table">
+            <TableHead className="bg-navy">
+              <TableRow>
+                <TableCell className="text-white">{t("Name")}</TableCell>
+                <TableCell className="text-white">{t("Department")}</TableCell>
+                <TableCell className="text-white">{t("PresentDays")}</TableCell>
+                <TableCell className="text-white">{t("Overtime")}</TableCell>
+                <TableCell className="text-white">
+                  {t("EarlyDeparture")}
                 </TableCell>
-                <TableCell className="border-l-2">{d?.present_days}</TableCell>
-                <TableCell className="border-l-2">{d?.overtime}</TableCell>
-                <TableCell className="border-l-2">
-                  {d?.early_departure}
+                <TableCell className="text-white">
+                  {t("DoubleOvertime")}
                 </TableCell>
-                <TableCell className="border-l-2">
-                  {d?.double_overtime}
+                <TableCell className="text-white">{t("AnnualLeave")}</TableCell>
+                <TableCell className="text-white">{t("SickLeave")}</TableCell>
+                <TableCell className="text-white">
+                  {t("UnpaidSickLeave")}
                 </TableCell>
-                <TableCell className="border-l-2">{d?.annual_leave}</TableCell>
-                <TableCell className="border-l-2">{d?.sick_leave}</TableCell>
-                <TableCell className="border-l-2">
-                  {d?.unpaid_sick_leave_absent}
-                </TableCell>
-                <TableCell className="border-l-2">
-                  {d?.recuperated_hour}
+                <TableCell className="text-white">
+                  {t("RecuperatedHour")}
                 </TableCell>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </TableContainer>
+            </TableHead>
+            <TableBody>
+              {data?.map((d, i) => (
+                <TableRow key={i} className="border-b-2">
+                  <TableCell>{d?.name}</TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.department_name}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.present_days}
+                  </TableCell>
+                  <TableCell className="border-l-2">{d?.overtime}</TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.early_departure}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.double_overtime}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.annual_leave}
+                  </TableCell>
+                  <TableCell className="border-l-2">{d?.sick_leave}</TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.unpaid_sick_leave_absent}
+                  </TableCell>
+                  <TableCell className="border-l-2">
+                    {d?.recuperated_hour}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
+
+      {bonusReport.length > 0 && (
+        <>
+          <p className="text-xl font-semibold mt-24">Bonus Report</p>
+          <TableContainer component={Paper} className="mt-12">
+            <Table sx={{ minWidth: 650 }} aria-label="simple table">
+              <TableHead className="bg-navy">
+                <TableRow>
+                  <TableCell className="text-white"> Employee Name </TableCell>
+                  <TableCell className="text-white">
+                    {" "}
+                    Department Name{" "}
+                  </TableCell>
+                  <TableCell className="text-white"> Bonus Type </TableCell>
+                  <TableCell className="text-white">
+                    {" "}
+                    Given Amount Base On Bonus Type
+                  </TableCell>
+                  <TableCell className="text-white">Amount</TableCell>
+                  <TableCell className="text-white">Given Date</TableCell>
+                  <TableCell className="text-white">Month</TableCell>
+                  <TableCell className="text-white">Action</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {bonusReport?.map((d, i) => (
+                  <TableRow key={i} className="border-b-2">
+                    <TableCell>{d?.employee_name}</TableCell>
+                    <TableCell className="border-l-2">
+                      {d?.department_name}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {d?.bonus_type}
+                    </TableCell>
+                    <TableCell className="border-l-2 text-center">
+                      {d?.given_amount}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {d?.generalize_amount}
+                    </TableCell>
+                    <TableCell className="border-l-2">
+                      {d?.given_date}
+                    </TableCell>
+                    <TableCell className="border-l-2">{d?.month}</TableCell>
+                    <TableCell className="border-l-2">
+                      <Button
+                        onClick={() => handleOpen(d)}
+                        variant="contained"
+                        color="error"
+                        size="medium"
+                      >
+                        <DeleteIcon />
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </>
+      )}
+
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box sx={style}>
+          <Typography
+            id="modal-modal-title"
+            variant="h6"
+            component="h2"
+            textAlign={"center"}
+          >
+            Are you sure?
+          </Typography>
+          <Typography
+            id="modal-modal-description"
+            sx={{ mt: 2 }}
+            textAlign={"center"}
+          >
+            You want to delete {modalData.employee_name}'s{" "}
+            {modalData.bonus_type} of {modalData.month}?
+          </Typography>
+          <div className="mt-8 flex justify-center gap-8">
+            <Button
+              disabled={postLoader}
+              onClick={() => handleDeleteBonus(modalData.id)}
+              variant="contained"
+              size="small"
+              color="error"
+            >
+              Delete
+            </Button>
+            <Button
+              onClick={handleClose}
+              variant="contained"
+              size="small"
+              color="secondary"
+            >
+              Cancel
+            </Button>
+          </div>
+        </Box>
+      </Modal>
     </section>
   );
 }

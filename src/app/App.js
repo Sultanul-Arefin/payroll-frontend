@@ -16,13 +16,6 @@ import settingsConfig from "app/configs/settingsConfig";
 import withAppProviders from "./withAppProviders";
 import AuthProvider from "./context/AuthProvider";
 
-// import axios from 'axios';
-/**
- * Axios HTTP Request defaults
- */
-// axios.defaults.baseURL = "";
-// axios.defaults.headers.common['Access-Control-Allow-Origin'] = '*';
-// axios.defaults.headers.common['Content-Type'] = 'application/x-www-form-urlencoded';
 
 const emotionCacheOptions = {
   rtl: {
