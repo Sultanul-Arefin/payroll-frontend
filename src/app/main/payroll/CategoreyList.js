@@ -20,13 +20,14 @@ import { Button, FormControl } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { AuthContext } from "src/app/context/AuthProvider";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 export default function CategoreyList() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [open, setOpen] = React.useState(false);
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
-  
+
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -154,7 +155,7 @@ export default function CategoreyList() {
         }
       });
   };
-  
+
   return (
     <div className="p-24 min-h-screen">
       <div className="flex justify-between">
@@ -177,6 +178,13 @@ export default function CategoreyList() {
               <YouTubeIcon color="error" />
             </Button>
           )}
+          <Button
+            component={Link}
+            variant="contained"
+            to="/payroll/payslip-item-docs"
+          >
+            <QuestionMarkIcon color="error" />
+          </Button>
           <Link to="/payroll/create-payslip-item">
             <Button variant="contained" color="secondary">
               {t("CreatePayslipItem")}

@@ -22,6 +22,7 @@ import dayjs from "dayjs";
 import Loader from "src/components/Loader";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 export default function PayslipHistory() {
   const accessToken = localStorage.getItem("accessToken");
@@ -31,7 +32,7 @@ export default function PayslipHistory() {
   const [from, setFrom] = useState(""); // State for 'From' date
   const [to, setTo] = useState(""); // State for 'To' date
   const [reports, setReports] = useState([]);
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   //get employee
   useEffect(() => {
@@ -113,12 +114,21 @@ export default function PayslipHistory() {
     <div className="m-24 p-24">
       <div className="md:flex justify-center">
         <Paper className="flex flex-col md:w-1/3 gap-12 p-24 rounded-xl">
-          <h2 className="text-xl font-semibold text-navy">
-            {t("FindPayslipHistory")}
-          </h2>
+          <div className="flex justify-between items-center">
+            <h2 className="text-xl font-semibold text-navy">
+              {t("FindPayslipHistory")}
+            </h2>
+            <Button
+              component={Link}
+              variant="contained"
+              to="/payroll/payslip-history-docs"
+            >
+              <QuestionMarkIcon color="error" />
+            </Button>
+          </div>
           <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
-            {t("SelectEmployee")}
+              {t("SelectEmployee")}
             </InputLabel>
             <Select
               labelId="employee-label"
@@ -134,7 +144,7 @@ export default function PayslipHistory() {
             </Select>
           </FormControl>
 
-          <div className="flex flex-col md:flex-row gap-12">
+          {/* <div className="flex flex-col gap-12"> */}
             <LocalizationProvider dateAdapter={AdapterDayjs}>
               <DemoContainer components={["DatePicker"]}>
                 <DatePicker
@@ -143,6 +153,7 @@ export default function PayslipHistory() {
                   onChange={(newDate) => {
                     setFrom(newDate ? dayjs(newDate).format("YYYY-MM-DD") : ""); // Update 'from' state with formatted date
                   }}
+                  sx={{width: "100%"}}
                 />
               </DemoContainer>
             </LocalizationProvider>
@@ -155,10 +166,11 @@ export default function PayslipHistory() {
                   onChange={(newDate) => {
                     setTo(newDate ? dayjs(newDate).format("YYYY-MM-DD") : ""); // Update 'to' state with formatted date
                   }}
+                  sx={{width: "100%"}}
                 />
               </DemoContainer>
             </LocalizationProvider>
-          </div>
+          {/* </div> */}
         </Paper>
       </div>
 
@@ -179,12 +191,30 @@ export default function PayslipHistory() {
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHead className="bg-navy">
                     <TableRow>
-                      <TableCell className="text-white"> {t("Name")} </TableCell>
-                      <TableCell className="text-white"> {t("Email")} </TableCell>
-                      <TableCell className="text-white"> {t("Department")} </TableCell>
-                      <TableCell className="text-white"> {t("Month")} </TableCell>
-                      <TableCell className="text-white"> {t("PaymentDate")}</TableCell>
-                      <TableCell className="text-white"> {t("Action")} </TableCell>
+                      <TableCell className="text-white">
+                        {" "}
+                        {t("Name")}{" "}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {" "}
+                        {t("Email")}{" "}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {" "}
+                        {t("Department")}{" "}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {" "}
+                        {t("Month")}{" "}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {" "}
+                        {t("PaymentDate")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {" "}
+                        {t("Action")}{" "}
+                      </TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>

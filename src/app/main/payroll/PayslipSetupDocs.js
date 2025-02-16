@@ -1,6 +1,5 @@
 import React from "react";
-
-export default function PayslipSetupDocs() {
+export default function PayslipSetupDocs() { 
   // Payslip Setup Content
   const payslipSetup = {
     manualPayslip: {
@@ -15,7 +14,7 @@ export default function PayslipSetupDocs() {
         "Select the department, employee name, and the pay frequency type for the specific employee.",
         "Choose the month for which the admin wants to generate the payslip.",
         "Select the pay item from the dropdown menu and enter the quantity for that pay item.",
-        "The pay item value will be based on an hourly rate, with one day equivalent to 8 hours.",
+        "The pay item value will be based on an hourly rate, with one day equivalent to 8 hours (Depend on company policy).",
         "All pay items, except bonuses (such as maternity leave, sick leave, holiday leave, absences, overtime), are generated automatically when requested from the employee's staff panel.",
         "The admin can also add and modify pay item values based on employee reports.",
         "The admin will add a bonus value to be included on the payslip.",
@@ -53,6 +52,7 @@ export default function PayslipSetupDocs() {
           steps: [
             "Step 1: Suppose an employee's payslip information is currently based in the USA. If the admin wants to convert it to a UK payslip, go to the selected employee's profile. Click the 'Action' button and select 'Update.' Then, navigate to the 'Office Details' page and change the 'Payslip type' accordingly.",
             "Step 2: After updating, reload the page. Go to the 'Payroll' module, click on 'Create Payslip,' select the specific employee, and then click 'Rerun' to generate the new payslip.",
+            "Step 3:  The admin can alter the payslip without rerunning it by simply changing it in the employee profile. Additionally, they can run multiple payslips for each staff member based on geographic location requirements, and the payslip can be viewed in multiple languages on the staff dashboard.",
           ],
         },
         " A link will appear on the below of main payslip page when the admin put the cursor over the 'View' button to access specific country-wise payslips among different types of payslips.",
@@ -132,7 +132,7 @@ export default function PayslipSetupDocs() {
             ) : (
               <>
                 {item.tip}
-                <ul className="ml-6 list-decimal mt-2">
+                <ul className="ml-6 mt-2">
                   {item.steps.map((step, stepIndex) => (
                     <li key={stepIndex}>{step}</li>
                   ))}

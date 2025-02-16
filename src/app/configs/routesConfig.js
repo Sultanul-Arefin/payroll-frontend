@@ -61,6 +61,8 @@ import CompanySetupDocs from "../main/configuration/CompanySetupDocs";
 import EmployeeSetupDocs from "../main/employee/EmployeeSetupDocs";
 import PayslipSetupDocs from "../main/payroll/PayslipSetupDocs";
 import RerunPayslip from "../main/payroll/RerunPayslip";
+import PayslipItemSetupDocs from "../main/payroll/PayslipItemSetupDocs";
+import PayslipHistoryDocs from "../main/payroll/PayslipHistoryDocs";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -283,6 +285,22 @@ const routes = [
     element: (
       <PrivateRoute>
         <PayslipSetupDocs />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/payslip-item-docs",
+    element: (
+      <PrivateRoute>
+        <PayslipItemSetupDocs />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/payroll/payslip-history-docs",
+    element: (
+      <PrivateRoute>
+        <PayslipHistoryDocs />
       </PrivateRoute>
     ),
   },
