@@ -317,17 +317,17 @@ export default function CreatePayslipItems() {
             {serviceId === 5 && (
               <FormControl fullWidth>
                 <InputLabel id="select-tax-type-label">
-                  Select Tax Type
+                  {t("SelectTaxType")}
                 </InputLabel>
                 <Select
                   labelId="select-tax-type-label"
                   id="select-categorey"
                   name="categorey_name"
                   onChange={(e) => setTaxType(e.target.value)}
-                  label="Select Tax Type"
+                  label={t("SelectTaxType")}
                 >
-                  <MenuItem value="straight">Straight</MenuItem>
-                  <MenuItem value="threshold">Threshold</MenuItem>
+                  <MenuItem value="straight">{t("Straight")}</MenuItem>
+                  <MenuItem value="threshold">{t("Threshold")}</MenuItem>
                 </Select>
               </FormControl>
             )}
@@ -357,14 +357,14 @@ export default function CreatePayslipItems() {
           <div className="flex flex-col gap-16">
             <FormControl fullWidth>
               <InputLabel id="select-country-start-letter">
-                {t("Select Country Start Letter")}
+                {t("SelectCountryStartLetter")}
               </InputLabel>
               <Select
                 defaultValue=""
                 labelId="select-country-start-letter"
                 id="select-country-start-letter"
                 name="country_letter"
-                label={t("Select Country Start Letter")}
+                label={t("SelectCountryStartLetter")}
                 onChange={(e) => setCountryStartLetter(e.target.value)}
               >
                 {Array.from(Array(26), (e, i) =>
@@ -378,13 +378,13 @@ export default function CreatePayslipItems() {
             </FormControl>
 
             <FormControl fullWidth>
-              <InputLabel id="select-country">{t("Select Country")}</InputLabel>
+              <InputLabel id="select-country">{t("SelectCountry")}</InputLabel>
               <Select
                 value={selectedCountry}
                 labelId="select-country"
                 id="select-country"
                 name="country_name"
-                label={t("Select Country")}
+                label={t("SelectCountry")}
                 onChange={(e) => setSelectedCountry(e.target.value)}
               >
                 {countries?.map((country, i) => (
@@ -400,14 +400,14 @@ export default function CreatePayslipItems() {
           <div className="flex flex-col sm:flex-row gap-16 mt-16">
             <TextField
               className=""
-              label="Start Percentage After"
+              label={t("StartPercentageAfter")}
               name="start_percentage"
               fullWidth
               onChange={(e) => setStartPercentage(e.target.value)}
             />
             <TextField
               className=""
-              label="End Percentage At"
+              label={t("EndPercentageAt")}
               name="end_percentage"
               fullWidth
               onChange={(e) => setEndPercentage(e.target.value)}
@@ -429,7 +429,7 @@ export default function CreatePayslipItems() {
                     setIsPercentage(!e.target.checked);
                   }}
                 />
-                <p>Amount</p>
+                <p>{t("Amount")}</p>
               </div>
               <div className="flex items-center gap-4">
                 <input
@@ -442,7 +442,7 @@ export default function CreatePayslipItems() {
                     setIsAmount(!e.target.checked);
                   }}
                 />
-                <p>Percentage</p>
+                <p>{t("Percentage")}</p>
               </div>
             </div>
           ) : (
@@ -454,7 +454,7 @@ export default function CreatePayslipItems() {
                     <TextField
                       name="amount"
                       onChange={(e) => setAmount(e.target.value)}
-                      label="Enter Amount"
+                      label={t("EnterAmount")}
                       fullWidth
                     />
                   </div>
@@ -472,7 +472,7 @@ export default function CreatePayslipItems() {
                             setIsPercentage(!e.target.checked);
                           }}
                         />
-                        <p>Amount</p>
+                        <p>{t("Amount")}</p>
                       </div>
                     )}
                     {serviceId !== 3 && serviceId !== 4 && (
@@ -487,7 +487,7 @@ export default function CreatePayslipItems() {
                             setIsAmount(!e.target.checked);
                           }}
                         />
-                        <p>Percentage</p>
+                        <p>{t("Percentage")}</p>
                       </div>
                     )}
                   </div>
@@ -541,7 +541,7 @@ export default function CreatePayslipItems() {
                 labelId="employee-label"
                 id="employee_name"
                 name="employee_id"
-                label="Select Employee Name"
+                label={t("SelectEmployeeName")}
                 disabled={employees.length === 0}
               >
                 {employees.map((e, i) => (
@@ -558,7 +558,7 @@ export default function CreatePayslipItems() {
           {(serviceId === 7 || serviceId === 8) && (
             <TextField
               className=""
-              label="Company Deductions"
+              label={t("CompanyDeductions")}
               name="company_deduction"
               fullWidth
               onChange={(e) => setCompanyDeduction(e.target.value)}
@@ -568,7 +568,7 @@ export default function CreatePayslipItems() {
           {serviceId === 7 && (
             <TextField
               className=""
-              label="Employee Contributions"
+              label={t("EmployeeContributions")}
               name="employee_contribution"
               fullWidth
               onChange={(e) => setEmployeeContribution(e.target.value)}

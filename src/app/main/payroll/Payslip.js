@@ -619,12 +619,11 @@ export default function Payslip() {
 
               <div className="mt-16">
                 <p className="font-semibold">
-                  Provide Exact Hours To Below Inputs(ex:1 day ={" "}
-                  {companyInfo.working_hours_per_day} hours per day).
+                  {t("ProvideExactHoursToBelowInputs")} ={" "}
+                  {companyInfo.working_hours_per_day} {t("HoursPerDay)")}.
                 </p>
                 <p className="text-red font-semibold">
-                  Select From, & To Date of payslip. These fields will populate
-                  automatically
+                  {t("SelectFrom,&ToDateOfPayslip.TheseFieldsWillPopulateAutomatically")}
                 </p>
               </div>
 
@@ -766,7 +765,7 @@ export default function Payslip() {
               <div className="flex justify-between">
                 <p className="text-[18px] font-bold">
                   {" "}
-                  {t("Run Auto Payslip")}{" "}
+                  {t("RunAutoPayslip")}{" "}
                 </p>
                 <Button
                   onClick={handleClose2}
@@ -915,7 +914,7 @@ export default function Payslip() {
         <>
           {payslips.length === 0 ? (
             <Card className="flex justify-center items-center min-h-[40vh] mt-20">
-              <p className="text-center text-red text-3xl">No Data Found</p>
+              <p className="text-center text-red text-3xl">{t("NoDataFound")}</p>
             </Card>
           ) : (
             <TableContainer component={Paper} className="mt-20">
@@ -1011,7 +1010,7 @@ export default function Payslip() {
                               variant="contained"
                               color="secondary"
                             >
-                              Rerun
+                              {t("Rerun")}
                             </Button>
                             <Button
                               variant="contained"
@@ -1034,9 +1033,9 @@ export default function Payslip() {
       {/* manage confirm box before delete  */}
       <Dialog open={open3} onClose={handleClose3}>
         <DialogContent>
-          Do you want to delete{" "}
+          {t("DoYouWantToDelete")}{" "}
           <span className="font-semibold">{confirmBox?.employee?.name}</span>{" "}
-          payslip of <span className="font-semibold">{confirmBox?.month}</span>{" "}
+          {t("payslipOf")} <span className="font-semibold">{confirmBox?.month}</span>{" "}
           ?
         </DialogContent>
         <DialogActions className="flex gap-6 items-center justify-center">
@@ -1070,7 +1069,7 @@ export default function Payslip() {
           variant="contained"
           className="bg-navy text-white hover:text-blue"
         >
-          Prev
+          {t("Prev")}
         </Button>
         {/* <span style={{ margin: "0 10px" }}>
               Page {currentPage} of{" "}
@@ -1082,15 +1081,15 @@ export default function Payslip() {
           variant="contained"
           className="bg-navy text-white hover:text-blue"
         >
-          Next
+          {t("Next")}
         </Button>
         <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
-          <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+          <InputLabel id="demo-simple-select-label">{t("PerPage")}</InputLabel>
           <Select
             labelId="demo-simple-select-label"
             id="demo-simple-select"
             value={perPage}
-            label="Per Page"
+            label={t("PerPage")}
             onChange={(e) => setPerPage(e.target.value)}
           >
             <MenuItem value={5}>5</MenuItem>

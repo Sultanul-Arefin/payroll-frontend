@@ -133,13 +133,13 @@ export default function PayslipSetup() {
                       {t("Name")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      Hours/Days
+                      {t("Hours/Days")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      Rate
+                      {t("Rate")}
                     </TableCell>
                     <TableCell className="font-semibold text-white">
-                      Amount
+                      {t("Amount")}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -192,27 +192,27 @@ export default function PayslipSetup() {
               
               {calculationsTotal?.category_one_other_values?.bonus !== null && (
                 <div className="flex justify-between">
-                  <p>Bonus</p>
+                  <p>{t("Bonus.lan")}</p>
                   <p>{calculationsTotal?.category_one_other_values?.bonus}</p>
                 </div>
               )}
 
               {calculationsTotal?.category_one_other_values?.overtime !== null && (
                 <div className="flex justify-between">
-                  <p>Overtime</p>
+                  <p>{t("Overtime.lan")}</p>
                   <p>{calculationsTotal?.category_one_other_values?.overtime}</p>
                 </div>
               )}
 
               {calculationsTotal?.category_one_other_values?.double_overtime !== null && (
                 <div className="flex justify-between">
-                  <p>Double Overtime</p>
+                  <p>{t("DoubleOvertime.lan")}</p>
                   <p>{calculationsTotal?.category_one_other_values?.double_overtime}</p>
                 </div>
               )}
               
               <div className="flex justify-between">
-                <p className="font-semibold">Total Pay</p>
+                <p className="font-semibold">{t("TotalPay")}</p>
                 <p className="font-semibold">{calculationsTotal?.total_pay}</p>
               </div>
               <Divider className="my-8" />
