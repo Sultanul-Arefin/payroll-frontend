@@ -16,8 +16,10 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 import { AuthContext } from "src/app/context/AuthProvider";
+import { useTranslation } from "react-i18next";
 
 export default function HelpCenter() {
+  const{t}=useTranslation();
   const [data, setData] = useState([]);
   const [modules, setModules] = useState([]);
   const [loader, setLoader] = useState(false);
@@ -62,7 +64,7 @@ export default function HelpCenter() {
   return (
     <section className="p-24 m-24">
       <div className="flex items-center gap-2">
-        <h2 className="text-xl font-bold">Help Center</h2>
+        <h2 className="text-xl font-bold">{t("HelpCenter")}</h2>
 
         {videos !== null && (
           <Button target="_blank" component={Link} to={videos[0]?.video_link}>
@@ -73,19 +75,19 @@ export default function HelpCenter() {
       <div className="grid grid-cols-2 mt-16 gap-8 sm:grid-cols-3">
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <CallIcon style={{ fontSize: "40px" }} />
-          <p>Call Us</p>
-          <p>Skype: bfin.ltd</p>
+          <p>{t("CallUs")}</p>
+          <p>{t("Skype")}: bfin.ltd</p>
           {/* <p>+234 803 624 0116</p> */}
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <EmailIcon style={{ fontSize: "40px" }} />
-          <p>Email Us</p>
+          <p>{t("EmailUs")}</p>
           <p>finbco@gmail.com</p>
           {/* <p>support@staffmatters.ng</p> */}
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <YouTubeIcon style={{ fontSize: "40px" }} color="error" />
-          <p>Browse Video Tutorials</p>
+          <p>{t("BrowseVideoTutorials")}</p>
           {/* staff matters video  */}
           <Button
             component={Link}
@@ -95,7 +97,7 @@ export default function HelpCenter() {
             color="secondary"
             size="small"
           >
-            View
+            {t("View")}
           </Button>
         </div>
       </div>
@@ -108,7 +110,7 @@ export default function HelpCenter() {
             <Table aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell className="text-white"> Modules</TableCell>
+                  <TableCell className="text-white"> {t("Modules")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -142,7 +144,7 @@ export default function HelpCenter() {
                 <TableRow>
                   <TableCell className="text-white">
                     {" "}
-                    Articles by Modules
+                    {t("ArticlesByModules")}
                   </TableCell>
                 </TableRow>
               </TableHead>

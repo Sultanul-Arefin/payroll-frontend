@@ -541,7 +541,7 @@ export default function Attendance() {
                     </p>
                     <p className="font-semibold">
                       {userInfo?.user_role === "ADMIN" &&
-                        "Past Attendance by Admin"}
+                        t("PastAttendanceByAdmin")}
                     </p>
 
                     <p className="text-xl font-semibold text-navy">
@@ -605,8 +605,8 @@ export default function Attendance() {
                           label={t("SelectOfficeType")}
                           onChange={handleChange}
                         >
-                          <MenuItem value={1}>From Office</MenuItem>
-                          <MenuItem value={2}>From Home</MenuItem>
+                          <MenuItem value={1}>{t("FromOffice")}</MenuItem>
+                          <MenuItem value={2}>{t("FromHome")}</MenuItem>
                         </Select>
                       </FormControl>
                       <div className="w-full">
@@ -644,8 +644,8 @@ export default function Attendance() {
                             label={t("SelectOfficeType")}
                             onChange={handleChange}
                           >
-                            <MenuItem value={1}>From Office</MenuItem>
-                            <MenuItem value={2}>From Home</MenuItem>
+                            <MenuItem value={1}>{t("FromOffice")}</MenuItem>
+                            <MenuItem value={2}>{t("FromHome")}</MenuItem>
                           </Select>
                         </FormControl>
                       </div>
@@ -684,7 +684,7 @@ export default function Attendance() {
                         edit.id === null && (
                           <FormControl>
                             <p className="mt-4 ml-4 font-semibold">
-                              Total {difference} Hours
+                            {t("Total")} {difference} {t("Hours")}
                             </p>
                             <RadioGroup
                               row
@@ -695,25 +695,25 @@ export default function Attendance() {
                               <FormControlLabel
                                 value={0}
                                 control={<Radio />}
-                                label="Overtme"
+                                label={t("Overtime.lan")}
                                 disabled={activeOfficeHours < officeHours}
                               />
                               <FormControlLabel
                                 value={1}
                                 control={<Radio />}
-                                label="Double Overtme"
+                                label={t("DoubleOvertime.lan")} 
                                 disabled={activeOfficeHours < officeHours}
                               />
                               <FormControlLabel
                                 value={2}
                                 control={<Radio />}
-                                label="Recuperated Hour"
+                                label={t("RecuperatedHour")}
                                 disabled={activeOfficeHours < officeHours}
                               />
                               <FormControlLabel
                                 value={3}
                                 control={<Radio />}
-                                label="Early Day Departure"
+                                label={t("EarlyDayDeparture")}
                                 disabled={activeOfficeHours > officeHours}
                               />
                             </RadioGroup>
@@ -891,7 +891,7 @@ export default function Attendance() {
                               {edit.state &&
                                 activeOfficeHours !== officeHours && (
                                   <TableCell className="text-white">
-                                    Overtime
+                                     {t("Overtime.lan")}
                                   </TableCell>
                                 )}
 
@@ -945,7 +945,7 @@ export default function Attendance() {
                                   activeOfficeHours !== officeHours && (
                                     <TableCell>
                                       <p className="mt-4 ml-4 font-semibold">
-                                        Total {difference} Hours
+                                        {t("Total")} {difference} {t("Hours")}
                                       </p>
                                       <FormControl>
                                         <RadioGroup
@@ -956,7 +956,7 @@ export default function Attendance() {
                                           <FormControlLabel
                                             value={0}
                                             control={<Radio />}
-                                            label="Overtime"
+                                            label={t("Overtime.lan")}
                                             disabled={
                                               activeOfficeHours < officeHours
                                             }
@@ -964,7 +964,7 @@ export default function Attendance() {
                                           <FormControlLabel
                                             value={1}
                                             control={<Radio />}
-                                            label="Double Overtime"
+                                            label={t("DoubleOvertime.lan")}
                                             disabled={
                                               activeOfficeHours < officeHours
                                             }
@@ -972,7 +972,7 @@ export default function Attendance() {
                                           <FormControlLabel
                                             value={2}
                                             control={<Radio />}
-                                            label="Recuperated Hour"
+                                            label={t("RecuperatedHour")}
                                             disabled={
                                               activeOfficeHours < officeHours
                                             }
@@ -980,7 +980,7 @@ export default function Attendance() {
                                           <FormControlLabel
                                             value={3}
                                             control={<Radio />}
-                                            label="Early Day Departure"
+                                            label={t("EarlyDayDeparture")}
                                             disabled={
                                               activeOfficeHours > officeHours
                                             }
@@ -1019,7 +1019,7 @@ export default function Attendance() {
                                               updateLoader
                                           }
                                         >
-                                          Update
+                                          {t("Update")}
                                           {updateLoader && (
                                             <MoonLoader
                                               color={"#ffffff"}
@@ -1073,9 +1073,9 @@ export default function Attendance() {
                       aria-describedby="modal-modal-description"
                     >
                       <DialogContent className="flex flex-col items-center gap-16">
-                        <p className="text-xl font-semibold">Are you sure?</p>
+                        <p className="text-xl font-semibold">{t("AreYouSure?")}</p>
                         <p>
-                          You want to delete attendance of{" "}
+                        {t("YouWantToDeleteAttendanceOf")}{" "}
                           <span className="font-semibold">
                             {confirmBoxData?.date}
                           </span>

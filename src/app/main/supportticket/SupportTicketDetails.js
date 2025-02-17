@@ -2,8 +2,10 @@ import { Paper } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 
 export default function SupportTicketDetails() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [data, setData] = useState({});
   const [loader, setLoader] = useState(false);
@@ -50,16 +52,16 @@ export default function SupportTicketDetails() {
         <Loader />
       ) : (
         <Paper className="p-24">
-          <p className="text-xl font-bold text-navy">Support Ticket Details</p>
+          <p className="text-xl font-bold text-navy">{t("SupportTicketDetails")}</p>
           <div className="grid sm:grid-cols-2 gap-16 mt-16">
             <p>
-              <span className="font-semibold">Ticket date:</span> {data?.created_at}
+              <span className="font-semibold">{t("TicketDate")}:</span> {data?.created_at}
             </p>
             <p>
-              <span className="font-semibold">Subject:</span> {data?.subject}
+              <span className="font-semibold">{t("Subject")}:</span> {data?.subject}
             </p>
             <p>
-              <span className="font-semibold">Page Name:</span> {data?.page_name}
+              <span className="font-semibold">{t("PageName")}:</span> {data?.page_name}
             </p>
           </div>
         </Paper>

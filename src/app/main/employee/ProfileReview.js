@@ -684,7 +684,7 @@ export default function ProfileReview() {
                     }}
                   />
                   <FormControl fullWidth>
-                    <InputLabel id="gender-label">Select Gender</InputLabel>
+                    <InputLabel id="gender-label">{t("SelectGender")}</InputLabel>
                     <Select
                       defaultValue={
                         updatedGender ? updatedGender : user_details?.gender
@@ -695,8 +695,8 @@ export default function ProfileReview() {
                       id="gender"
                       label={t("SelectGender")}
                     >
-                      <MenuItem value={0}>Female</MenuItem>
-                      <MenuItem value={1}>Male</MenuItem>
+                      <MenuItem value={0}>{t("Female")}</MenuItem>
+                      <MenuItem value={1}>{t("Male")}</MenuItem>
                     </Select>
                   </FormControl>
                   <TextField
@@ -711,7 +711,7 @@ export default function ProfileReview() {
                   <div>
                     <TextField
                       required
-                      label="Enter Email"
+                      label={t("EnterEmail")}
                       name="user_email"
                       defaultValue={email ? email : employee?.email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -745,7 +745,7 @@ export default function ProfileReview() {
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label="Select Country"
+                          label={t("SelectCountry")}
                           InputProps={{
                             ...params.InputProps,
                             type: "search",
@@ -759,14 +759,14 @@ export default function ProfileReview() {
                     <>
                       <TextField
                         required
-                        label="Enter State"
+                        label={t("EnterState")}
                         name="user_state"
                         defaultValue={user_details?.state}
                         onChange={(e) => setUserState(e.target.value)}
                       />
                       <TextField
                         required
-                        label="Enter Region"
+                        label={t("EnterRegion")}
                         name="user_region"
                         defaultValue={user_details?.region}
                         onChange={(e) => setUserRegion(e.target.value)}
@@ -778,21 +778,21 @@ export default function ProfileReview() {
                     <>
                       <TextField
                         required
-                        label="Enter UAN No"
+                        label={t("EnterUANNo")}
                         name="uan_no"
                         defaultValue={user_details?.uan_no}
                         onChange={(e) => setUanNo(e.target.value)}
                       />
                       <TextField
                         required
-                        label="Enter PF No"
+                        label={t("EnterPFNo")}
                         name="pf_no"
                         defaultValue={user_details?.pf_no}
                         onChange={(e) => setPfNo(e.target.value)}
                       />
                       <TextField
                         required
-                        label="Enter ESI No"
+                        label={t("EnterESINo")}
                         name="esi_no"
                         defaultValue={user_details?.esi_no}
                         onChange={(e) => setEsiNo(e.target.value)}
@@ -885,7 +885,7 @@ export default function ProfileReview() {
                     )}
                   </div> */}
                   <TextField
-                    label="Enter Work Permit Number"
+                    label={t("EnterWorkPermitNumber")}
                     defaultValue={user_details?.work_permit_number}
                     onChange={(e) => setWorkNumber(e.target.value)}
                     fullWidth
@@ -916,7 +916,7 @@ export default function ProfileReview() {
                     )}
                   </div> */}
                   <TextField
-                    label="Enter Tax Number"
+                    label={t("EnterTaxNumber")}
                     defaultValue={user_details?.tax_number}
                     onChange={(e) => setTaxNumber(e.target.value)}
                     fullWidth
@@ -951,7 +951,7 @@ export default function ProfileReview() {
                   </div> */}
 
                   <TextField
-                    label="Enter Visa Number"
+                    label={t("EnterVisaNumber")}
                     value={user_details?.visa_number}
                     onChange={(e) => setVisaNumber(e.target.value)}
                     fullWidth
@@ -986,7 +986,7 @@ export default function ProfileReview() {
                     )}
                   </div> */}
                   <TextField
-                    label="Enter Social Security Number"
+                    label={t("EnterSocialSecurityNumber")}
                     value={user_details?.social_security_number}
                     onChange={(e) => setSocialNumber(e.target.value)}
                     fullWidth
@@ -1022,7 +1022,7 @@ export default function ProfileReview() {
                   </div> */}
 
                   <TextField
-                    label="Enter Pension Number"
+                    label={t("EnterPensionNumber")}
                     value={
                       pensionNumber !== ""
                         ? pensionNumber
@@ -1205,12 +1205,12 @@ export default function ProfileReview() {
                 </FormControl>
                 <FormControl fullWidth>
                   <InputLabel id="department-label">
-                    {"Select Payslip Type"}
+                    {t("SelectPayslipType")}
                   </InputLabel>
                   <Select
                     labelId="department-label"
                     id="department_id"
-                    label={"Select Payslip Type"}
+                    label={t("SelectPayslipType")}
                     defaultValue={
                       employee?.employee_type
                         ? employee?.employee_type
@@ -1218,10 +1218,10 @@ export default function ProfileReview() {
                     }
                     onChange={(e) => setEmployeeType(e.target.value)}
                   >
-                    <MenuItem value={"1"}>Full Time</MenuItem>
-                    <MenuItem value={"2"}>Part Time</MenuItem>
-                    <MenuItem value={"3"}>Flexible Time</MenuItem>
-                    <MenuItem value={"4"}>Contractual</MenuItem>
+                    <MenuItem value={"1"}>{t("FullTime")}</MenuItem>
+                    <MenuItem value={"2"}>{t("PartTime")}</MenuItem>
+                    <MenuItem value={"3"}>{t("FlexibleTime")}</MenuItem>
+                    <MenuItem value={"4"}>{t("Contractual")}</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
@@ -1243,13 +1243,13 @@ export default function ProfileReview() {
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
-                  <InputLabel id="assign-label">Line Manager</InputLabel>
+                  <InputLabel id="assign-label">{t("LineManager")}</InputLabel>
                   <Select
                     value={assign}
                     onChange={(e) => setAssign(e.target.value)}
                     labelId="assign-label"
                     id="assign_to"
-                    label="Line Manager"
+                    label={t("LineManager")}
                   >
                     {managers.map((e, i) => (
                       <MenuItem key={i} value={e.id}>
@@ -1271,16 +1271,16 @@ export default function ProfileReview() {
                     label={t("PayslipType")}
                     required
                   >
-                    <MenuItem value={1}>Universal</MenuItem>
-                    <MenuItem value={2}>French</MenuItem>
-                    <MenuItem value={3}>UK</MenuItem>
-                    <MenuItem value={4}>USA</MenuItem>
-                    <MenuItem value={5}>India</MenuItem>
+                    <MenuItem value={1}>{t("Universal")}</MenuItem>
+                    <MenuItem value={2}>{t("French")}</MenuItem>
+                    <MenuItem value={3}>{t("French")}</MenuItem>
+                    <MenuItem value={4}>{t("UK")}</MenuItem>
+                    <MenuItem value={5}>{t("India")}</MenuItem>
                   </Select>
                 </FormControl>
 
                 <FormControl fullWidth>
-                  <InputLabel id="attendance-label">Attendance Type</InputLabel>
+                  <InputLabel id="attendance-label">{t("AttendanceType")}</InputLabel>
                   <Select
                     defaultValue={
                       attendanceType
@@ -1291,11 +1291,11 @@ export default function ProfileReview() {
                     labelId="attendance-label"
                     name="attendance"
                     id="attendance"
-                    label="Attendance Type"
+                    label={t("AttendanceType")}
                     required
                   >
-                    <MenuItem value={1}>Web</MenuItem>
-                    <MenuItem value={2}>Machine</MenuItem>
+                    <MenuItem value={1}>{t("Web")}</MenuItem>
+                    <MenuItem value={2}>{t("Machine")}</MenuItem>
                   </Select>
                 </FormControl>
               </div>
@@ -1368,7 +1368,7 @@ export default function ProfileReview() {
                   </div>
                   {fixed && (
                     <TextField
-                      label="Enter Amount"
+                      label={t("EnterAmount")}
                       className="w-full sm:w-1/2"
                       value={wages}
                       onChange={(e) => setWages(e.target.value)}

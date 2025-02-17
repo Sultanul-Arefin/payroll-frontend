@@ -12,8 +12,11 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
+
 
 export default function SupportTicket() {
+  const{t}=useTranslation();
   const [data, setData] = useState([]);
   const [loader, setLoader] = useState(false);
   //get modules
@@ -56,10 +59,10 @@ export default function SupportTicket() {
   return (
     <section className="p-24 m-24">
       <div className="flex justify-between">
-        <p className="text-xl font-bold">Support Tickets</p>
+        <p className="text-xl font-bold">{t("SupportTickets")}</p>
         <Link to="/submit_ticket">
           <Button variant="contained" color="secondary">
-            Submit a ticket
+          {t("SubmitATicket")}
           </Button>
         </Link>
       </div>
@@ -70,11 +73,11 @@ export default function SupportTicket() {
           <Table sx={{ minWidth: 650 }} aria-label="simple table">
             <TableHead className="bg-navy">
               <TableRow>
-                <TableCell className="text-white"> Ticket Date</TableCell>
-                <TableCell className="text-white"> Subject</TableCell>
-                <TableCell className="text-white"> Page Name</TableCell>
-                <TableCell className="text-white"> Status</TableCell>
-                <TableCell className="text-white"> Action</TableCell>
+                <TableCell className="text-white"> {t("TicketDate")}</TableCell>
+                <TableCell className="text-white"> {t("Subject")}</TableCell>
+                <TableCell className="text-white"> {t("PageName")}</TableCell>
+                <TableCell className="text-white"> {t("Status")}</TableCell>
+                <TableCell className="text-white"> {t("Action")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -102,7 +105,7 @@ export default function SupportTicket() {
                         color="secondary"
                         size="small"
                       >
-                        Details
+                        {t("Details")}
                       </Button>
                     </Link>
                   </TableCell>
