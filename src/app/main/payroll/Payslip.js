@@ -299,7 +299,7 @@ export default function Payslip() {
       employee_id,
       from_date,
       to_date,
-      payment_date:paymentDate,
+      payment_date: paymentDate,
       working_hours: workingHours,
       maternity_leave: maternityLeave,
       sick_leave: sickLeave,
@@ -484,14 +484,14 @@ export default function Payslip() {
                 color="secondary"
                 onClick={handleClickOpen2}
               >
-                {t("AutoPayslip")} (Attendance Based)
+                {t("AutoPayslip")}
               </Button>
               <Button
                 variant="contained"
                 color="secondary"
                 onClick={handleClickOpen}
               >
-                {t("CreateNewPayslip")} (Manual Input)
+                {t("CreateNewPayslip")}
               </Button>
             </div>
           )}
@@ -613,7 +613,7 @@ export default function Payslip() {
                   name="payment_date"
                   className="w-1/2 mt-4"
                   value={paymentDate}
-                  onChange={e => setPaymentDate(e.target.value)}
+                  onChange={(e) => setPaymentDate(e.target.value)}
                 />
               </div>
 
@@ -764,7 +764,10 @@ export default function Payslip() {
           <form onSubmit={handleRunDepartmentPayslip}>
             <DialogContent>
               <div className="flex justify-between">
-                <p className="text-[18px] font-bold"> Run Auto Payslip </p>
+                <p className="text-[18px] font-bold">
+                  {" "}
+                  {t("Run Auto Payslip")}{" "}
+                </p>
                 <Button
                   onClick={handleClose2}
                   variant="contained"
@@ -794,8 +797,7 @@ export default function Payslip() {
               </FormControl>
 
               <p className="text-red mb-16 font-semibold">
-                ***If you select no employees, "Run Payslip" button will run the
-                payslip for all of the employees of this department.
+                {t("AutoPayslipText")}
               </p>
               {getLoader ? (
                 <div className="h-48 bg-gray-100 rounded flex justify-center items-center">
@@ -817,8 +819,8 @@ export default function Payslip() {
                   renderInput={(params) => (
                     <TextField
                       {...params}
-                      label="Select Employees"
-                      placeholder="Select Employees"
+                      label={t("SelectEmployee")}
+                      placeholder={t("SelectEmployee")}
                     />
                   )}
                 />
@@ -855,14 +857,12 @@ export default function Payslip() {
                   name="payment_date"
                   className="w-1/2 mt-4"
                   value={paymentDate}
-                  onChange={e => setPaymentDate(e.target.value)}
+                  onChange={(e) => setPaymentDate(e.target.value)}
                 />
               </div>
 
               <p className="text-red mt-16 font-semibold">
-                *** If any employee is hourly paid, & didn't give attendance,
-                his/her payslip will be calculated with 0 values for worked
-                hour!
+                {t("AutoPayslipText2")}
               </p>
             </DialogContent>
             <DialogActions>
@@ -872,7 +872,7 @@ export default function Payslip() {
                 variant="contained"
                 color="secondary"
               >
-                Run Payslip
+                {t("RunPayslip")}
               </Button>
             </DialogActions>
           </form>

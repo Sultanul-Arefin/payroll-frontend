@@ -24,8 +24,6 @@ import {
 } from "@mui/material";
 import BorderColorIcon from "@mui/icons-material/BorderColor";
 import DeleteIcon from "@mui/icons-material/Delete";
-import { MoonLoader } from "react-spinners";
-import { MenuItem } from "@mui/base";
 import { AuthContext } from "src/app/context/AuthProvider";
 import { useTranslation } from "react-i18next";
 
@@ -233,51 +231,54 @@ export default function EmployeeDetails() {
                 </Link>
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">
-                <p className="text-xl font-semibold">Basic Information</p>
+                <p className="text-xl font-semibold">{t("BasicInformation")}</p>
                 <hr />
                 <p>
                   {" "}
-                  <span className="font-semibold">Name:</span> {employee?.name}
+                  <span className="font-semibold">{t("Name")}:</span>{" "}
+                  {employee?.name}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Date of Birth:</span>{" "}
+                  <span className="font-semibold">
+                    {t("DateofBirth")}:
+                  </span>{" "}
                   {employee?.user_details?.date_of_birth}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Mobile:</span>{" "}
+                  <span className="font-semibold">{t("Phone")}:</span>{" "}
                   {employee?.user_details?.user_phone}
                 </p>
 
                 <p>
                   {" "}
-                  <span className="font-semibold">Email:</span>{" "}
+                  <span className="font-semibold">{t("Email")}:</span>{" "}
                   {employee?.email}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Gender:</span>{" "}
+                  <span className="font-semibold">{t("Gender")}:</span>{" "}
                   {employee?.user_details?.gender_value}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Country:</span>{" "}
+                  <span className="font-semibold">{t("Country")}:</span>{" "}
                   {employee?.user_details?.country_id}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Postal Code:</span>{" "}
+                  <span className="font-semibold">{t("PostalCode")}:</span>{" "}
                   {employee?.user_details?.zip_code}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">City:</span>{" "}
+                  <span className="font-semibold">{t("City")}:</span>{" "}
                   {employee?.user_details?.user_city}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Area:</span>{" "}
+                  <span className="font-semibold">{t("Area")}:</span>{" "}
                   {employee?.user_details?.user_area}
                 </p>
 
@@ -285,7 +286,7 @@ export default function EmployeeDetails() {
                   <p>
                     {" "}
                     <span className="font-semibold">
-                      National Identity Number:
+                      {t("NationalIdentityNumber")}:
                     </span>{" "}
                     {employee?.user_details?.national_identity_number}
                   </p>
@@ -294,7 +295,9 @@ export default function EmployeeDetails() {
                 {employee?.user_details?.pension_number && (
                   <p>
                     {" "}
-                    <span className="font-semibold">Pension Number:</span>{" "}
+                    <span className="font-semibold">
+                      {t("PensionNumber")}:
+                    </span>{" "}
                     {employee?.user_details?.pension_number}
                   </p>
                 )}
@@ -302,7 +305,7 @@ export default function EmployeeDetails() {
                   <p>
                     {" "}
                     <span className="font-semibold">
-                      Social Security Number:
+                      {t("SocialSecurityNumber")}:
                     </span>{" "}
                     {employee?.user_details?.social_security_number}
                   </p>
@@ -311,7 +314,9 @@ export default function EmployeeDetails() {
                 {employee?.user_details?.tax_number && (
                   <p>
                     {" "}
-                    <span className="font-semibold">Tax Number:</span>{" "}
+                    <span className="font-semibold">
+                      {t("TaxNumber")}:
+                    </span>{" "}
                     {employee?.user_details?.tax_number}
                   </p>
                 )}
@@ -319,7 +324,9 @@ export default function EmployeeDetails() {
                 {employee?.user_details?.visa_number && (
                   <p>
                     {" "}
-                    <span className="font-semibold">Visa Number:</span>{" "}
+                    <span className="font-semibold">
+                      {t("VisaNumber")}:
+                    </span>{" "}
                     {employee?.user_details?.visa_number}
                   </p>
                 )}
@@ -328,7 +335,7 @@ export default function EmployeeDetails() {
                   <p>
                     {" "}
                     <span className="font-semibold">
-                      Work Permit Number:
+                      {"WorkPermitNumber"}:
                     </span>{" "}
                     {employee?.user_details?.work_permit_number}
                   </p>
@@ -347,53 +354,59 @@ export default function EmployeeDetails() {
                 )}
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">
-                <p className="text-xl font-semibold">Office Details</p>
+                <p className="text-xl font-semibold">{t("OfficeDetails")}</p>
                 <hr />
                 <p>
                   {" "}
-                  <span className="font-semibold">Name:</span>{" "}
+                  <span className="font-semibold">{t("Name")}:</span>{" "}
                   {employee?.company_name}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Department:</span>{" "}
+                  <span className="font-semibold">{t("Department")}:</span>{" "}
                   {employee?.department_name}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Designation:</span>{" "}
+                  <span className="font-semibold">
+                    {t("Designation")}:
+                  </span>{" "}
                   {employee?.designation_name}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Joining Date:</span>{" "}
+                  <span className="font-semibold">
+                    {t("JoiningDate")}:
+                  </span>{" "}
                   {employee?.user_details?.joining_date}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Bank Name:</span>{" "}
+                  <span className="font-semibold">{t("BankName")}:</span>{" "}
                   {employee?.user_details?.bank_name}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Branch Name:</span>{" "}
+                  <span className="font-semibold">{t("BranchName")}:</span>{" "}
                   {employee?.user_details?.bank_name}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">Account Number:</span>{" "}
+                  <span className="font-semibold">
+                    {t("AccountNumber")}:
+                  </span>{" "}
                   {employee?.user_details?.bank_iban_or_account_no}
                 </p>
                 <p>
                   {" "}
-                  <span className="font-semibold">BIC/SWIFT Number:</span>{" "}
+                  <span className="font-semibold">{t("SwiftCode")}:</span>{" "}
                   {employee?.user_details?.bank_bic_or_swift_code}
                 </p>
               </Paper>
             </div>
             <div className="flex justify-between">
               <div className="flex items-center gap-8">
-                <p className="text-xl font-semibold">Salary Details</p>
+                <p className="text-xl font-semibold">{t("SalaryDetails")}</p>
                 {videos !== null && (
                   <Button
                     target="_blank"
@@ -415,7 +428,7 @@ export default function EmployeeDetails() {
               </div>
               <Link to="/payroll/create-payslip-item">
                 <Button variant="contained" color="secondary">
-                  Create Payslip Item
+                  {t("CreatePayslipItem")}
                 </Button>
               </Link>
             </div>
@@ -427,14 +440,18 @@ export default function EmployeeDetails() {
               >
                 <TableHead>
                   <TableRow>
-                    <TableCell className="border">Categorey</TableCell>
-                    <TableCell className="border">Salary Name</TableCell>
-                    <TableCell className="border">Salary AMT/%</TableCell>
-                    <TableCell className="border">Time MTH/HR</TableCell>
-                    <TableCell className="border">Time Per</TableCell>
-                    <TableCell className="border">Govt Amount</TableCell>
-                    <TableCell className="border">Employee Amount</TableCell>
-                    <TableCell className="border">Action</TableCell>
+                    <TableCell className="border">{t("Category")}</TableCell>
+                    <TableCell className="border">{t("SalaryName")}</TableCell>
+                    <TableCell className="border">
+                      {t("SalaryAMTPercent")}
+                    </TableCell>
+                    <TableCell className="border">{t("TimeMTHHR")}</TableCell>
+                    <TableCell className="border">{t("TimePer")}</TableCell>
+                    <TableCell className="border">{t("GovtAmount")}</TableCell>
+                    <TableCell className="border">
+                      {t("EmployeeAmount")}
+                    </TableCell>
+                    <TableCell className="border">{t("Action")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>

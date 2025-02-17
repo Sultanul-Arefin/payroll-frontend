@@ -715,7 +715,7 @@ export default function UpdateEmployee() {
                     }}
                   />
                   <FormControl fullWidth>
-                    <InputLabel id="gender-label">Select Gender</InputLabel>
+                    <InputLabel id="gender-label">{t("SelectGender")}</InputLabel>
                     <Select
                       defaultValue={
                         updatedGender ? updatedGender : user_details?.gender
@@ -742,7 +742,7 @@ export default function UpdateEmployee() {
                   <div>
                     <TextField
                       required
-                      label="Enter Email"
+                      label={t("EnterEmail")}
                       name="user_email"
                       defaultValue={email ? email : employee?.email}
                       onChange={(e) => setEmail(e.target.value)}
@@ -786,25 +786,25 @@ export default function UpdateEmployee() {
                     />
                   </Stack>
                   <TextField
-                    label="Enter State"
+                    label={t("EnterState")}
                     name="user_state"
                     defaultValue={user_details?.state}
                     onChange={(e) => setUserState(e.target.value)}
                   />
                   <TextField
-                    label="Enter Region"
+                    label={t("EnterRegion")}
                     name="user_region"
                     defaultValue={user_details?.region}
                     onChange={(e) => setUserRegion(e.target.value)}
                   />
                   <TextField
-                    label="Enter IN Number"
+                    label={t("EnterInsuranceNumber")}
                     name="national_insurance_number"
                     defaultValue={user_details?.national_insurance_number}
                     onChange={(e) => setNationalInsuranceNumber(e.target.value)}
                   />
                   <TextField
-                    label="Enter NI Categorey"
+                    label={t("EnterNICategorey")}
                     name="ni_category"
                     defaultValue={user_details?.ni_category}
                     onChange={(e) => setNiCategory(e.target.value)}
@@ -814,19 +814,19 @@ export default function UpdateEmployee() {
                     selectedCountry === 100) && (
                     <>
                       <TextField
-                        label="Enter UAN No"
+                        label={t("EnterUANNo")}
                         name="uan_no"
                         defaultValue={user_details?.uan_no}
                         onChange={(e) => setUanNo(e.target.value)}
                       />
                       <TextField
-                        label="Enter PF No"
+                        label={t("EnterPFNo")}
                         name="pf_no"
                         defaultValue={user_details?.pf_no}
                         onChange={(e) => setPfNo(e.target.value)}
                       />
                       <TextField
-                        label="Enter ESI No"
+                        label={t("EnterESINo")}
                         name="esi_no"
                         defaultValue={user_details?.esi_no}
                         onChange={(e) => setEsiNo(e.target.value)}
@@ -834,7 +834,7 @@ export default function UpdateEmployee() {
                     </>
                   )}
                   <TextField
-                    label="Enter Street Address"
+                    label={t("EnterStreetAddress")}
                     name="user_area"
                     defaultValue={userArea ? userArea : user_details?.user_area}
                     onChange={(e) => setUserArea(e.target.value)}
@@ -891,12 +891,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Work Permit Number"
+                        label={t("EnterWorkPermitNumber")}
                       />
                     </FormGroup>
                     {openWorkNumber && (
                       <TextField
-                        label="Enter Work Permit Number"
+                        label={t("EnterWorkPermitNumber")}
                         defaultValue={
                           workNumber !== ""
                             ? workNumber
@@ -917,12 +917,12 @@ export default function UpdateEmployee() {
                             onChange={(e) => setOpenTaxNumber(e.target.checked)}
                           />
                         }
-                        label="Enter Tax Number"
+                        label={t("EnterTaxNumber")}
                       />
                     </FormGroup>
                     {openTaxNumber && (
                       <TextField
-                        label="Enter Tax Number"
+                        label={t("EnterTaxNumber")}
                         defaultValue={
                           taxNumber !== ""
                             ? taxNumber
@@ -946,12 +946,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Visa Number"
+                        label={t("EnterVisaNumber")}
                       />
                     </FormGroup>
                     {openVisaNumber && (
                       <TextField
-                        label="Enter Visa Number"
+                        label={t("EnterVisaNumber")}
                         value={
                           visaNumber !== ""
                             ? visaNumber
@@ -975,12 +975,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Social Security Number"
+                        label={t("EnterSocialSecurityNumber")}
                       />
                     </FormGroup>
                     {openSocialNumber && (
                       <TextField
-                        label="Enter Social Security Number"
+                        label={t("EnterSocialSecurityNumber")}
                         value={
                           socialNumber !== ""
                             ? socialNumber
@@ -1004,12 +1004,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Pension Number"
+                        label={t("EnterPensionNumber")}
                       />
                     </FormGroup>
                     {openPensionNumber && (
                       <TextField
-                        label="Enter Pension Number"
+                        label={t("EnterPensionNumber")}
                         value={
                           pensionNumber !== ""
                             ? pensionNumber
@@ -1033,7 +1033,7 @@ export default function UpdateEmployee() {
                               }
                             />
                           }
-                          label="If you have any extra documents number, please enter here."
+                          label={t("ExtraDocuments")}
                         />
                       </FormGroup>
                       <Button
@@ -1043,7 +1043,7 @@ export default function UpdateEmployee() {
                         color="secondary"
                         size="small"
                       >
-                        View
+                        {t("View")}
                       </Button>
                     </div>
 
@@ -1051,14 +1051,14 @@ export default function UpdateEmployee() {
                       <div className="flex gap-8 items-center">
                         <TextField
                           required
-                          label="Enter Other Document Name"
+                          label={t("EnterOtherDocumentName")}
                           value={otherNumberName}
                           onChange={(e) => setOtherNumberName(e.target.value)}
                           fullWidth
                         />
                         <TextField
                           required
-                          label="Enter Other Document Number"
+                          label={t("EnterOtherDocumentNumber")}
                           value={otherNumber}
                           onChange={(e) => setOtherNumber(e.target.value)}
                           fullWidth
@@ -1072,7 +1072,7 @@ export default function UpdateEmployee() {
                             otherNumber === "" || otherNumberName === ""
                           }
                         >
-                          Add
+                          {t("Add")}
                         </Button>
                       </div>
                     )}
@@ -1085,7 +1085,7 @@ export default function UpdateEmployee() {
                     >
                       <Box sx={style}>
                         <p className="font-semibold">
-                          Extra documents name & numbers
+                          {t("ExtraDocumentsName&Numbers")}
                         </p>
                         <TableContainer className="rounded-xl my-8">
                           {" "}
@@ -1100,13 +1100,13 @@ export default function UpdateEmployee() {
                               <TableRow>
                                 <TableCell className="text-white">SL</TableCell>
                                 <TableCell className="text-white">
-                                  Document name
+                                  {t("DocumentName")}
                                 </TableCell>
                                 <TableCell className="text-white">
-                                  Document number
+                                  {t("DocumentNumber")}
                                 </TableCell>
                                 <TableCell className="text-white">
-                                  Action
+                                  {t("Action")}
                                 </TableCell>
                               </TableRow>
                             </TableHead>

@@ -77,8 +77,8 @@ export default function HolidayManagement() {
             <Tab label={t("AddLeaveRequest")} {...a11yProps(0)} />
             <Tab label={t("IndividualRequest")} {...a11yProps(1)} />
             <Tab label={t("ManagementReports")} {...a11yProps(2)} />
-            <Tab label={"Attendance & Bonus Reports"} {...a11yProps(3)} />
-            <Tab label={"Add Overtime/Double Overtime/Bonus"} {...a11yProps(4)} />
+            <Tab label={t("Attendance&BonusReports")} {...a11yProps(3)} />
+            <Tab label={t("AddOvertime/DoubleOvertime/Bonus")} {...a11yProps(4)} />
             <Tab label={t("CalendarOverview")} {...a11yProps(5)} />
           </Tabs>
         </Box>

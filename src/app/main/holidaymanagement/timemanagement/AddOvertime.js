@@ -178,7 +178,7 @@ export default function AddOvertime() {
         {employee !== "" && (
           <>
             <div>
-              <p className="mb-8">Select Date</p>
+              <p className="mb-8">{t("SelectDates")}</p>
               <TextField
                 onChange={(e) => setSelectDate(e.target.value)}
                 name="select_date"
@@ -188,20 +188,20 @@ export default function AddOvertime() {
             </div>
             <div>
               <FormControl className="w-full">
-                <InputLabel id="leave-label">{"Select Type"}</InputLabel>
+                <InputLabel id="leave-label">{t("SelectType")}</InputLabel>
                 <Select
                   defaultValue={type}
                   labelId="type-label"
                   name="type"
                   id="type"
-                  label="Select Type"
+                  label={t("SelectType")}
                   onChange={(e) => setType(e.target.value)}
                 >
-                  <MenuItem value={""}> Select Type </MenuItem>
-                  <MenuItem value={3}> Overtime </MenuItem>
-                  <MenuItem value={4}> Double Overtime </MenuItem>
-                  <MenuItem value={5}> Recuperated </MenuItem>
-                  <MenuItem value={"Bonus"}> Bonus </MenuItem>
+                  <MenuItem value={""}> {t("SelectType")} </MenuItem>
+                  <MenuItem value={3}> {t("OvertimeMenu")} </MenuItem>
+                  <MenuItem value={4}> {t("DoubleOvertimeMenu")} </MenuItem>
+                  <MenuItem value={5}> {t("RecuperatedMenu")} </MenuItem>
+                  <MenuItem value={"Bonus"}> {t("BonusMenu")} </MenuItem>
                 </Select>
               </FormControl>
             </div>
@@ -209,7 +209,7 @@ export default function AddOvertime() {
               <div>
                 <FormControl>
                   <FormLabel id="demo-row-radio-buttons-group-label">
-                    Select Bonus Type
+                    {t("SelectBonusType")}
                   </FormLabel>
                   <RadioGroup
                     row
@@ -225,10 +225,7 @@ export default function AddOvertime() {
                       />
                     </Tooltip>
 
-                    <Tooltip
-                      title="Percentage of Basic Salary"
-                      arrow
-                    >
+                    <Tooltip title="Percentage of Basic Salary" arrow>
                       <FormControlLabel
                         value={1}
                         control={<Radio />}
@@ -253,14 +250,14 @@ export default function AddOvertime() {
                   onChange={(e) => setOvertimeHours(e.target.value)}
                   name="bonus"
                   fullWidth
-                  label={"Enter Bonus Amount"}
+                  label={t("EnterBonusAmount")}
                 />
               ) : (
                 <TextField
                   onChange={(e) => setOvertimeHours(e.target.value)}
                   name="overtime_hours"
                   fullWidth
-                  label={"Enter Overtime Hour"}
+                  label={t("EnterOvertimeHour")}
                 />
               )}
             </div>

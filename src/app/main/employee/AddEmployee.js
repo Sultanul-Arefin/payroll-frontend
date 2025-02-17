@@ -664,28 +664,28 @@ export default function AddEmployee() {
                 </Stack>
 
                 <TextField
-                  label="Enter State"
+                  label={t("EnterState")}
                   name="user_state"
                   defaultValue={userState}
                   onChange={(e) => setUserState(e.target.value)}
                 />
 
                 <TextField
-                  label="Enter Region"
+                  label={t("EnterRegion")}
                   name="user_region"
                   defaultValue={userRegion}
                   onChange={(e) => setUserRegion(e.target.value)}
                 />
 
                 <TextField
-                  label="Enter IN Number"
+                  label={t("EnterINNumber")}
                   name="national_insurance_number"
                   defaultValue={nationalInsuranceNumber}
                   onChange={(e) => setNationalInsuranceNumber(e.target.value)}
                 />
 
                 <TextField
-                  label="Enter NI Categorey"
+                  label={t("EnterNICategorey")}
                   name="ni_category"
                   defaultValue={niCategory}
                   onChange={(e) => setNiCategory(e.target.value)}
@@ -696,21 +696,21 @@ export default function AddEmployee() {
                   <>
                     <TextField
                       required
-                      label="Enter UAN No"
+                      label={t("EnterUANNo")}
                       name="uan_no"
                       defaultValue={uanNo}
                       onChange={(e) => setUanNo(e.target.value)}
                     />
                     <TextField
                       required
-                      label="Enter PF No"
+                      label={t("EnterPFNo")}
                       name="pf_no"
                       defaultValue={pfNo}
                       onChange={(e) => setPfNo(e.target.value)}
                     />
                     <TextField
                       required
-                      label="Enter ESI No"
+                      label={t("EnterESINo")}
                       name="esi_no"
                       defaultValue={esiNo}
                       onChange={(e) => setEsiNo(e.target.value)}
@@ -719,7 +719,7 @@ export default function AddEmployee() {
                 )}
                 <TextField
                   required
-                  label="Enter Street Address"
+                  label={t("EnterStreetAddress")}
                   name="user_area"
                   defaultValue={userArea}
                   onChange={(e) => setUserArea(e.target.value)}
@@ -1071,13 +1071,13 @@ export default function AddEmployee() {
               </FormControl>
               <FormControl fullWidth>
                 <InputLabel id="designation-label">
-                  {"Employee Type"}
+                  { t("EmployeeType") }
                 </InputLabel>
                 <Select
                   defaultValue={employeeType}
                   labelId="designation-label"
                   id="designation_id"
-                  label={"Employee Type"}
+                  label={t("EmployeeType")}
                   onChange={(e) => setEmployeeType(e.target.value)}
                 >
                   <MenuItem value={"1"}>Full Time</MenuItem>
