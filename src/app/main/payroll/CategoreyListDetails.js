@@ -549,7 +549,7 @@ export default function CategoreyListDetails() {
                     {modalData.is_threshold === 1 ? (
                       <div className="grid md:grid-cols-2 gap-8 mt-8">
                         <div>
-                          <p>Start Pencentage</p>
+                          <p>{t("StartPercentage")}</p>
                           <TextField
                             onChange={(e) => setStartPercentage(e.target.value)}
                             fullWidth
@@ -560,7 +560,7 @@ export default function CategoreyListDetails() {
                           />
                         </div>
                         <div>
-                          <p>End Pencentage</p>
+                          <p>{t("EndPercentage")}</p>
                           <TextField
                             onChange={(e) => setEndPercentage(e.target.value)}
                             fullWidth
@@ -621,7 +621,7 @@ export default function CategoreyListDetails() {
                         setIsPercentage(!e.target.checked);
                       }}
                     />
-                    <p>Amount</p>
+                    <p>{t("Amount")}</p>
                   </div>
                 )}
 
@@ -638,7 +638,7 @@ export default function CategoreyListDetails() {
                           setIsAmount(!e.target.checked);
                         }}
                       />
-                      <p>Percentage</p>
+                      <p>{t("Percentage")}</p>
                     </div>
                   )}
               </div>
@@ -688,7 +688,7 @@ export default function CategoreyListDetails() {
                           labelId="employee-label"
                           id="employee_name"
                           name="employee_id"
-                          label="Select Employee Name"
+                          label={t("SelectEmployeeName")}
                           disabled={employees.length === 0}
                           onChange={(e) => setEmployeeId(e.target.value)}
                         >
@@ -733,7 +733,7 @@ export default function CategoreyListDetails() {
           >
             <DialogContent className="p-12">
               <p className="text-3xl">
-                Do you want to delete{" "}
+              {t("DoYouWantToDelete")}  {" "}
                 <span className="font-semibold">{modalData.item_name}</span> ?
               </p>
             </DialogContent>
@@ -766,15 +766,15 @@ export default function CategoreyListDetails() {
               variant="contained"
               className="bg-navy text-white hover:text-blue"
             >
-              Next
+              {t("Next")}
             </Button>
             <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
-              <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+              <InputLabel id="demo-simple-select-label">{t("Per Page")}</InputLabel>
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
                 value={perPage}
-                label="Per Page"
+                label={t("Per Page")}
                 onChange={(e) => setPerPage(e.target.value)}
               >
                 <MenuItem value={5}>5</MenuItem>

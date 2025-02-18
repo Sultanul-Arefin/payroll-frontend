@@ -12,9 +12,11 @@ import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import { selectUser } from "app/store/userSlice";
 import { toast } from "react-toastify";
 import { AuthContext } from "src/app/context/AuthProvider";
+import { useTranslation } from "react-i18next";
 
 function UserMenu(props) {
   const user = useSelector(selectUser);
+  const {t} = useTranslation();
   const [userMenu, setUserMenu] = useState(null);
 
   const [userImage, setUserImage] = useState("");
@@ -137,31 +139,31 @@ function UserMenu(props) {
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:user </FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="My Profile" />
+              <ListItemText primary={t("MyProfile")} />
             </MenuItem>
             <MenuItem component={Link} to="/support_ticket" role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:chat-alt </FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Support Ticket" />
+              <ListItemText primary={t("SupportTicket")} />
             </MenuItem>
             <MenuItem component={Link} to="/help_center" role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:question-mark-circle</FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Help Center" />
+              <ListItemText primary={t("HelpCenter")} />
             </MenuItem>
             <MenuItem component={Link} to="change_password" role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:lock-open </FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Change Password" />
+              <ListItemText primary={t("ChangePassword")} />
             </MenuItem>
             <MenuItem onClick={handleLogOut} role="button">
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:logout</FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Sign Out" />
+              <ListItemText primary={t("SignOut")} />
             </MenuItem>
           </>
         ) : (
@@ -175,7 +177,7 @@ function UserMenu(props) {
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:user-circle</FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="My Profile" />
+              <ListItemText primary={t("MyProfile")} />
             </MenuItem>
             <MenuItem
               component={Link}
@@ -198,7 +200,7 @@ function UserMenu(props) {
               <ListItemIcon className="min-w-40">
                 <FuseSvgIcon>heroicons-outline:logout</FuseSvgIcon>
               </ListItemIcon>
-              <ListItemText primary="Sign out" />
+              <ListItemText primary={t("SignOut")} />
             </MenuItem>
           </>
         )}

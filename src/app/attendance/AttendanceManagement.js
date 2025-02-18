@@ -377,7 +377,7 @@ export default function AttendanceManagement() {
                 variant="contained"
                 color="secondary"
               >
-                Accept All
+                {t("AcceptAll")}
               </Button>
             </AccordionDetails>
           </Accordion>

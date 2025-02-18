@@ -272,7 +272,7 @@ export default function RerunPayslip() {
       ) : (
         <form onSubmit={handleAddNewPayslip}>
           <div className="flex justify-between">
-            <p className="text-[18px] font-bold">Period Covered by pay run</p>
+            <p className="text-[18px] font-bold">{t("PeriodCoveredByPayRun")}</p>
           </div>
 
           <div className="mt-16 flex flex-col md:flex-row gap-16">
@@ -293,11 +293,11 @@ export default function RerunPayslip() {
             </FormControl>
 
             <FormControl fullWidth className="md:w-1/2">
-              <InputLabel id="select-employee-label">Pay Type</InputLabel>
+              <InputLabel id="select-employee-label">{t("PayType")}</InputLabel>
               <Select
                 labelId="pay-type"
                 id="pay-type"
-                label="Pay Type"
+                label={t("PayType")}
                 value={payType}
                 onChange={(e) => setPayType(e.target.value)}
               >
@@ -346,7 +346,7 @@ export default function RerunPayslip() {
               color="error"
               onClick={() => navigate("/payroll/payslip")}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
             <div className="flex gap-4">
               <Button
@@ -355,7 +355,7 @@ export default function RerunPayslip() {
                 color="info"
                 disabled={postLoader}
               >
-                View Details
+                {t("ViewDetails")}
               </Button>
               <Button
                 variant="contained"
@@ -363,7 +363,7 @@ export default function RerunPayslip() {
                 onClick={handleRunPayslip}
                 disabled={postLoader2}
               >
-                Run Payslip
+                {t("RunPayslip")}
               </Button>
             </div>
           </div>

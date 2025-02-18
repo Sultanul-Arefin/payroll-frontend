@@ -239,9 +239,7 @@ export default function StaffInteraction() {
         </div>
       </Paper>
       <p className="text-justify font-semibold text-navy sm:w-1/2">
-        *Here you can create unique employee dashboard for dedicated staff
-        security access to receive, view and print payslip. View holiday time
-        management and email admin.*
+        {t("StaffPanelNote")}
       </p>
     </section>
   );

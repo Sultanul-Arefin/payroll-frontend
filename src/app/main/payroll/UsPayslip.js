@@ -3,9 +3,11 @@ import { useReactToPrint } from "react-to-print";
 import { Button, Paper } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 
 export default function UsPayslip() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
@@ -56,29 +58,29 @@ export default function UsPayslip() {
               <thead className="bg-navy">
                 <tr>
                   <td className="text-white p-6 text-center" colSpan={6}>
-                    LEAVE BALANCE
+                  {t("LeaveBalance")}
                   </td>
                 </tr>
               </thead>
               <tbody>
                 <tr className="border-b-2">
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    SICK
+                  {t("SickLeave")}
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    Taken
+                  {t("Taken")}
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    Balance
+                  {t("Balance")}
                   </td>
                   <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                    Annual
+                  {t("AnnualLeave")}
                   </td>
                   <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
-                    Taken
+                  {t("Taken")}
                   </td>
                   <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
-                    Balance
+                  {t("Balance")}
                   </td>
                 </tr>
                 <tr className="border-b-2">
@@ -114,10 +116,10 @@ export default function UsPayslip() {
               <table className="mt-24 w-1/2 h-fit bg-white">
                 <thead className="bg-navy">
                   <tr>
-                    <td className="text-white p-6 text-center">TYPE</td>
-                    <td className="text-white p-6 text-center">UNIT</td>
-                    <td className="text-white p-6 text-center">RATE</td>
-                    <td className="text-white p-6 text-center">EARNING</td>
+                    <td className="text-white p-6 text-center">{t("Type")}</td>
+                    <td className="text-white p-6 text-center">{t("Units")}</td>
+                    <td className="text-white p-6 text-center">{t("Rate")}</td>
+                    <td className="text-white p-6 text-center">{t("Earning")}</td>
                   </tr>
                 </thead>
                 <tbody>
@@ -141,7 +143,7 @@ export default function UsPayslip() {
                   )}
 
                   <tr className="border-b-2">
-                    <td className="border-l-2 p-6 text-center">Total</td>
+                    <td className="border-l-2 p-6 text-center">{t("Total")}</td>
                     <td className="border-l-2 p-6 text-center"></td>
                     <td className="border-l-2 p-6 text-center"></td>
                     <td className="border-x-2 p-6 text-center">
@@ -153,12 +155,12 @@ export default function UsPayslip() {
               <table className="mt-24 w-1/2 h-fit bg-white">
                 <thead className="bg-navy">
                   <tr>
-                    <td className="text-white p-6 text-center">DEDUCTIONS</td>
-                    <td className="text-white p-6 text-center">UNIT</td>
-                    <td className="text-white p-6 text-center">RATE</td>
-                    <td className="text-white p-6 text-center">EMPLOYEE</td>
-                    <td className="text-white p-6 text-center">RATE</td>
-                    <td className="text-white p-6 text-center">EMPLOYER</td>
+                    <td className="text-white p-6 text-center">{t("Deductions")}</td>
+                    <td className="text-white p-6 text-center">{t("Units")}</td>
+                    <td className="text-white p-6 text-center">{t("Rate")}</td>
+                    <td className="text-white p-6 text-center">{t("Employee.lan")}</td>
+                    <td className="text-white p-6 text-center">{t("Rate")}</td>
+                    <td className="text-white p-6 text-center">{t("Employer")}</td>
                   </tr>
                 </thead>
                 <tbody>
@@ -236,7 +238,7 @@ export default function UsPayslip() {
                   )}
 
                   <tr className="border-b-2">
-                    <td className="p-6 border-l-2 text-center">Total</td>
+                    <td className="p-6 border-l-2 text-center">{t("Total")}</td>
                     <td className="p-6 border-l-2 text-center"></td>
                     <td className="p-6 border-l-2 text-center"></td>
                     <td className="p-6 border-l-2 text-center">
@@ -261,21 +263,21 @@ export default function UsPayslip() {
               <div className="mt-24 w-1/2">
                 <div className="h-1/2 border border-navy">
                   <h5 className="bg-navy text-white text-center py-2.5">
-                    WARNING
+                    {t("Warning")}
                   </h5>
                 </div>
                 <div className="h-1/2 border border-navy">
                   <h5 className="bg-navy text-white text-center py-2.5">
-                    MESSAGE AND NOTES
+                    {t("MessageAndNotes")}
                   </h5>
                 </div>
               </div>
               <table className="mt-24 w-1/2 bg-white">
                 <thead className="bg-navy">
                   <tr>
-                    <td className="text-white p-6 text-center">SUMMARY</td>
-                    <td className="text-white p-6 text-center">CURRENT</td>
-                    <td className="text-white p-6 text-center">YEAR TO DATE</td>
+                    <td className="text-white p-6 text-center">{t("Summary")}</td>
+                    <td className="text-white p-6 text-center">{t("Current")}</td>
+                    <td className="text-white p-6 text-center">{t("YearToDate")}</td>
                   </tr>
                 </thead>
                 <tbody>
@@ -397,10 +399,10 @@ export default function UsPayslip() {
               <table className="mt-24 w-1/2 h-fit">
                 <thead className="bg-navy">
                   <tr>
-                    <td className="text-white p-6 text-center">TYPE</td>
-                    <td className="text-white p-6 text-center">UNIT</td>
-                    <td className="text-white p-6 text-center">RATE</td>
-                    <td className="text-white p-6 text-center">EARNING</td>
+                    <td className="text-white p-6 text-center">{t("TYPE")}</td>
+                    <td className="text-white p-6 text-center">{t("Units")}</td>
+                    <td className="text-white p-6 text-center">{t("Rate")}</td>
+                    <td className="text-white p-6 text-center">{t("EARNING")}</td>
                   </tr>
                 </thead>
                 <tbody>
@@ -576,7 +578,7 @@ export default function UsPayslip() {
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
             <Button color="error" variant="contained" size="small">
-              Back
+            {t("Back")}
             </Button>
           </Link>
           <Button
@@ -585,13 +587,13 @@ export default function UsPayslip() {
             variant="contained"
             size="small"
           >
-            Print
+             {t("Print")}
           </Button>
           <Button color="secondary" variant="contained" size="small">
-            Email Payslip Version
+          {t("EmailPayslipVersion")}
           </Button>
           <Button color="success" variant="contained" size="small">
-            Email Staff Payslip in Dashboard
+          {t("EmailStaffPayslipInDashboard")}
           </Button>
         </div>
       )}

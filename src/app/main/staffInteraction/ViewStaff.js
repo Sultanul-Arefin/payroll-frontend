@@ -332,7 +332,7 @@ export default function ViewStaff() {
               variant="contained"
               className="bg-navy text-white hover:text-blue"
             >
-              Prev
+              {t("Prev")}
             </Button>
             <Button
               disabled={!paginationMeta.next_cursor}
@@ -340,15 +340,15 @@ export default function ViewStaff() {
               variant="contained"
               className="bg-navy text-white hover:text-blue"
             >
-              Next
+             {t("Next")}
             </Button>
             <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
-              <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+              <InputLabel id="demo-simple-select-label">{t("PerPage")}</InputLabel>
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
                 value={perPage}
-                label="Per Page"
+                label={t("PerPage")}
                 onChange={(e) => setPerPage(e.target.value)}
               >
                 <MenuItem value={5}>5</MenuItem>
@@ -369,12 +369,12 @@ export default function ViewStaff() {
           fullWidth={true}
           maxWidth={"xs"}
         >
-          <DialogTitle id="alert-dialog-title">Update Password</DialogTitle>
+          <DialogTitle id="alert-dialog-title">{t("UpdatePassword")}</DialogTitle>
           <DialogContent>
             <TextField
               type="password"
               onChange={(e) => setUpdatePassword(e.target.value)}
-              placeholder="Enter new password"
+              placeholder={t("EnterNewPassword")}
               fullWidth
             />
           </DialogContent>
@@ -384,7 +384,7 @@ export default function ViewStaff() {
               size="sm"
               className="bg-red-500 text-white rounded-full hover:text-red-500"
             >
-              Cancel
+              {t("Cancel")}
             </Button>
             <Button
               onClick={handleUpdatePassword}
@@ -393,7 +393,7 @@ export default function ViewStaff() {
               className="bg-navy text-white rounded-full hover:text-navy"
               disabled={updateLoading}
             >
-              Update
+              {t("Update")}
             </Button>
           </DialogActions>
         </Dialog>
@@ -408,18 +408,18 @@ export default function ViewStaff() {
           fullWidth={true}
           maxWidth={"xs"}
         >
-          <DialogTitle id="alert-dialog-title">Update Role</DialogTitle>
+          <DialogTitle id="alert-dialog-title">{t("UpdateRole")}</DialogTitle>
           <DialogContent>
             <div className="py-5 flex flex-col gap-5">
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                  Update Role
+                {t("UpdateRole")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
                   id="demo-simple-select"
                   value={role}
-                  label="Update Role"
+                  label={t("UpdateRole")}
                   onChange={(e) => setRole(e.target.value)}
                 >
                   {roles?.map((r, i) => (
@@ -437,7 +437,7 @@ export default function ViewStaff() {
               size="sm"
               className="bg-red-500 text-white rounded-full hover:text-red-500"
             >
-              Cancel
+              {t("Cancel")} 
             </Button>
             <Button
               onClick={handleUpdateRole}
@@ -446,7 +446,7 @@ export default function ViewStaff() {
               className="bg-navy text-white rounded-full hover:text-navy"
               disabled={updateLoading}
             >
-              Update
+             {t("Update")} 
             </Button>
           </DialogActions>
         </Dialog>

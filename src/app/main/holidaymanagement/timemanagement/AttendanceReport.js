@@ -223,25 +223,25 @@ export default function AttendanceReport() {
 
       {bonusReport.length > 0 && (
         <>
-          <p className="text-xl font-semibold mt-24 text-center">Bonus Report</p>
+          <p className="text-xl font-semibold mt-24 text-center">{t("BonusReport")}</p>
           <TableContainer component={Paper} className="mt-12">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell className="text-white"> Employee Name </TableCell>
+                  <TableCell className="text-white"> {t("EmployeeName")} </TableCell>
                   <TableCell className="text-white">
                     {" "}
                     Department Name{" "}
                   </TableCell>
-                  <TableCell className="text-white"> Bonus Type </TableCell>
+                  <TableCell className="text-white"> {t("BonusType")} </TableCell>
                   <TableCell className="text-white">
                     {" "}
-                    Given Amount Base On Bonus Type
+                    {t("GivenAmountBaseOnBonusType")}
                   </TableCell>
-                  <TableCell className="text-white">Amount</TableCell>
-                  <TableCell className="text-white">Given Date</TableCell>
-                  <TableCell className="text-white">Month</TableCell>
-                  <TableCell className="text-white">Action</TableCell>
+                  <TableCell className="text-white">{t("Amount")}</TableCell>
+                  <TableCell className="text-white">{t("GivenDate")}</TableCell>
+                  <TableCell className="text-white">{t("Month")}</TableCell>
+                  <TableCell className="text-white">{t("Action")}</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -295,14 +295,14 @@ export default function AttendanceReport() {
             component="h2"
             textAlign={"center"}
           >
-            Are you sure?
+            {t("AreYouSure?")}
           </Typography>
           <Typography
             id="modal-modal-description"
             sx={{ mt: 2 }}
             textAlign={"center"}
           >
-            You want to delete {modalData.employee_name}'s{" "}
+            {t("YouWantToDelete")} {modalData.employee_name}'s{" "}
             {modalData.bonus_type} of {modalData.month}?
           </Typography>
           <div className="mt-8 flex justify-center gap-8">
@@ -313,7 +313,7 @@ export default function AttendanceReport() {
               size="small"
               color="error"
             >
-              Delete
+              {t("Delete")}
             </Button>
             <Button
               onClick={handleClose}
@@ -321,7 +321,7 @@ export default function AttendanceReport() {
               size="small"
               color="secondary"
             >
-              Cancel
+              {t("Cancel")}
             </Button>
           </div>
         </Box>

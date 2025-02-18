@@ -221,7 +221,7 @@ export default function AddOvertime() {
                       <FormControlLabel
                         value={0}
                         control={<Radio />}
-                        label="Hourly"
+                        label={t("Hourly")}
                       />
                     </Tooltip>
 
@@ -229,7 +229,7 @@ export default function AddOvertime() {
                       <FormControlLabel
                         value={1}
                         control={<Radio />}
-                        label="Salary Basic"
+                        label={t("SalaryBasic")}
                       />
                     </Tooltip>
 
@@ -237,7 +237,7 @@ export default function AddOvertime() {
                       <FormControlLabel
                         value={2}
                         control={<Radio />}
-                        label="Direct Amount"
+                        label={t("DirectAmount")}
                       />
                     </Tooltip>
                   </RadioGroup>

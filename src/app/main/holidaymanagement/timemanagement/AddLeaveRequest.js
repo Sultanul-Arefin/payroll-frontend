@@ -188,7 +188,7 @@ export default function AddLeaveRequest() {
               defaultValue={department}
               labelId="department-label"
               id="department_id"
-              label="Select Department"
+              label={t("SelectDepartment")}
               onChange={(e) => setDepartment(e.target.value)}
             >
               {departments.map((e, i) => (
@@ -207,7 +207,7 @@ export default function AddLeaveRequest() {
                 defaultValue={employee}
                 labelId="department-label"
                 id="department_id"
-                label="Select Employee"
+                label={t("SelectEmployee")}
                 onChange={(e) => setEmployee(e.target.value)}
               >
                 {employees.map((e, i) => (
@@ -249,7 +249,7 @@ export default function AddLeaveRequest() {
                   labelId="leave-label"
                   name="leave_type"
                   id="leave_type"
-                  label="Select Reason"
+                  label={t("SelectReason")}
                   onChange={(e) => setType(e.target.value)}
                 >
                   {types.map((t) => (

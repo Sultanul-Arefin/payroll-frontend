@@ -10,8 +10,11 @@ import {
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
+import { useTransform } from "framer-motion";
 
 export default function SubmitTicket() {
+  const{t}=useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   const [modules, setModules] = useState([]);
@@ -115,22 +118,22 @@ export default function SubmitTicket() {
   return (
     <section className="flex justify-center">
       <Paper className="w-full lg:w-1/2 p-24 m-24">
-        <p className="text-xl font-bold mb-16">Submit Ticket</p>
+        <p className="text-xl font-bold mb-16">{t("SubmitTicket")}</p>
         <div className="flex flex-col gap-16">
           <TextField
             onChange={(e) => setSubject(e.target.value)}
             name="Enter Subject"
-            label="Enter Subject"
+            label={t("EnterSubject")}
             fullWidth
           />
           <FormControl fullWidth className="">
-            <InputLabel id="select-module">Select Module</InputLabel>
+            <InputLabel id="select-module">{t("SelectModule")}</InputLabel>
             <Select
               defaultValue=""
               labelId="select-module"
               id="select-module"
               name="select-module"
-              label="Select Module"
+              label={t("SelectModule")}
               onChange={(e) => setModuleId(e.target.value)}
             >
               {modules.map((m) => (
@@ -141,13 +144,13 @@ export default function SubmitTicket() {
             </Select>
           </FormControl>
           <FormControl fullWidth className="" disabled={pages.length === 0}>
-            <InputLabel id="select-module">Select Page Name</InputLabel>
+            <InputLabel id="select-module">{t("SelectPageName")}</InputLabel>
             <Select
               defaultValue=""
               labelId="select-module"
               id="select-module"
               name="select-module"
-              label="Select Page Name"
+              label={t("SelectPageName")}
               onChange={(e) => setPageId(e.target.value)}
             >
               {pages.map((m) => (
@@ -160,7 +163,7 @@ export default function SubmitTicket() {
           <TextField
             onChange={(e) => setMessage(e.target.value)}
             name="Enter Message"
-            label="Enter Message"
+            label={t("EnterMessage")}
             fullWidth
           />
         </div>
@@ -177,10 +180,10 @@ export default function SubmitTicket() {
               loader === true
             }
           >
-            {loader ? "Loading" : "Submit"}
+            {loader ? "Loading" : t("Submit")}
           </Button>
           <Button variant="contained" color="error">
-            Cancel
+            {t("Cancel")}
           </Button>
         </div>
       </Paper>
