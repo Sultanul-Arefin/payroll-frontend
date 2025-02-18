@@ -261,15 +261,15 @@ export default function PayslipSetup() {
               <Divider className="my-8" />
               <p className="font-semibold">{t("Deductions")}</p>
               <div className="flex justify-between">
-                <p>Total Employee Government Deduction</p>
+                <p>{t("TotalEmployeeGovernmentDeduction")}</p>
                 <p>{calculations[6]?.amount?.employee_government_deduction}</p>
               </div>
               <div className="flex justify-between">
-                <p>Total Other Complimentary Deduction</p>
+                <p>{t("TotalOtherComplimentaryDeduction")}</p>
                 <p>{calculations[6]?.amount?.other_complimentary_deduction}</p>
               </div>
               <div className="flex justify-between">
-                <p>Total Employee Deduction</p>
+                <p>{t("TotalEmployeeDeduction")}</p>
                 <p>{calculations[6]?.amount?.employee_deduction}</p>
               </div>
               <Divider className="my-8" />
@@ -280,7 +280,7 @@ export default function PayslipSetup() {
               <Divider className="my-8" />
               <div className="flex justify-between">
                 <p className="font-semibold">
-                  Total Company Government contribution
+                {t("TotalCompanyGovernmentContribution")}
                 </p>
                 <p className="font-semibold">
                   {calculations[7]?.amount?.company_other_complimentary_contribution}
@@ -288,7 +288,7 @@ export default function PayslipSetup() {
               </div>
               <div className="flex justify-between">
                 <p className="font-semibold">
-                  Total Company Other Complimentary contribution
+                {t("TotalCompanyOtherComplimentaryContribution")}
                 </p>
                 <p className="font-semibold">
                   {
@@ -298,7 +298,7 @@ export default function PayslipSetup() {
                 </p>
               </div>
               <div className="flex justify-between">
-                <p className="font-semibold">Total Company contribution</p>
+                <p className="font-semibold">{t("TotalCompanyContribution")}</p>
                 <p className="font-semibold">
                   {calculations[7]?.amount?.company_contribution}
                 </p>

@@ -4,8 +4,10 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 import { Button } from "@mui/material";
+import { useTranslation } from "react-i18next";
 
 export default function IndianPayslip() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const navigate = useNavigate();
@@ -56,16 +58,16 @@ export default function IndianPayslip() {
             <PayslipInformation viewsData={viewsData} />
 
             <div className="mt-12">
-              <p className="font-semibold">Leave Balance</p>
+              <p className="font-semibold">{t("LeaveBalance")}</p>
               <table className="mt-12 min-w-full">
                 <thead className="bg-blue-gray-A700">
                   <tr className="border">
-                    <td className="p-6 border-l text-white">Sick</td>
-                    <td className="p-6 border-l text-white">Taken</td>
-                    <td className="p-6 border-l text-white">Balance</td>
-                    <td className="p-6 border-l text-white">Annual</td>
-                    <td className="p-6 border-l text-white">Taken</td>
-                    <td className="p-6 border-x text-white">Balance</td>
+                    <td className="p-6 border-l text-white">{t("SickLeave")}</td>
+                    <td className="p-6 border-l text-white">{t("Taken")}</td>
+                    <td className="p-6 border-l text-white">{t("Balance")}</td>
+                    <td className="p-6 border-l text-white">{t("AnnualLeave")}</td>
+                    <td className="p-6 border-l text-white">{t("Taken")}</td>
+                    <td className="p-6 border-x text-white">{t("Balance")}</td>
                   </tr>
                 </thead>
                 <tbody>
@@ -107,21 +109,21 @@ export default function IndianPayslip() {
 
             <table border="1" className="w-full mt-10 bg-white">
               <tr className="border">
-                <td className="border-r p-6">Total Working Days</td>
+                <td className="border-r p-6">{t("TotalWorkingDays")}</td>
                 <td className="border-r p-6">
                   {viewsData?.payslip_info?.attendance?.total_working_days}
                 </td>
-                <td className="border-r p-6">Paid Days</td>
+                <td className="border-r p-6">{t("PaidDays")}</td>
                 <td className="p-6">
                   {viewsData?.payslip_info?.attendance?.paid_days}
                 </td>
               </tr>
               <tr className="border">
-                <td className="border-r p-6">LOP days</td>
+                <td className="border-r p-6">{t("LopDays")}</td>
                 <td className="border-r p-6">
                   {viewsData?.payslip_info?.attendance?.lop_days}
                 </td>
-                <td className="border-r p-6">Leaves Taken</td>
+                <td className="border-r p-6">{t("LeavesTaken")}</td>
                 <td className="p-6">
                   {viewsData?.payslip_info?.attendance?.leaves_taken}
                 </td>
@@ -129,34 +131,34 @@ export default function IndianPayslip() {
 
               <tr className="border">
                 <td className="p-6 border-r">
-                  <strong>Earnings</strong>
+                  <strong>{t("Earning")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Unit</strong>
+                  <strong>{t("Units")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Rate</strong>
+                  <strong>{t("Rate")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Amount</strong>
+                  <strong>{t("Amount")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Deductions</strong>
+                  <strong>{t("Deductions")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Unit</strong>
+                  <strong>{t("Units")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Rate</strong>
+                  <strong>{t("Rate")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Employee</strong>
+                  <strong>{t("Employee.lan")}</strong>
                 </td>
                 <td className="p-6 border-r">
-                  <strong>Rate</strong>
+                  <strong>{t("Rate")}</strong>
                 </td>
                 <td className="p-6">
-                  <strong>Company</strong>
+                  <strong>{t("Company")}</strong>
                 </td>
               </tr>
 
@@ -203,7 +205,7 @@ export default function IndianPayslip() {
 
               <tr className="border">
                 <td className="border-r p-6">
-                  <strong>Total Earnings</strong>
+                  <strong>{t("TotalEarnings")}</strong>
                 </td>
                 <td className="border-r p-6"></td>
                 <td className="border-r p-6"></td>
@@ -211,7 +213,7 @@ export default function IndianPayslip() {
                   <strong>{viewsData?.payslip_info?.total_earnings}</strong>
                 </td>
                 <td className="border-r p-6">
-                  <strong>Total Deductions</strong>
+                  <strong>{t("TotalDeductions")}</strong>
                 </td>
                 <td className="border-r p-6"></td>
                 <td className="border-r p-6"></td>
@@ -235,7 +237,7 @@ export default function IndianPayslip() {
               </tr>
               <tr className="border">
                 <td colspan="3" className="border-r p-6 text-center">
-                  <strong>Net Salary</strong>
+                  <strong>{t("NetSalary")}</strong>
                 </td>
                 <td colspan="1" className="p-6">
                   <strong>{viewsData?.payslip_info?.total_net_pay}</strong>
@@ -246,11 +248,11 @@ export default function IndianPayslip() {
             <div className="mt-40 flex items-center justify-between gap-16">
               <div className="w-fit">
                 <div className="mb-4 h-[0.5px] bg-black w-[110%]"></div>
-                <p>Employer Signature</p>
+                <p>{t("EmployerSignature")}</p>
               </div>
               <div className="w-fit">
                 <div className="mb-4 h-[0.5px] bg-black w-[110%]"></div>
-                <p>Employee Signature</p>
+                <p>{t("EmployeeSignature")}</p>
               </div>
             </div>
           </div>
@@ -399,7 +401,7 @@ export default function IndianPayslip() {
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
             <Button color="error" variant="contained" size="small">
-              Back
+              {t("Back")}
             </Button>
           </Link>
           <Button
@@ -408,13 +410,13 @@ export default function IndianPayslip() {
             variant="contained"
             size="small"
           >
-            Print
+            {t("Print")}
           </Button>
           <Button color="secondary" variant="contained" size="small">
-            Email Payslip Version
+            {t("EmailPayslipVersion")}
           </Button>
           <Button color="success" variant="contained" size="small">
-            Email Staff Payslip in Dashboard
+            {t("EmailStaffPayslipInDashboard")}
           </Button>
         </div>
       )}

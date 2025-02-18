@@ -13,8 +13,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useReactToPrint } from "react-to-print";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 
 export default function FrenchPayslip() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
@@ -63,12 +65,12 @@ export default function FrenchPayslip() {
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
             <p className="text-xl font-bold dark:text-white">
-              EMPLOYEE PAYSLIP (FRENCH)
+              {t("EmployeePayslip(FRENCH)")}
             </p>
             <PayslipInformation viewsData={viewsData} />
             <div>
               <p className="font-semibold mt-24 text-xl">
-                Government Employment Convention Regulation References:
+                {t("GovernmentEmploymentConventionRegulationReferences")}:
               </p>
               <table
                 className="mt-24 min-w-full"
@@ -77,21 +79,21 @@ export default function FrenchPayslip() {
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="text-white text-normal text-center">
-                      Eléments de paie
+                      {t("PayrollElements")}
                     </td>
-                    <td className="text-white text-normal text-center">Base</td>
-                    <td className="text-white text-normal text-center">Taux</td>
+                    <td className="text-white text-normal text-center">{t("Base")}</td>
+                    <td className="text-white text-normal text-center">{t("Rate")}</td>
                     <td className="text-white text-normal text-center">
-                      A déduire
+                      {t("ToBeDeducted")}
                     </td>
                     <td className="text-white text-normal text-center">
-                      A payer
+                     {t("APayer")}
                     </td>
                     <td
                       colSpan={3}
                       className="text-white text-normal text-center"
                     >
-                      Charges patronales
+                      {t("EmployerContributions")}
                     </td>
                   </tr>
                 </thead>
@@ -130,7 +132,7 @@ export default function FrenchPayslip() {
                   {/* Gross Pay Before Tax */}
                   <tr className="border-b-2">
                     <td className="text-center font-bold border-l-2">
-                      Gross Pay Before Tax
+                      {t("GrossPayBeforeTax")}
                     </td>
                     <td className="text-center border-l-2"></td>
                     <td className="text-center border-l-2"></td>
@@ -179,7 +181,7 @@ export default function FrenchPayslip() {
                   {/* Gross Pay After Tax */}
                   <tr className="border-b-2">
                     <td className="text-center font-bold border-l-2">
-                      Gross Pay After Tax
+                      {t("GrossPayAfterTax")}
                     </td>
                     <td className="text-center border-l-2"></td>
                     <td className="text-center border-l-2"></td>
@@ -227,7 +229,7 @@ export default function FrenchPayslip() {
                   {/* Plus Non Taxable Allowances */}
                   <tr className="border-b-2">
                     <td className="text-center font-bold border-l-2">
-                      Plus Non Taxable Allowances
+                     {t("PlusNonTaxableAllowances")}
                     </td>
                     <td className="text-center border-l-2"></td>
                     <td className="text-center border-l-2"></td>
@@ -298,7 +300,7 @@ export default function FrenchPayslip() {
                   {/* Total Social & Other Deduction */}
                   <tr className="border-b-2">
                     <td className="text-center font-bold border-l-2">
-                      Total Social & Other Deduction
+                      {t("TotalSocial&OtherDeduction")}
                     </td>
                     <td className="text-center border-l-2"></td>
                     <td className="text-center border-l-2"></td>
@@ -316,7 +318,7 @@ export default function FrenchPayslip() {
 
                   {/* Total */}
                   <tr className="border-b-2">
-                    <td className="text-center font-bold border-l-2">Total</td>
+                    <td className="text-center font-bold border-l-2">{t("Total")}</td>
                     <td
                       className="text-center font-bold border-x-2"
                       colSpan={7}
@@ -332,33 +334,33 @@ export default function FrenchPayslip() {
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td></td>
-                    <td className="text-white text-center">Hours</td>
-                    <td className="text-white text-center">Overtime Hours</td>
-                    <td className="text-white text-center">Total Fixed Pay</td>
+                    <td className="text-white text-center">{t("Hours")}</td>
+                    <td className="text-white text-center">{t("OvertimeHours")}</td>
+                    <td className="text-white text-center">{t("TotalFixedPay")}</td>
                     <td className="text-white text-center">
-                      Taxable Allowances
+                    {t("TaxableAllowances")}
                     </td>
                     <td className="text-white text-center">
-                      Non Taxable Allowances
+                    {t("Non-TaxableAllowances")}
                     </td>
-                    <td className="text-white text-center">Total Gross Pay</td>
+                    <td className="text-white text-center"> {t("TotalGrossPay")}</td>
                     <td className="text-white text-center">
-                      Taxable Gross Pay
+                    {t("TaxableGrossPay")}
                     </td>
-                    <td className="text-white text-center">Y.T.D Tax Paid</td>
+                    <td className="text-white text-center">{t("Y.T.DTaxPaid")}</td>
                     <td className="text-white text-center">
-                      Total Staff Contribution
+                    {t("TotalStaffContribution")}
                     </td>
                     <td className="text-white text-center">
-                      Total Company Contribution
+                    {t("TotalCompanyContribution")}
                     </td>
-                    <td className="text-white text-center">Total Staff Cost</td>
-                    <td className="text-white text-center">Total Net Pay</td>
+                    <td className="text-white text-center">{t("TotalStaffCost")}</td>
+                    <td className="text-white text-center">{t("TotalNetPay")}</td>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b-2">
-                    <td className="border-l-2">Monthly</td>
+                    <td className="border-l-2">{t("Monthly")}</td>
                     <td className="text-normal text-center border-l-2">
                       {payslip_info?.overall_calculation?.monthly[0]?.hours}
                     </td>
@@ -430,7 +432,7 @@ export default function FrenchPayslip() {
                     </td>
                   </tr>
                   <tr className="border-b-2">
-                    <td className="border-l-2">Yearly</td>
+                    <td className="border-l-2">{t("Yearly")}</td>
                     <td className="text-normal text-center border-l-2">
                       {payslip_info?.overall_calculation?.yearly[0]?.hours}
                     </td>
@@ -504,10 +506,10 @@ export default function FrenchPayslip() {
                   <tr className="border-b-2 bg-blue-gray-A700">
                     <td></td>
                     <td className="text-normal text-white text-center">
-                      HOLIDAY N-1
+                    {t("HolidayN-1")}
                     </td>
                     <td className="text-normal text-white text-center">
-                      HOLIDAY N
+                    {t("HolidayN")}
                     </td>
                     <td className="text-normal text-center"></td>
                     <td className="text-normal text-center"></td>
@@ -522,7 +524,7 @@ export default function FrenchPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-normal text-center border-l-2">
-                      Holiday Due
+                    {t("HolidayDue")}
                     </td>
                     <td className="text-normal text-center border-l-2">
                     {payslip_info?.annual_leave?.annual_leave_quota}
@@ -540,12 +542,12 @@ export default function FrenchPayslip() {
                       className="text-xl font-semibold border-x-2"
                       colSpan={4}
                     >
-                      Net Pay: {payslip_info?.total_net_pay}
+                      {t("NetPay")}: {payslip_info?.total_net_pay}
                     </td>
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-normal text-center border-l-2">
-                      Taken
+                    {t("Taken")}
                     </td>
                     <td className="text-normal text-center border-l-2">
                     {payslip_info?.annual_leave?.annual_leave_taken}
@@ -566,7 +568,7 @@ export default function FrenchPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-normal text-center border-l-2">
-                      Balance
+                    {t("Balance")}
                     </td>
                     <td className="text-normal text-center border-l-2">
                     {payslip_info?.annual_leave?.remaining_annual_leave}
@@ -581,7 +583,7 @@ export default function FrenchPayslip() {
                     <td className="text-normal text-center border-l-2"></td>
                     <td className="text-normal text-center border-l-2"></td>
                     <td className="text-normal border-r-2" colSpan={4}>
-                      <span className="font-semibold">Payment Date:</span>{" "}
+                      <span className="font-semibold">{t("PaymentDate")}:</span>{" "}
                       {payslip_info?.payment_date}
                     </td>
                   </tr>
@@ -590,9 +592,8 @@ export default function FrenchPayslip() {
                       className="text-normal text-center border-x-2"
                       colSpan={13}
                     >
-                      Dans votre interet, et pour vous aider a faire valoir vos
-                      droits,conservez ce bulletin de paie sans limitation de
-                      duree.Informations complementaires
+                      {t('FrenchNote')}
+                      
                     </td>
                   </tr>
                 </tbody>
@@ -605,7 +606,7 @@ export default function FrenchPayslip() {
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
             <Button color="error" variant="contained" size="small">
-              Back
+            {t("Back")}
             </Button>
           </Link>
           <Button
@@ -614,13 +615,14 @@ export default function FrenchPayslip() {
             variant="contained"
             size="small"
           >
-            Print
+            {t("Print")}
+
           </Button>
           <Button color="secondary" variant="contained" size="small">
-            Email Payslip Version
+          {t("EmailPayslipVersion")}
           </Button>
           <Button color="success" variant="contained" size="small">
-            Email Staff Payslip in Dashboard
+          {t("EmailStaffPayslipInDashboard")}
           </Button>
         </div>
       )}

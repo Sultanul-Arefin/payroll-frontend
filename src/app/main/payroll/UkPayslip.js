@@ -3,9 +3,11 @@ import { useReactToPrint } from "react-to-print";
 import { Button, Paper } from "@mui/material";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 
 export default function UkPayslip() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const navigate = useNavigate();
@@ -58,10 +60,10 @@ export default function UkPayslip() {
                 <table className="min-w-full min-h-full border-2">
                   <thead className=" bg-blue-gray-A700">
                     <tr>
-                      <td className="p-6 text-white">Earnings</td>
-                      <td className="p-6 text-white">Units</td>
-                      <td className="p-6 text-white">Rate</td>
-                      <td className="p-6 text-white">Amount</td>
+                      <td className="p-6 text-white">{t("Earnings")}</td>
+                      <td className="p-6 text-white">{t("Units")}</td>
+                      <td className="p-6 text-white">{t("Rate")}</td>
+                      <td className="p-6 text-white">{t("Amount")}</td>
                     </tr>
                   </thead>
                   <tbody className="bg-white">
@@ -77,7 +79,7 @@ export default function UkPayslip() {
                     )}
 
                     <tr className="">
-                      <td className="p-6 font-semibold">Total Earnings</td>
+                      <td className="p-6 font-semibold">{t("TotalEarnings")}</td>
                       <td className="p-6"></td>
                       <td className="p-6"></td>
                       <td className="p-6 font-semibold">
@@ -91,10 +93,10 @@ export default function UkPayslip() {
                 <table className="min-w-full border-2">
                   <thead className=" bg-blue-gray-A700">
                     <tr>
-                      <td className="p-6 text-white">Deductions</td>
-                      <td className="p-6 text-white">Unit</td>
-                      <td className="p-6 text-white">Rate</td>
-                      <td className="p-6 text-white">Amount</td>
+                      <td className="p-6 text-white">{t("Deductions")}</td>
+                      <td className="p-6 text-white">{t("Units")}</td>
+                      <td className="p-6 text-white">{t("Rate")}</td>
+                      <td className="p-6 text-white">{t("Amount")}</td>
                     </tr>
                   </thead>
                   <tbody className="bg-white">
@@ -121,7 +123,7 @@ export default function UkPayslip() {
                     )}
 
                     <tr className="">
-                      <td className="p-6 font-semibold">Total Deductions</td>
+                      <td className="p-6 font-semibold">{t("TotalDeductions")}</td>
                       <td className="p-6 font-semibold"></td>
                       <td className="p-6 font-semibold"></td>
                       <td className="p-6 font-semibold">
@@ -139,89 +141,89 @@ export default function UkPayslip() {
             <div className="flex gap-8 mt-12">
               <div className="w-1/2   shadow p-12 bg-white">
                 <p className="font-semibold text-center text-3xl">
-                  Running Totals
+                  {t("RunningTotals")}
                 </p>
                 <div className="grid grid-cols-2 mt-12 gap-8">
                   <table>
                     <tr>
                       <td colSpan={2} className="font-semibold text-center">
-                        Tax Year to Date
+                        {t("TaxYearToDate")}
                       </td>
                     </tr>
                     <tr>
-                      <td>Gross Pay</td>
+                      <td>{t("GrossPay")}</td>
                       <td>
                         {viewsData?.payslip_info?.year_to_date?.gross_pay}
                       </td>
                     </tr>
                     <tr>
-                      <td>Taxable Pay</td>
+                      <td>{t("TaxablePay")}</td>
                       <td>
                         {viewsData?.payslip_info?.year_to_date?.taxable_gross}
                       </td>
                     </tr>
                     <tr>
-                      <td>Tax</td>
+                      <td>{t("Tax")}</td>
                       <td>{viewsData?.payslip_info?.year_to_date?.tax}</td>
                     </tr>
                   </table>
                   <table>
                     <tr>
                       <td className="font-semibold text-center" colSpan={2}>
-                        Accumulations
+                        {t("Accumulations")}
                       </td>
                     </tr>
                     <tr>
-                      <td>Basic Pay</td>
+                      <td>{t("BasicPay")}</td>
                       <td>{viewsData?.payslip_info?.fixed_pay_details}</td>
                     </tr>
                     <tr>
-                      <td>Ers Pension FL</td>
-                      <td>NA</td>
+                      <td>{t("ErsPensionFL")}</td>
+                      <td>{t("NA")}</td>
                     </tr>
                   </table>
                   <table>
                     <tr>
                       <td className="font-semibold text-center" colSpan={2}>
-                        This Employment
+                        {t("ThisEmployment")}
                       </td>
                     </tr>
                     <tr>
-                      <td>Gross Pay</td>
+                      <td>{t("GrossPay")}</td>
                       <td>
                         {viewsData?.payslip_info?.year_to_date?.gross_pay}
                       </td>
                     </tr>
                     <tr>
-                      <td>Taxable Pay</td>
+                      <td>{t("TaxablePay")}</td>
                       <td>
                         {viewsData?.payslip_info?.year_to_date?.taxable_gross}
                       </td>
                     </tr>
                     <tr>
-                      <td>Tax</td>
+                      <td>{t("Tax")}</td>
                       <td>{viewsData?.payslip_info?.year_to_date?.tax}</td>
                     </tr>
                     <tr>
-                      <td>Employee's NI</td>
-                      <td>NA</td>
+                      <td>{t("Employee'sNI")}</td>
+                      <td>{t("NA")}</td>
                     </tr>
                     <tr>
-                      <td>Employer's NI</td>
-                      <td>NA</td>
+                      <td>{t("Employee'sNI")}</td>
+                      <td>{t("NA")}</td>
                     </tr>
                     <tr>
                       <td className="font-semibold text-center" colSpan={2}>
-                        Previous Employment
+                        {t("PreviousEmployment")}
                       </td>
                     </tr>
                     <tr>
-                      <td>Taxable Pay</td>
-                      <td>NA</td>
+                      <td>{t("TaxablePay")}</td>
+                      <td>{t("NA")}</td>
                     </tr>
                     <tr>
-                      <td>Tax</td>
-                      <td>NA</td>
+                      <td>{t("Tax")}</td>
+                      <td>{t("NA")}</td>
                     </tr>
                   </table>
                 </div>
@@ -230,11 +232,11 @@ export default function UkPayslip() {
                 <table className="">
                   <tr>
                     <td className="font-semibold text-center" colSpan={2}>
-                      Amount Paid
+                      {t("AmountPaid")}
                     </td>
                   </tr>
                   <tr>
-                    <td>Earnings</td>
+                    <td>{t("Earnings")}</td>
                     <td>{viewsData?.payslip_info?.pay_due_before_deduction}</td>
                   </tr>
                   <tr>
@@ -254,13 +256,13 @@ export default function UkPayslip() {
                 <table className="min-w-full my-8">
                   <thead className=" bg-blue-gray-A700">
                     <td className="font-semibold text-center text-white" colSpan={4}>
-                      Employer's Contribution
+                      {t("Employer'sContribution")}
                     </td>
                     <tr>
-                      <td className="p-6 text-white">Deductions</td>
-                      <td className="p-6 text-white">Unit</td>
-                      <td className="p-6 text-white">Rate</td>
-                      <td className="p-6 text-white">Amount</td>
+                      <td className="p-6 text-white">{t("Deductions")}</td>
+                      <td className="p-6 text-white">{t("Units")}</td>
+                      <td className="p-6 text-white">{t("Rate")}</td>
+                      <td className="p-6 text-white">{t("Amount")}</td>
                     </tr>
                   </thead>
                   <tbody className="bg-white">
@@ -287,7 +289,7 @@ export default function UkPayslip() {
                     )}
 
                     <tr className="">
-                      <td className="p-6 font-semibold">Total Deductions</td>
+                      <td className="p-6 font-semibold">{t("TotalDeductions")}</td>
                       <td className="p-6 font-semibold"></td>
                       <td className="p-6 font-semibold"></td>
                       <td className="p-6 font-semibold">
@@ -302,17 +304,17 @@ export default function UkPayslip() {
 
                 <table className="">
                   <tr>
-                    <td className="font-semibold p-6">Annual Salary</td>
+                    <td className="font-semibold p-6">{t("AnnualSalary")}</td>
                     <td className="p-6">{viewsData?.payslip_info?.year_to_date?.gross_pay}</td>
                   </tr>
 
                   <tr>
-                    <td className="font-semibold p-6">NI Number</td>
+                    <td className="font-semibold p-6">{t("NINumber")}</td>
                     <td className="p-6">{viewsData?.user_info?.national_insurance_number}</td>
                   </tr>
 
                   <tr>
-                    <td className="font-semibold p-6">Amount Paid</td>
+                    <td className="font-semibold p-6">{t("AmountPaid")}</td>
                     <td className="p-6">{viewsData?.payslip_info?.total_net_pay}</td>
                   </tr>
                 </table>
@@ -320,16 +322,16 @@ export default function UkPayslip() {
             </div>
 
             <div className="mt-12">
-              <p className="font-semibold">Leave Balance</p>
+              <p className="font-semibold">{t("LeaveBalance")}</p>
               <table className="mt-12 min-w-full">
                 <thead className="bg-blue-gray-A700">
                   <tr className="border">
-                    <td className="p-6 border-l text-white">Sick</td>
-                    <td className="p-6 border-l text-white">Taken</td>
-                    <td className="p-6 border-l text-white">Balance</td>
-                    <td className="p-6 border-l text-white">Annual</td>
-                    <td className="p-6 border-l text-white">Taken</td>
-                    <td className="p-6 border-x text-white">Balance</td>
+                    <td className="p-6 border-l text-white">{t("SickLeave")}</td>
+                    <td className="p-6 border-l text-white">{t("Taken")}</td>
+                    <td className="p-6 border-l text-white">{t("Balance")}</td>
+                    <td className="p-6 border-l text-white">{t("AnnualLeave")}</td>
+                    <td className="p-6 border-l text-white">{t("Taken")}</td>
+                    <td className="p-6 border-x text-white">{t("Balance")}</td>
                   </tr>
                 </thead>
                 <tbody>
@@ -625,7 +627,7 @@ export default function UkPayslip() {
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
             <Button color="error" variant="contained" size="small">
-              Back
+              {t("Back")}
             </Button>
           </Link>
           <Button
@@ -634,13 +636,13 @@ export default function UkPayslip() {
             variant="contained"
             size="small"
           >
-            Print
+            {t("Print")}
           </Button>
           <Button color="secondary" variant="contained" size="small">
-            Email Payslip Version
+            {t("EmailPayslipVersion")}
           </Button>
           <Button color="success" variant="contained" size="small">
-            Email Staff Payslip in Dashboard
+            {t("EmailStaffPayslipInDashboard")}
           </Button>
         </div>
       )}

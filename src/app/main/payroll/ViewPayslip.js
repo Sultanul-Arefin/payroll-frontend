@@ -4,8 +4,10 @@ import { Button, Paper } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
+import { useTranslation } from "react-i18next";
 
 export default function ViewPayslip() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
@@ -59,57 +61,57 @@ export default function ViewPayslip() {
       ) : (
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
-            <p className="font-semibold dark:text-white">EMPLOYEE PAYSLIP</p>
+            <p className="font-semibold dark:text-white">{t("EmployeePayslip")}</p>
             <PayslipInformation viewsData={viewsData} />
             <div>
               <p className="font-semibold mt-24">
-                Government Employment Convention Regulation References:
+              {t("GovernmentEmploymentConventionRegulationReferences")}:
               </p>
               <table className="min-w-full mt-12 overflow-x-scroll bg-white">
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="text-white text-sm text-center p-6">
-                      Pay Details
+                    {t("PayDetails")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Base Amount / Hours
+                    {t("BaseAmount/Hours")}
                     </td>
-                    <td className="text-white text-sm text-center p-6">Rate</td>
+                    <td className="text-white text-sm text-center p-6">{t("Rate")}</td>
                     <td className="text-white text-sm text-center p-6">
-                      Fixed Pay Details
-                    </td>
-                    <td className="text-white text-sm text-center p-6">
-                      Additional Pay
+                    {t("RFixedPayDetails")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Wage Deductions
+                    {t("AdditionalPay")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Total Fixed Pay
+                    {t("WageDeductions")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Taxable Allowances
+                    {t("TotalFixedPay")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Non-Taxable Allowances
+                    {t("TaxableAllowances")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Total Gross Pay
+                    {t("Non-TaxableAllowances")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Taxable Gross Pay
+                    {t("TotalGrossPay")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Tax Amount
+                    {t("TaxableGrossPay")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Pay due before deductions
+                    {t("TaxAmount")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Staff Social Charges
+                      {t("PayDueBeforeDeductions")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                      Total Net Pay
+                    {t("StaffSocialCharges")}
+                    </td>
+                    <td className="text-white text-sm text-center p-6">
+                     {t("TotalNetPay")}
                     </td>
                   </tr>
                 </thead>
@@ -212,38 +214,38 @@ export default function ViewPayslip() {
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="p-6 text-white text-sm text-center">
-                      SOCIAL DEDUCTIONS
+                    {t("SocialDeductions")}
                     </td>
                     <td
                       className="p-6 text-white text-sm text-center"
                       colSpan={3}
                     >
-                      Employee (Staff) Social Charges
+                     {t("Employee(Staff)SocialCharges")}
                     </td>
                     <td
                       className="p-6 text-white text-sm text-center"
                       colSpan={3}
                     >
-                      Company Contribution
+                      {t("CompanyContribution")}
                     </td>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b-2">
                     <td className="border-l-2"></td>
-                    <td className="p-6 text-sm text-center border-l-2">Base</td>
+                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Rate/Percentage
+                      {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Amount
+                      {t("Amount")}
                     </td>
-                    <td className="p-6 text-sm text-center border-l-2">Base</td>
+                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Rate/Percentage
+                    {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-x-2">
-                      Amount
+                      {t("Amount")}
                     </td>
                   </tr>
                   {payslip_info?.social_deduction?.map((s, i) => {
@@ -279,7 +281,7 @@ export default function ViewPayslip() {
 
                   <tr>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Total
+                      {t("Total")}
                     </td>
                     <td></td>
                     <td></td>
@@ -297,7 +299,7 @@ export default function ViewPayslip() {
                       className="p-6 text-white text-sm text-center"
                       colSpan={4}
                     >
-                      Total Employee (Staff) Contributions & Deductions:
+                      {t("TotalEmployee(Staff)Contributions&Deductions")}:
                     </td>
                     <td className="p-6 text-white text-center" colSpan={3}>
                       {payslip_info?.total_social_deduction}
@@ -310,38 +312,38 @@ export default function ViewPayslip() {
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="p-6 text-white text-sm text-center">
-                      OTHERS DEDUCTIONS
+                      {t("OthersDeductions")}
                     </td>
                     <td
                       className="p-6 text-white text-sm text-center"
                       colSpan={3}
                     >
-                      Employee (Staff) Social Charges
+                      {t("Employee(Staff)SocialCharges")}
                     </td>
                     <td
                       className="p-6 text-white text-sm text-center"
                       colSpan={3}
                     >
-                      Company Contribution
+                      {t("CompanyContribution")}
                     </td>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b-2">
                     <td className="p-6 text-sm text-center border-l-2"></td>
-                    <td className="p-6 text-sm text-center border-l-2">Base</td>
+                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Rate/Percentage
+                      {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Amount
+                      {t("Amount")}
                     </td>
-                    <td className="p-6 text-sm text-center border-l-2">Base</td>
+                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Rate/Percentage
+                    {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-x-2">
-                      Amount
+                    {t("Amount")}
                     </td>
                   </tr>
                   {payslip_info?.other_deduction?.map((s, i) => {
@@ -378,7 +380,7 @@ export default function ViewPayslip() {
 
                   <tr>
                     <td className="p-6 text-sm text-center border-l-2">
-                      Total
+                      {t("Total")}
                     </td>
                     <td></td>
                     <td></td>
@@ -396,7 +398,7 @@ export default function ViewPayslip() {
                       className="p-6 text-white text-sm text-center"
                       colSpan={4}
                     >
-                      Total Other/Complimentary Deductions:
+                      {t("TotalOther/ComplimentaryDeductions")}:
                     </td>
                     <td
                       className="p-6 text-white text-center border-r-2"
@@ -413,46 +415,46 @@ export default function ViewPayslip() {
                   <tr>
                     <td></td>
                     <td className="p-6 text-white text-sm text-center">
-                      Hours
+                      {t("Hours")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Overtime Hours
+                      {t("OvertimeHours")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Total Fixed Pay
+                      {t("TotalFixedPay")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Taxable Allowances
+                      {t("TaxableAllowances")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Non Taxable Allowances
+                      {t("Non-TaxableAllowances")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Total Gross Pay
+                      {t("TotalGrossPay")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Taxable Gross Pay
+                      {t("TaxableGrossPay")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Y.T.D Tax Paid
+                      {t("Y.T.DTaxPaid")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Total Staff Contribution
+                      {t("TotalStaffContribution")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Total Company Contribution
+                      {t("TotalCompanyContribution")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Total Staff Cost
+                      {t("TotalStaffCost")}
                     </td>
                     <td className="p-6 text-white text-sm text-center">
-                      Total Net Pay
+                      {t("TotalNetPay")}
                     </td>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b-2">
-                    <td className="text-sm p-6 border-l-2">Monthly</td>
+                    <td className="text-sm p-6 border-l-2">{t("Monthly")}</td>
                     <td className="text-sm p-6 text-center border-l-2">
                       {payslip_info?.overall_calculation?.monthly[0]?.hours}
                     </td>
@@ -524,7 +526,7 @@ export default function ViewPayslip() {
                     </td>
                   </tr>
                   <tr className="border-b-2">
-                    <td className="text-sm p-6 border-l-2">Yearly</td>
+                    <td className="text-sm p-6 border-l-2">{t("Yearly")}</td>
                     <td className="text-sm p-6 text-center border-l-2">
                       {payslip_info?.overall_calculation?.yearly[0]?.hours}
                     </td>
@@ -598,10 +600,10 @@ export default function ViewPayslip() {
                   <tr className="border-b-2 bg-blue-gray-A700">
                     <td></td>
                     <td className="text-sm p-6 text-white text-center">
-                      HOLIDAY N-1
+                      {t("HolidayN-1")}
                     </td>
                     <td className="text-sm p-6 text-white text-center">
-                      HOLIDAY N
+                      {t("HolidayN")}
                     </td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
@@ -616,7 +618,7 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">
-                      Holiday Due
+                    {t("HolidayDue")}
                     </td>
                     <td className="text-sm text-center border-l-2">
                       {payslip_info?.annual_leave?.annual_leave_quota}
@@ -634,12 +636,12 @@ export default function ViewPayslip() {
                       className="text-sm font-semibold border-r-2"
                       colSpan={4}
                     >
-                      Net Pay:{payslip_info?.total_net_pay}
+                      {t("NetPay")}:{payslip_info?.total_net_pay}
                     </td>
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">
-                      Taken
+                      {t("Taken")}
                     </td>
                     <td className="text-sm p-6 text-center border-l-2">
                       {payslip_info?.annual_leave?.annual_leave_taken}
@@ -660,7 +662,7 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">
-                      Balance
+                      {t("Balance")}
                     </td>
                     <td className="text-sm p-6 text-center border-l-2">
                       {payslip_info?.annual_leave?.remaining_annual_leave}
@@ -675,7 +677,7 @@ export default function ViewPayslip() {
                     <td className="text-sm text-center"></td>
                     <td className="text-sm text-center"></td>
                     <td className="text-sm border-r-2" colSpan={4}>
-                      <span className="font-semibold">Payment Date:</span>{" "}
+                      <span className="font-semibold">{t("PaymentDate")}:</span>{" "}
                       {payslip_info?.payment_date}
                     </td>
                   </tr>
@@ -1312,7 +1314,7 @@ export default function ViewPayslip() {
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
             <Button color="error" variant="contained" size="small">
-              Back
+              {t("Back")}
             </Button>
           </Link>
           <Button
@@ -1321,13 +1323,13 @@ export default function ViewPayslip() {
             variant="contained"
             size="small"
           >
-            Print
+            {t("Print")}
           </Button>
           <Button color="secondary" variant="contained" size="small">
-            Email Payslip Version
+            {t("EmailPayslipVersion")}
           </Button>
           <Button color="success" variant="contained" size="small">
-            Email Staff Payslip in Dashboard
+            {t("EmailStaffPayslipInDashboard")}
           </Button>
         </div>
       )}
