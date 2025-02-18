@@ -226,7 +226,7 @@ export default function EmployeeDetails() {
                 <p>{employee?.customer_id}</p>
                 <Link to={`/company/update-employee/${employee?.id}`}>
                   <Button variant="contained" color="secondary" size="small">
-                    Update
+                    {t("Update")}
                   </Button>
                 </Link>
               </Paper>
@@ -495,11 +495,11 @@ export default function EmployeeDetails() {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle id="alert-dialog-title">Update Salary Items</DialogTitle>
+        <DialogTitle id="alert-dialog-title">{t("UpdateSalaryItems")}</DialogTitle>
         <DialogContent className="p-24">
           <div className="grid grid-cols-2 gap-8">
             <div>
-              <p>Employee Name</p>
+              <p>{t("EmployeeName")}</p>
               <TextField
                 fullWidth
                 disabled
@@ -509,7 +509,7 @@ export default function EmployeeDetails() {
             </div>
 
             <div>
-              <p>Categorey Name</p>
+              <p>{t("CategoreyName")}</p>
               <TextField
                 fullWidth
                 disabled
@@ -519,7 +519,7 @@ export default function EmployeeDetails() {
             </div>
 
             <div>
-              <p>Item Name</p>
+              <p>{t("ItemName")}</p>
               <TextField
                 fullWidth
                 disabled
@@ -532,7 +532,7 @@ export default function EmployeeDetails() {
               modalData?.category_id !== 8 &&
               modalData?.category_id !== 5 && (
                 <div>
-                  <p>Salary Amount</p>
+                  <p>{t("SalaryAmount")}</p>
                   <TextField
                     onChange={(e) => setUpdatedAmount(e.target.value)}
                     fullWidth
@@ -595,7 +595,7 @@ export default function EmployeeDetails() {
               {modalData.is_threshold === 1 ? (
                 <div className="grid md:grid-cols-2 gap-8 mt-8">
                   <div>
-                    <p>Start Pencentage</p>
+                    <p>{t("StartPercentage")}</p>
                     <TextField
                       onChange={(e) => setStartPercentage(e.target.value)}
                       fullWidth
@@ -606,7 +606,7 @@ export default function EmployeeDetails() {
                     />
                   </div>
                   <div>
-                    <p>End Pencentage</p>
+                    <p>{t("EndPercentage")}</p>
                     <TextField
                       onChange={(e) => setEndPercentage(e.target.value)}
                       fullWidth
@@ -653,7 +653,7 @@ export default function EmployeeDetails() {
                   setIsPercentage(!e.target.checked);
                 }}
               />
-              <p>Amount</p>
+              <p>{t("Amount")}</p>
             </div>
             {modalData?.category_id !== 1 && modalData?.category_id !== 2 && (
               <div className="flex items-center gap-4">
@@ -667,7 +667,7 @@ export default function EmployeeDetails() {
                     setIsAmount(!e.target.checked);
                   }}
                 />
-                <p>Percentage</p>
+                <p>{t("Percentage")}</p>
               </div>
             )}
           </div>
@@ -679,7 +679,7 @@ export default function EmployeeDetails() {
             size="small"
             onClick={handleClose}
           >
-            Close
+            {t("Close")}
           </Button>
           <Button
             variant="contained"
@@ -689,7 +689,7 @@ export default function EmployeeDetails() {
             autoFocus
             className="flex gap-2"
           >
-            Update
+            {t("Update")}
             {/* {updateLoading && (
               <MoonLoader
                 color="#ffffff"
@@ -710,9 +710,9 @@ export default function EmployeeDetails() {
         aria-describedby="modal-modal-description"
       >
         <DialogContent className="flex flex-col items-center gap-16">
-          <p className="text-xl font-semibold">Are you sure?</p>
+          <p className="text-xl font-semibold">{t("AreYouSure?")}</p>
           <p>
-            You want to delete salary item{" "}
+            {t("YouWantToDeleteSalaryItem")}{" "}
             <span className="font-semibold">{confirmBoxData?.name}</span>
           </p>
           <div className="flex gap-4">
@@ -724,7 +724,7 @@ export default function EmployeeDetails() {
               variant="contained"
               color="secondary"
             >
-              Confirm
+              {t("Confirm")}
             </Button>
             <Button
               onClick={handleCloseModal}
@@ -732,7 +732,7 @@ export default function EmployeeDetails() {
               variant="contained"
               color="error"
             >
-              Cancel
+              {t("Cancel")}
             </Button>
           </div>
         </DialogContent>

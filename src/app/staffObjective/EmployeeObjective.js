@@ -142,7 +142,7 @@ export default function EmployeeObjective() {
         maxWidth="md"
       >
         <DialogTitle id="alert-dialog-title">
-          Review for{" "}
+          {t("ReviewFor")}{" "}
           <span className="text-navy font-semibold">
             {objective?.employee_name}
           </span>
@@ -151,36 +151,36 @@ export default function EmployeeObjective() {
           <p className="text-xl">
             {" "}
             <span className="text-navy font-semibold">
-              Date of review:
+             {t("DateOfReview")}:
             </span>{" "}
             {objective?.review_data}
           </p>
           <p className="text-xl">
             {" "}
-            <span className="text-navy font-semibold">Reviewer:</span>{" "}
+            <span className="text-navy font-semibold">{t("ReViewer")}:</span>{" "}
             {objective?.review_bye}
           </p>
           <p className="text-xl">
-            <span className="text-navy font-semibold">Meeting details:</span>{" "}
+            <span className="text-navy font-semibold">{t("MeetingDetails")}:</span>{" "}
             {objective?.meeting_details}
           </p>
           <p className="text-xl">
             {" "}
-            <span className="text-navy font-semibold">Notes:</span>{" "}
+            <span className="text-navy font-semibold">{t("Notes")}:</span>{" "}
             {objective?.official_review_notes}
           </p>
           <p className="text-xl">
             {" "}
             <span className="text-navy font-semibold">
-              Official review:
+              {t("OfficialReview")}:
             </span>{" "}
             {objective?.review_notes}
           </p>
-          <p className="text-xl text-navy font-semibold">Review document:</p>
+          <p className="text-xl text-navy font-semibold">{t("ReviewDocument")}:</p>
           <div className="flex gap-5 items-center">
             <img src={adobe} className="h-[30px]" />
             <Link to={objective?.review_document} target="_blank" className="px-8 py-4 rounded-full">
-              Click to view
+              {t("ClickToView")}
             </Link>
           </div>
         </DialogContent>
@@ -191,7 +191,7 @@ export default function EmployeeObjective() {
             variant="contained"
             color="error"
           >
-            Close
+            {t("Close")}
           </Button>
         </DialogActions>
       </Dialog>

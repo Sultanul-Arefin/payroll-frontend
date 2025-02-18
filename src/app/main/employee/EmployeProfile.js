@@ -189,7 +189,7 @@ export default function EmployeeDetails() {
                 <Link
                   to={`/company/profile-review/${employee?.id}`}
                 >
-                  <Button variant="contained" color="secondary" size="small">Review</Button>
+                  <Button variant="contained" color="secondary" size="small">{t("Review")}</Button>
                 </Link>
               </Paper>
               <Paper className="p-24 flex flex-col gap-5">

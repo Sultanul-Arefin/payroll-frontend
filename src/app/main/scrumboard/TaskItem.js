@@ -268,7 +268,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                     <MenuItem className="p-8">
                       <p onClick={() => handleOpenChangePosition(d.id)}>
                         <ChangeCircleIcon className="mr-5 text-gray-500" />
-                        Change Position
+                        {t("ChangePosition")}
                       </p>
                     </MenuItem>
                   </Popover>
@@ -389,16 +389,16 @@ export default function TaskItem({ d, i, id, refetch, data }) {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-          <p className="text-xl font-semibold mb-12">Change column position</p>
+          <p className="text-xl font-semibold mb-12">{t("ChangeColumnPosition")}</p>
           <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
-              Select Position
+              {t("SelectPosition")}
             </InputLabel>
             <Select
               labelId="demo-simple-select-label"
               id="demo-simple-select"
               value={targetColumnId}
-              label="Select Position"
+              label={t("SelectPosition")}
               onChange={(e) => setTargetColumnId(e.target.value)}
             >
               {data?.data
@@ -416,14 +416,14 @@ export default function TaskItem({ d, i, id, refetch, data }) {
               variant="contained"
               color="secondary"
             >
-              Save
+              {t("Save")}
             </Button>
             <Button
               onClick={handleCloseChangePosition}
               variant="contained"
               color="error"
             >
-              Close
+              {t("Close")}
             </Button>
           </div>
         </Box>

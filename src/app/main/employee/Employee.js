@@ -391,7 +391,7 @@ export default function Employee() {
               variant="contained"
               className="bg-navy text-white hover:text-blue"
             >
-              Prev
+              {t("Prev")}
             </Button>
             <Button
               disabled={!paginationMeta.next_cursor}
@@ -399,15 +399,15 @@ export default function Employee() {
               variant="contained"
               className="bg-navy text-white hover:text-blue"
             >
-              Next
+              {t("Next")}
             </Button>
             <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
-              <InputLabel id="demo-simple-select-label">Per Page</InputLabel>
+              <InputLabel id="demo-simple-select-label">{t("PerPage")}</InputLabel>
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
                 value={perPage}
-                label="Per Page"
+                label={t("PerPage")}
                 onChange={(e) => setPerPage(e.target.value)}
               >
                 <MenuItem value={5}>5</MenuItem>
@@ -444,7 +444,7 @@ export default function Employee() {
             </>
           ) : (
             <Typography className="text-center text-xl text-red">
-              No logs found
+              {t("NoLogsFound")}
             </Typography>
           )}
         </Box>

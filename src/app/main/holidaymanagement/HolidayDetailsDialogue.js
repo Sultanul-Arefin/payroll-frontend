@@ -142,7 +142,7 @@ export default function HolidayDetailsDialogue({
                 onChange={(e) => setLeaveMessage(e.target.value)}
                 fullWidth
                 multiline
-                placeholder="Message is Required!"
+                placeholder={t("EnterMessage")}
                 rows={4}
               />
             </div>

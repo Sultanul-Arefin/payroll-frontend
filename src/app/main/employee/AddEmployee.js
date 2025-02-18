@@ -631,8 +631,8 @@ export default function AddEmployee() {
                     label={t("SelectGender")}
                     required
                   >
-                    <MenuItem value={0}>Female</MenuItem>
-                    <MenuItem value={1}>Male</MenuItem>
+                    <MenuItem value={0}>{t("Female")}</MenuItem>
+                    <MenuItem value={1}>{t("Male")}</MenuItem>
                   </Select>
                 </FormControl>
                 <TextField

@@ -16,8 +16,10 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 
 export default function DepartmentWiseReport() {
+  const{t}=useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [loader, setLoader] = useState(false);
   const [reports, setReports] = useState([]);
@@ -119,16 +121,16 @@ export default function DepartmentWiseReport() {
       <div className="md:flex justify-center">
         <Paper className="flex flex-col md:w-1/3 gap-12 p-24 rounded-xl">
           <h2 className="text-xl font-semibold text-navy">
-            Department wise report
+            {t("DepartmentWiseReport")}
           </h2>
           <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
-              Select Department
+              {t("SelectDepartment")}
             </InputLabel>
             <Select
               labelId="department-label"
               id="department_id"
-              label="Select Department"
+              label={t("SelectDepartment")}
               onChange={(e) => setDepartment(e.target.value)}
             >
               {departments.map((e, i) => (
@@ -139,7 +141,7 @@ export default function DepartmentWiseReport() {
             </Select>
           </FormControl>
           <FormControl fullWidth>
-            <InputLabel id="month-label">Select Month</InputLabel>
+            <InputLabel id="month-label">{t("SelectMonth")}</InputLabel>
             <Select
               labelId="month-label"
               id="month_id"
@@ -162,23 +164,23 @@ export default function DepartmentWiseReport() {
         <>
           {reports?.length === 0 ? (
             <p className="mt-24 text-xl font-semibold text-red text-center">
-              Search with Department and Month
+              {t("SearchWithDepartmentAndMonth")}
             </p>
           ) : (
             <>
               <h2 className="text-xl font-semibold text-navy mt-24">
-                Employee List
+                {t("EmployeeList")}
               </h2>
               <TableContainer component={Paper} className="mt-12">
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHead className="bg-navy">
                     <TableRow>
-                      <TableCell className="text-white">Months</TableCell>
+                      <TableCell className="text-white">{t("Months")}</TableCell>
                       <TableCell className="text-white">
-                        Employee Name
+                        {t("EmployeeName")}
                       </TableCell>
-                      <TableCell className="text-white">Department</TableCell>
-                      <TableCell className="text-white">Action</TableCell>
+                      <TableCell className="text-white">{t("Department")}</TableCell>
+                      <TableCell className="text-white">{t("Action")}</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -199,13 +201,13 @@ export default function DepartmentWiseReport() {
                           {r.employee_payslip_type === 2 ? (
                             <Link to={`/payroll/french-payslip/${r.id}`}>
                               <Button variant="contained" color="info">
-                                View
+                                {t("View")}
                               </Button>
                             </Link>
                           ) : (
                             <Link to={`/payroll/view-payslip/${r.id}`}>
                               <Button variant="contained" color="info">
-                                View
+                              {t("View")}
                               </Button>
                             </Link>
                           )}
