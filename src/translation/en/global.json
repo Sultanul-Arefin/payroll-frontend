@@ -664,6 +664,8 @@
   "InProgress":"In Progress",
   "Edited":"Edited",
   "ToPay":"To pay",
-  "HolidayCalendar":"Holiday Calendar"
+  "HolidayCalendar":"Holiday Calendar",
+  "AttestationLetter":"Attestation Letter",
+  "TerminationLetter":"Termination Letter"
   
 }

@@ -3,8 +3,10 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 
 export default function TerminateEmployee() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -66,7 +68,7 @@ export default function TerminateEmployee() {
             view === 1 && "bg-navy text-white"
           }`}
         >
-          Attestation Letter
+          {t("AttestationLetter")}
         </button>
         <button
           onClick={() => setView(2)}
@@ -74,7 +76,7 @@ export default function TerminateEmployee() {
             view === 2 && "bg-navy text-white"
           }`}
         >
-          Termination Letter
+          {t("TerminationLetter")}
         </button>
       </section>
       {error !== null ? (
