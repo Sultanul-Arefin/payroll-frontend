@@ -9,8 +9,10 @@ import _ from "@lodash";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Avatar, AvatarGroup, Button, Popover } from "@mui/material";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 function ProjectItem({ board, setStatus }) {
+  const{t}=useTranslation();
   const [anchorEl, setAnchorEl] = React.useState(null);
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -85,30 +87,30 @@ function ProjectItem({ board, setStatus }) {
                 {board?.status === "processing" && (
                   <>
                     <Button onClick={() => handleUpdateStatus(1)}>
-                      Completed
+                      {t("Completed")}
                     </Button>
                     <Button onClick={() => handleUpdateStatus(0)}>
-                      Cancelled
+                      {t("Cancelled")}
                     </Button>
                   </>
                 )}
                 {board?.status === "completed" && (
                   <>
                     <Button onClick={() => handleUpdateStatus(2)}>
-                      Processing
+                      {t("Processing")}
                     </Button>
                     <Button onClick={() => handleUpdateStatus(0)}>
-                      Cancelled
+                      {t("Cancelled")}
                     </Button>
                   </>
                 )}
                 {board?.status === "cancelled" && (
                   <>
                     <Button onClick={() => handleUpdateStatus(2)}>
-                      Processing
+                      {t("Processing")}
                     </Button>
                     <Button onClick={() => handleUpdateStatus(1)}>
-                      Completed
+                      {t("Completed")}
                     </Button>
                   </>
                 )}
@@ -163,7 +165,7 @@ function ProjectItem({ board, setStatus }) {
         )}
 
         <div className="flex items-center mt-24 text-md font-md">
-          <Typography color="text.secondary">Edited:</Typography>
+          <Typography color="text.secondary">{t("Edited")}:</Typography>
           <Typography className="mx-4 truncate">{board.last_update}</Typography>
         </div>
       </Link>

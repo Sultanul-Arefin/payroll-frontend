@@ -3,8 +3,10 @@ import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import { Paper } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function HomeCalendar() {
+  const{t}=useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
   // const [loading, setLoading] = useState(false);
@@ -49,7 +51,7 @@ export default function HomeCalendar() {
   );
   return (
     <div className="flex flex-col">
-      <p className="font-semibold text-[24px] my-16">Holiday Calendar</p>
+      <p className="font-semibold text-[24px] my-16">{t("HolidayCalendar")}</p>
       <Paper className="p-24">
         <FullCalendar
           plugins={[dayGridPlugin]}

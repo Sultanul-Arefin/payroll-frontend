@@ -578,7 +578,7 @@ export default function CreatePayslipItems() {
           {serviceId === 8 && (
             <TextField
               className=""
-              label="Employee Deductions"
+              label={t("EmployeeDeductions")}
               name="employee_deduction"
               fullWidth
               onChange={(e) => setEmployeeDeduction(e.target.value)}

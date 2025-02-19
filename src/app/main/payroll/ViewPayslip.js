@@ -78,7 +78,7 @@ export default function ViewPayslip() {
                     </td>
                     <td className="text-white text-sm text-center p-6">{t("Rate")}</td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("RFixedPayDetails")}
+                    {t("FixedPayDetails")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
                     {t("AdditionalPay")}
@@ -166,7 +166,7 @@ export default function ViewPayslip() {
                   ))}
                   <tr className="bg-blue-gray-A700">
                     <td className="p-6 text-white text-sm text-center">
-                      Total
+                      {t("Total")}
                     </td>
                     <td className="p-6 text-white text-sm text-center border-l-2"></td>
                     <td className="p-6 text-white text-sm text-center border-l-2"></td>

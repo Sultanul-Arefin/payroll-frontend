@@ -87,7 +87,7 @@ export default function FrenchPayslip() {
                       {t("ToBeDeducted")}
                     </td>
                     <td className="text-white text-normal text-center">
-                     {t("APayer")}
+                     {t("ToPay")}
                     </td>
                     <td
                       colSpan={3}

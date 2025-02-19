@@ -21,6 +21,7 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import FitbitIcon from "@mui/icons-material/Fitbit";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import { Delete } from "@mui/icons-material";
+import { useTranslation } from "react-i18next";
 
 export default function TaskDetailsModal({
   taskDetails,
@@ -29,6 +30,7 @@ export default function TaskDetailsModal({
   refetch,
 }) {
   const [selectedIDs, setSelectedIDs] = useState([]);
+  const{t}=useTranslation();
   const [attachment, setAttachment] = useState("");
   const [attachments, setAttachments] = useState([]);
 
@@ -376,12 +378,12 @@ export default function TaskDetailsModal({
             >
               <div className="flex justify-between items-center">
                 <Typography className="font-semibold text-xl mx-8">
-                  {taskDetails.task_title} Details
+                  {taskDetails.task_title} {t("Details")}
                 </Typography>
                 <div className="flex items-center gap-6">
                   <p className="flex font-semibold gap-2 items-center">
                     <FitbitIcon className="text-navy" />
-                    Status
+                    {t("Status")}
                   </p>
                   <FormControl fullWidth>
                     <Select
@@ -402,7 +404,7 @@ export default function TaskDetailsModal({
               <div className="flex justify-end">
                 <div className="flex items-center gap-6">
                   <p className="flex font-semibold gap-2 items-center">
-                    Percentage
+                    {t("Percentage")}
                   </p>
                   <FormControl fullWidth>
                     <Select
@@ -422,13 +424,13 @@ export default function TaskDetailsModal({
               </div>
               <TextField
                 name="task_title"
-                label="Title"
+                label={t("Title")}
                 defaultValue={taskDetails.task_title}
                 fullWidth
               />
               <TextField
                 name="task_description"
-                label="Description"
+                label={t("Description")}
                 defaultValue={taskDetails.task_description}
                 multiline
                 rows={4}
@@ -437,7 +439,7 @@ export default function TaskDetailsModal({
               <div className="flex items-center">
                 <FuseSvgIcon size={20}>heroicons-outline:users</FuseSvgIcon>
                 <Typography className="font-semibold text-16 mx-8">
-                  Members
+                  {t("Members")}
                 </Typography>
               </div>
               <Autocomplete
@@ -450,20 +452,20 @@ export default function TaskDetailsModal({
                 renderInput={(params) => (
                   <TextField
                     {...params}
-                    label="Select Members"
-                    placeholder="Select Members"
+                    label={t("SelectMembers")}
+                    placeholder={t("SelectMembers")}
                   />
                 )}
               />
               <div className="flex items-center">
                 <FuseSvgIcon size={20}>heroicons-outline:clock</FuseSvgIcon>
                 <Typography className="font-semibold text-16 mx-8">
-                  Project Time
+                  {t("ProjectTime")}
                 </Typography>
               </div>
               <div className="grid grid-cols-2 gap-8">
                 <div className="w-full">
-                  <p className="mb-4">Enter Start date</p>
+                  <p className="mb-4">{t("EnterStartDate")}</p>
                   <TextField
                     type="date"
                     inputProps={{
@@ -476,7 +478,7 @@ export default function TaskDetailsModal({
                   />
                 </div>
                 <div className="w-full">
-                  <p className="mb-4">Enter End date</p>
+                  <p className="mb-4">{t("EnterEndDate")}</p>
                   <TextField
                     type="date"
                     name="end_date_time"
@@ -489,13 +491,13 @@ export default function TaskDetailsModal({
                   />
                 </div>
                 <div className="w-full">
-                  <p className="mb-4">Estimated Time (Hour)</p>
+                  <p className="mb-4">{t("EstimatedTime(Hour)")}</p>
                   <TextField
                     type="number"
                     name="estimation_hour"
                     defaultValue={taskDetails.estimation_hour}
                     fullWidth
-                    placeholder="Ex: Write in hour"
+                    placeholder={t("ExWriteInHour")}
                   />
                 </div>
               </div>
@@ -506,7 +508,7 @@ export default function TaskDetailsModal({
                 size="small"
                 className="w-fit"
               >
-                Update
+                {t("Update")}
               </Button>
             </form>
             {/* add file  */}
@@ -514,7 +516,7 @@ export default function TaskDetailsModal({
               <div className="flex items-center">
                 <AttachmentIcon />
                 <Typography className="font-semibold text-16 mx-8">
-                  Add Attachment
+                  {t("AddAttachment")}
                 </Typography>
               </div>
               <div>
@@ -534,12 +536,12 @@ export default function TaskDetailsModal({
                 className="w-fit"
                 disabled={attachment === ""}
               >
-                Upload
+                {t("Upload")}
               </Button>
               {attachments?.length > 0 && (
                 <div>
                   <Typography className="font-semibold text-16 mx-8">
-                    Attachments
+                    {t("Attachments")}
                   </Typography>
                   <div className="mt-8 flex flex-wrap gap-4">
                     {attachments?.map((a, i) => (
@@ -574,7 +576,7 @@ export default function TaskDetailsModal({
               <div className="flex items-center">
                 <FuseSvgIcon size={20}>heroicons-outline:chat-alt</FuseSvgIcon>
                 <Typography className="font-semibold text-16 mx-8">
-                  Comment
+                  {t("Comment")}
                 </Typography>
               </div>
               <div className="flex flex-col items-start flex-1 mt-16">
@@ -584,7 +586,7 @@ export default function TaskDetailsModal({
                   onChange={(e) => setComment(e.target.value)}
                   row={3}
                   variant="outlined"
-                  label="Add comment"
+                  label={t("AddComment")}
                 />
 
                 <Button
@@ -595,7 +597,7 @@ export default function TaskDetailsModal({
                   size="small"
                   onClick={addComment}
                 >
-                  Comment
+                  {t("Comment")}
                 </Button>
               </div>
               <div className="flex items-center">
@@ -603,7 +605,7 @@ export default function TaskDetailsModal({
                   heroicons-outline:clipboard-list
                 </FuseSvgIcon>
                 <Typography className="font-semibold text-16 mx-8">
-                  Activity
+                {t("Activity")} 
                 </Typography>
               </div>
               {taskDetails.task_comment?.map((tc, i) => (

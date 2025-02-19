@@ -625,23 +625,45 @@
   "EmployeePayslip(FRENCH)":"EMPLOYEE PAYSLIP (FRENCH)",
   "PayrollElements":"Payroll elements",
   "ToBeDeducted":"To be deducted",
-  "APayer":"A payer",
   "EmployerContributions":"Employer contributions",
   "GrossPayBeforeTax":"Gross Pay Before Tax",
   "GrossPayAfterTax":"Gross Pay After Tax",
   "PlusNonTaxableAllowances":"Plus Non Taxable Allowances",
   "TotalSocial&OtherDeduction":"Total Social & Other Deduction",
-  "FrenchNote":"In your interest, and to help you assert your rights, keep this pay slip without limitation of duration.Additional information"
-
-  
-
-
-
-
-  
-
- 
-
-
+  "FrenchNote":"In your interest, and to help you assert your rights, keep this pay slip without limitation of duration.Additional information",
+  "Review":"Review",
+  "EmployeeDeductions":"Employee Deductions",
+  "NoLogsFound":"No logs found",
+  "ReviewFor":"Review for",
+  "DateOfReview":"Date of review",
+  "ReViewer":"Reviewer",
+  "Notes":"Notes",
+  "ClickToView":"Click to view",
+  "DepartmentWiseReport":"Department wise report",
+  "SearchWithDepartmentAndMonth":"Search with Department and Month",
+  "EmployeeList":"Employee List",
+  "Months":"Months",
+  "Members":"Members",
+  "SelectMembers":"Select Members",
+  "ProjectTime":"Project Time",
+  "EnterStartDate":"Enter Start date",
+  "EnterEndDate":"Enter End date",
+  "EstimatedTime(Hour)":"Estimated Time (Hour)",
+  "AddAttachment":"Add Attachment",
+  "Attachments":"Attachments",
+  "Comment":"Comment",
+  "AddComment":"Add comment",
+  "Activity":"Activity",
+  "ChangePosition":"Change Position",
+  "EndTime":"End Time",
+  "ChangeColumnPosition":"Change column position",
+  "SelectPosition":"Select Position",
+  "ExWriteInHour":"Ex: Write in hour",
+  "Comments":"Comments",
+  "Backlog":"Backlog",
+  "InProgress":"In Progress",
+  "Edited":"Edited",
+  "ToPay":"To pay",
+  "HolidayCalendar":"Holiday Calendar"
   
 }

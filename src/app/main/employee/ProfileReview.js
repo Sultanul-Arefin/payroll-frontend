@@ -1273,8 +1273,8 @@ export default function ProfileReview() {
                   >
                     <MenuItem value={1}>{t("Universal")}</MenuItem>
                     <MenuItem value={2}>{t("French")}</MenuItem>
-                    <MenuItem value={3}>{t("French")}</MenuItem>
-                    <MenuItem value={4}>{t("UK")}</MenuItem>
+                    <MenuItem value={3}>{t("UK")}</MenuItem>
+                    <MenuItem value={4}>{t("USA")}</MenuItem>
                     <MenuItem value={5}>{t("India")}</MenuItem>
                   </Select>
                 </FormControl>

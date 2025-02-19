@@ -268,7 +268,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                     <MenuItem className="p-8">
                       <p onClick={() => handleOpenChangePosition(d.id)}>
                         <ChangeCircleIcon className="mr-5 text-gray-500" />
-                        Change Position
+                        {t("ChangePosition")}
                       </p>
                     </MenuItem>
                   </Popover>
@@ -277,8 +277,8 @@ export default function TaskItem({ d, i, id, refetch, data }) {
             </div>
             {d.tasks.length > 0 && (
               <div className="p-8">
-                {d.tasks.map((t, i) => (
-                  <Draggable key={t.id} draggableId={`${t.id}`} index={i}>
+                {d.tasks.map((task, i) => (
+                  <Draggable key={task.id} draggableId={`${task.id}`} index={i}>
                     {(draggableProvided) => (
                       <Card
                         className="p-8 mt-8 flex flex-col gap-8"
@@ -288,37 +288,37 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                       >
                         <div className="flex justify-between">
                           <p className="p-8 bg-gray-200 rounded w-fit">
-                            #{t.id}
+                            #{task.id}
                           </p>
                           <p className="p-8 bg-navy text-white rounded w-fit">
-                            {t.status === 0 && "Backlog"}
-                            {t.status === 1 && "Completed"}
-                            {t.status === 2 && "In Progress"}
-                            {t.status === 3 && "Cancelled"}
+                            {task.status === 0 && t("Backlog")}
+                            {task.status === 1 && t("Completed")}
+                            {task.status === 2 && t("InProgress")}
+                            {task.status === 3 && t("Cancelled")}
                           </p>
                         </div>
-                        <p className="font-semibold">Title: {t.task_title}</p>
-                        <p>End Time: {t.end_date_time}</p>
+                        <p className="font-semibold">{t("Title")}: {task.task_title}</p>
+                        <p>{t("EndTime")}: {task.end_date_time}</p>
                         <div className="flex gap-8 items-center">
                           <p>
                             {" "}
                             <AccessTimeIcon className="text-red-500" />{" "}
-                            {t.estimation_hour} Hours
+                            {task.estimation_hour} {t("Hours")}
                           </p>
                           <p>
                             {" "}
                             <CommentIcon className="text-navy" />{" "}
-                            {t.total_comments} Comments
+                            {task.total_comments} {t("Comments")}
                           </p>
                         </div>
                         <Button
                           className="flex gap-2 mt-8"
                           variant="contained"
                           size="small"
-                          onClick={() => handleDialogueOpen(t)}
+                          onClick={() => handleDialogueOpen(task)}
                         >
                           <VisibilityIcon className="text-gray-400 cursor-pointer" />
-                          Details
+                          {t("Details")}
                         </Button>
                         <TaskDetailsModal
                           taskDetails={taskDetails}
@@ -389,16 +389,16 @@ export default function TaskItem({ d, i, id, refetch, data }) {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-          <p className="text-xl font-semibold mb-12">Change column position</p>
+          <p className="text-xl font-semibold mb-12">{t("ChangeColumnPosition")}</p>
           <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
-              Select Position
+              {t("SelectPosition")}
             </InputLabel>
             <Select
               labelId="demo-simple-select-label"
               id="demo-simple-select"
               value={targetColumnId}
-              label="Select Position"
+              label={t("SelectPosition")}
               onChange={(e) => setTargetColumnId(e.target.value)}
             >
               {data?.data
@@ -416,14 +416,14 @@ export default function TaskItem({ d, i, id, refetch, data }) {
               variant="contained"
               color="secondary"
             >
-              Save
+              {t("Save")}
             </Button>
             <Button
               onClick={handleCloseChangePosition}
               variant="contained"
               color="error"
             >
-              Close
+              {t("Close")}
             </Button>
           </div>
         </Box>

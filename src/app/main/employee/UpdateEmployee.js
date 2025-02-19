@@ -726,8 +726,8 @@ export default function UpdateEmployee() {
                       id="gender"
                       label={t("SelectGender")}
                     >
-                      <MenuItem value={0}>Female</MenuItem>
-                      <MenuItem value={1}>Male</MenuItem>
+                      <MenuItem value={0}>{t("Female")}</MenuItem>
+                      <MenuItem value={1}>{t("Male")}</MenuItem>
                     </Select>
                   </FormControl>
                   <TextField
@@ -776,7 +776,7 @@ export default function UpdateEmployee() {
                       renderInput={(params) => (
                         <TextField
                           {...params}
-                          label="Select Country"
+                          label={t("SelectCountry")}
                           InputProps={{
                             ...params.InputProps,
                             type: "search",
@@ -1198,12 +1198,12 @@ export default function UpdateEmployee() {
                 </FormControl>
                 <FormControl fullWidth>
                   <InputLabel id="department-label">
-                    {"Select Payslip Type"}
+                  {t("SelectPayslipType")}
                   </InputLabel>
                   <Select
                     labelId="department-label"
                     id="department_id"
-                    label={"Select Payslip Type"}
+                    label={t("SelectPayslipType")}
                     defaultValue={
                       employee?.employee_type
                         ? employee?.employee_type
@@ -1211,10 +1211,10 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setEmployeeType(e.target.value)}
                   >
-                    <MenuItem value={"1"}>Full Time</MenuItem>
-                    <MenuItem value={"2"}>Part Time</MenuItem>
-                    <MenuItem value={"3"}>Flexible Time</MenuItem>
-                    <MenuItem value={"4"}>Contractual</MenuItem>
+                    <MenuItem value={"1"}>{t("FullTime")}</MenuItem>
+                    <MenuItem value={"2"}>{t("PartTime")}</MenuItem>
+                    <MenuItem value={"3"}>{t("FlexibleTime")}</MenuItem>
+                    <MenuItem value={"4"}>{t("Contractual")}</MenuItem>
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
@@ -1236,7 +1236,7 @@ export default function UpdateEmployee() {
                   </Select>
                 </FormControl>
                 <FormControl fullWidth>
-                  <InputLabel id="assign-label">Line Manager</InputLabel>
+                  <InputLabel id="assign-label">{t("LineManager")}</InputLabel>
                   <Select
                     value={assign}
                     onChange={(e) => setAssign(e.target.value)}
@@ -1264,16 +1264,16 @@ export default function UpdateEmployee() {
                     label={t("PayslipType")}
                     required
                   >
-                    <MenuItem value={1}>Universal</MenuItem>
-                    <MenuItem value={2}>French</MenuItem>
-                    <MenuItem value={3}>UK</MenuItem>
-                    <MenuItem value={4}>USA</MenuItem>
-                    <MenuItem value={5}>India</MenuItem>
+                    <MenuItem value={1}>{t("Universal")}</MenuItem>
+                    <MenuItem value={2}>{t("French")}</MenuItem>
+                    <MenuItem value={3}>{t("UK")}</MenuItem>
+                    <MenuItem value={4}>{t("USA")}</MenuItem>
+                    <MenuItem value={5}>{t("India")}</MenuItem>
                   </Select>
                 </FormControl>
 
                 <FormControl fullWidth>
-                  <InputLabel id="attendance-label">Attendance Type</InputLabel>
+                  <InputLabel id="attendance-label">{t("AttendanceType")}</InputLabel>
                   <Select
                     defaultValue={
                       attendanceType
@@ -1284,11 +1284,11 @@ export default function UpdateEmployee() {
                     labelId="attendance-label"
                     name="attendance"
                     id="attendance"
-                    label="Attendance Type"
+                    label={t("AttendanceType")}
                     required
                   >
-                    <MenuItem value={1}>Web</MenuItem>
-                    <MenuItem value={2}>Machine</MenuItem>
+                    <MenuItem value={1}>{t("Web")}</MenuItem>
+                    <MenuItem value={2}>{t("Machine")}</MenuItem>
                   </Select>
                 </FormControl>
               </div>
@@ -1361,7 +1361,7 @@ export default function UpdateEmployee() {
                   </div>
                   {fixed && (
                     <TextField
-                      label="Enter Amount"
+                      label={t("EnterAmount")}
                       className="w-full sm:w-1/2"
                       value={wages}
                       onChange={(e) => setWages(e.target.value)}
