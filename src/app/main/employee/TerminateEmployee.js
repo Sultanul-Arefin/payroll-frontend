@@ -88,25 +88,29 @@ export default function TerminateEmployee() {
               {view === 1 ? (
                 <section>
                   <p className="text-xl font-semibold text-center mt-24">
-                    Attestation Of Employee Paul Jonson
+                    Attestation Of Employee {attestationLetter?.employee_name}
                   </p>
                   <p className="mt-24 font-semibold">
                     Date: {attestationLetter?.date}
                   </p>
                   <p className="font-semibold mt-12">Dear Sir/Madam,</p>
                   <p className="my-12">
-                    We hereby attest that {attestationLetter?.employee_name} was
-                    employeed by the BFIN SASU from{" "}
-                    {attestationLetter?.joining_date} to{" "}
-                    {attestationLetter?.termination_date} as{" "}
-                    {attestationLetter?.designation}. And confirmed Paul Jonson
-                    contractual release on the{" "}
-                    {attestationLetter?.termination_date}.
+                    We hereby attest that{" "}
+                    <b>{attestationLetter?.employee_name}</b> was employeed by
+                    the <b>{attestationLetter?.company_name}</b> from{" "}
+                    <b>{attestationLetter?.joining_date}</b> to{" "}
+                    <b>{attestationLetter?.termination_date}</b> as{" "}
+                    <b>{attestationLetter?.designation}</b>. And confirmed{" "}
+                    <b>{attestationLetter?.employee_name}</b> contractual
+                    release on the <b>{attestationLetter?.termination_date}</b>.
                   </p>
-                  <p className="font-semibold">Your Faithfully,</p>
-                  <p className="font-semibold mt-12">Paul Jonson</p>
+                  <p className="font-semibold">Regards,</p>
+                  <p className="font-semibold mt-12">
+                    {attestationLetter?.company_name}
+                  </p>
                   <p className="text-xl font-semibold text-center mt-24">
-                    Attestation of payslip history for BFIN SASU from{" "}
+                    Attestation of payslip history for{" "}
+                    {attestationLetter?.company_name} from{" "}
                     {attestationLetter?.joining_date} to{" "}
                     {attestationLetter?.termination_date}
                   </p>
@@ -197,15 +201,16 @@ export default function TerminateEmployee() {
               ) : (
                 <section>
                   <p className="text-xl text-center font-semibold mt-24">
-                    Termination Of Employee {terminationLetter?.contacted_name}
+                    Termination Of Employee {attestationLetter?.employee_name}
                   </p>
                   <p className="font-semibold mt-24">
                     Date: {terminationLetter?.date}
                   </p>
                   <p className="font-semibold mt-12">Dear Sir/Madam,</p>
                   <p className="mt-24">
-                    This letter constitutes as notification of the termination
-                    Paul Jonson effective as of the {terminationLetter?.date}
+                    This letter constitutes as notification of the termination{" "}
+                    <b>{attestationLetter?.employee_name}</b> effective as of
+                    the <b>{terminationLetter?.date}</b>
                   </p>
                   <p className="mt-24">
                     This termination notification is in accordance with the
@@ -219,8 +224,7 @@ export default function TerminateEmployee() {
                   <p className="mt-24">
                     Please confirm receipt of this letter by way of reply. If
                     you have any questions, do get in touch. I can be contacted
-                    by email
-                    {terminationLetter?.contacted_email}
+                    by email <b>{terminationLetter?.contacted_email}</b>
                   </p>
                   <p className="mt-24">
                     Thank you in advance for your cooperation.
