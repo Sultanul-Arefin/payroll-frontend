@@ -57,6 +57,7 @@ export default function PayslipSetupDocs() {
         },
         t("AutoPayslipTipsAndTricks3"),
       ],
+      
     },
   };
 
@@ -112,7 +113,7 @@ export default function PayslipSetupDocs() {
         ))}
       </ul>
       <p className="italic mt-8 mb-16">
-        {t("Note: Here is the payslip calculation based on general guidelines. Users can modify it according to their company rules and regulations.")}
+        {t("AutoPayslipCalculationDescription8")}
       </p>
 
       {/* Tips and Tricks Section */}
