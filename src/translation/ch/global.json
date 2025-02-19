@@ -659,5 +659,10 @@
   "ExWriteInHour": "例如：填写小时",
   "BranchName": "分支名称",
   "LinkName": "Ftp 用户名",
-  "LinkPassword": "Ftp 密码"
+  "LinkPassword": "Ftp 密码",
+  "Comments": "评论",
+  "Backlog": "待办事项",
+  "InProgress": "进行中",
+  "Edited": "已编辑",
+  "ToPay": "待付款"
 }

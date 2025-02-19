@@ -658,5 +658,10 @@
   "ExWriteInHour": "Ex: Write in Hour",
   "BranchName": "Branch Name",
   "LinkName": "FTP Username",
-  "LinkPassword": "FTP Password"
+  "LinkPassword": "FTP Password",
+  "Comments": "Comments",
+  "Backlog": "Backlog",
+  "InProgress": "In Progress",
+  "Edited": "Edited",
+   "ToPay": "To pay"
 }

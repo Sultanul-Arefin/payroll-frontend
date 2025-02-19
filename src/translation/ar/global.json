@@ -659,5 +659,10 @@
   "ExWriteInHour": "على سبيل المثال: اكتب بالساعة",
   "BranchName": "اسم الفرع",
   "LinkName": "اسم مستخدم Ftp",
-  "LinkPassword": "كلمة مرور Ftp"
+  "LinkPassword": "كلمة مرور Ftp",
+  "Comments": "التعليقات",
+  "Backlog": "التأخير",
+  "InProgress": "قيد التنفيذ",
+  "Edited": "محرر",
+  "ToPay": "للدفع"
 }

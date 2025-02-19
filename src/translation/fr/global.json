@@ -622,7 +622,7 @@
   "EmployeePayslip(FRENCH)": "BULLETIN DE SALAIRE DE L'EMPLOYÉ (FRANÇAIS)",
   "PayrollElements": "Éléments de la paie",
   "ToBeDeducted": "À déduire",
-  "APayer": "Un payeur",
+  "ToPay": "A payer",
   "EmployerContributions": "Contributions de l'employeur",
   "GrossPayBeforeTax": "Salaire brut avant impôts",
   "GrossPayAfterTax": "Salaire brut après impôts",
@@ -659,5 +659,9 @@
   "ExWriteInHour": "Ex : Écrire en heure",
   "BranchName": "Nom de la succursale",
   "LinkName": "Nom d'utilisateur FTP",
-  "LinkPassword": "Mot de passe FTP"
+  "LinkPassword": "Mot de passe FTP",
+  "Comments": "Commentaires",
+  "Backlog": "Arriéré",
+  "InProgress": "En Cours",
+  "Edited": "Édité"
 }

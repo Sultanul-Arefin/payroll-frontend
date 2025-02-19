@@ -659,5 +659,10 @@
   "ExWriteInHour": "Örnek: Saat olarak yazın",
   "BranchName": "Şube Adı",
   "LinkName": "Ftp Kullanıcı Adı",
-  "LinkPassword": "Ftp Şifresi"
+  "LinkPassword": "Ftp Şifresi",
+  "Comments": "Yorumlar",
+  "Backlog": "Biriken işler",
+  "InProgress": "Devam Ediyor",
+  "Edited": "Düzenlendi",
+  "ToPay": "Ödenecek"
 }

@@ -660,7 +660,12 @@
   "EndTime": "সমাপ্তির সময়",
   "ChangeColumnPosition": "কলাম অবস্থান পরিবর্তন করুন",
   "SelectPosition": "অবস্থান নির্বাচন করুন",
-  "ExWriteInHour": "উদাহরণ: ঘণ্টায় লিখুন"
+  "ExWriteInHour": "উদাহরণ: ঘণ্টায় লিখুন",
+  "Comments": "মন্তব্য",
+  "Backlog": "ব্যাকলগ",
+  "InProgress": "চলমান",
+  "Edited": "সম্পাদিত",
+  "ToPay": "পেমেন্ট করতে হবে"
   
 
 }

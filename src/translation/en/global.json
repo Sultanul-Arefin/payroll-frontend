@@ -625,7 +625,6 @@
   "EmployeePayslip(FRENCH)":"EMPLOYEE PAYSLIP (FRENCH)",
   "PayrollElements":"Payroll elements",
   "ToBeDeducted":"To be deducted",
-  "APayer":"A payer",
   "EmployerContributions":"Employer contributions",
   "GrossPayBeforeTax":"Gross Pay Before Tax",
   "GrossPayAfterTax":"Gross Pay After Tax",
@@ -659,11 +658,12 @@
   "EndTime":"End Time",
   "ChangeColumnPosition":"Change column position",
   "SelectPosition":"Select Position",
-  "ExWriteInHour":"Ex: Write in hour"
-
-
-  
-  
-
+  "ExWriteInHour":"Ex: Write in hour",
+  "Comments":"Comments",
+  "Backlog":"Backlog",
+  "InProgress":"In Progress",
+  "Edited":"Edited",
+  "ToPay":"To pay",
+  "HolidayCalendar":"Holiday Calendar"
   
 }

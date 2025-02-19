@@ -659,5 +659,10 @@
   "ExWriteInHour": "Ex: In Stunden schreiben",
   "BranchName": "Filialname",
   "LinkName": "Ftp-Benutzername",
-  "LinkPassword": "Ftp-Passwort"
+  "LinkPassword": "Ftp-Passwort",
+  "Comments": "Kommentare",
+  "Backlog": "Rückstand",
+  "InProgress": "In Bearbeitung",
+  "Edited": "Bearbeitet",
+  "ToPay": "Zu zahlen"
 }

@@ -621,7 +621,6 @@
   "EmployeePayslip(FRENCH)": "従業員給与明細 (フランス語)",
   "PayrollElements": "給与項目",
   "ToBeDeducted": "控除される金額",
-  "APayer": "支払者",
   "EmployerContributions": "雇用主の拠出金",
   "GrossPayBeforeTax": "税引前総支給額",
   "GrossPayAfterTax": "税引後総支給額",
@@ -658,5 +657,10 @@
   "ExWriteInHour": "例: 時間で記入",
   "BranchName": "支店名",
   "LinkName": "Ftp ユーザー名",
-  "LinkPassword": "Ftp パスワード"
+  "LinkPassword": "Ftp パスワード",
+  "Comments": "コメント",
+  "Backlog": "バックログ",
+  "InProgress": "進行中",
+  "Edited": "編集済み",
+  "ToPay": "支払うべき"
 }

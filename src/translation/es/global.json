@@ -658,5 +658,9 @@
   "ExWriteInHour": "Ej: Escribir en horas",
   "BranchName": "Nombre de la sucursal",
   "LinkName": "Nombre de usuario FTP",
-  "LinkPassword": "Contraseña FTP"
+  "LinkPassword": "Contraseña FTP",
+  "Comments": "Comentarios",
+  "Backlog": "Acumulación",
+  "InProgress": "En Progreso",
+  "Edited": "Editado"
 }

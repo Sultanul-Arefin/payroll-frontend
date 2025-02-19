@@ -622,7 +622,6 @@
   "EmployeePayslip(FRENCH)": "कर्मचारी पेस्लिप (फ्रेंच)",
   "PayrollElements": "पेरोल तत्व",
   "ToBeDeducted": "काटने के लिए",
-  "APayer": "एक पेमेण्ट करने वाला",
   "EmployerContributions": "नियोक्ता योगदान",
   "GrossPayBeforeTax": "कर से पहले कुल वेतन",
   "GrossPayAfterTax": "कर के बाद कुल वेतन",
@@ -659,5 +658,10 @@
   "ExWriteInHour": "Ex: घंटे में लिखें",
   "BranchName": "शाखा का नाम",
   "LinkName": "एफटीपी उपयोगकर्ता नाम",
-  "LinkPassword": "एफटीपी पासवर्ड"
+  "LinkPassword": "एफटीपी पासवर्ड",
+  "Comments": "टिप्पणियाँ",
+  "Backlog": "बकाया",
+  "InProgress": "प्रगति में",
+  "Edited": "संपादित",
+  "ToPay": "भुगतान करना"
 }

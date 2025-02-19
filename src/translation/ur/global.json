@@ -659,5 +659,10 @@
   "ExWriteInHour": "مثال: گھنٹوں میں لکھیں",
   "BranchName": "برانچ کا نام",
   "LinkName": "Ftp صارف نام",
-  "LinkPassword": "Ftp پاس ورڈ"
+  "LinkPassword": "Ftp پاس ورڈ",
+  "Comments": "تبصرے",
+  "Backlog": "بقایا کام",
+  "InProgress": "جاری ہے",
+  "Edited": "ترمیم شدہ",
+  "ToPay": "ادا کرنا ہے"
 }

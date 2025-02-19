@@ -622,7 +622,6 @@
   "EmployeePayslip(FRENCH)": "Busta paga dipendente (FRANCESE)",
   "PayrollElements": "Elementi di busta paga",
   "ToBeDeducted": "Da dedurre",
-  "APayer": "Un pagatore",
   "EmployerContributions": "Contributi del datore di lavoro",
   "GrossPayBeforeTax": "Stipendio lordo prima delle tasse",
   "GrossPayAfterTax": "Stipendio lordo dopo le tasse",
@@ -659,5 +658,10 @@
   "ExWriteInHour": "Es: Scrivi in ore",
   "BranchName": "Nome filiale",
   "LinkName": "Nome utente Ftp",
-  "LinkPassword": "Password Ftp"
+  "LinkPassword": "Password Ftp",
+  "Comments": "Commenti",
+  "Backlog": "Arretrato",
+  "InProgress": "In corso",
+  "Edited": "Modificato",
+  "ToPay": "Da pagare"
 }
