@@ -1,24 +1,30 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
+
 export default function PayslipHistoryDocs() {
-  // Payslip Setup Content
+  const { t } = useTranslation();
+
+  // Payslip History Content
   const payslipSetup = {
     payslipHistory: {
-      header: "Payslip History",
+      header: t("PayslipHistoryHeader"),
       purpose: [
-        "To review the salary history of a specific employee for any given month.",
+        t("PayslipHistoryPurpose1"),
       ],
       procedure: [
-        "Choose the employee whose salary records you want to view.",
-        "Select the range of months.",
-        "A list of salaries paid to selected employees will be displayed.",
+        t("PayslipHistoryProcedure1"),
+        t("PayslipHistoryProcedure2"),
+        t("PayslipHistoryProcedure3"),
       ],
     },
   };
 
   return (
     <div className="m-24 p-24 bg-white rounded-xl">
-      <h3 className="text-xl font-semibold mb-2">Payslip History</h3>
-      <h3 className="font-semibold mb-2">Purpose:</h3>
+      <h3 className="text-xl font-semibold mb-2">{payslipSetup.payslipHistory.header}</h3>
+      
+      {/* Purpose Section */}
+      <h3 className="font-semibold mb-2">{t("Purpose")}:</h3>
       <ul className="list-disc ml-16 mb-16">
         {payslipSetup.payslipHistory.purpose.map((item, index) => (
           <li key={index} className="mb-2">
@@ -26,7 +32,9 @@ export default function PayslipHistoryDocs() {
           </li>
         ))}
       </ul>
-      <h3 className="font-semibold mb-2">Procedure:</h3>
+      
+      {/* Procedure Section */}
+      <h3 className="font-semibold mb-2">{t("Procedure")}:</h3>
       <ul className="list-disc ml-16 mb-16">
         {payslipSetup.payslipHistory.procedure.map((item, index) => (
           <li key={index} className="mb-2">
