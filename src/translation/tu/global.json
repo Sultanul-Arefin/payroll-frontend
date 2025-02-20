@@ -746,14 +746,10 @@
   "AutoPayslipCalculationDescription6": "Her çalışanın şirket katkı oranı maaş bordrosunda görünecektir, ancak bu, mevcut maaş bordrosunda hesaplanmamış olabilir (şirket politikasına bağlı olarak).",
   "AutoPayslipCalculationDescription7": "Tatil bakiyesi, maaş bordrosunun alt kısmında, alınan günler aylık olarak gösterilecek ve yıllık olarak ödenecek bakiye görünecektir.",
   "AutoPayslipTipsAndTricks1": "Admin, maaş bordrosunu herhangi bir seçilen ay için görüntülemek için, maaş bordrosu ana sayfasının sağ üst köşesindeki 'ay seç' seçeneğini kullanabilir.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Kullanıcılar, çalışan profilini güncelleyerek ülke bazlı maaş bordrosunu değiştirebilir. İşte nasıl:",
-    "steps": [
-      "Adım 1: Diyelim ki bir çalışanın maaş bordrosu şu anda ABD'ye göre. Eğer admin bunu bir İngiltere maaş bordrosuna dönüştürmek isterse, seçilen çalışanın profiline gidin. 'İşlem' butonuna tıklayın ve 'Güncelle'yi seçin. Ardından, 'Ofis Detayları' sayfasına gidin ve 'Maaş Bordrosu türünü' buna göre değiştirin.",
-      "Adım 2: Güncellemeyi yaptıktan sonra, sayfayı yeniden yükleyin. 'Maaş Bordrosu' modülüne gidin, 'Maaş Bordrosu Oluştur' seçeneğini tıklayın, belirli çalışanı seçin ve ardından 'Yeniden Çalıştır' diyerek yeni maaş bordrosunu oluşturun.",
-      "Adım 3: Admin, maaş bordrosunu yeniden çalıştırmadan yalnızca çalışan profilinde değişiklik yaparak düzenleyebilir. Ayrıca, her çalışan için coğrafi konum gereksinimlerine dayalı olarak birden fazla maaş bordrosu çalıştırabilir ve maaş bordrosu, çalışan panelinde birden fazla dilde görüntülenebilir."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Kullanıcılar, çalışan profilini güncelleyerek ülkeye özgü maaş bordrosunu değiştirebilir. İşte nasıl yapılacağı:",
+  "AutoPayslipTipsAndTricks2Step1": "Adım 1: Bir çalışanın maaş bordrosu bilgileri şu anda ABD'ye dayalı olduğunu varsayalım. Yöneticinin bunu bir Birleşik Krallık maaş bordrosuna dönüştürmek istemesi durumunda, seçilen çalışanın profilini açın. 'Eylem' butonuna tıklayın ve 'Güncelle'yi seçin. Ardından, 'Ofis Detayları' sayfasına gidin ve 'Maaş bordrosu türünü' buna göre değiştirin.",
+  "AutoPayslipTipsAndTricks2Step2": "Adım 2: Güncelleme yaptıktan sonra sayfayı yeniden yükleyin. 'Maaş' modülüne gidin, 'Maaş bordrosu oluştur' seçeneğine tıklayın, belirli çalışanı seçin ve ardından yeni maaş bordrosunu oluşturmak için 'Yeniden çalıştır' seçeneğine tıklayın.",
+  "AutoPayslipTipsAndTricks2Step3": "Adım 3: Yönetici, çalışan profilinde değişiklik yaparak maaş bordrosunu yeniden çalıştırmadan değiştirebilir. Ayrıca, coğrafi gereksinimlere göre her çalışan için birden fazla maaş bordrosu çalıştırabilir ve maaş bordrosu, çalışan panelinde birden çok dilde görüntülenebilir.",
   "AutoPayslipTipsAndTricks3": "Admin, 'Görüntüle' butonunun üzerine fareyi getirdiğinde, ana maaş bordrosu sayfasının altında, farklı maaş bordrosu türleri arasında ülkeye özgü maaş bordrolarına erişim sağlamak için bir bağlantı görünecektir.",
   "PayslipHistoryHeader": "Maaş Bordrosu Geçmişi",
   "PayslipHistoryPurpose1": "Belirli bir çalışanın maaş geçmişini herhangi bir ay için gözden geçirmek.",
@@ -789,6 +785,7 @@
   "TerminationTest6": "İşbirliğiniz için şimdiden teşekkür ederim.",
   "KindRegards": "Saygılarımla",
   "ManualPayslip": "Manuel Maaş Bordrosu",
-  "AutoPayslipCalculationDescription8": "Not: Burada maaş bordrosu hesaplaması, genel yönergelere dayalıdır. Kullanıcılar, bunu şirket kurallarına ve düzenlemelerine göre değiştirebilir."
+  "AutoPayslipCalculationDescription8": "Not: Burada maaş bordrosu hesaplaması, genel yönergelere dayalıdır. Kullanıcılar, bunu şirket kurallarına ve düzenlemelerine göre değiştirebilir.",
+  "Search": "Burada ara"
 
 }

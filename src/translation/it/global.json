@@ -745,14 +745,10 @@
   "AutoPayslipCalculationDescription6": "L'aliquota di contribuzione aziendale di ciascun dipendente apparirà nella sua busta paga per informarlo, ma potrebbe non essere calcolata nella busta paga corrente (dipende dalla politica aziendale).",
   "AutoPayslipCalculationDescription7": "Il saldo ferie apparirà in fondo alla busta paga, dove i giorni presi vengono mostrati mensilmente e il saldo dovuto appare annualmente.",
   "AutoPayslipTipsAndTricks1": "L'amministratore può visualizzare la busta paga per qualsiasi mese selezionato utilizzando l'opzione 'seleziona mese' situata nell'angolo in alto a destra della pagina principale della busta paga.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Gli utenti possono modificare la busta paga in base al paese aggiornando il profilo del dipendente. Ecco come fare:",
-    "steps": [
-      "Passaggio 1: Supponiamo che le informazioni sulla busta paga di un dipendente siano attualmente basate negli Stati Uniti. Se l'amministratore vuole convertirla in una busta paga del Regno Unito, deve accedere al profilo del dipendente selezionato. Fare clic sul pulsante 'Azione' e selezionare 'Aggiorna'. Quindi, andare alla pagina 'Dettagli ufficio' e modificare il 'Tipo di busta paga' di conseguenza.",
-      "Passaggio 2: Dopo l'aggiornamento, ricaricare la pagina. Accedere al modulo 'Payroll', fare clic su 'Crea busta paga', selezionare il dipendente specifico e quindi fare clic su 'Riesegui' per generare la nuova busta paga.",
-      "Passaggio 3: L'amministratore può modificare la busta paga senza rieseguirla semplicemente cambiandola nel profilo del dipendente. Inoltre, può generare più buste paga per ciascun dipendente in base ai requisiti geografici, e la busta paga può essere visualizzata in più lingue sulla dashboard del personale."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Gli utenti possono modificare la busta paga specifica per paese aggiornando il profilo del dipendente. Ecco come fare:",
+  "AutoPayslipTipsAndTricks2Step1": "Passo 1: Supponiamo che le informazioni sulla busta paga di un dipendente siano attualmente basate negli Stati Uniti. Se l'amministratore desidera convertirla in una busta paga del Regno Unito, vai al profilo del dipendente selezionato. Fai clic sul pulsante 'Azione' e seleziona 'Aggiorna'. Quindi, vai alla pagina 'Dettagli ufficio' e modifica di conseguenza il 'Tipo di busta paga'.",
+  "AutoPayslipTipsAndTricks2Step2": "Passo 2: Dopo l'aggiornamento, ricarica la pagina. Vai al modulo 'Stipendi', fai clic su 'Crea busta paga', seleziona il dipendente specifico e quindi fai clic su 'Rilancia' per generare la nuova busta paga.",
+  "AutoPayslipTipsAndTricks2Step3": "Passo 3: L'amministratore può modificare la busta paga senza rilanciarla semplicemente cambiandola nel profilo del dipendente. Inoltre, può eseguire più buste paga per ogni membro del personale in base ai requisiti geografici, e la busta paga può essere visualizzata in più lingue nel cruscotto del personale.",
   "AutoPayslipTipsAndTricks3": "Un link apparirà in fondo alla pagina principale della busta paga quando l'amministratore posiziona il cursore sul pulsante 'Visualizza' per accedere alle buste paga specifiche per paese tra i diversi tipi di buste paga.",
   "PayslipHistoryHeader": "Storico Buste Paga",
   "PayslipHistoryPurpose1": "Per esaminare la cronologia salariale di un dipendente specifico per un determinato mese.",
@@ -788,5 +784,6 @@
   "TerminationTest6": " Grazie in anticipo per la collaborazione.",
   "KindRegards": "Distinti Saluti",
   "ManualPayslip": "Busta Paga Manuale",
-  "AutoPayslipCalculationDescription8": "Nota: Qui viene mostrato il calcolo della busta paga basato su linee guida generali. Gli utenti possono modificarlo in base alle regole e ai regolamenti della propria azienda."
+  "AutoPayslipCalculationDescription8": "Nota: Qui viene mostrato il calcolo della busta paga basato su linee guida generali. Gli utenti possono modificarlo in base alle regole e ai regolamenti della propria azienda.",
+  "Search": "Cerca qui"
 }

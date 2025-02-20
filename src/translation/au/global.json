@@ -745,14 +745,10 @@
   "AutoPayslipCalculationDescription6": "Each employee's company contribution rate will appear on their payslip to inform them, but it may not be calculated in the current payslip (depends on company policy).",
   "AutoPayslipCalculationDescription7": "Holiday balance will appear at the bottom of the payslip, where taken days are shown monthly, and the due balance appears yearly.",
   "AutoPayslipTipsAndTricks1": "The admin can view the payslip for any selected month by using the 'select month' option located in the top right corner of the payslip main page.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Users can change the country-specific payslip by updating the employee profile. Here's how:",
-    "steps": [
-      "Step 1: Suppose an employee's payslip information is currently based in the USA. If the admin wants to convert it to an Australian payslip, go to the selected employee's profile. Click the 'Action' button and select 'Update.' Then, navigate to the 'Office Details' page and change the 'Payslip type' accordingly.",
-      "Step 2: After updating, reload the page. Go to the 'Payroll' module, click on 'Create Payslip,' select the specific employee, and then click 'Rerun' to generate the new payslip.",
-      "Step 3: The admin can alter the payslip without rerunning it by simply changing it in the employee profile. Additionally, they can run multiple payslips for each staff member based on geographic location requirements, and the payslip can be viewed in multiple languages on the staff dashboard."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Users can change the country-specific payslip by updating the employee profile. Here's how:",
+  "AutoPayslipTipsAndTricks2Step1": "Step 1: Suppose an employee's payslip information is currently based in the USA. If the admin wants to convert it to a UK payslip, go to the selected employee's profile. Click the 'Action' button and select 'Update.' Then, navigate to the 'Office Details' page and change the 'Payslip type' accordingly.",
+  "AutoPayslipTipsAndTricks2Step2": "Step 2: After updating, reload the page. Go to the 'Payroll' module, click on 'Create Payslip,' select the specific employee, and then click 'Rerun' to generate the new payslip.",
+  "AutoPayslipTipsAndTricks2Step3": "Step 3: The admin can alter the payslip without rerunning it by simply changing it in the employee profile. Additionally, they can run multiple payslips for each staff member based on geographic location requirements, and the payslip can be viewed in multiple languages on the staff dashboard.",
   "AutoPayslipTipsAndTricks3": "A link will appear below the main payslip page when the admin hovers the cursor over the 'View' button to access specific country-wise payslips among different types of payslips.",
   "PayslipHistoryHeader": "Payslip History",
   "PayslipHistoryPurpose1": "To review the salary history of a specific employee for any given month.",
@@ -788,6 +784,7 @@
   "TerminationTest6": "Thank you in advance for your cooperation.",
   "KindRegards": "Kind Regards",
   "ManualPayslip": "Manual Payslip",
-  "AutoPayslipCalculationDescription8": "Note: Here is the payslip calculation based on general guidelines. Users can modify it according to their company rules and regulations."
+  "AutoPayslipCalculationDescription8": "Note: Here is the payslip calculation based on general guidelines. Users can modify it according to their company rules and regulations.",
+   "Search":"Search here"
 
 }

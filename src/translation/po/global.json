@@ -745,14 +745,10 @@
   "AutoPayslipCalculationDescription6": "A taxa de contribuição da empresa para cada funcionário aparecerá na folha de pagamento, mas pode não ser calculada na folha de pagamento atual (dependendo da política da empresa).",
   "AutoPayslipCalculationDescription7": "O saldo de férias aparecerá na parte inferior da folha de pagamento, mostrando os dias utilizados mensalmente e o saldo devedor anualmente.",
   "AutoPayslipTipsAndTricks1": "O administrador pode visualizar a folha de pagamento de qualquer mês selecionado usando a opção 'selecionar mês' localizada no canto superior direito da página principal da folha de pagamento.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Os usuários podem alterar a folha de pagamento específica do país atualizando o perfil do funcionário. Veja como:",
-    "steps": [
-      "Passo 1: Suponha que as informações da folha de pagamento de um funcionário estejam baseadas nos EUA. Se o administrador quiser convertê-las para uma folha de pagamento do Reino Unido, vá ao perfil do funcionário selecionado. Clique no botão 'Ação' e selecione 'Atualizar'. Em seguida, vá para a página 'Detalhes do Escritório' e altere o 'Tipo de Folha de Pagamento' conforme necessário.",
-      "Passo 2: Após a atualização, recarregue a página. Vá até o módulo 'Folha de Pagamento', clique em 'Criar Folha de Pagamento', selecione o funcionário específico e clique em 'Executar Novamente' para gerar a nova folha de pagamento.",
-      "Passo 3: O administrador pode alterar a folha de pagamento sem precisar executá-la novamente, simplesmente modificando-a no perfil do funcionário. Além disso, é possível gerar várias folhas de pagamento para cada funcionário com base nos requisitos da localização geográfica, e a folha de pagamento pode ser visualizada em vários idiomas no painel do funcionário."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Os usuários podem alterar o holerite específico do país atualizando o perfil do funcionário. Veja como fazer:",
+  "AutoPayslipTipsAndTricks2Step1": "Passo 1: Suponha que as informações do holerite de um funcionário atualmente estejam baseadas nos EUA. Se o administrador quiser convertê-las para um holerite do Reino Unido, vá até o perfil do funcionário selecionado. Clique no botão 'Ação' e selecione 'Atualizar'. Em seguida, vá para a página 'Detalhes do Escritório' e altere o 'Tipo de holerite' conforme necessário.",
+  "AutoPayslipTipsAndTricks2Step2": "Passo 2: Após a atualização, recarregue a página. Vá para o módulo 'Folha de pagamento', clique em 'Criar holerite', selecione o funcionário específico e, em seguida, clique em 'Executar novamente' para gerar o novo holerite.",
+  "AutoPayslipTipsAndTricks2Step3": "Passo 3: O administrador pode alterar o holerite sem precisar executá-lo novamente, alterando-o simplesmente no perfil do funcionário. Além disso, eles podem gerar múltiplos holerites para cada membro da equipe com base nos requisitos geográficos, e o holerite pode ser visualizado em vários idiomas no painel de controle do funcionário.",
   "AutoPayslipTipsAndTricks3": "Um link aparecerá na parte inferior da página principal da folha de pagamento quando o administrador passar o cursor sobre o botão 'Visualizar' para acessar folhas de pagamento específicas por país entre os diferentes tipos de folhas de pagamento.",
   "PayslipHistoryHeader": "Histórico de Folha de Pagamento",
   "PayslipHistoryPurpose1": "Revisar o histórico salarial de um funcionário específico para qualquer mês determinado.",
@@ -788,5 +784,6 @@
   "TerminationTest6": "Agradecemos antecipadamente sua cooperação.",
   "KindRegards": "Atenciosamente",
   "ManualPayslip": "Folha de Pagamento Manual",
-  "AutoPayslipCalculationDescription8": "Nota: Aqui está o cálculo da folha de pagamento com base em diretrizes gerais. Os usuários podem modificá-lo de acordo com as regras e regulamentos da empresa."
+  "AutoPayslipCalculationDescription8": "Nota: Aqui está o cálculo da folha de pagamento com base em diretrizes gerais. Os usuários podem modificá-lo de acordo com as regras e regulamentos da empresa.",
+  "Search": "Pesquisar aqui"
 }

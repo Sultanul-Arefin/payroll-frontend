@@ -745,14 +745,10 @@
   "AutoPayslipCalculationDescription6": "La tasa de contribución de la empresa para cada empleado aparecerá en su nómina como información, pero puede que no se calcule en la nómina actual (según la política de la empresa).",
   "AutoPayslipCalculationDescription7": "El saldo de vacaciones aparecerá en la parte inferior de la nómina, donde los días tomados se muestran mensualmente y el saldo pendiente aparece anualmente.",
   "AutoPayslipTipsAndTricks1": "El administrador puede ver la nómina de cualquier mes seleccionado utilizando la opción 'Seleccionar mes' ubicada en la esquina superior derecha de la página principal de nóminas.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Los usuarios pueden cambiar la nómina específica de un país actualizando el perfil del empleado. Aquí está cómo:",
-    "steps": [
-      "Paso 1: Supongamos que la información de la nómina de un empleado está basada actualmente en EE.UU. Si el administrador desea convertirla en una nómina del Reino Unido, debe ir al perfil del empleado seleccionado. Haga clic en el botón 'Acción' y seleccione 'Actualizar'. Luego, navegue a la página de 'Detalles de la Oficina' y cambie el 'Tipo de Nómina' en consecuencia.",
-      "Paso 2: Después de actualizar, recargue la página. Vaya al módulo de 'Nómina', haga clic en 'Crear Nómina', seleccione el empleado específico y luego haga clic en 'Reejecutar' para generar la nueva nómina.",
-      "Paso 3: El administrador puede modificar la nómina sin volver a ejecutarla simplemente cambiándola en el perfil del empleado. Además, pueden generar múltiples nóminas para cada empleado según los requisitos geográficos, y la nómina se puede ver en múltiples idiomas en el panel de empleados."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Los usuarios pueden cambiar la nómina específica del país actualizando el perfil del empleado. Así es como se hace:",
+  "AutoPayslipTipsAndTricks2Step1": "Paso 1: Supongamos que la información de la nómina de un empleado está actualmente basada en los EE. UU. Si el administrador quiere convertirla en una nómina del Reino Unido, vaya al perfil del empleado seleccionado. Haga clic en el botón 'Acción' y seleccione 'Actualizar'. Luego, vaya a la página de 'Detalles de la oficina' y cambie el 'Tipo de nómina' según corresponda.",
+  "AutoPayslipTipsAndTricks2Step2": "Paso 2: Después de la actualización, recargue la página. Vaya al módulo de 'Nómina', haga clic en 'Crear nómina', seleccione al empleado específico y luego haga clic en 'Ejecutar nuevamente' para generar la nueva nómina.",
+  "AutoPayslipTipsAndTricks2Step3": "Paso 3: El administrador puede modificar la nómina sin volver a ejecutarla simplemente cambiándola en el perfil del empleado. Además, pueden ejecutar varias nóminas para cada miembro del personal según los requisitos de ubicación geográfica, y la nómina puede verse en varios idiomas en el panel de control del personal.",
   "AutoPayslipTipsAndTricks3": "Aparecerá un enlace en la parte inferior de la página principal de la nómina cuando el administrador pase el cursor sobre el botón 'Ver' para acceder a nóminas específicas según el país entre los diferentes tipos de nóminas.",
   "PayslipHistoryHeader": "Historial de Nóminas",
   "PayslipHistoryPurpose1": "Revisar el historial salarial de un empleado específico para cualquier mes determinado.",
@@ -788,5 +784,6 @@
   "TerminationTest6": "Gracias de antemano por su cooperación.",
   "KindRegards": "Atentamente",
   "ManualPayslip": "Nómina Manual",
-  "AutoPayslipCalculationDescription8": "Nota: Aquí se muestra el cálculo de la nómina basado en pautas generales. Los usuarios pueden modificarlo según las normas y regulaciones de su empresa."
+  "AutoPayslipCalculationDescription8": "Nota: Aquí se muestra el cálculo de la nómina basado en pautas generales. Los usuarios pueden modificarlo según las normas y regulaciones de su empresa.",
+  "Search": "Buscar aquí"
 }

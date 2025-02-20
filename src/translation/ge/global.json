@@ -746,14 +746,10 @@
   "AutoPayslipCalculationDescription6": "Der Unternehmensbeitragssatz jedes Mitarbeiters wird auf der Gehaltsabrechnung angezeigt, um ihn zu informieren, aber er wird möglicherweise nicht in der aktuellen Gehaltsabrechnung berechnet (abhängig von der Unternehmensrichtlinie).",
   "AutoPayslipCalculationDescription7": "Das Urlaubsguthaben wird unten auf der Gehaltsabrechnung angezeigt, wobei genommene Tage monatlich und das fällige Guthaben jährlich dargestellt werden.",
   "AutoPayslipTipsAndTricks1": "Der Administrator kann die Gehaltsabrechnung für einen ausgewählten Monat über die Option 'Monat auswählen' oben rechts auf der Hauptseite der Gehaltsabrechnung einsehen.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Benutzer können die länderspezifische Gehaltsabrechnung ändern, indem sie das Mitarbeiterprofil aktualisieren. So funktioniert es:",
-    "steps": [
-      "Schritt 1: Angenommen, die Gehaltsabrechnungsinformationen eines Mitarbeiters basieren derzeit auf den USA. Wenn der Administrator sie in eine britische Gehaltsabrechnung umwandeln möchte, öffnen Sie das Profil des ausgewählten Mitarbeiters. Klicken Sie auf die Schaltfläche 'Aktion' und wählen Sie 'Aktualisieren'. Gehen Sie dann zur Seite 'Bürodetails' und ändern Sie den 'Gehaltsabrechnungstyp' entsprechend.",
-      "Schritt 2: Nach der Aktualisierung die Seite neu laden. Gehen Sie zum 'Gehaltsabrechnungs'-Modul, klicken Sie auf 'Gehaltsabrechnung erstellen', wählen Sie den entsprechenden Mitarbeiter aus und klicken Sie auf 'Erneut ausführen', um die neue Gehaltsabrechnung zu generieren.",
-      "Schritt 3: Der Administrator kann die Gehaltsabrechnung ändern, ohne sie erneut auszuführen, indem er sie einfach im Mitarbeiterprofil ändert. Außerdem kann er mehrere Gehaltsabrechnungen für jeden Mitarbeiter entsprechend den geografischen Anforderungen erstellen, und die Gehaltsabrechnung kann auf dem Mitarbeiter-Dashboard in mehreren Sprachen angezeigt werden."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Benutzer können das länderspezifische Gehaltsabrechnungsformular ändern, indem sie das Mitarbeiterprofil aktualisieren. So geht's:",
+  "AutoPayslipTipsAndTricks2Step1": "Schritt 1: Angenommen, die Gehaltsabrechnungsinformationen eines Mitarbeiters basieren derzeit auf den USA. Wenn der Administrator diese auf eine britische Gehaltsabrechnung umstellen möchte, gehen Sie zum Profil des ausgewählten Mitarbeiters. Klicken Sie auf die Schaltfläche 'Aktion' und wählen Sie 'Aktualisieren'. Gehen Sie dann zur Seite 'Bürodaten' und ändern Sie entsprechend den 'Gehaltsabrechnungstyp'.",
+  "AutoPayslipTipsAndTricks2Step2": "Schritt 2: Nach der Aktualisierung die Seite neu laden. Gehen Sie zum Modul 'Lohnabrechnung', klicken Sie auf 'Gehaltsabrechnung erstellen', wählen Sie den entsprechenden Mitarbeiter aus und klicken Sie dann auf 'Erneut ausführen', um die neue Gehaltsabrechnung zu erstellen.",
+  "AutoPayslipTipsAndTricks2Step3": "Schritt 3: Der Administrator kann die Gehaltsabrechnung ändern, ohne sie erneut auszuführen, indem er sie einfach im Mitarbeiterprofil ändert. Darüber hinaus können sie für jedes Teammitglied je nach geografischen Anforderungen mehrere Gehaltsabrechnungen ausführen, und die Gehaltsabrechnung kann im Mitarbeiter-Dashboard in mehreren Sprachen angezeigt werden.",
   "AutoPayslipTipsAndTricks3": "Ein Link erscheint unten auf der Hauptseite der Gehaltsabrechnung, wenn der Administrator den Cursor über die Schaltfläche 'Ansehen' bewegt, um länderspezifische Gehaltsabrechnungen unter verschiedenen Gehaltsabrechnungstypen aufzurufen.",
   "PayslipHistoryHeader": "Gehaltsabrechnungshistorie",
   "PayslipHistoryPurpose1": "Überprüfung der Gehaltsabrechnungshistorie eines bestimmten Mitarbeiters für einen beliebigen Monat.",
@@ -789,5 +785,6 @@
   "TerminationTest6": "Vielen Dank im Voraus für Ihre Kooperation.",
   "KindRegards": "Mit freundlichen Grüßen",
   "ManualPayslip": "Manuelle Gehaltsabrechnung",
-  "AutoPayslipCalculationDescription8": "Hinweis: Hier ist die Berechnung der Gehaltsabrechnung basierend auf allgemeinen Richtlinien. Benutzer können diese gemäß den Unternehmensrichtlinien und -vorschriften anpassen."
+  "AutoPayslipCalculationDescription8": "Hinweis: Hier ist die Berechnung der Gehaltsabrechnung basierend auf allgemeinen Richtlinien. Benutzer können diese gemäß den Unternehmensrichtlinien und -vorschriften anpassen.",
+  "Search": "Hier suchen"
 }

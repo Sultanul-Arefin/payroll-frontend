@@ -744,14 +744,10 @@
   "AutoPayslipCalculationDescription6": "Hver medarbejders virksomhedsbidragsprocent vil fremgå af deres lønseddel for at informere dem, men det kan ikke være beregnet i den aktuelle lønseddel (afhængigt af virksomhedens politik).",
   "AutoPayslipCalculationDescription7": "Feriesaldo vil fremgå nederst på lønsedlen, hvor optjente dage vises månedligt, og resterende saldo vises årligt.",
   "AutoPayslipTipsAndTricks1": "Admin kan se lønsedlen for en hvilken som helst valgt måned ved at bruge 'vælg måned'-muligheden placeret i øverste højre hjørne af lønseddelens hovedside.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Brugere kan ændre den landspecifikke lønseddel ved at opdatere medarbejderprofilen. Sådan gør du:",
-    "steps": [
-      "Trin 1: Antag, at en medarbejders lønseddelinformation i øjeblikket er baseret i USA. Hvis admin ønsker at konvertere den til en britisk lønseddel, skal du gå til den valgte medarbejders profil. Klik på 'Handling'-knappen og vælg 'Opdater.' Naviger derefter til siden 'Kontoroplysninger' og ændr 'Lønseddeltype' i overensstemmelse hermed.",
-      "Trin 2: Efter opdatering, genindlæs siden. Gå til 'Løn'-modulet, klik på 'Opret lønseddel', vælg den specifikke medarbejder, og klik derefter på 'Genkør' for at generere den nye lønseddel.",
-      "Trin 3: Admin kan ændre lønsedlen uden at genkøre den ved blot at ændre den i medarbejderprofilen. Derudover kan de køre flere lønsedler for hvert personale baseret på geografiske lokalitetskrav, og lønsedlen kan ses på flere sprog på personaledashboardet."
-      ]
-    },
+  "AutoPayslipTipsAndTricks2": "Brugere kan ændre det landespecifikke lønseddel ved at opdatere medarbejderprofilen. Sådan gør du:",
+  "AutoPayslipTipsAndTricks2Step1": "Trin 1: Antag, at en medarbejders lønseddeloplysninger i øjeblikket er baseret i USA. Hvis administratoren ønsker at konvertere den til en britisk lønseddel, skal du gå til den valgte medarbejders profil. Klik på 'Handling'-knappen og vælg 'Opdater'. Gå derefter til 'Kontordetaljer'-siden, og ændr 'Lønseddeltype' derefter.",
+  "AutoPayslipTipsAndTricks2Step2": "Trin 2: Efter opdatering, genindlæs siden. Gå til 'Lønadministration'-modulet, klik på 'Opret lønseddel', vælg den specifikke medarbejder, og klik derefter på 'Kør igen' for at generere den nye lønseddel.",
+  "AutoPayslipTipsAndTricks2Step3": "Trin 3: Administratoren kan ændre lønsedlen uden at køre den igen ved blot at ændre den i medarbejderprofilen. Derudover kan de køre flere lønsedler for hvert teammedlem baseret på geografiske krav, og lønsedlen kan vises på flere sprog på medarbejderens dashboard.",
     "AutoPayslipTipsAndTricks3": "Et link vises nederst på hovedsiden for lønsedler, når administratoren fører markøren over 'Vis'-knappen for at få adgang til landespecifikke lønsedler blandt forskellige typer lønsedler.",
     "PayslipHistoryHeader": "Lønseddelhistorik",
     "PayslipHistoryPurpose1": "At gennemgå lønhistorikken for en bestemt medarbejder for en given måned.",
@@ -787,6 +783,7 @@
     "TerminationTest6": "På forhånd tak for din samarbejdsvilje.",
     "KindRegards": "Med venlig hilsen",
     "ManualPayslip": "Manuel lønseddel",
-    "AutoPayslipCalculationDescription8": "Bemærk: Her er beregningen af lønsedlen baseret på generelle retningslinjer. Brugere kan ændre det i henhold til deres virksomhedsregler og -bestemmelser."
+    "AutoPayslipCalculationDescription8": "Bemærk: Her er beregningen af lønsedlen baseret på generelle retningslinjer. Brugere kan ændre det i henhold til deres virksomhedsregler og -bestemmelser.",
+    "Search": "Søg her"
 
 }

@@ -747,14 +747,10 @@
   "AutoPayslipCalculationDescription6": "ہر ملازم کی کمپنی کی شراکت کی شرح ان کے پے سلیپ پر ظاہر ہوگی تاکہ انہیں آگاہ کیا جا سکے، لیکن یہ موجودہ پے سلیپ میں شمار نہیں ہو سکتی (کمپنی کی پالیسی پر منحصر ہے)۔",
   "AutoPayslipCalculationDescription7": "چھٹیوں کا بیلنس پے سلیپ کے نیچے ظاہر ہوگا، جہاں لی گئی چھٹیاں ماہانہ دکھائی جائیں گی اور واجب الادا بیلنس سالانہ دکھائی دے گا۔",
   "AutoPayslipTipsAndTricks1": "ایڈمن کسی بھی منتخب ماہ کے لیے پے سلیپ کو دیکھ سکتے ہیں 'منتخب مہینہ' آپشن کا استعمال کرتے ہوئے جو پے سلیپ کے مرکزی صفحے کے اوپر دائیں کونے میں موجود ہے۔",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "صارفین ملازم کی پروفائل کو اپ ڈیٹ کر کے ملک کے حساب سے پے سلیپ کو تبدیل کر سکتے ہیں۔ یہ کیسے:",
-    "steps": [
-      "مرحلہ 1: فرض کریں کہ کسی ملازم کی پے سلیپ معلومات فی الحال امریکہ پر مبنی ہے۔ اگر ایڈمن اسے برطانیہ کی پے سلیپ میں تبدیل کرنا چاہتے ہیں، تو منتخب ملازم کی پروفائل میں جائیں۔ 'ایکشن' بٹن پر کلک کریں اور 'اپ ڈیٹ' منتخب کریں۔ پھر 'دفتر کی تفصیلات' صفحے پر جائیں اور 'پے سلیپ کی قسم' کو accordingly تبدیل کریں۔",
-      "مرحلہ 2: اپ ڈیٹ کرنے کے بعد، صفحہ کو دوبارہ لوڈ کریں۔ 'پے رول' ماڈیول میں جائیں، 'پے سلیپ تخلیق کریں' پر کلک کریں، مخصوص ملازم کو منتخب کریں، اور پھر 'دوبارہ چلائیں' پر کلک کریں تاکہ نئی پے سلیپ تیار ہو جائے۔",
-      "مرحلہ 3: ایڈمن پے سلیپ کو دوبارہ چلائے بغیر بھی پروفائل میں تبدیلی کر کے پے سلیپ کو تبدیل کر سکتے ہیں۔ اس کے علاوہ، وہ جغرافیائی ضروریات کے مطابق ہر ملازم کے لیے متعدد پے سلیپ چلا سکتے ہیں، اور پے سلیپ کو اسٹاف ڈیش بورڈ پر مختلف زبانوں میں دیکھا جا سکتا ہے۔"
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Users can change the country-specific payslip by updating the employee profile. Here's how you can do it:",
+  "AutoPayslipTipsAndTricks2Step1": "Step 1: Let's say an employee's payslip information is currently based in the USA. If the admin wants to change it to a UK payslip, head over to the selected employee's profile. Click on the 'Action' button and select 'Update'. Then, head to the 'Office Details' page and change the 'Payslip type' accordingly.",
+  "AutoPayslipTipsAndTricks2Step2": "Step 2: After the update, reload the page. Go to the 'Payroll' module, click on 'Create Payslip', select the specific employee, and then click 'Rerun' to generate the new payslip.",
+  "AutoPayslipTipsAndTricks2Step3": "Step 3: The admin can change the payslip without rerunning it by simply changing it in the employee profile. Additionally, they can run multiple payslips for each staff member based on geographic requirements, and the payslip can be viewed in multiple languages on the staff dashboard.",
   "AutoPayslipTipsAndTricks3": "جب ایڈمن 'دیکھیں' بٹن پر کرسر رکھیں گے، تو ایک لنک مرکزی پے سلیپ صفحے کے نیچے ظاہر ہوگا، جس سے مختلف اقسام کے پے سلیپ میں سے ملک کے مطابق پے سلیپ تک رسائی حاصل کی جا سکے گی۔",
   "PayslipHistoryHeader": "پے سلیپ کی تاریخ",
   "PayslipHistoryPurpose1": "کسی خاص ملازم کی تنخواہ کی تاریخ کو کسی بھی دیے گئے مہینے کے لیے ملاحظہ کرنے کے لیے۔",
@@ -789,6 +785,7 @@
   "TerminationTest5": "براہ کرم اس خط کی وصولی کی تصدیق جواب کے ذریعے کریں۔ اگر آپ کو کوئی سوالات ہوں تو براہ کرم رابطہ کریں۔ میں ای میل کے ذریعے قابل رسائی ہوں۔",
   "TerminationTest6": "پیشگی تعاون کا شکریہ۔",
   "KindRegards": "مہربانی سے",
-  "AutoPayslipCalculationDescription8": "نوٹ: یہ پے سلیپ حسابات عمومی رہنما اصولوں کی بنیاد پر ہیں۔ صارفین اسے اپنے کمپنی کے قواعد و ضوابط کے مطابق ترمیم کر سکتے ہیں۔"
+  "AutoPayslipCalculationDescription8": "نوٹ: یہ پے سلیپ حسابات عمومی رہنما اصولوں کی بنیاد پر ہیں۔ صارفین اسے اپنے کمپنی کے قواعد و ضوابط کے مطابق ترمیم کر سکتے ہیں۔",
+  "Search": "یہاں تلاش کریں"
 
 }

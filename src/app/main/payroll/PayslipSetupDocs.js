@@ -52,19 +52,24 @@ export default function PayslipSetupDocs() {
       tipsAndTricks: [
         t("AutoPayslipTipsAndTricks1"),
         {
-          tip: t("AutoPayslipTipsAndTricks2.tip"),
-          steps: t("AutoPayslipTipsAndTricks2.steps", { returnObjects: true }),
+          tip: t("AutoPayslipTipsAndTricks2"),
+          steps: [
+            t("AutoPayslipTipsAndTricks2Step1"),
+            t("AutoPayslipTipsAndTricks2Step2"),
+            t("AutoPayslipTipsAndTricks2Step3"),
+          ],
         },
         t("AutoPayslipTipsAndTricks3"),
       ],
-      
     },
   };
 
   return (
     <div className="m-24 p-24 bg-white rounded-xl">
       {/* Manual Payslip Section */}
-      <h2 className="text-3xl font-semibold mb-4">{payslipSetup.manualPayslip.header}</h2>
+      <h2 className="text-3xl font-semibold mb-4">
+        {payslipSetup.manualPayslip.header}
+      </h2>
       <h3 className="text-xl font-semibold mb-2">{t("Purpose")}:</h3>
       <ul className="list-disc ml-16 mb-16">
         {payslipSetup.manualPayslip.purpose.map((item, index) => (
@@ -84,7 +89,9 @@ export default function PayslipSetupDocs() {
       </ul>
 
       {/* Auto Payslip Section */}
-      <h2 className="text-3xl font-semibold mb-4">{payslipSetup.autoPayslip.header}</h2>
+      <h2 className="text-3xl font-semibold mb-4">
+        {payslipSetup.autoPayslip.header}
+      </h2>
       <h3 className="text-xl font-semibold mb-2">{t("Purpose")}:</h3>
       <ul className="list-disc ml-16 mb-16">
         {payslipSetup.autoPayslip.purpose.map((item, index) => (
@@ -104,7 +111,9 @@ export default function PayslipSetupDocs() {
       </ul>
 
       {/* Auto Payslip Calculation Section */}
-      <h3 className="text-xl font-semibold mb-2">{t("HowToCalculatePayslipItems")}:</h3>
+      <h3 className="text-xl font-semibold mb-2">
+        {t("HowToCalculatePayslipItems")}:
+      </h3>
       <ul className="list-disc ml-16 mb-2">
         {payslipSetup.autoPayslip.calculation.map((item, index) => (
           <li key={index} className="mb-2">
@@ -122,14 +131,15 @@ export default function PayslipSetupDocs() {
         {payslipSetup.autoPayslip.tipsAndTricks.map((item, index) => (
           <li key={index} className="mb-2">
             {typeof item === "string" ? (
-              item
+              t(item) // Translate string directly
             ) : (
               <>
-                {item.tip}
+                {t(item.tip)} {/* Translate the tip */}
                 <ul className="ml-6 mt-2">
-                  {Array.isArray(item.steps) && item.steps.map((step, stepIndex) => (
-                    <li key={stepIndex}>{step}</li>
-                  ))}
+                  {Array.isArray(item.steps) &&
+                    item.steps.map((step, stepIndex) => (
+                      <li key={stepIndex}>{t(step)}</li> // Translate each step
+                    ))}
                 </ul>
               </>
             )}

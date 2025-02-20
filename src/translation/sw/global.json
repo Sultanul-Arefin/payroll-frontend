@@ -745,14 +745,10 @@
   "AutoPayslipCalculationDescription6": "Varje anställds företagsbidragsränta kommer att visas på deras lönebesked för att informera dem, men den kan eventuellt inte beräknas i det aktuella lönebeskedet (beroende på företagspolicy).",
   "AutoPayslipCalculationDescription7": "Semesterbalans kommer att visas längst ner på lönebeskedet, där tagna dagar visas månatligen, och den utestående balansen visas årligen.",
   "AutoPayslipTipsAndTricks1": "Administratören kan visa lönebeskedet för någon vald månad genom att använda 'Välj månad'-alternativet som finns i det övre högra hörnet på lönebeskeds huvudsidan.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Användare kan ändra det landspecifika lönebeskedet genom att uppdatera anställdas profil. Så här gör du:",
-    "steps": [
-      "Steg 1: Om en anställds lönebeskedsinformation för närvarande är baserad på USA och administratören vill konvertera det till ett brittiskt lönebesked, gå till den valda anställdas profil. Klicka på 'Åtgärd' och välj 'Uppdatera'. Gå sedan till sidan 'Kontorsuppgifter' och ändra 'Lönebeskedstyp' därefter.",
-      "Steg 2: Efter uppdatering, ladda om sidan. Gå till 'Lönesystem'-modulen, klicka på 'Skapa lönebesked', välj den specifika anställda och klicka sedan på 'Kör om' för att generera det nya lönebeskedet.",
-      "Steg 3: Administratören kan ändra lönebeskedet utan att köra om det genom att helt enkelt ändra det i anställdas profil. Dessutom kan de köra flera lönebesked för varje anställd baserat på geografiska krav, och lönebeskedet kan visas på flera språk på personalens instrumentpanel."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Användare kan ändra det landspecifika lönebeskedet genom att uppdatera medarbetarens profil. Så här gör du:",
+  "AutoPayslipTipsAndTricks2Step1": "Steg 1: Antag att en medarbetares löneinformation för närvarande är baserad i USA. Om administratören vill konvertera det till ett brittiskt lönebesked, gå till den valda medarbetarens profil. Klicka på knappen 'Åtgärd' och välj 'Uppdatera'. Gå sedan till sidan 'Kontorsinformation' och ändra 'Lönebeskedstyp' därefter.",
+  "AutoPayslipTipsAndTricks2Step2": "Steg 2: Efter uppdateringen, ladda om sidan. Gå till 'Lön' modulen, klicka på 'Skapa lönebesked', välj den specifika medarbetaren och klicka sedan på 'Kör om' för att generera det nya lönebeskedet.",
+  "AutoPayslipTipsAndTricks2Step3": "Steg 3: Administratören kan ändra lönebeskedet utan att köra om det genom att helt enkelt ändra det i medarbetarprofilen. Dessutom kan de köra flera lönebesked för varje medarbetare baserat på geografiska krav, och lönebeskedet kan visas på flera språk i medarbetarens instrumentpanel.",
   "AutoPayslipTipsAndTricks3": "En länk kommer att visas längst ner på huvudsidan för lönebesked när administratören placerar muspekaren över 'Visa'-knappen för att komma åt landspecifika lönebesked bland olika typer av lönebesked.",
   "PayslipHistoryHeader": "Lönebeskedshistorik",
   "PayslipHistoryPurpose1": "För att granska lönhistoriken för en specifik anställd för en given månad.",
@@ -788,6 +784,7 @@
   "TerminationTest6": "Tack på förhand för ditt samarbete.",
   "KindRegards": "Vänliga hälsningar",
   "ManualPayslip": "Manuellt Lönebesked",
-  "AutoPayslipCalculationDescription8": "Obs: Här är lönebeskedsberäkningen baserat på allmänna riktlinjer. Användare kan modifiera den enligt sina företagsregler och -bestämmelser."
+  "AutoPayslipCalculationDescription8": "Obs: Här är lönebeskedsberäkningen baserat på allmänna riktlinjer. Användare kan modifiera den enligt sina företagsregler och -bestämmelser.",
+  "Search": "Sök här"
   
 }

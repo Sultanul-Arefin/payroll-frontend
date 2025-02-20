@@ -745,14 +745,10 @@
   "AutoPayslipCalculationDescription6": "Le taux de contribution de l'entreprise pour chaque employé apparaîtra sur son bulletin de paie pour l'informer, mais il peut ne pas être calculé dans le bulletin de paie actuel (selon la politique de l'entreprise).",
   "AutoPayslipCalculationDescription7": "Le solde des congés apparaîtra en bas du bulletin de paie, où les jours pris sont affichés mensuellement et le solde dû apparaît annuellement.",
   "AutoPayslipTipsAndTricks1": "L'administrateur peut consulter le bulletin de paie pour n'importe quel mois sélectionné en utilisant l'option 'sélectionner le mois' située dans le coin supérieur droit de la page principale des bulletins de paie.",
-  "AutoPayslipTipsAndTricks2": {
-    "tip": "Les utilisateurs peuvent modifier le bulletin de paie spécifique au pays en mettant à jour le profil de l'employé. Voici comment :",
-    "steps": [
-      "Étape 1 : Supposons que les informations du bulletin de paie d'un employé soient actuellement basées aux États-Unis. Si l'administrateur souhaite le convertir en un bulletin de paie britannique, allez dans le profil de l'employé sélectionné. Cliquez sur le bouton 'Action' et sélectionnez 'Mettre à jour'. Ensuite, accédez à la page 'Détails du bureau' et modifiez le 'Type de bulletin de paie' en conséquence.",
-      "Étape 2 : Après la mise à jour, rechargez la page. Allez dans le module 'Paie', cliquez sur 'Créer un bulletin de paie', sélectionnez l'employé spécifique, puis cliquez sur 'Regénérer' pour générer le nouveau bulletin de paie.",
-      "Étape 3 : L'administrateur peut modifier le bulletin de paie sans le regénérer en le changeant simplement dans le profil de l'employé. De plus, il peut générer plusieurs bulletins de paie pour chaque membre du personnel en fonction des exigences géographiques, et le bulletin de paie peut être consulté en plusieurs langues sur le tableau de bord du personnel."
-    ]
-  },
+  "AutoPayslipTipsAndTricks2": "Les utilisateurs peuvent modifier la fiche de paie spécifique au pays en mettant à jour le profil de l'employé. Voici comment procéder :",
+  "AutoPayslipTipsAndTricks2Step1": "Étape 1 : Supposons que les informations de la fiche de paie d'un employé soient actuellement basées aux États-Unis. Si l'administrateur souhaite la convertir en une fiche de paie du Royaume-Uni, allez sur le profil de l'employé sélectionné. Cliquez sur le bouton 'Action' et sélectionnez 'Mettre à jour'. Ensuite, allez sur la page 'Détails du bureau' et modifiez le 'Type de fiche de paie' en conséquence.",
+  "AutoPayslipTipsAndTricks2Step2": "Étape 2 : Après la mise à jour, rechargez la page. Allez dans le module 'Paie', cliquez sur 'Créer une fiche de paie', sélectionnez l'employé spécifique, puis cliquez sur 'Relancer' pour générer la nouvelle fiche de paie.",
+  "AutoPayslipTipsAndTricks2Step3": "Étape 3 : L'administrateur peut modifier la fiche de paie sans la relancer simplement en la modifiant dans le profil de l'employé. De plus, ils peuvent exécuter plusieurs fiches de paie pour chaque membre du personnel en fonction des exigences géographiques, et la fiche de paie peut être affichée en plusieurs langues sur le tableau de bord du personnel.",
   "AutoPayslipTipsAndTricks3": "Un lien apparaîtra en bas de la page principale du bulletin de paie lorsque l'administrateur passera le curseur sur le bouton 'Voir' pour accéder aux bulletins de paie spécifiques à chaque pays parmi différents types de bulletins de paie.",
   "PayslipHistoryHeader": "Historique des bulletins de paie",
   "PayslipHistoryPurpose1": "Examiner l'historique des salaires d'un employé spécifique pour un mois donné.",
@@ -788,5 +784,6 @@
   "TerminationTest6": "Merci d'avance pour votre coopération.",
   "KindRegards": "Bien cordialement",
   "ManualPayslip": "Bulletin de paie manuel",
-  "AutoPayslipCalculationDescription8": "Remarque : Voici le calcul du bulletin de paie basé sur des directives générales. Les utilisateurs peuvent le modifier en fonction des règles et réglementations de leur entreprise."
+  "AutoPayslipCalculationDescription8": "Remarque : Voici le calcul du bulletin de paie basé sur des directives générales. Les utilisateurs peuvent le modifier en fonction des règles et réglementations de leur entreprise.",
+  "Search": "Rechercher ici"
 }
