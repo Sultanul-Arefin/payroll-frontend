@@ -3,8 +3,10 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 
 export default function TerminateEmployee() {
+  const{t}=useTranslation();
   const { id } = useParams();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -66,7 +68,7 @@ export default function TerminateEmployee() {
             view === 1 && "bg-navy text-white"
           }`}
         >
-          Attestation Letter
+          {t("AttestationLetter")}
         </button>
         <button
           onClick={() => setView(2)}
@@ -74,7 +76,7 @@ export default function TerminateEmployee() {
             view === 2 && "bg-navy text-white"
           }`}
         >
-          Termination Letter
+          {t("TerminationLetter")}
         </button>
       </section>
       {error !== null ? (
@@ -88,45 +90,45 @@ export default function TerminateEmployee() {
               {view === 1 ? (
                 <section>
                   <p className="text-xl font-semibold text-center mt-24">
-                    Attestation Of Employee {attestationLetter?.employee_name}
+                    {t("AttestationOfEmployee")} {attestationLetter?.employee_name}
                   </p>
                   <p className="mt-24 font-semibold">
-                    Date: {attestationLetter?.date}
+                    {t("Date")}: {attestationLetter?.date}
                   </p>
-                  <p className="font-semibold mt-12">Dear Sir/Madam,</p>
+                  <p className="font-semibold mt-12">{t("DearSir/Madam")},</p>
                   <p className="my-12">
-                    We hereby attest that{" "}
-                    <b>{attestationLetter?.employee_name}</b> was employeed by
-                    the <b>{attestationLetter?.company_name}</b> from{" "}
-                    <b>{attestationLetter?.joining_date}</b> to{" "}
-                    <b>{attestationLetter?.termination_date}</b> as{" "}
-                    <b>{attestationLetter?.designation}</b>. And confirmed{" "}
-                    <b>{attestationLetter?.employee_name}</b> contractual
-                    release on the <b>{attestationLetter?.termination_date}</b>.
+                    {t("WeHerebyAttestThat")}{" "}
+                    <b>{attestationLetter?.employee_name}</b> {t("wasEmployedByThe")}
+                     <b>{attestationLetter?.company_name}</b> {t("from")}{" "}
+                     <b>{attestationLetter?.joining_date}</b> {t("to")}{" "}
+                     <b>{attestationLetter?.termination_date}</b> {t("as")}{" "}
+                     <b>{attestationLetter?.designation}</b>. {t("AndConfirmed")}{" "}
+                     <b>{attestationLetter?.employee_name}</b> {t("ContractualReleaseOnThe")}
+                     <b>{attestationLetter?.termination_date}</b>.
                   </p>
-                  <p className="font-semibold">Regards,</p>
+                  <p className="font-semibold">{t("Regards")},</p>
                   <p className="font-semibold mt-12">
                     {attestationLetter?.company_name}
                   </p>
                   <p className="text-xl font-semibold text-center mt-24">
-                    Attestation of payslip history for{" "}
-                    {attestationLetter?.company_name} from{" "}
-                    {attestationLetter?.joining_date} to{" "}
+                    {t("AttestationOfPayslipHistoryFor")}{" "}
+                    {attestationLetter?.company_name} {t("from")}{" "}
+                    {attestationLetter?.joining_date} {t("to")}{" "}
                     {attestationLetter?.termination_date}
                   </p>
                   <table className="mt-24">
                     <tr className="bg-navy">
                       <th className="text-white p-8 border-2 border-navy">
-                        Payment Date
+                        {t("PaymentDate")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Month
+                        {t("Month")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Gross Pay
+                        {t("GrossPay")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Fixed Pay
+                        {t("FixedPay")}
                       </th>
                     </tr>
                     {attestationLetter?.payslip_report?.map((or, i) => (
@@ -139,45 +141,45 @@ export default function TerminateEmployee() {
                     ))}
                   </table>
                   <p className="mt-24 text-xl font-semibold text-center">
-                    Other Reports
+                    {t("OtherReports")}
                   </p>
                   <table className="mt-24">
                     <tr className="bg-navy">
                       <th className="text-white p-8 border-2 border-navy">
-                        Month
+                        {t("Month")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Fixed Pay
+                      {t("FixedPay")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Allowance
+                        {t("Allowance")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Total Gross
+                        {t("TotalGross")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Ordinary Time
+                        {t("OrdinaryTime")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Recuperated Hours
+                        {t("RecuperatedHours")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Maternity Leave
+                        {t("MaternityLeave")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Holliday
+                        {t("Holiday")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Sick Leave
+                        {t("SickLeave")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Overtime
+                        {t("Overtime")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Bonus
+                        {t("Bonus")}
                       </th>
                       <th className="text-white p-8 border-2 border-navy">
-                        Double Overtime
+                        {t("DoubleOvertime")}
                       </th>
                     </tr>
                     {attestationLetter?.other_report?.map((or, i) => (
@@ -201,35 +203,30 @@ export default function TerminateEmployee() {
               ) : (
                 <section>
                   <p className="text-xl text-center font-semibold mt-24">
-                    Termination Of Employee {attestationLetter?.employee_name}
+                    {t("TerminationOfEmployee")} {attestationLetter?.employee_name}
                   </p>
                   <p className="font-semibold mt-24">
-                    Date: {terminationLetter?.date}
+                    {t("Date")}: {terminationLetter?.date}
                   </p>
-                  <p className="font-semibold mt-12">Dear Sir/Madam,</p>
+                  <p className="font-semibold mt-12">{t("DearSir/Madam")},</p>
                   <p className="mt-24">
-                    This letter constitutes as notification of the termination{" "}
-                    <b>{attestationLetter?.employee_name}</b> effective as of
-                    the <b>{terminationLetter?.date}</b>
-                  </p>
-                  <p className="mt-24">
-                    This termination notification is in accordance with the
-                    minimum notice period outlined within our agreement.
+                    {t("TerminationTest1")}{" "}
+                    <b>{attestationLetter?.employee_name}</b> {t("TerminationTest2")}
+                     <b>{terminationLetter?.date}</b>
                   </p>
                   <p className="mt-24">
-                    Unless explicitly stated otherwise or otherwise agreed in
-                    writing, each party has a duty to fulfil all of their
-                    outstanding obligations prior to termination.
+                    {t("TerminationTest3")}
                   </p>
                   <p className="mt-24">
-                    Please confirm receipt of this letter by way of reply. If
-                    you have any questions, do get in touch. I can be contacted
-                    by email <b>{terminationLetter?.contacted_email}</b>
+                    {t("TerminationTest4")}
                   </p>
                   <p className="mt-24">
-                    Thank you in advance for your cooperation.
+                    {t("TerminationTest4")} <b>{terminationLetter?.contacted_email}</b>
                   </p>
-                  <p className="font-semibold mt-24">Kind Regards,</p>
+                  <p className="mt-24">
+                    {t("TerminationTest6")}
+                  </p>
+                  <p className="font-semibold mt-24">{t("KindRegards")},</p>
                   <p className="font-semibold mt-12">
                     {terminationLetter?.contacted_email}
                   </p>

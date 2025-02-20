@@ -247,7 +247,7 @@ export default function Employee() {
             <SearchIcon className="text-white text-3xl" />
             <input
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search here"
+              placeholder={t("Search")}
               className="h-full px-4 rounded-r-full"
             />
           </div>
@@ -427,7 +427,7 @@ export default function Employee() {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style} className="h-[400px] overflow-y-scroll">
-          <Typography className="font-semibold text-xl">Logs:</Typography>
+          <Typography className="font-semibold text-xl">{t("Logs")}:</Typography>
           {logs.length > 0 ? (
             <>
               {logs?.map((log, index) => (
