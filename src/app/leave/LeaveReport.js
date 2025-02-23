@@ -38,7 +38,7 @@ export default function LeaveReport() {
   const { isLoading, isError, data } = useQuery(["leaves"], fetchGetData);
   async function fetchGetData() {
     const response = await fetch(
-      `${process.env.REACT_APP_API_ROOT}/leave-list?employee_id=${id}`,
+      `${process.env.REACT_APP_API_ROOT}/leave-list?user_id=${id}`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
