@@ -90,7 +90,7 @@ export default function ProjectOverview({ id }) {
           return;
         }
         setProjectDetails(jsonData.data.project);
-        setManager(jsonData.data.project.project_manager.id);
+        setManager(jsonData.data?.project?.project_manager?.id);
         setEditable(jsonData.data.if_editable);
         setOverviews(jsonData.data.project_data);
         setTaskOverViews(jsonData.data.task_overview);
