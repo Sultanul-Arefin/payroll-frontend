@@ -15,13 +15,14 @@ import React, { useEffect, useState } from "react";
 import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import CloseIcon from "@mui/icons-material/Close";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import TextsmsIcon from "@mui/icons-material/Textsms";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import FitbitIcon from "@mui/icons-material/Fitbit";
 import AttachmentIcon from "@mui/icons-material/Attachment";
 import { Delete } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
+import VisibilityIcon from '@mui/icons-material/Visibility';
 
 export default function TaskDetailsModal({
   taskDetails,
@@ -550,14 +551,14 @@ export default function TaskDetailsModal({
                           src={a?.url}
                           className="h-[150px] w-[150px] rounded shadow"
                         />
-                        <div className="absolute top-0 left-0 bg-black/80 hidden group-hover:flex justify-center items-center w-full h-full rounded ease-linear duration-300">
-                          {/* <Link
-                            to={a?.url}
-                            target="_blank"
-                            className="text-white no-underline"
-                          >
-                            <RemoveRedEye />
-                          </Link> */}
+                        <div className="absolute top-0 left-0 bg-black/80 hidden group-hover:flex justify-center items-center gap-8 w-full h-full rounded ease-linear duration-300">
+                          
+                          <Link
+                          target="_blank"
+                          className="!bg-none !no-underline"
+                          to={a?.url}>
+                           <VisibilityIcon className="text-white" />
+                          </Link>
                           <button
                             onClick={() => deleteAttachment(a?.id)}
                             className="text-red"
