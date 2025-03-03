@@ -101,6 +101,7 @@ export default function AddEmployee() {
   const [userRegion, setUserRegion] = useState("");
   const [nationalInsuranceNumber, setNationalInsuranceNumber] = useState("");
   const [niCategory, setNiCategory] = useState("");
+  const [religion, setReligion] = useState("");
   // for india
   const [uanNo, setUanNo] = useState("");
   const [pfNo, setPfNo] = useState("");
@@ -281,6 +282,7 @@ export default function AddEmployee() {
     formData.append("user_city", userCity);
     formData.append("zip_code", userZipCode);
     formData.append("country_id", selectedCountry);
+    formData.append("religion", religion);
     formData.append("state", userState);
     formData.append("region", userRegion);
     formData.append("national_insurance_number", nationalInsuranceNumber);
@@ -608,6 +610,13 @@ export default function AddEmployee() {
                   type="text"
                   defaultValue={accountEmail}
                   onChange={(e) => setAccountEmail(e.target.value)}
+                />
+                <TextField
+                  label="Enter Religion"
+                  name="religion"
+                  type="text"
+                  defaultValue={religion}
+                  onChange={(e) => setReligion(e.target.value)}
                 />
                 <TextField
                   required
@@ -1118,6 +1127,7 @@ export default function AddEmployee() {
                   <MenuItem value={3}>UK</MenuItem>
                   <MenuItem value={4}>USA</MenuItem>
                   <MenuItem value={5}>India</MenuItem>
+                  <MenuItem value={6}>German</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>

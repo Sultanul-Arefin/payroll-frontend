@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "../../../components/Loader";
 import {
@@ -28,10 +28,10 @@ export default function AddDepartment() {
   const [loading, setLoading] = useState(false);
   const [postloading, setPostLoading] = useState(false);
   const [updateloading, setUpdateLoading] = useState(false);
-  // const [data, setData] = useState([]);
   const [updatedDepartment, setUpdatedDepartment] = useState("");
   const token = localStorage.getItem("accessToken");
   const navigate = useNavigate();
+  
   //update name area
   const [updateArea, setUpdateArea] = useState({
     target: null,
@@ -44,33 +44,39 @@ export default function AddDepartment() {
     });
   };
 
-  //get all designation
-  const { isLoading, isError, data, refetch } = useQuery(
-    ["designation"],
-    fetchGetData
+  //get department using useQuery
+  const { data: departments, isLoading, isError, refetch } = useQuery(
+    ["department"],
+    async () => {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_ROOT}/all-departments`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      const jsonData = await response.json();
+      if (response.status === 401) {
+        navigate("/sign-in");
+        return;
+      }
+      if (response.status === 403) {
+        navigate("/company/details");
+        toast.error(jsonData.message);
+        return;
+      }
+      if (response.status === 409) {
+        navigate("/company/company_payslip_settings");
+        toast.error(jsonData.message);
+        return;
+      }
+      return jsonData.data;
+    },
+    {
+      refetchOnWindowFocus: false,
+    }
   );
-  async function fetchGetData() {
-    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/all-departments`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (!response.ok) {
-      throw new Error("Network response was not ok");
-    }
-    if (response.status === 401) {
-      navigate("/sign-in");
-    }
-    return response.json();
-  }
-
-  if (isLoading) {
-    return <Loader />;
-  }
-
-  if (isError) {
-    return console.error(isError.message);
-  }
 
   //handle Update department
   const handleUpdateDepartment = (id) => {
@@ -139,6 +145,15 @@ export default function AddDepartment() {
       .catch((error) => console.error(error));
   };
 
+  // Handle loading and error states for departments
+  if (isLoading) {
+    return <Loader />;
+  }
+
+  if (isError) {
+    return <p>{t("ErrorLoadingDepartments")}</p>;
+  }
+
   return (
     <div className="p-24 md:flex gap-16">
       <Card className="h-fit md:w-1/3">
@@ -163,7 +178,7 @@ export default function AddDepartment() {
               id="department_id"
               label={t("SelectDepartmentName")}
             >
-              {data?.data?.map((option) => (
+              {departments?.map((option) => (
                 <MenuItem key={option.id} value={option.id}>
                   {option.department_name}
                 </MenuItem>
@@ -190,7 +205,7 @@ export default function AddDepartment() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {data?.data?.map((d) => (
+            {departments?.map((d) => (
               <TableRow
                 key={d.id}
                 sx={{ "&:last-child td, &:last-child th": { border: 0 } }}

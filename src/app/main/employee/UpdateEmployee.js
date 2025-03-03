@@ -274,7 +274,9 @@ export default function UpdateEmployee() {
   //wages setup states
   const [fixed, isFixed] = useState(true);
   const [wages, setWages] = useState(null);
+  const [updatedWages, setUpdatedWages] = useState(null);
   const [ordinaryTimeRate, setOrdinaryTimeRate] = useState(null);
+  const [updatedOrdinaryTimeRate, setUpdatedOrdinaryTimeRate] = useState(null);
   const [maternityLeaveRate, setMaternityLeaveRate] = useState(null);
   const [paidSickLeaveRate, setPaidSickLeaveRate] = useState(null);
   const [unPaidSickLeaveRate, setUnPaidSickLeaveRate] = useState(null);
@@ -298,34 +300,34 @@ export default function UpdateEmployee() {
 
   useEffect(() => {
     // Check if wages is updated and fixed is true
-    if (wages !== null && fixed) {
+    if (updatedWages !== null && fixed) {
       // Update other states based on 10% of wages
-      setOrdinaryTimeRate((wages / payHour).toFixed(2));
-      setMaternityLeaveRate((wages / payHour).toFixed(2));
-      setPaidSickLeaveRate((wages / payHour).toFixed(2));
-      setUnPaidSickLeaveRate((wages / payHour).toFixed(2));
-      setAbsent((wages / payHour).toFixed(2));
-      setDoubleOverTimeRate(((wages / payHour) * 2).toFixed(2));
-      setRecuperatedHours((wages / payHour).toFixed(2));
-      setBonus((wages / payHour).toFixed(2));
-      setOverTimeRate(((wages / payHour) * 1.5).toFixed(2));
-      setHolidayRate((wages / payHour).toFixed(2));
+      setUpdatedOrdinaryTimeRate((updatedWages / payHour).toFixed(2));
+      setMaternityLeaveRate((updatedWages / payHour).toFixed(2));
+      setPaidSickLeaveRate((updatedWages / payHour).toFixed(2));
+      setUnPaidSickLeaveRate((updatedWages / payHour).toFixed(2));
+      setAbsent((updatedWages / payHour).toFixed(2));
+      setDoubleOverTimeRate(((updatedWages / payHour) * 2).toFixed(2));
+      setRecuperatedHours((updatedWages / payHour).toFixed(2));
+      setBonus((updatedWages / payHour).toFixed(2));
+      setOverTimeRate(((updatedWages / payHour) * 1.5).toFixed(2));
+      setHolidayRate((updatedWages / payHour).toFixed(2));
     }
     // Check if fixed is default and user updated the value of ordinary time rate
-    else if (!fixed && ordinaryTimeRate !== null) {
+    else if (!fixed && updatedOrdinaryTimeRate !== null) {
       // Update other states based on 10 times more the ordinary time rate
-      setOrdinaryTimeRate(ordinaryTimeRate * 1);
-      setMaternityLeaveRate(ordinaryTimeRate * 1);
-      setPaidSickLeaveRate(ordinaryTimeRate * 1);
-      setUnPaidSickLeaveRate(ordinaryTimeRate * 1);
-      setAbsent(ordinaryTimeRate * 1);
-      setDoubleOverTimeRate(ordinaryTimeRate * 2);
-      setRecuperatedHours(ordinaryTimeRate * 1);
-      setBonus(ordinaryTimeRate * 1);
-      setOverTimeRate(ordinaryTimeRate * 1.5);
-      setHolidayRate(ordinaryTimeRate * 1);
+      setUpdatedOrdinaryTimeRate(updatedOrdinaryTimeRate * 1);
+      setMaternityLeaveRate(updatedOrdinaryTimeRate * 1);
+      setPaidSickLeaveRate(updatedOrdinaryTimeRate * 1);
+      setUnPaidSickLeaveRate(updatedOrdinaryTimeRate * 1);
+      setAbsent(updatedOrdinaryTimeRate * 1);
+      setDoubleOverTimeRate(updatedOrdinaryTimeRate * 2);
+      setRecuperatedHours(updatedOrdinaryTimeRate * 1);
+      setBonus(updatedOrdinaryTimeRate * 1);
+      setOverTimeRate(updatedOrdinaryTimeRate * 1.5);
+      setHolidayRate(updatedOrdinaryTimeRate * 1);
     }
-  }, [wages, fixed, ordinaryTimeRate]);
+  }, [updatedWages, fixed, updatedOrdinaryTimeRate]);
 
   //contract docs
   const [contractLetter, setContractLetter] = useState(null);
@@ -402,11 +404,14 @@ export default function UpdateEmployee() {
 
     //wages setup states
     if (fixed === true) {
-      formData.append("wages", wages);
+      formData.append("wages", updatedWages);
     } else {
       formData.append("wages", null);
     }
-    formData.append("ordinary_time_rate", ordinaryTimeRate);
+    formData.append(
+      "ordinary_time_rate",
+      updatedOrdinaryTimeRate ? updatedOrdinaryTimeRate : ordinaryTimeRate
+    );
     formData.append("maternity_time_rate", maternityLeaveRate);
     formData.append("paid_sick_leave_rate", paidSickLeaveRate);
     formData.append("unpaid_sick_leave_rate", unPaidSickLeaveRate);
@@ -552,6 +557,15 @@ export default function UpdateEmployee() {
         setWages(jsonData.data.salary_items[0]?.amount);
         isFixed(jsonData.data.is_fixed === 1 ? true : false);
         setOrdinaryTimeRate(jsonData.data.salary_items[1]?.amount);
+        setMaternityLeaveRate(jsonData.data.salary_items[2]?.amount);
+        setPaidSickLeaveRate(jsonData.data.salary_items[3]?.amount);
+        setUnPaidSickLeaveRate(jsonData.data.salary_items[4]?.amount);
+        setAbsent(jsonData.data.salary_items[6]?.amount);
+        setDoubleOverTimeRate(jsonData.data.salary_items[9]?.amount);
+        setRecuperatedHours(jsonData.data.salary_items[10]?.amount);
+        setBonus(jsonData.data.salary_items[7]?.amount);
+        setOverTimeRate(jsonData.data.salary_items[8]?.amount);
+        setHolidayRate(jsonData.data.salary_items[5]?.amount);
       } catch (error) {
         console.error(error);
       }
@@ -715,7 +729,9 @@ export default function UpdateEmployee() {
                     }}
                   />
                   <FormControl fullWidth>
-                    <InputLabel id="gender-label">{t("SelectGender")}</InputLabel>
+                    <InputLabel id="gender-label">
+                      {t("SelectGender")}
+                    </InputLabel>
                     <Select
                       defaultValue={
                         updatedGender ? updatedGender : user_details?.gender
@@ -1198,7 +1214,7 @@ export default function UpdateEmployee() {
                 </FormControl>
                 <FormControl fullWidth>
                   <InputLabel id="department-label">
-                  {t("SelectPayslipType")}
+                    {t("SelectPayslipType")}
                   </InputLabel>
                   <Select
                     labelId="department-label"
@@ -1273,7 +1289,9 @@ export default function UpdateEmployee() {
                 </FormControl>
 
                 <FormControl fullWidth>
-                  <InputLabel id="attendance-label">{t("AttendanceType")}</InputLabel>
+                  <InputLabel id="attendance-label">
+                    {t("AttendanceType")}
+                  </InputLabel>
                   <Select
                     defaultValue={
                       attendanceType
@@ -1363,9 +1381,9 @@ export default function UpdateEmployee() {
                     <TextField
                       label={t("EnterAmount")}
                       className="w-full sm:w-1/2"
-                      value={wages}
-                      onChange={(e) => setWages(e.target.value)}
-                      type="number"
+                      value={updatedWages ? updatedWages : wages}
+                      onChange={(e) => setUpdatedWages(e.target.value)}
+                      type="text"
                     />
                   )}
                 </div>
@@ -1374,104 +1392,75 @@ export default function UpdateEmployee() {
                     label={t("Ordinary")}
                     name="Ordinary Time Rate (Per HR)"
                     value={
-                      ordinaryTimeRate
-                        ? ordinaryTimeRate
-                        : salaryItems[1]?.amount
+                      updatedOrdinaryTimeRate
+                        ? updatedOrdinaryTimeRate
+                        : ordinaryTimeRate
                     }
-                    onChange={(e) => setOrdinaryTimeRate(e.target.value)}
-                    type="number"
+                    onChange={(e) => setUpdatedOrdinaryTimeRate(e.target.value)}
+                    type="text"
                   />
                   <TextField
                     label={t("Maternity")}
                     name="MATERNITY LEAVE RATE (PER HR)"
-                    value={
-                      maternityLeaveRate
-                        ? maternityLeaveRate
-                        : salaryItems[2]?.amount
-                    }
-                    type="number"
+                    value={maternityLeaveRate}
+                    type="text"
                     onChange={(e) => setMaternityLeaveRate(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("PaidSick")}
                     name="PAID SICK LEAVE RATE (PER HR)"
-                    value={
-                      paidSickLeaveRate
-                        ? paidSickLeaveRate
-                        : salaryItems[3]?.amount
-                    }
-                    type="number"
+                    value={paidSickLeaveRate}
+                    type="text"
                     onChange={(e) => setPaidSickLeaveRate(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("UnPaidSick")}
                     name="UNPAID SICK LEAVE RATE (PER HR)"
-                    value={
-                      unPaidSickLeaveRate
-                        ? unPaidSickLeaveRate
-                        : salaryItems[4]?.amount
-                    }
-                    type="number"
+                    value={unPaidSickLeaveRate}
+                    type="text"
                     onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
-                    value={absent ? absent : salaryItems[6]?.amount}
-                    type="number"
+                    value={absent}
+                    type="text"
                     onChange={(e) => setAbsent(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("DoubleOvertime")}
                     name="DOUBLE OVERTIME RATE (PER HR)"
-                    value={
-                      doubleOverTimeRate
-                        ? doubleOverTimeRate
-                        : salaryItems[9]?.amount
-                    }
-                    type="number"
+                    value={doubleOverTimeRate}
+                    type="text"
                     onChange={(e) => setDoubleOverTimeRate(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("RecuperatedHours")}
                     name="RECUPERATED HOURS (PER HR)"
-                    value={
-                      recuperatedHours
-                        ? recuperatedHours
-                        : salaryItems[10]?.amount
-                    }
-                    type="number"
+                    value={recuperatedHours}
+                    type="text"
                     onChange={(e) => setRecuperatedHours(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
-                    value={bonus ? bonus : salaryItems[7]?.amount}
-                    type="number"
+                    value={bonus}
+                    type="text"
                     onChange={(e) => setBonus(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
-                    value={overTimeRate ? overTimeRate : salaryItems[8]?.amount}
-                    type="number"
+                    value={overTimeRate}
+                    type="text"
                     onChange={(e) => setOverTimeRate(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
-                    value={holidayRate ? holidayRate : salaryItems[5]?.amount}
-                    type="number"
+                    value={holidayRate}
+                    type="text"
                     onChange={(e) => setHolidayRate(e.target.value)}
-                    // inputProps={{ readOnly: true }}
                   />
                 </div>
               </div>
