@@ -134,7 +134,7 @@ export default function AddDesignation() {
         >
           <p className="font-semibold text-xl">{t("AddDesignation")}</p>
           <TextField
-            label={t("EnterDesignationName")}
+            // label={t("EnterDesignationName")}
             placeholder={t("EnterDesignationName")}
             name="designation_name"
             required
