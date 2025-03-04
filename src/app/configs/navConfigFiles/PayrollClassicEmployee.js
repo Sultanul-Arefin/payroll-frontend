@@ -24,26 +24,19 @@ export const PayrollClassicEmployee = [
       url: "/profile",
     },
     {
+      id: "attendance",
+      title: "Attendance",
+      type: "item",
+      icon: "heroicons-outline:finger-print",
+      translate: "APPEARANCE",
+      url: "/attandance",
+    },
+    {
       id: "leave",
       title: "Leave",
-      type: "collapse",
+      type: "item",
       icon: "heroicons-outline:login",
       translate: "Leave",
-      children: [
-        {
-          id: "leave",
-          title: "Leave",
-          type: "item",
-          url: "/leave",
-          end: true,
-        },
-        {
-          id: "leave-management",
-          title: "Leave Management",
-          type: "item",
-          url: "/holiday_time_management",
-          end: true,
-        },
-      ],
+      url: "/leave",
     },
   ];
