@@ -115,8 +115,7 @@ export default function AddDepartment() {
     setPostLoading(true);
     e.preventDefault();
     const department_name = e.target.department_name.value;
-    const parent_id = e.target.parent_id.value;
-    const postData = { department_name, parent_id };
+    const postData = { department_name };
     const requestOptions = {
       method: "POST",
       headers: {
@@ -163,28 +162,11 @@ export default function AddDepartment() {
         >
           <p className="font-semibold text-xl">{t("AddDepartment")}</p>
           <TextField
-            label={t("EnterDepartmentName")}
+            // label={t("EnterDepartmentName")}
             placeholder={t("EnterDepartmentName")}
             name="department_name"
             required
           />
-          <FormControl fullWidth className="mt-8">
-            <InputLabel id="department-label">
-              {t("SelectDepartmentName")}
-            </InputLabel>
-            <Select
-              name="parent_id"
-              labelId="department-label"
-              id="department_id"
-              label={t("SelectDepartmentName")}
-            >
-              {departments?.map((option) => (
-                <MenuItem key={option.id} value={option.id}>
-                  {option.department_name}
-                </MenuItem>
-              ))}
-            </Select>
-          </FormControl>
           <Button
             type="submit"
             color="secondary"
