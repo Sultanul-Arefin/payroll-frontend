@@ -153,16 +153,16 @@ export default function AddDesignation() {
       <TableContainer component={Paper} className="md:w-2/3 mt-16 md:mt-0">
         <Table sx={{ minWidth: 650 }} aria-label="simple table">
           <TableHead>
-            <TableRow>
-              <TableCell>{t("DesignationName")}</TableCell>
-              <TableCell>{t("Action")}</TableCell>
+            <TableRow className="bg-navy">
+              <TableCell className="text-white" >{t("DesignationName")}</TableCell>
+              <TableCell className="text-white" >{t("Action")}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {data.data.map((d) => (
               <TableRow
                 key={d.id}
-                sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                className="border-b-2"
               >
                 <TableCell component="th" scope="row">
                   {updateArea.target === d.id && updateArea.status === true ? (
