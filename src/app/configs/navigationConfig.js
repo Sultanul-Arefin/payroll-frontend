@@ -15,13 +15,13 @@ const packageId = localStorage.getItem("packageId");
 const role = localStorage.getItem("role");
 
 // classic package payroll
-if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && (role == 1 || role == 4)) {
+if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 9 || packageId == 10 || packageId == 11 || packageId == 14 || packageId == 15 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && (role == 1 || role == 4)) {
   navigationConfig = PayrollClassicAdmin;
 } 
-else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 2) {
+else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 9 || packageId == 10 || packageId == 11 || packageId == 14 || packageId == 15 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 2) {
   navigationConfig = PayrollClassicDeptManager;
 }
-else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 3) {
+else if ((packageId == 1 || packageId == 2 || packageId == 3 || packageId == 9 || packageId == 10 || packageId == 11 || packageId == 14 || packageId == 15 || packageId == 16 || packageId == 17 || packageId == 18 || packageId == 19 || packageId == 20 || packageId == 21 || packageId == 22 ) && role == 3) {
   navigationConfig = PayrollClassicEmployee;
 }
 
