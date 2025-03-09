@@ -107,6 +107,29 @@ export const PayrollClassicAdmin = [
     ],
   },
   {
+    id: "attendance",
+    title: "Attendance",
+    type: "collapse",
+    icon: "heroicons-outline:finger-print",
+    translate: "APPEARANCE",
+    children: [
+      {
+        id: "attendance",
+        title: "Attendance",
+        type: "item",
+        url: "/attandance",
+        end: true,
+      },
+      {
+        id: "attendance-management",
+        title: "Attendance Management",
+        type: "item",
+        url: "/attandance_management",
+        end: true,
+      },
+    ],
+  },
+  {
     id: "leave",
     title: "Leave",
     type: "collapse",
@@ -136,5 +159,51 @@ export const PayrollClassicAdmin = [
     type: "item",
     icon: "heroicons-outline:clock",
     url: "/time_management",
+  },
+  {
+    id: "DigitalTaxReport",
+    title: "Digital Tax Report",
+    type: "collapse",
+    icon: "heroicons-outline:receipt-tax",
+    translate: "DIGITAL TAX REPORT",
+    children: [
+      {
+        id: "CreateTaxReport",
+        title: "Create Tax Report",
+        type: "item",
+        url: "/create_tax_report",
+        end: true,
+      },
+      {
+        id: "DedicatedTaxReport",
+        title: "Dedicated Tax Report(Request Own Design)",
+        type: "item",
+        url: "/dedicated_tax_report",
+        end: true,
+      },
+    ],
+  },
+  {
+    id: "DigitalSocialReport",
+    title: "Digital Social Report",
+    type: "collapse",
+    icon: "heroicons-outline:database",
+    translate: "DIGITAL SOCIAL REPORT",
+    children: [
+      {
+        id: "CreateSocialReport",
+        title: "Create Social Report",
+        type: "item",
+        url: "/create_social_report",
+        end: true,
+      },
+      {
+        id: "DedicatedSocialReport",
+        title: "Dedicated Social Report(Request Own Design)",
+        type: "item",
+        url: "/dedicated_social_report",
+        end: true,
+      },
+    ],
   },
 ];

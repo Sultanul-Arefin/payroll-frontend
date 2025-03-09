@@ -282,7 +282,7 @@ export default function CategoreyList() {
                   <TableCell component="th" scope="row">
                     {c.name}
                   </TableCell>
-                  <TableCell component="th" scope="row" className="border-l-2">
+                  <TableCell component="th" scope="row">
                     <Link to={`/payroll/categorey-list-details/${c.id}`}>
                       <Button variant="contained" color="secondary">
                         {t("View")}

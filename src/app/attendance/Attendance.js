@@ -463,8 +463,8 @@ export default function Attendance() {
         <Loader />
       ) : (
         <>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-16">
-            <div>
+          <div className="grid sm:grid-cols-2 gap-16">
+            {/* <div>
               <p className="font-semibold">{t("AttendanceStatus")}</p>
               <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
                 <div className="flex flex-col gap-8 items-center ">
@@ -504,7 +504,7 @@ export default function Attendance() {
                   </p>
                 </div>
               </div>
-            </div>
+            </div> */}
             <div>
               <p className="font-semibold">{t("Timings")}</p>
               <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">

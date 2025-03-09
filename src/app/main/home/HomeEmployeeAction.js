@@ -53,11 +53,6 @@ export default function HomeEmployeeAction() {
                 packageId === "22"
               ) && (
                 <>
-                  <Link to="/attandance">
-                    <Button variant="contained" color="success">
-                      {t("Attendance")}
-                    </Button>
-                  </Link>
                   <Link to="/projects">
                     <Button variant="contained" color="warning">
                       {t("Task")}
@@ -80,6 +75,11 @@ export default function HomeEmployeeAction() {
                 </Link>
               )}
 
+              <Link to="/attandance">
+                <Button variant="contained" color="success">
+                  {t("Attendance")}
+                </Button>
+              </Link>
               <Link to="/leave">
                 <Button variant="contained" color="error">
                   {t("Leave")}

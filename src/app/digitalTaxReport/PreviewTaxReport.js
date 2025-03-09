@@ -1,4 +1,4 @@
-import { Button, Paper } from "@mui/material";
+import { Box, Button, FormControl, InputLabel, MenuItem, Paper, Select } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -11,6 +11,8 @@ export default function PreviewTaxReport() {
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [reportType, setReportType] = useState("pdf");
+  console.log(reportType)
   const [dataLoading, setDataLoading] = useState(false);
   const navigate = useNavigate();
   const months = [
@@ -68,7 +70,7 @@ export default function PreviewTaxReport() {
 
     fetchData();
   }, []);
-  
+
   //get data
   const handleGetData = () => {
     setDataLoading(true);
@@ -141,6 +143,7 @@ export default function PreviewTaxReport() {
     formdata.append("month", parsedTaxData.month);
     formdata.append("year", parsedTaxData.year);
     formdata.append("is_mailable", parsedTaxData.is_mailable);
+    formdata.append("report_type", reportType);
     if (parsedTaxData.is_mailable == 1) {
       formdata.append("email", parsedTaxData.email);
     } else if (parsedTaxData.is_mailable == 0) {
@@ -281,6 +284,24 @@ export default function PreviewTaxReport() {
               </tbody>
             </table>
             <div className="mt-24 flex gap-8 justify-center">
+              <Box sx={{ minWidth: 160 }}>
+                <FormControl fullWidth>
+                  <InputLabel id="demo-simple-select-label">
+                    Document Type
+                  </InputLabel>
+                  <Select
+                    labelId="demo-simple-select-label"
+                    id="demo-simple-select"
+                    value={reportType}
+                    label="Document Type"
+                    onChange={ e => setReportType(e.target.value)}
+                  >
+                    <MenuItem value={"pdf"}>PDF</MenuItem>
+                    <MenuItem value={"docx"}>DOCX</MenuItem>
+                    <MenuItem value={"txt"}>TXT</MenuItem>
+                  </Select>
+                </FormControl>
+              </Box>
               {parsedTaxData.is_mailable == 1 && (
                 <Button
                   onClick={handleSendEmail}

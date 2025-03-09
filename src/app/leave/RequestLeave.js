@@ -27,6 +27,8 @@ export default function RequestLeave({ setValue }) {
   const [types, setTypes] = useState([]);
   const [count, setCount] = useState({});
   const [loader, setLoader] = useState(false);
+  const [postLoader, setPostLoader] = useState(false);
+  const [file, setFile] = useState(null);
   const accessToken = localStorage.getItem("accessToken");
 
   //leave date picker
@@ -48,19 +50,32 @@ export default function RequestLeave({ setValue }) {
   };
   // handle Request Leave
   const handleRequestLeave = (e) => {
+    setPostLoader(true);
     e.preventDefault();
     const form = e.target;
     const leave_type = form.leave_type.value;
     const leave_message = form.leave_message.value;
     const dates = formattedDates;
-    const postData = { leave_type, leave_message, dates };
+    // const postData = { leave_type, leave_message, dates, files: file };
+    // console.log(postData);
+    const formData = new FormData();
+    formData.append("leave_type", leave_type);
+    formData.append("leave_message", leave_message);
+    dates.forEach((date, index) => {
+      formData.append(`dates[${index}]`, date);  // Send each date as a separate form entry
+    });
+    if (file !== null){
+      formData.append("files", file);
+    }
+    
     const requestOptions = {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        // "Content-Type": "application/json",
         Authorization: `Bearer ${accessToken}`,
       },
-      body: JSON.stringify(postData),
+      // body: JSON.stringify(postData),
+      body: formData,
     };
 
     fetch(`${process.env.REACT_APP_API_ROOT}/leave-store`, requestOptions)
@@ -69,11 +84,13 @@ export default function RequestLeave({ setValue }) {
         if (jsonResponse.status === "success") {
           setValue(1);
           toast.success(jsonResponse.message);
+          setPostLoader(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
             navigate("/sign-in");
           } else {
             toast.error(jsonResponse.message);
+            setPostLoader(false);
           }
         }
       })
@@ -224,10 +241,11 @@ export default function RequestLeave({ setValue }) {
                 />
               </div>
               <div>
-                <div className="mb-8">{t("SelectDocument")}</div>
+                <div className="mb-8">{t("SelectDocument")} (Prescription)</div>
                 <input
                   type="file"
                   name="image"
+                  onChange={ e => setFile(e.target.files[0])}
                   className="block w-full text-slate-500 file:mr-4 file:p-[16px] file:rounded-full file:border-0 file:font-semibold cursor-pointer"
                 />
               </div>
@@ -266,6 +284,7 @@ export default function RequestLeave({ setValue }) {
                 type="submit"
                 variant="contained"
                 color="secondary"
+                disabled={postLoader}
               >
                 {t("Submit")}
               </Button>

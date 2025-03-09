@@ -32,6 +32,22 @@ export const PayrollClassicDeptManager = [
       translate: "PAYROLL",
     },
     {
+      id: "attendance",
+      title: "Attendance",
+      type: "collapse",
+      icon: "heroicons-outline:finger-print",
+      translate: "APPEARANCE",
+      children: [
+        {
+          id: "attendance",
+          title: "Attendance",
+          type: "item",
+          url: "/attandance",
+          end: true,
+        },
+      ],
+    },
+    {
       id: "leave",
       title: "Leave",
       type: "collapse",
