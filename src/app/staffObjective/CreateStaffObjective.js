@@ -109,8 +109,8 @@ export default function CreateStaffObjective() {
     //   reviewDocs
     // );
     const formdata = new FormData();
-    formdata.append("user_id", userId);
-    formdata.append("review_by", adminId);
+    formdata.append("user_id", adminId);
+    formdata.append("review_by", userId);
     formdata.append("review_date", review_date);
     formdata.append("meeting_details", meeting_details);
     formdata.append("review_notes", review_notes);
