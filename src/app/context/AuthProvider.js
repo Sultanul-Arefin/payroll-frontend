@@ -7,10 +7,10 @@ export default function AuthProvider({ children }) {
   const signedUser = JSON.parse(localStorage.getItem("userInfo"));
   const companyInfo = JSON.parse(localStorage.getItem("companyInfo"));
   const packageInfo = JSON.parse(localStorage.getItem("packageInfo"));
-  // for tellpe 
-  // const videoLink = `${process.env.REACT_APP_API_ROOT}/youtube-videos`;
+  // for omada 
+  const videoLink = `${process.env.REACT_APP_API_ROOT}/youtube-videos`;
   // for others
-  const videoLink = `${process.env.REACT_APP_API_ROOT}/youtube-videos?white_label=1`;
+  // const videoLink = `${process.env.REACT_APP_API_ROOT}/youtube-videos?white_label=1`;
   const [videos, setVideos] = useState(null);
   useEffect(() => {
     fetch(videoLink).then((res) =>
