@@ -71,4 +71,27 @@ export const HRPayrollDeptManager = [
         },
       ],
     },
+    {
+      id: "StaffObjective",
+      title: "Staff Objective",
+      type: "collapse",
+      icon: "heroicons-outline:user-group",
+      translate: "STAFF OBJECTIVE",
+      children: [
+        {
+          id: "CreateStaffObjecttive",
+          title: "Create Staff Objective",
+          type: "item",
+          url: "/create_employee_objective",
+          end: true,
+        },
+        {
+          id: "EmployeeObjecttive",
+          title: "Employee Objective",
+          type: "item",
+          url: "/employee_objective",
+          end: true,
+        },
+      ],
+    },
   ];
