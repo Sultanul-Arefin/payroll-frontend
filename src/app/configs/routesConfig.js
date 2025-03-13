@@ -63,6 +63,7 @@ import PayslipSetupDocs from "../main/payroll/PayslipSetupDocs";
 import RerunPayslip from "../main/payroll/RerunPayslip";
 import PayslipItemSetupDocs from "../main/payroll/PayslipItemSetupDocs";
 import PayslipHistoryDocs from "../main/payroll/PayslipHistoryDocs";
+import EmployeeView from "../staffObjective/EmployeeView";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -455,6 +456,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <EmployeeObjective />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/objective",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EmployeeView />{" "}
       </PrivateRoute>
     ),
   },

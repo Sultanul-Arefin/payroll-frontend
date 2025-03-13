@@ -183,22 +183,22 @@ export const HRPayrollAdmin = [
     url: "/time_management",
   },
   {
-    id: "StaffObjecttive",
-    title: "Staff Objecttive",
+    id: "StaffObjective",
+    title: "Staff Objective",
     type: "collapse",
     icon: "heroicons-outline:user-group",
     translate: "STAFF OBJECTIVE",
     children: [
       {
         id: "CreateStaffObjecttive",
-        title: "Create Staff Objecttive",
+        title: "Create Staff Objective",
         type: "item",
         url: "/create_employee_objective",
         end: true,
       },
       {
         id: "EmployeeObjecttive",
-        title: "Employee Objecttive",
+        title: "Employee Objective",
         type: "item",
         url: "/employee_objective",
         end: true,

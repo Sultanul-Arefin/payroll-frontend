@@ -44,6 +44,14 @@ export const HRPayrollEmployee = [
       translate: "PROJECTS",
     },
     {
+      id: "employeeObjective",
+      title: "Objective",
+      type: "item",
+      icon: "heroicons-outline:user-group",
+      translate: "Objective",
+      url: "/objective",
+    },
+    {
       id: "attendance",
       title: "Attendance",
       type: "item",
