@@ -47,6 +47,7 @@ export default function GermanPayslip() {
 
     fetchData();
   }, []);
+
   return (
     <section className="p-12 md:p-24 md:mx-auto md:max-w-[70%]">
       {loader ? (
@@ -55,7 +56,7 @@ export default function GermanPayslip() {
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
             <PayslipInformation viewsData={viewsData} />
-            <div className="flex gap-8 mt-12">
+            {/* <div className="flex gap-8 mt-12">
               <div className="w-1/2">
                 <table className="min-w-full min-h-full border-2">
                   <thead className=" bg-blue-gray-A700">
@@ -369,7 +370,7 @@ export default function GermanPayslip() {
                   </tr>
                 </tbody>
               </table>
-            </div>
+            </div> */}
           </div>
 
           {/* Print View */}

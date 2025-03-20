@@ -1080,7 +1080,7 @@ export default function AddEmployee() {
               </FormControl>
               <FormControl fullWidth>
                 <InputLabel id="designation-label">
-                  { t("EmployeeType") }
+                  {t("EmployeeType")}
                 </InputLabel>
                 <Select
                   defaultValue={employeeType}
@@ -1089,10 +1089,10 @@ export default function AddEmployee() {
                   label={t("EmployeeType")}
                   onChange={(e) => setEmployeeType(e.target.value)}
                 >
-                  <MenuItem value={"1"}>Full Time</MenuItem>
-                  <MenuItem value={"2"}>Part Time</MenuItem>
-                  <MenuItem value={"3"}>Flexible Time</MenuItem>
-                  <MenuItem value={"4"}>Contractual</MenuItem>
+                  <MenuItem value={"1"}>{t("FullTime")}</MenuItem>
+                  <MenuItem value={"2"}>{t("PartTime")}</MenuItem>
+                  <MenuItem value={"3"}>{t("FlexibleTime")}</MenuItem>
+                  <MenuItem value={"4"}>{t("Contractual")}</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>
@@ -1122,11 +1122,11 @@ export default function AddEmployee() {
                   label={t("PayslipType")}
                   required
                 >
-                  <MenuItem value={1}>Universal</MenuItem>
-                  <MenuItem value={2}>French</MenuItem>
-                  <MenuItem value={3}>UK</MenuItem>
-                  <MenuItem value={4}>USA</MenuItem>
-                  <MenuItem value={5}>India</MenuItem>
+                  <MenuItem value={1}>{t("Universal")}</MenuItem>
+                  <MenuItem value={2}>{t("French")}</MenuItem>
+                  <MenuItem value={3}>{t("UK")}</MenuItem>
+                  <MenuItem value={4}>{t("USA")}</MenuItem>
+                  <MenuItem value={5}>{t("India")}</MenuItem>
                   <MenuItem value={6}>German</MenuItem>
                 </Select>
               </FormControl>
