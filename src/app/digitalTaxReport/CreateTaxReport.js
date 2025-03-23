@@ -105,6 +105,10 @@ export default function CreateTaxReport() {
       formdata.append("ftp_host", host);
       formdata.append("ftp_username", userName);
       formdata.append("ftp_password", password);
+    }else if (is_mailable == 2) {
+      formdata.append("dsn_link", host);
+      formdata.append("dsn_username", userName);
+      formdata.append("dsn_password", password);
     }
     const requestOptions = {
       method: "POST",
@@ -139,6 +143,15 @@ export default function CreateTaxReport() {
       handleGetData();
     } else if (
       is_mailable == 0 &&
+      month &&
+      year &&
+      host &&
+      userName &&
+      password
+    ) {
+      handleGetData();
+    }else if (
+      is_mailable == 2 &&
       month &&
       year &&
       host &&
@@ -245,6 +258,11 @@ export default function CreateTaxReport() {
                     control={<Radio />}
                     label={t("TaxReportingLink")}
                   />
+                  <FormControlLabel
+                    value={2}
+                    control={<Radio />}
+                    label="DSN Link"
+                  />
                 </RadioGroup>
 
                 {is_mailable == 1 && (
@@ -277,6 +295,32 @@ export default function CreateTaxReport() {
                     />
                     <TextField
                       label={t("LinkPassword")}
+                      variant="outlined"
+                      onBlur={(e) => setPassword(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                  </>
+                )}
+
+                {is_mailable == 2 && (
+                  <>
+                    <TextField
+                      label="DSN Link"
+                      variant="outlined"
+                      onBlur={(e) => setHost(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label="DSN User Name"
+                      variant="outlined"
+                      onBlur={(e) => setUserName(e.target.value)}
+                      margin="normal"
+                      fullWidth
+                    />
+                    <TextField
+                      label="DSN Password"
                       variant="outlined"
                       onBlur={(e) => setPassword(e.target.value)}
                       margin="normal"

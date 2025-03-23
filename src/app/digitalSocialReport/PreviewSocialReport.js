@@ -1,4 +1,12 @@
-import { Box, Button, FormControl, InputLabel, MenuItem, Paper, Select } from "@mui/material";
+import {
+  Box,
+  Button,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Paper,
+  Select,
+} from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -11,8 +19,9 @@ export default function PreviewSocialReport() {
   const [company, setCompany] = useState({});
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [reportType, setReportType] = useState("pdf");
-  console.log(reportType);
+  const [reportType, setReportType] = useState(
+    parsedTaxData.is_mailable == 2 ? "xml" : "pdf"
+  );
   const [dataLoading, setDataLoading] = useState(false);
   const navigate = useNavigate();
   const months = [
@@ -84,6 +93,10 @@ export default function PreviewSocialReport() {
       formdata.append("ftp_host", parsedTaxData.ftp_data.host);
       formdata.append("ftp_username", parsedTaxData.ftp_data.userName);
       formdata.append("ftp_password", parsedTaxData.ftp_data.password);
+    } else if (parsedTaxData.is_mailable == 2) {
+      formdata.append("dsn_link", parsedTaxData.dsn_data.dsn_link);
+      formdata.append("dsn_username", parsedTaxData.dsn_data.userName);
+      formdata.append("dsn_password", parsedTaxData.dsn_data.password);
     }
     const requestOptions = {
       method: "POST",
@@ -131,8 +144,11 @@ export default function PreviewSocialReport() {
     parsedTaxData.year,
     parsedTaxData.email,
     parsedTaxData.ftp_data?.ftp_host,
+    parsedTaxData.dsn_data?.dsn_link,
     parsedTaxData.ftp_data?.ftp_username,
+    parsedTaxData.dsn_data?.dsn_username,
     parsedTaxData.ftp_data?.ftp_password,
+    parsedTaxData.dsn_data?.dsn_password,
   ]);
 
   //send email
@@ -149,6 +165,15 @@ export default function PreviewSocialReport() {
       formdata.append("ftp_host", parsedTaxData.ftp_data?.ftp_host);
       formdata.append("ftp_username", parsedTaxData.ftp_data?.ftp_username);
       formdata.append("ftp_password", parsedTaxData.ftp_data?.ftp_password);
+    } else if (
+      parsedTaxData.is_mailable == 2 &&
+      parsedTaxData.month &&
+      parsedTaxData.year &&
+      parsedTaxData.dsn_data?.dsn_link &&
+      parsedTaxData.dsn_data?.dsn_username &&
+      parsedTaxData.dsn_data?.dsn_password
+    ) {
+      handleGetData();
     }
     const requestOptions = {
       method: "POST",
@@ -266,22 +291,40 @@ export default function PreviewSocialReport() {
             </table>
             <div className="mt-24 flex gap-8 justify-center">
               <Box sx={{ minWidth: 160 }}>
-                <FormControl fullWidth>
-                  <InputLabel id="demo-simple-select-label">
-                    Document Type
-                  </InputLabel>
-                  <Select
-                    labelId="demo-simple-select-label"
-                    id="demo-simple-select"
-                    value={reportType}
-                    label="Document Type"
-                    onChange={(e) => setReportType(e.target.value)}
-                  >
-                    <MenuItem value={"pdf"}>PDF</MenuItem>
-                    <MenuItem value={"docx"}>DOCX</MenuItem>
-                    <MenuItem value={"txt"}>TXT</MenuItem>
-                  </Select>
-                </FormControl>
+                {parsedTaxData.is_mailable == 2 ? (
+                  <FormControl fullWidth>
+                    <InputLabel id="demo-simple-select-label">
+                      Document Type
+                    </InputLabel>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      value={reportType}
+                      label="Document Type"
+                      onChange={(e) => setReportType(e.target.value)}
+                    >
+                      <MenuItem value={"xml"}>XML</MenuItem>
+                    </Select>
+                  </FormControl>
+                ) : (
+                  <FormControl fullWidth>
+                    <InputLabel id="demo-simple-select-label">
+                      Document Type
+                    </InputLabel>
+                    <Select
+                      labelId="demo-simple-select-label"
+                      id="demo-simple-select"
+                      value={reportType}
+                      label="Document Type"
+                      onChange={(e) => setReportType(e.target.value)}
+                    >
+                      <MenuItem value={"pdf"}>PDF</MenuItem>
+                      <MenuItem value={"docx"}>DOCX</MenuItem>
+                      <MenuItem value={"txt"}>TXT</MenuItem>
+                      <MenuItem value={"xml"}>XML</MenuItem>
+                    </Select>
+                  </FormControl>
+                )}
               </Box>
               {parsedTaxData.is_mailable == 1 && (
                 <Button
