@@ -168,7 +168,7 @@ export default function ProjectOverview({ id }) {
                   onChange={(e) => setTitle(e.target.value)}
                 />
                 <label>{t("ProjectDescription")}</label>
-                <input
+                <textarea
                   className="p-8 border-2 outline-none rounded w-full"
                   defaultValue={projectDetails?.project_description}
                   onChange={(e) => setDesc(e.target.value)}

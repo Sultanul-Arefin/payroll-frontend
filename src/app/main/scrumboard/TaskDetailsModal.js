@@ -30,14 +30,14 @@ export default function TaskDetailsModal({
   handleDialogueClose,
   refetch,
 }) {
-  const [selectedIDs, setSelectedIDs] = useState([]);
   const{t}=useTranslation();
   const [attachment, setAttachment] = useState("");
   const [attachments, setAttachments] = useState([]);
-
+  const [selectedIDs, setSelectedIDs] = useState([]);
   const [selectedUsers, setSelectedUsers] = useState(taskDetails.users || []);
   const navigate = useNavigate();
   const [comment, setComment] = useState("");
+  
   //handle assigned members to projects
   const handleSelect = (event, values) => {
     const selectedIDs = values.map((value) => value.id);

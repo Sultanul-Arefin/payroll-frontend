@@ -16,6 +16,8 @@ import {
   FormControl,
   InputLabel,
   Select,
+  AvatarGroup,
+  Avatar,
 } from "@mui/material";
 import { toast } from "react-toastify";
 import TaskDetailsModal from "./TaskDetailsModal";
@@ -244,7 +246,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                   <p className="p-4">{d.column}</p>
                 )}
               </div>
-              {d.is_editable === false && (
+              {d.is_editable === true && (
                 <>
                   <MoreVertIcon
                     aria-describedby={popid}
@@ -306,6 +308,21 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                               {task.status === 3 && t("Cancelled")}
                             </p>
                           </div>
+
+                          {task.users.length > 0 && (
+                            <div className="flex items-center my-16">
+                              <AvatarGroup max={4}>
+                                {task.users.map((member, index) => (
+                                  <Avatar
+                                    key={index}
+                                    alt="member"
+                                    src={member.image}
+                                  />
+                                ))}
+                              </AvatarGroup>
+                            </div>
+                          )}
+
                           <p className="font-semibold break-words">
                             {t("Title")}: {task.task_title}
                           </p>
