@@ -206,10 +206,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
   };
 
   return (
-    <Card
-      key={i}
-      className="min-w-[350px] h-[80vh] overflow-y-auto scroll-smooth bg-gray-50 flex flex-col"
-    >
+    <Card key={i} className="min-w-[350px] h-[80vh] bg-gray-50 flex flex-col">
       <Droppable droppableId={`${d.id}`}>
         {(droppableProvided) => (
           <section
@@ -217,7 +214,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
             {...droppableProvided.droppableProps}
             className="flex flex-col h-full"
           >
-            {/* card title and id */}
+            {/* Column Header */}
             <div className="flex justify-between items-center p-8 font-semibold bg-gray-200">
               <div>
                 {addColumnTitle.status && addColumnTitle.target_id == d.id ? (
@@ -281,72 +278,78 @@ export default function TaskItem({ d, i, id, refetch, data }) {
               )}
             </div>
 
-            {/* card details here */}
-            {d.tasks.length > 0 && (
-              <div className="p-8 flex-grow">
-                {d.tasks.map((task, i) => (
-                  <Draggable key={task.id} draggableId={`${task.id}`} index={i}>
-                    {(draggableProvided) => (
-                      <Card
-                        className="p-8 mt-8 flex flex-col gap-8"
-                        ref={draggableProvided.innerRef}
-                        {...draggableProvided.draggableProps}
-                        {...draggableProvided.dragHandleProps}
-                      >
-                        <div className="flex justify-between">
-                          <p className="p-8 bg-gray-200 rounded w-fit">
-                            #{task.id}
-                          </p>
-                          <p className="p-8 bg-navy text-white rounded w-fit">
-                            {task.status === 0 && t("Backlog")}
-                            {task.status === 1 && t("Completed")}
-                            {task.status === 2 && t("InProgress")}
-                            {task.status === 3 && t("Cancelled")}
-                          </p>
-                        </div>
-                        <p className="font-semibold break-words">
-                          {t("Title")}: {task.task_title}
-                        </p>
-                        <p>
-                          {t("EndTime")}: {task.end_date_time}
-                        </p>
-                        <div className="flex gap-8 items-center">
-                          <p>
-                            <AccessTimeIcon className="text-red-500" />
-                            {task.estimation_hour} {t("Hours")}
-                          </p>
-                          <p>
-                            <CommentIcon className="text-navy" />
-                            {task.total_comments} {t("Comments")}
-                          </p>
-                        </div>
-                        <Button
-                          className="flex gap-2 mt-8 text-gray-600"
-                          variant="contained"
-                          size="small"
-                          onClick={() => handleDialogueOpen(task)}
+            {/* Task Cards - Scrollable Content */}
+            <div className="flex-grow overflow-y-auto p-8">
+              {d.tasks.length > 0 && (
+                <div>
+                  {d.tasks.map((task, i) => (
+                    <Draggable
+                      key={task.id}
+                      draggableId={`${task.id}`}
+                      index={i}
+                    >
+                      {(draggableProvided) => (
+                        <Card
+                          className="p-8 mt-8 flex flex-col gap-8"
+                          ref={draggableProvided.innerRef}
+                          {...draggableProvided.draggableProps}
+                          {...draggableProvided.dragHandleProps}
                         >
-                          <VisibilityIcon />
-                          {t("Details")}
-                        </Button>
-                        <TaskDetailsModal
-                          taskDetails={taskDetails}
-                          openDialogue={openDialogue}
-                          handleDialogueClose={handleDialogueClose}
-                          refetch={refetch}
-                        />
-                      </Card>
-                    )}
-                  </Draggable>
-                ))}
-              </div>
-            )}
+                          <div className="flex justify-between">
+                            <p className="p-8 bg-gray-200 rounded w-fit">
+                              #{task.id}
+                            </p>
+                            <p className="p-8 bg-navy text-white rounded w-fit">
+                              {task.status === 0 && t("Backlog")}
+                              {task.status === 1 && t("Completed")}
+                              {task.status === 2 && t("InProgress")}
+                              {task.status === 3 && t("Cancelled")}
+                            </p>
+                          </div>
+                          <p className="font-semibold break-words">
+                            {t("Title")}: {task.task_title}
+                          </p>
+                          <p>
+                            {t("EndTime")}: {task.end_date_time}
+                          </p>
+                          <div className="flex gap-8 items-center">
+                            <p>
+                              <AccessTimeIcon className="text-red-500" />
+                              {task.estimation_hour} {t("Hours")}
+                            </p>
+                            <p>
+                              <CommentIcon className="text-navy" />
+                              {task.total_comments} {t("Comments")}
+                            </p>
+                          </div>
+                          <Button
+                            className="flex gap-2 mt-8 text-gray-600"
+                            variant="contained"
+                            size="small"
+                            onClick={() => handleDialogueOpen(task)}
+                          >
+                            <VisibilityIcon />
+                            {t("Details")}
+                          </Button>
+                          <TaskDetailsModal
+                            taskDetails={taskDetails}
+                            openDialogue={openDialogue}
+                            handleDialogueClose={handleDialogueClose}
+                            refetch={refetch}
+                          />
+                        </Card>
+                      )}
+                    </Draggable>
+                  ))}
+                </div>
+              )}
+            </div>
 
-            {/* Add new task */}
-            <div className="p-8 mt-auto">
+            {/* Add Task Form - Fixed at the Bottom */}
+            <div className="p-8">
               {addTaskTitle.status && addTaskTitle.target_id == d.id ? (
                 <form
-                  className="mt-8 bg-white p-8 shadow-xl rounded-xl border"
+                  className="mt-8 p-8 shadow-xl rounded-xl w-full"
                   onSubmit={(e) => handleAddTask(e, d.id)}
                 >
                   <TextField
@@ -383,17 +386,15 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                   className="mt-8 w-full flex text-gray-400 bg-white border"
                 >
                   <AddCircleOutlineIcon className="mr-8" />
-                  <span>Add Task</span>
+                  <span>{t("Add Task")}</span>
                 </Button>
               )}
             </div>
-
-            {droppableProvided.placeholder}
           </section>
         )}
       </Droppable>
 
-      {/* Modal */}
+      {/* Modal for Column Position */}
       <Modal
         open={openChangePosition}
         onClose={handleCloseChangePosition}
