@@ -323,7 +323,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                             </div>
                           )}
 
-                          <p className="font-semibold break-words">
+                          <p className="font-semibold break-words w-full overflow-hidden text-ellipsis">
                             {t("Title")}: {task.task_title}
                           </p>
                           <p>
@@ -331,11 +331,11 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                           </p>
                           <div className="flex gap-8 items-center">
                             <p>
-                              <AccessTimeIcon className="text-red-500" />
+                              <AccessTimeIcon className="text-red-500 mr-4" />
                               {task.estimation_hour} {t("Hours")}
                             </p>
                             <p>
-                              <CommentIcon className="text-navy" />
+                              <CommentIcon className="text-navy mr-4" />
                               {task.total_comments} {t("Comments")}
                             </p>
                           </div>

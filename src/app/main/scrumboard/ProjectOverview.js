@@ -244,7 +244,9 @@ export default function ProjectOverview({ id }) {
             <div className="flex flex-col gap-8 overflow-y-scroll scroll whitespace-nowrap scroll-smooth">
               {taskOverViews.map((a, i) => (
                 <div key={i} className="shadow rounded p-12">
-                  <p>{a?.title}</p>
+                  <p className="font-semibold break-words w-full overflow-hidden text-ellipsis">
+                    {a?.title}
+                  </p>
                   <p className="mt-8 px-8 py-4 bg-gray-200 w-fit">
                     {a?.end_date}
                   </p>
