@@ -262,11 +262,11 @@ function SignInPage() {
         </Box>
 
         <div className="z-10 relative w-full max-w-2xl">
-          <div className="text-7xl font-bold leading-none text-gray-100">
-            {/* <div>Dedicated Payroll,</div> */}
-            {/* <div>HR & Project Manager Login</div> */}
+          <div className="text-4xl font-bold leading-none text-gray-100">
+            {/* <p>Dedicated Payroll,</p> */}
+            {/* <p>HR & Project Manager Login</p> */}
             <p>
-              mepejoHRM is a one-stop platform for dedicated Payroll, HR &
+              Mepejo HRM is a one-stop platform for dedicated Payroll, HR &
               Project management featuring staff portal, attendance tracking,
               leave management, and robust reporting.
             </p>

@@ -139,7 +139,7 @@ export default function TaskList() {
           <section className="flex gap-8">
             <ProjectOverview id={id} />
 
-            <div className="relative min-h-[80vh] flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
+            <div className="relative min-h-[80vh] pb-8 flex gap-8 overflow-x-scroll scroll whitespace-nowrap scroll-smooth">
               {/* dynamic task item  */}
               {data.data.map((d, i) => (
                 <TaskItem

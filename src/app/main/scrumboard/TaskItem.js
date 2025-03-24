@@ -184,7 +184,10 @@ export default function TaskItem({ d, i, id, refetch, data }) {
       body: formData,
     };
 
-    fetch(`${process.env.REACT_APP_API_ROOT}/change-column-index`, requestOptions)
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/change-column-index`,
+      requestOptions
+    )
       .then((response) => response.json())
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
@@ -203,20 +206,22 @@ export default function TaskItem({ d, i, id, refetch, data }) {
   };
 
   return (
-    <Card key={i} className="h-fit min-w-[300px]">
+    <Card
+      key={i}
+      className="min-w-[350px] h-[80vh] overflow-y-auto scroll-smooth bg-gray-50 flex flex-col"
+    >
       <Droppable droppableId={`${d.id}`}>
         {(droppableProvided) => (
           <section
             ref={droppableProvided.innerRef}
             {...droppableProvided.droppableProps}
+            className="flex flex-col h-full"
           >
-            <div
-              className="flex justify-between items-center p-8 font-semibold text-white"
-              style={{ backgroundColor: columnColors[i % columnColors.length] }}
-            >
+            {/* card title and id */}
+            <div className="flex justify-between items-center p-8 font-semibold bg-gray-200">
               <div>
                 {addColumnTitle.status && addColumnTitle.target_id == d.id ? (
-                  <div className="mix-w-[300px] flex items-center justify-between bg-white rounded">
+                  <div className="flex items-center justify-between bg-white rounded">
                     <input
                       defaultValue={d.column}
                       onChange={(e) => setUpdatedColumnName(e.target.value)}
@@ -242,7 +247,7 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                   <p className="p-4">{d.column}</p>
                 )}
               </div>
-              {d.is_editable === true && (
+              {d.is_editable === false && (
                 <>
                   <MoreVertIcon
                     aria-describedby={popid}
@@ -275,8 +280,10 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                 </>
               )}
             </div>
+
+            {/* card details here */}
             {d.tasks.length > 0 && (
-              <div className="p-8">
+              <div className="p-8 flex-grow">
                 {d.tasks.map((task, i) => (
                   <Draggable key={task.id} draggableId={`${task.id}`} index={i}>
                     {(draggableProvided) => (
@@ -297,27 +304,29 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                             {task.status === 3 && t("Cancelled")}
                           </p>
                         </div>
-                        <p className="font-semibold">{t("Title")}: {task.task_title}</p>
-                        <p>{t("EndTime")}: {task.end_date_time}</p>
+                        <p className="font-semibold break-words">
+                          {t("Title")}: {task.task_title}
+                        </p>
+                        <p>
+                          {t("EndTime")}: {task.end_date_time}
+                        </p>
                         <div className="flex gap-8 items-center">
                           <p>
-                            {" "}
-                            <AccessTimeIcon className="text-red-500" />{" "}
+                            <AccessTimeIcon className="text-red-500" />
                             {task.estimation_hour} {t("Hours")}
                           </p>
                           <p>
-                            {" "}
-                            <CommentIcon className="text-navy" />{" "}
+                            <CommentIcon className="text-navy" />
                             {task.total_comments} {t("Comments")}
                           </p>
                         </div>
                         <Button
-                          className="flex gap-2 mt-8"
+                          className="flex gap-2 mt-8 text-gray-600"
                           variant="contained"
                           size="small"
                           onClick={() => handleDialogueOpen(task)}
                         >
-                          <VisibilityIcon className="text-gray-400 cursor-pointer" />
+                          <VisibilityIcon />
                           {t("Details")}
                         </Button>
                         <TaskDetailsModal
@@ -332,11 +341,12 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                 ))}
               </div>
             )}
-            {droppableProvided.placeholder}
-            <div className="p-8">
+
+            {/* Add new task */}
+            <div className="p-8 mt-auto">
               {addTaskTitle.status && addTaskTitle.target_id == d.id ? (
                 <form
-                  className="mt-16"
+                  className="mt-8 bg-white p-8 shadow-xl rounded-xl border"
                   onSubmit={(e) => handleAddTask(e, d.id)}
                 >
                   <TextField
@@ -370,18 +380,20 @@ export default function TaskItem({ d, i, id, refetch, data }) {
               ) : (
                 <Button
                   onClick={() => handleAddTaskArea(d.id)}
-                  className="mt-8 w-full flex text-gray-400"
+                  className="mt-8 w-full flex text-gray-400 bg-white border"
                 >
                   <AddCircleOutlineIcon className="mr-8" />
-                  <span>{t("AddAnotherTask")}</span>
+                  <span>Add Task</span>
                 </Button>
               )}
             </div>
+
+            {droppableProvided.placeholder}
           </section>
         )}
       </Droppable>
 
-      {/* modal dialogue */}
+      {/* Modal */}
       <Modal
         open={openChangePosition}
         onClose={handleCloseChangePosition}
@@ -389,7 +401,9 @@ export default function TaskItem({ d, i, id, refetch, data }) {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-          <p className="text-xl font-semibold mb-12">{t("ChangeColumnPosition")}</p>
+          <p className="text-xl font-semibold mb-12">
+            {t("ChangeColumnPosition")}
+          </p>
           <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
               {t("SelectPosition")}

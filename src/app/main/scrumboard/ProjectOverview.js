@@ -12,7 +12,7 @@ import { BeatLoader } from "react-spinners";
 import { toast } from "react-toastify";
 
 export default function ProjectOverview({ id }) {
-  const {t} = useTranslation()
+  const { t } = useTranslation();
   const [overviews, setOverviews] = useState([]);
   const token = localStorage.getItem("accessToken");
   const [editable, setEditable] = useState("");
@@ -142,7 +142,7 @@ export default function ProjectOverview({ id }) {
   };
 
   return (
-    <Card className="p-16 min-w-[350px]">
+    <Card className="p-8 min-w-[350px] h-[80vh] overflow-y-auto scroll-smooth">
       {loading ? (
         <div className="flex justify-center items-center min-h-full">
           <BeatLoader
@@ -155,9 +155,7 @@ export default function ProjectOverview({ id }) {
       ) : (
         <>
           <div className="flex justify-between">
-            <p className="text-xl font-semibold">
-              {t("ProjectOverview")}
-            </p>
+            <p className="text-xl font-semibold">{t("ProjectOverview")}</p>
           </div>
           <Divider className="my-8" />
           {editable === true && (
@@ -243,13 +241,13 @@ export default function ProjectOverview({ id }) {
             </ul>
 
             <Divider className="mt-16 mb-8" />
-            <div className="h-[60vh] flex flex-col gap-8 overflow-y-scroll scroll whitespace-nowrap scroll-smooth">
+            <div className="flex flex-col gap-8 overflow-y-scroll scroll whitespace-nowrap scroll-smooth">
               {taskOverViews.map((a, i) => (
                 <div key={i} className="shadow rounded p-12">
-                  <div className="flex justify-between">
-                    <p>{a?.title}</p>
-                    <p>{a?.end_date}</p>
-                  </div>
+                  <p>{a?.title}</p>
+                  <p className="mt-8 px-8 py-4 bg-gray-200 w-fit">
+                    {a?.end_date}
+                  </p>
                   <div className="h-12 w-full bg-gray-300 rounded relative mt-8">
                     <div
                       className={`h-12 rounded absolute`}
