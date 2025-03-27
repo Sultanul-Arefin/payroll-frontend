@@ -289,10 +289,10 @@ function SignInPage() {
           </div> */}
 
           <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
-            If you need support or have any query, contact us at
-            mailto:hrm@mepejo.com. We will reply you within 24 hours from Monday
-            to Friday. While getting response from us you can check the FAQ
-            section or use the Support ticket.
+            If you need support or have any query, contact us at hrm@mepejo.com.
+            We will reply you within 24 hours from Monday to Friday. While
+            getting response from us you can check the FAQ section or use the
+            Support ticket.
           </div>
         </div>
       </Box>

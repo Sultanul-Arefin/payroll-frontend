@@ -943,24 +943,24 @@ export default function Payslip() {
                 </TableHead>
                 <TableBody>
                   {payslips.map((p) => (
-                    <TableRow key={p.id} className="border-b-2">
-                      <TableCell component="th" scope="row">
+                    <TableRow key={p.id}>
+                      <TableCell component="th" scope="row" className="border-b-2">
                         {p.employee.name}
                       </TableCell>
-                      <TableCell component="th" scope="row" className="">
+                      <TableCell component="th" scope="row" className="border-b-2 border-l-2">
                         {p.employee.email}
                       </TableCell>
-                      <TableCell className="">{p.department}</TableCell>
-                      <TableCell component="th" scope="row" className="">
+                      <TableCell component="th" scope="row" className="border-b-2 border-l-2">{p.department}</TableCell>
+                      <TableCell component="th" scope="row" className="border-b-2 border-l-2">
                         {p.month}
                       </TableCell>
-                      <TableCell component="th" scope="row" className="">
+                      <TableCell component="th" scope="row" className="border-b-2 border-l-2">
                         {p.payment_date.slice(0, 10)}
                       </TableCell>
                       <TableCell
                         component="th"
                         scope="row"
-                        className="flex gap-4"
+                        className="flex gap-4 items-center border-b-2 border-l-2"
                       >
                         {p.employee_payslip_type === 1 && (
                           <Link to={`/payroll/view-payslip/${p.id}`}>

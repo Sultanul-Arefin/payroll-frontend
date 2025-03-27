@@ -275,35 +275,35 @@ export default function Employee() {
               </TableHead>
               <TableBody>
                 {employees.map((d) => (
-                  <TableRow key={d.id} className="border-b-2">
-                    <TableCell component="th" scope="row">
+                  <TableRow key={d.id}>
+                    <TableCell component="th" scope="row" className="border-b-2">
                       {d.name}
                     </TableCell>
                     <TableCell
                       component="th"
                       scope="row"
-                      className="border-l-2"
+                      className="border-l-2 border-b-2"
                     >
                       {d.email}
                     </TableCell>
                     <TableCell
                       component="th"
                       scope="row"
-                      className="border-l-2"
+                      className="border-l-2 border-b-2"
                     >
                       {d.user_details.user_city}
                     </TableCell>
                     <TableCell
                       component="th"
                       scope="row"
-                      className="border-l-2"
+                      className="border-l-2 border-b-2"
                     >
                       {d.user_details.user_phone}
                     </TableCell>
                     <TableCell
                       component="th"
                       scope="row"
-                      className="border-l-2"
+                      className="border-l-2 border-b-2"
                     >
                       <MoreVertIcon
                         aria-describedby={popid}

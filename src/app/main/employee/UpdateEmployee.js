@@ -191,6 +191,7 @@ export default function UpdateEmployee() {
   const [niCategory, setNiCategory] = useState("");
 
   const [userNidNumber, setUserNidNumber] = useState("");
+  const [healthInsurenceName, setHealthInsurenceName] = useState("");
   const [taxNumber, setTaxNumber] = useState("");
   const [visaNumber, setVisaNumber] = useState("");
   const [socialNumber, setSocialNumber] = useState("");
@@ -199,6 +200,7 @@ export default function UpdateEmployee() {
 
   // Toggle states based on user_details
   const [openNID, setOpenNID] = useState(false);
+  const [healthInsurence, setHealthInsurence] = useState(false);
   const [openTaxNumber, setOpenTaxNumber] = useState(false);
   const [openVisaNumber, setOpenVisaNumber] = useState(false);
   const [openSocialNumber, setOpenSocialNumber] = useState(false);
@@ -235,6 +237,9 @@ export default function UpdateEmployee() {
   // Use useEffect to update states based on user_details
   useEffect(() => {
     if (user_details) {
+      setHealthInsurenceName(user_details.health_insurance || "");
+      setHealthInsurence(user_details.health_insurance !== null);
+
       setUserNidNumber(user_details.national_identity_number || "");
       setOpenNID(user_details.national_identity_number !== null);
 
@@ -372,6 +377,7 @@ export default function UpdateEmployee() {
       formData.append("national_insurance_number", nationalInsuranceNumber);
     niCategory && formData.append("ni_category", niCategory);
     userNidNumber && formData.append("national_identity_number", userNidNumber);
+    healthInsurenceName && formData.append("health_insurance", healthInsurenceName);
     taxNumber && formData.append("tax_number", taxNumber);
     socialNumber && formData.append("social_security_number", socialNumber);
     pensionNumber && formData.append("pension_number", pensionNumber);
@@ -891,6 +897,33 @@ export default function UpdateEmployee() {
                             : user_details?.national_identity_number
                         }
                         onChange={(e) => setUserNidNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={healthInsurence}
+                            onChange={(e) => setHealthInsurence(e.target.checked)}
+                          />
+                        }
+                        label={t("EnterNIDNumber")}
+                      />
+                    </FormGroup>
+                    {healthInsurence && (
+                      <TextField
+                        label={t("EnterNIDNumber")}
+                        name="nid"
+                        defaultValue={
+                          healthInsurenceName !== ""
+                            ? healthInsurenceName
+                            : user_details?.health_insurance
+                        }
+                        onChange={(e) => setHealthInsurenceName(e.target.value)}
                         fullWidth
                       />
                     )}

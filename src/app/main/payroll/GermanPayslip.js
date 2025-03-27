@@ -69,6 +69,7 @@ export default function GermanPayslip() {
                   {viewsData?.payslip_info?.payment_date}
                 </h5>
               </div>
+
               <div className="flex justify-between space-x-4 mt-12">
                 <div className="w-1/2">
                   <table className="min-w-full border-collapse table-auto">
@@ -76,14 +77,14 @@ export default function GermanPayslip() {
                       <tr className="bg-gray-100">
                         <th className="border px-4 py-2">Pers No.</th>
                         <th className="border px-4 py-2">Date of Birth</th>
-                        <th className="border px-4 py-2">TxC</th>
-                        <th className="border px-4 py-2">Factor</th>
-                        <th className="border px-4 py-2">Ch tx all</th>
+                        {/* <th className="border px-4 py-2">TxC</th> */}
+                        {/* <th className="border px-4 py-2">Factor</th> */}
+                        {/* <th className="border px-4 py-2">Ch tx all</th> */}
                         <th className="border px-4 py-2">Religion</th>
                         <th className="border px-4 py-2">Tax allow annual</th>
                         <th className="border px-4 py-2">Tax allow monthly</th>
-                        <th className="border px-4 py-2">DTA</th>
-                        <th className="border px-4 py-2">Sliding</th>
+                        {/* <th className="border px-4 py-2">DTA</th> */}
+                        {/* <th className="border px-4 py-2">Sliding</th> */}
                         <th className="border px-4 py-2">Tx dys</th>
                       </tr>
                     </thead>
@@ -95,14 +96,20 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2">
                           {viewsData?.user_info?.date_of_birth}
                         </td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
+                        {/* <td className="border px-4 py-2"></td> */}
+                        {/* <td className="border px-4 py-2"></td> */}
+                        {/* <td className="border px-4 py-2"></td> */}
+                        <td className="border px-4 py-2">
+                          {viewsData?.user_info?.religion}
+                        </td>
+                        <td className="border px-4 py-2">
+                          {viewsData?.payslip_info?.tax_allow_annual}
+                        </td>
+                        <td className="border px-4 py-2">
+                          {viewsData?.payslip_info?.tax_allow_monthly}
+                        </td>
+                        {/* <td className="border px-4 py-2"></td> */}
+                        {/* <td className="border px-4 py-2"></td> */}
                         <td className="border px-4 py-2"></td>
                       </tr>
                     </tbody>
@@ -127,10 +134,14 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2">
                           {viewsData?.user_info?.social_security_number}
                         </td>
+                        <td className="border px-4 py-2">
+                          {viewsData?.user_info?.health_insurance}
+                        </td>
                         <td className="border px-4 py-2"></td>
                         <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2"></td>
+                        <td className="border px-4 py-2">
+                          {viewsData?.user_info?.employee_type}
+                        </td>
                         <td className="border px-4 py-2"></td>
                         <td className="border px-4 py-2"></td>
                       </tr>
@@ -156,8 +167,10 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2"></td>
                         <td className="border px-4 py-2"></td>
                         <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2">6 March 99</td>
-                        <td className="border px-4 py-2">6 March 05</td>
+                        <td className="border px-4 py-2">
+                          {viewsData?.user_info?.joining_date}
+                        </td>
+                        <td className="border px-4 py-2">NA</td>
                       </tr>
                     </tbody>
                   </table>
@@ -171,7 +184,6 @@ export default function GermanPayslip() {
                         <th className="border px-4 py-2"></th>
                         <th className="border px-4 py-2"></th>
                         <th className="border px-4 py-2">Tax ID</th>
-                        <th className="border px-4 py-2">MJH 7</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -181,15 +193,16 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2"></td>
                         <td className="border px-4 py-2"></td>
                         <td className="border px-4 py-2"></td>
-                        <td className="border px-4 py-2">6699</td>
-                        <td className="border px-4 py-2">6005</td>
+                        <td className="border px-4 py-2">
+                          {viewsData?.user_info?.tax_number}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
 
                 <div className="w-1/2">
-                  <table className="min-w-full border-collapse table-auto mt-4">
+                  {/* <table className="min-w-full border-collapse table-auto mt-4">
                     <thead>
                       <tr className="bg-gray-100">
                         <th className="border px-4 py-2">Hol transf</th>
@@ -206,7 +219,7 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2">0</td>
                       </tr>
                     </tbody>
-                  </table>
+                  </table> */}
 
                   <table className="min-w-full border-collapse table-auto mt-4">
                     <thead>
@@ -283,6 +296,248 @@ export default function GermanPayslip() {
                     </tbody>
                   </table>
                 </div>
+              </div>
+
+              <div className="mt-12">
+                <p className="font-semibold">Payments</p>
+                <table className="min-w-full border-collapse table-auto mt-6">
+                  <thead>
+                    <tr className="bg-gray-100">
+                      <th className="border px-4 py-2">Description</th>
+                      <th className="border px-4 py-2">Unit</th>
+                      <th className="border px-4 py-2">Rate</th>
+                      <th className="border px-4 py-2">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {viewsData?.payslip_info?.items_details?.payslip_details?.map(
+                      (row, index) => (
+                        <tr key={index} className="bg-white">
+                          <td className="border px-4 py-2">
+                            {row?.pay_details}
+                          </td>
+                          <td className="border px-4 py-2">
+                            {row?.base_amount_or_hours}
+                          </td>
+                          <td className="border px-4 py-2">{row?.rate}</td>
+                          <td className="border px-4 py-2">{row?.amount}</td>
+                        </tr>
+                      )
+                    )}
+                    <tr className="bg-white">
+                      <td className="border px-4 py-2 font-semibold">
+                        Total Gross Income
+                      </td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2 font-semibold">
+                        {viewsData?.payslip_info?.total_gross_pay}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-12">
+                <p className="font-semibold">Tax Deduction</p>
+                <table className="min-w-full border-collapse table-auto mt-6">
+                  <thead>
+                    <tr className="bg-gray-100">
+                      <th className="border px-4 py-2">Title</th>
+                      <th className="border px-4 py-2">Base</th>
+                      <th className="border px-4 py-2">Rate</th>
+                      <th className="border px-4 py-2">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {viewsData?.payslip_info?.income_tax?.filtered_details?.map(
+                      (row, index) => (
+                        <tr key={index} className="bg-white">
+                          <td className="border px-4 py-2">
+                            {row?.pay_details}
+                          </td>
+                          <td className="border px-4 py-2">
+                            {row?.base_amount_or_hours}
+                          </td>
+                          <td className="border px-4 py-2">{row?.rate}</td>
+                          <td className="border px-4 py-2">{row?.amount}</td>
+                        </tr>
+                      )
+                    )}
+                    <tr className="bg-white">
+                      <td className="border px-4 py-2 font-semibold">
+                        Total amount
+                      </td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2 font-semibold">
+                        {viewsData?.payslip_info?.income_tax?.total_amount}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-12">
+                <p className="font-semibold">Social/Other Deduction</p>
+                <table className="min-w-full border-collapse table-auto mt-6">
+                  <thead>
+                    <tr className="bg-gray-100">
+                      <th className="border px-4 py-2">Title</th>
+                      <th className="border px-4 py-2">Base</th>
+                      <th className="border px-4 py-2">Rate</th>
+                      <th className="border px-4 py-2">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                      (row, index) => (
+                        <tr key={index} className="bg-white">
+                          <td className="border px-4 py-2">{row?.title}</td>
+                          <td className="border px-4 py-2">{row?.base}</td>
+                          <td className="border px-4 py-2">
+                            {row?.employee_rate}
+                          </td>
+                          <td className="border px-4 py-2">
+                            {row?.employee_amount}
+                          </td>
+                        </tr>
+                      )
+                    )}
+
+                    {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map(
+                      (row, index) => (
+                        <tr key={index} className="bg-white">
+                          <td className="border px-4 py-2">{row?.title}</td>
+                          <td className="border px-4 py-2">{row?.base}</td>
+                          <td className="border px-4 py-2">
+                            {row?.employee_rate}
+                          </td>
+                          <td className="border px-4 py-2">
+                            {row?.employee_amount}
+                          </td>
+                        </tr>
+                      )
+                    )}
+
+                    <tr className="bg-white">
+                      <td className="border px-4 py-2 font-semibold">
+                        Total Deductions
+                      </td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2 font-semibold">
+                        {
+                          viewsData?.payslip_info?.total_deductions
+                            ?.total_deductions
+                        }
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-12">
+                <p className="font-semibold">Company contribution</p>
+                <table className="min-w-full border-collapse table-auto mt-6">
+                  <thead>
+                    <tr className="bg-gray-100">
+                      <th className="border px-4 py-2">Title</th>
+                      <th className="border px-4 py-2">Base</th>
+                      <th className="border px-4 py-2">Rate</th>
+                      <th className="border px-4 py-2">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                      (row, index) => (
+                        <tr key={index} className="bg-white">
+                          <td className="border px-4 py-2">{row?.title}</td>
+                          <td className="border px-4 py-2">{row?.base}</td>
+                          <td className="border px-4 py-2">
+                            {row?.company_rate}
+                          </td>
+                          <td className="border px-4 py-2">
+                            {row?.company_amount}
+                          </td>
+                        </tr>
+                      )
+                    )}
+
+                    {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map(
+                      (row, index) => (
+                        <tr key={index} className="bg-white">
+                          <td className="border px-4 py-2">{row?.title}</td>
+                          <td className="border px-4 py-2">{row?.base}</td>
+                          <td className="border px-4 py-2">
+                            {row?.company_rate}
+                          </td>
+                          <td className="border px-4 py-2">
+                            {row?.company_amount}
+                          </td>
+                        </tr>
+                      )
+                    )}
+
+                    <tr className="bg-white">
+                      <td className="border px-4 py-2 font-semibold">
+                        Total Deductions
+                      </td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2"></td>
+                      <td className="border px-4 py-2 font-semibold">
+                        {
+                          viewsData?.payslip_info?.total_company_deduction
+                            ?.total_company_amount
+                        }
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-12">
+                <p className="font-semibold">Statement of earning</p>
+                <table className="mt-6">
+                  <tr className="bg-white">
+                    <td className="border px-4 py-2">Total Gross Pay:</td>
+                    <td className="border px-4 py-2 font-semibold">{viewsData?.payslip_info?.total_gross_pay}</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="border px-4 py-2">Taxable Gross Pay:</td>
+                    <td className="border px-4 py-2 font-semibold">{viewsData?.payslip_info?.taxable_gross_pay}</td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="border px-4 py-2">Tax Deduction:</td>
+                    <td className="border px-4 py-2 font-semibold">
+                      {
+                        viewsData?.payslip_info?.total_deductions
+                          ?.total_income_tax
+                      }
+                    </td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="border px-4 py-2">Social Deduction:</td>
+                    <td className="border px-4 py-2 font-semibold">
+                      {
+                        viewsData?.payslip_info?.total_deductions
+                          ?.total_deductions
+                      }
+                    </td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="border px-4 py-2">Non Taxable Allowance:</td>
+                    <td className="border px-4 py-2 font-semibold">{viewsData?.payslip_info?.non_taxable_allowance}</td>
+                  </tr>
+                </table>
+              </div>
+
+              <div className="mt-12 flex justify-between">
+                <div>
+                  <p>Bank: <span className="font-semibold">{viewsData?.user_info?.bank_name}</span> </p>
+                  <p>Acc No: <span className="font-semibold">{viewsData?.user_info?.bank_iban_or_account_no}</span> </p>
+                </div>
+                <p className="text-xl font-semibold">Net Pay: {viewsData?.payslip_info?.total_net_pay}</p>
               </div>
             </div>
           </div>

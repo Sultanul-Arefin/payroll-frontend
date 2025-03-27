@@ -110,6 +110,9 @@ export default function AddEmployee() {
   const [openNID, setOpenNID] = useState(false);
   const [userNidNumber, setUserNidNumber] = useState("");
 
+  const [healthInsurence, setHealthInsurence] = useState(false);
+  const [healthInsurenceName, setHealthInsurenceName] = useState("");
+
   const [openOtherNumber, setOpenOtherNumber] = useState(false);
   const [otherNumberName, setOtherNumberName] = useState("");
   const [otherNumber, setOtherNumber] = useState("");
@@ -287,6 +290,7 @@ export default function AddEmployee() {
     formData.append("region", userRegion);
     formData.append("national_insurance_number", nationalInsuranceNumber);
     formData.append("ni_category", niCategory);
+    formData.append("health_insurance", healthInsurenceName);
 
     if (selectedCountry === 100) {
       formData.append("uan_no", uanNo);
@@ -766,6 +770,29 @@ export default function AddEmployee() {
                       name="nid"
                       defaultValue={userNidNumber}
                       onChange={(e) => setUserNidNumber(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={healthInsurence}
+                          onChange={(e) => setHealthInsurence(e.target.checked)}
+                        />
+                      }
+                      label="Enter Health Insurence"
+                    />
+                  </FormGroup>
+                  {healthInsurence && (
+                    <TextField
+                      label="Enter Health Insurence"
+                      name="nid"
+                      defaultValue={healthInsurenceName}
+                      onChange={(e) => setHealthInsurenceName(e.target.value)}
                       fullWidth
                     />
                   )}
