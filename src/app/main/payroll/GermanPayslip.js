@@ -63,10 +63,10 @@ export default function GermanPayslip() {
             <div className="mt-12">
               <div className="flex justify-between">
                 <h5 className="font-semibold">
-                  Pay Advice for {viewsData?.user_info?.month}
+                  {t("PayAdviceFor")} {viewsData?.user_info?.month}
                 </h5>
                 <h5 className="font-semibold">
-                  {viewsData?.payslip_info?.payment_date}
+                  {t("PaymentDate")}: {viewsData?.payslip_info?.payment_date}
                 </h5>
               </div>
 
@@ -75,17 +75,16 @@ export default function GermanPayslip() {
                   <table className="min-w-full border-collapse table-auto">
                     <thead>
                       <tr className="bg-gray-100">
-                        <th className="border px-4 py-2">Pers No.</th>
-                        <th className="border px-4 py-2">Date of Birth</th>
-                        {/* <th className="border px-4 py-2">TxC</th> */}
-                        {/* <th className="border px-4 py-2">Factor</th> */}
-                        {/* <th className="border px-4 py-2">Ch tx all</th> */}
-                        <th className="border px-4 py-2">Religion</th>
-                        <th className="border px-4 py-2">Tax allow annual</th>
-                        <th className="border px-4 py-2">Tax allow monthly</th>
-                        {/* <th className="border px-4 py-2">DTA</th> */}
-                        {/* <th className="border px-4 py-2">Sliding</th> */}
-                        <th className="border px-4 py-2">Tx dys</th>
+                        <th className="border px-4 py-2">{t("PersNo")}</th>
+                        <th className="border px-4 py-2">{t("DateOfBirth")}</th>
+                        <th className="border px-4 py-2">{t("Religion")}</th>
+                        <th className="border px-4 py-2">
+                          {t("TaxAllowAnnual")}
+                        </th>
+                        <th className="border px-4 py-2">
+                          {t("TaxAllowMonthly")}
+                        </th>
+                        <th className="border px-4 py-2">{t("TxDys")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -96,9 +95,6 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2">
                           {viewsData?.user_info?.date_of_birth}
                         </td>
-                        {/* <td className="border px-4 py-2"></td> */}
-                        {/* <td className="border px-4 py-2"></td> */}
-                        {/* <td className="border px-4 py-2"></td> */}
                         <td className="border px-4 py-2">
                           {viewsData?.user_info?.religion}
                         </td>
@@ -108,8 +104,6 @@ export default function GermanPayslip() {
                         <td className="border px-4 py-2">
                           {viewsData?.payslip_info?.tax_allow_monthly}
                         </td>
-                        {/* <td className="border px-4 py-2"></td> */}
-                        {/* <td className="border px-4 py-2"></td> */}
                         <td className="border px-4 py-2"></td>
                       </tr>
                     </tbody>
@@ -119,14 +113,18 @@ export default function GermanPayslip() {
                     <thead>
                       <tr className="bg-gray-100">
                         <th className="border px-4 py-2">
-                          Social security number
+                          {t("SocialSecurityNumber")}
                         </th>
-                        <th className="border px-4 py-2">Health insurance</th>
-                        <th className="border px-4 py-2">HI %</th>
-                        <th className="border px-4 py-2">HR grp</th>
-                        <th className="border px-4 py-2">Contr grp</th>
-                        <th className="border px-4 py-2">EC</th>
-                        <th className="border px-4 py-2">So dys</th>
+                        <th className="border px-4 py-2">
+                          {t("HealthInsurance")}
+                        </th>
+                        <th className="border px-4 py-2">
+                          {t("HIPercentage")}
+                        </th>
+                        <th className="border px-4 py-2">{t("HRGrp")}</th>
+                        <th className="border px-4 py-2">{t("ContrGrp")}</th>
+                        <th className="border px-4 py-2">{t("EC")}</th>
+                        <th className="border px-4 py-2">{t("SoDys")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -156,8 +154,8 @@ export default function GermanPayslip() {
                         <th className="border px-4 py-2"></th>
                         <th className="border px-4 py-2"></th>
                         <th className="border px-4 py-2"></th>
-                        <th className="border px-4 py-2">Start Date</th>
-                        <th className="border px-4 py-2">Leaving Date</th>
+                        <th className="border px-4 py-2">{t("StartDate")}</th>
+                        <th className="border px-4 py-2">{t("LeavingDate")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -183,7 +181,7 @@ export default function GermanPayslip() {
                         <th className="border px-4 py-2"></th>
                         <th className="border px-4 py-2"></th>
                         <th className="border px-4 py-2"></th>
-                        <th className="border px-4 py-2">Tax ID</th>
+                        <th className="border px-4 py-2">{t("TaxID")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -202,32 +200,13 @@ export default function GermanPayslip() {
                 </div>
 
                 <div className="w-1/2">
-                  {/* <table className="min-w-full border-collapse table-auto mt-4">
-                    <thead>
-                      <tr className="bg-gray-100">
-                        <th className="border px-4 py-2">Hol transf</th>
-                        <th className="border px-4 py-2">Hol enti</th>
-                        <th className="border px-4 py-2">Hol. tak. YTD</th>
-                        <th className="border px-4 py-2">Hol. remain</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr className="bg-white">
-                        <td className="border px-4 py-2">0</td>
-                        <td className="border px-4 py-2">0</td>
-                        <td className="border px-4 py-2">0</td>
-                        <td className="border px-4 py-2">0</td>
-                      </tr>
-                    </tbody>
-                  </table> */}
-
                   <table className="min-w-full border-collapse table-auto mt-4">
                     <thead>
                       <tr className="bg-gray-100">
-                        <th className="border px-4 py-2">Days pres</th>
-                        <th className="border px-4 py-2">Days holid</th>
-                        <th className="border px-4 py-2">Days sick</th>
-                        <th className="border px-4 py-2">Days absent</th>
+                        <th className="border px-4 py-2">{t("DaysPres")}</th>
+                        <th className="border px-4 py-2">{t("DaysHolid")}</th>
+                        <th className="border px-4 py-2">{t("DaysSick")}</th>
+                        <th className="border px-4 py-2">{t("DaysAbsent")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -260,10 +239,10 @@ export default function GermanPayslip() {
                   <table className="min-w-full border-collapse table-auto mt-4">
                     <thead>
                       <tr className="bg-gray-100">
-                        <th className="border px-4 py-2">Hours pres</th>
-                        <th className="border px-4 py-2">Hours holid</th>
-                        <th className="border px-4 py-2">Hours sick</th>
-                        <th className="border px-4 py-2">Hours absent</th>
+                        <th className="border px-4 py-2">{t("HoursPres")}</th>
+                        <th className="border px-4 py-2">{t("HoursHolid")}</th>
+                        <th className="border px-4 py-2">{t("HoursSick")}</th>
+                        <th className="border px-4 py-2">{t("HoursAbsent")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -299,14 +278,14 @@ export default function GermanPayslip() {
               </div>
 
               <div className="mt-12">
-                <p className="font-semibold">Payments</p>
+                <p className="font-semibold">{t("Payments")}</p>
                 <table className="min-w-full border-collapse table-auto mt-6">
                   <thead>
                     <tr className="bg-gray-100">
-                      <th className="border px-4 py-2">Description</th>
-                      <th className="border px-4 py-2">Unit</th>
-                      <th className="border px-4 py-2">Rate</th>
-                      <th className="border px-4 py-2">Amount</th>
+                      <th className="border px-4 py-2">{t("Description")}</th>
+                      <th className="border px-4 py-2">{t("Unit")}</th>
+                      <th className="border px-4 py-2">{t("Rate")}</th>
+                      <th className="border px-4 py-2">{t("Amount")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -326,7 +305,7 @@ export default function GermanPayslip() {
                     )}
                     <tr className="bg-white">
                       <td className="border px-4 py-2 font-semibold">
-                        Total Gross Income
+                        {t("TotalGrossIncome")}
                       </td>
                       <td className="border px-4 py-2"></td>
                       <td className="border px-4 py-2"></td>
@@ -339,14 +318,14 @@ export default function GermanPayslip() {
               </div>
 
               <div className="mt-12">
-                <p className="font-semibold">Tax Deduction</p>
+                <p className="font-semibold">{t("TaxDeduction")}</p>
                 <table className="min-w-full border-collapse table-auto mt-6">
                   <thead>
                     <tr className="bg-gray-100">
-                      <th className="border px-4 py-2">Title</th>
-                      <th className="border px-4 py-2">Base</th>
-                      <th className="border px-4 py-2">Rate</th>
-                      <th className="border px-4 py-2">Amount</th>
+                      <th className="border px-4 py-2">{t("Title")}</th>
+                      <th className="border px-4 py-2">{t("Base")}</th>
+                      <th className="border px-4 py-2">{t("Rate")}</th>
+                      <th className="border px-4 py-2">{t("Amount")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -366,7 +345,7 @@ export default function GermanPayslip() {
                     )}
                     <tr className="bg-white">
                       <td className="border px-4 py-2 font-semibold">
-                        Total amount
+                        {t("TotalAmount")}
                       </td>
                       <td className="border px-4 py-2"></td>
                       <td className="border px-4 py-2"></td>
@@ -379,14 +358,14 @@ export default function GermanPayslip() {
               </div>
 
               <div className="mt-12">
-                <p className="font-semibold">Social/Other Deduction</p>
+                <p className="font-semibold">{t("SocialOtherDeduction")}</p>
                 <table className="min-w-full border-collapse table-auto mt-6">
                   <thead>
                     <tr className="bg-gray-100">
-                      <th className="border px-4 py-2">Title</th>
-                      <th className="border px-4 py-2">Base</th>
-                      <th className="border px-4 py-2">Rate</th>
-                      <th className="border px-4 py-2">Amount</th>
+                      <th className="border px-4 py-2">{t("Title")}</th>
+                      <th className="border px-4 py-2">{t("Base")}</th>
+                      <th className="border px-4 py-2">{t("Rate")}</th>
+                      <th className="border px-4 py-2">{t("Amount")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -422,7 +401,7 @@ export default function GermanPayslip() {
 
                     <tr className="bg-white">
                       <td className="border px-4 py-2 font-semibold">
-                        Total Deductions
+                        {t("TotalDeductions")}
                       </td>
                       <td className="border px-4 py-2"></td>
                       <td className="border px-4 py-2"></td>
@@ -438,14 +417,14 @@ export default function GermanPayslip() {
               </div>
 
               <div className="mt-12">
-                <p className="font-semibold">Company contribution</p>
+                <p className="font-semibold">{t("CompanyContribution")}</p>
                 <table className="min-w-full border-collapse table-auto mt-6">
                   <thead>
                     <tr className="bg-gray-100">
-                      <th className="border px-4 py-2">Title</th>
-                      <th className="border px-4 py-2">Base</th>
-                      <th className="border px-4 py-2">Rate</th>
-                      <th className="border px-4 py-2">Amount</th>
+                      <th className="border px-4 py-2">{t("Title")}</th>
+                      <th className="border px-4 py-2">{t("Base")}</th>
+                      <th className="border px-4 py-2">{t("Rate")}</th>
+                      <th className="border px-4 py-2">{t("Amount")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -481,7 +460,7 @@ export default function GermanPayslip() {
 
                     <tr className="bg-white">
                       <td className="border px-4 py-2 font-semibold">
-                        Total Deductions
+                        {t("TotalDeductions")}
                       </td>
                       <td className="border px-4 py-2"></td>
                       <td className="border px-4 py-2"></td>
@@ -497,18 +476,24 @@ export default function GermanPayslip() {
               </div>
 
               <div className="mt-12">
-                <p className="font-semibold">Statement of earning</p>
+                <p className="font-semibold">{t("StatementOfEarning")}</p>
                 <table className="mt-6">
                   <tr className="bg-white">
-                    <td className="border px-4 py-2">Total Gross Pay:</td>
-                    <td className="border px-4 py-2 font-semibold">{viewsData?.payslip_info?.total_gross_pay}</td>
+                    <td className="border px-4 py-2">{t("TotalGrossPay")}:</td>
+                    <td className="border px-4 py-2 font-semibold">
+                      {viewsData?.payslip_info?.total_gross_pay}
+                    </td>
                   </tr>
                   <tr className="bg-white">
-                    <td className="border px-4 py-2">Taxable Gross Pay:</td>
-                    <td className="border px-4 py-2 font-semibold">{viewsData?.payslip_info?.taxable_gross_pay}</td>
+                    <td className="border px-4 py-2">
+                      {t("TaxableGrossPay")}:
+                    </td>
+                    <td className="border px-4 py-2 font-semibold">
+                      {viewsData?.payslip_info?.taxable_gross_pay}
+                    </td>
                   </tr>
                   <tr className="bg-white">
-                    <td className="border px-4 py-2">Tax Deduction:</td>
+                    <td className="border px-4 py-2">{t("TaxDeduction")}:</td>
                     <td className="border px-4 py-2 font-semibold">
                       {
                         viewsData?.payslip_info?.total_deductions
@@ -517,7 +502,9 @@ export default function GermanPayslip() {
                     </td>
                   </tr>
                   <tr className="bg-white">
-                    <td className="border px-4 py-2">Social Deduction:</td>
+                    <td className="border px-4 py-2">
+                      {t("SocialDeduction")}:
+                    </td>
                     <td className="border px-4 py-2 font-semibold">
                       {
                         viewsData?.payslip_info?.total_deductions
@@ -526,23 +513,40 @@ export default function GermanPayslip() {
                     </td>
                   </tr>
                   <tr className="bg-white">
-                    <td className="border px-4 py-2">Non Taxable Allowance:</td>
-                    <td className="border px-4 py-2 font-semibold">{viewsData?.payslip_info?.non_taxable_allowance}</td>
+                    <td className="border px-4 py-2">
+                      {t("NonTaxableAllowance")}:
+                    </td>
+                    <td className="border px-4 py-2 font-semibold">
+                      {viewsData?.payslip_info?.non_taxable_allowance}
+                    </td>
                   </tr>
                 </table>
               </div>
 
               <div className="mt-12 flex justify-between">
                 <div>
-                  <p>Bank: <span className="font-semibold">{viewsData?.user_info?.bank_name}</span> </p>
-                  <p>Acc No: <span className="font-semibold">{viewsData?.user_info?.bank_iban_or_account_no}</span> </p>
+                  <p>
+                    {t("Bank")}:{" "}
+                    <span className="font-semibold">
+                      {viewsData?.user_info?.bank_name}
+                    </span>{" "}
+                  </p>
+                  <p>
+                    {t("AccNo")}:{" "}
+                    <span className="font-semibold">
+                      {viewsData?.user_info?.bank_iban_or_account_no}
+                    </span>{" "}
+                  </p>
                 </div>
-                <p className="text-xl font-semibold">Net Pay: {viewsData?.payslip_info?.total_net_pay}</p>
+                <p className="text-xl font-semibold">
+                  {t("NetPay")}: {viewsData?.payslip_info?.total_net_pay}
+                </p>
               </div>
             </div>
           </div>
         </>
       )}
+
       {!loader && (
         <div className="mt-24 flex flex-wrap justify-center gap-8">
           <Link to={"/payroll/payslip"}>
