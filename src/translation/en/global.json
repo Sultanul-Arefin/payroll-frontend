@@ -817,5 +817,8 @@
   "SocialOtherDeduction": "Social/Other Deduction",
   "StatementOfEarning": "Statement of earning",
   "Bank": "Bank",
-  "AccNo": "Acc No"
+  "AccNo": "Acc No",
+  "Wages": "Wages",
+  "SocialDeduction":"SocialDeduction",
+  "NonTaxableAllowance":"NonTaxableAllowance"
 }

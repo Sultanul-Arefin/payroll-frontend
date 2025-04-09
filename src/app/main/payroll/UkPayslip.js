@@ -241,7 +241,12 @@ export default function UkPayslip() {
                   </tr>
                   <tr>
                     <td>Deductions</td>
-                    <td>{viewsData?.payslip_info?.total_deductions}</td>
+                    <td>
+                        {
+                          viewsData?.payslip_info?.total_deductions_all
+                            ?.total_employee_amount
+                        }
+                    </td>
                   </tr>
                   <tr>
                     <td>Net Pay</td>
