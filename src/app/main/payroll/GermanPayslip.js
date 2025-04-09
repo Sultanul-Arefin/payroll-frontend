@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useReactToPrint } from "react-to-print";
-import { Button, Paper } from "@mui/material";
+import { Button } from "@mui/material";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import { useTranslation } from "react-i18next";

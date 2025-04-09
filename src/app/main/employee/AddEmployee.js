@@ -606,7 +606,9 @@ export default function AddEmployee() {
                   defaultValue={userName}
                   onChange={(e) => setUserName(e.target.value)}
                 />
+
                 <TextField required value={userId} disabled />
+
                 <TextField
                   required
                   label={t("EnterEmail")}
@@ -615,6 +617,7 @@ export default function AddEmployee() {
                   defaultValue={accountEmail}
                   onChange={(e) => setAccountEmail(e.target.value)}
                 />
+
                 <TextField
                   label="Enter Religion"
                   name="religion"
@@ -622,6 +625,7 @@ export default function AddEmployee() {
                   defaultValue={religion}
                   onChange={(e) => setReligion(e.target.value)}
                 />
+
                 <TextField
                   required
                   name="date_of_birth"
@@ -648,6 +652,7 @@ export default function AddEmployee() {
                     <MenuItem value={1}>{t("Male")}</MenuItem>
                   </Select>
                 </FormControl>
+
                 <TextField
                   required
                   label={t("EnterPhoneNumber")}
@@ -655,6 +660,7 @@ export default function AddEmployee() {
                   defaultValue={userPhone}
                   onChange={(e) => setUserPhone(e.target.value)}
                 />
+
                 <Stack spacing={2}>
                   <Autocomplete
                     freeSolo
@@ -730,6 +736,7 @@ export default function AddEmployee() {
                     />
                   </>
                 )}
+
                 <TextField
                   required
                   label={t("EnterStreetAddress")}
@@ -737,6 +744,7 @@ export default function AddEmployee() {
                   defaultValue={userArea}
                   onChange={(e) => setUserArea(e.target.value)}
                 />
+
                 <TextField
                   required
                   label={t("EnterCity")}
@@ -744,6 +752,7 @@ export default function AddEmployee() {
                   defaultValue={userCity}
                   onChange={(e) => setUserCity(e.target.value)}
                 />
+
                 <TextField
                   required
                   label={t("EnterZipCode")}
@@ -751,7 +760,9 @@ export default function AddEmployee() {
                   defaultValue={userZipCode}
                   onChange={(e) => setUserZipCode(e.target.value)}
                 />
+              </div>
 
+              <div className="grid sm:grid-cols-2 gap-16 mt-12">
                 <div className="flex flex-col gap-8">
                   <FormGroup>
                     <FormControlLabel
@@ -1155,6 +1166,7 @@ export default function AddEmployee() {
                   <MenuItem value={4}>{t("USA")}</MenuItem>
                   <MenuItem value={5}>{t("India")}</MenuItem>
                   <MenuItem value={6}>German</MenuItem>
+                  <MenuItem value={7}>Africa</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth>

@@ -377,7 +377,8 @@ export default function UpdateEmployee() {
       formData.append("national_insurance_number", nationalInsuranceNumber);
     niCategory && formData.append("ni_category", niCategory);
     userNidNumber && formData.append("national_identity_number", userNidNumber);
-    healthInsurenceName && formData.append("health_insurance", healthInsurenceName);
+    healthInsurenceName &&
+      formData.append("health_insurance", healthInsurenceName);
     taxNumber && formData.append("tax_number", taxNumber);
     socialNumber && formData.append("social_security_number", socialNumber);
     pensionNumber && formData.append("pension_number", pensionNumber);
@@ -410,7 +411,7 @@ export default function UpdateEmployee() {
 
     //wages setup states
     if (fixed === true) {
-      formData.append("wages", updatedWages);
+      formData.append("wages", updatedWages === null ? wages : updatedWages);
     } else {
       formData.append("wages", null);
     }
@@ -875,6 +876,9 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setUserZipCode(e.target.value)}
                   />
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-16 mt-12">
                   <div className="flex flex-col gap-8">
                     <FormGroup>
                       <FormControlLabel
@@ -908,7 +912,9 @@ export default function UpdateEmployee() {
                         control={
                           <Switch
                             checked={healthInsurence}
-                            onChange={(e) => setHealthInsurence(e.target.checked)}
+                            onChange={(e) =>
+                              setHealthInsurence(e.target.checked)
+                            }
                           />
                         }
                         label={t("EnterNIDNumber")}
@@ -1198,6 +1204,7 @@ export default function UpdateEmployee() {
                     </Modal>
                   </div>
                 </div>
+
                 <div className="flex justify-center mt-24">
                   <Button
                     variant="contained"
@@ -1319,6 +1326,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={4}>{t("USA")}</MenuItem>
                     <MenuItem value={5}>{t("India")}</MenuItem>
                     <MenuItem value={6}>German</MenuItem>
+                    <MenuItem value={7}>Africa</MenuItem>
                   </Select>
                 </FormControl>
 
