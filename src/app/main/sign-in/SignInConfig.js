@@ -96,7 +96,7 @@ const SignInConfig = {
       ),
     },
     {
-      path: "/payroll/african-payslip",
+      path: "/payroll/african-payslip/:id",
       element: (
         <PrivateRoute>
           <AfricanPayslip />

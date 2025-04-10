@@ -196,6 +196,8 @@ export default function UpdateEmployee() {
   const [visaNumber, setVisaNumber] = useState("");
   const [socialNumber, setSocialNumber] = useState("");
   const [pensionNumber, setPensionNumber] = useState("");
+  const [pensionPin, setPensionPin] = useState("");
+  const [pensionAdminstration, setPensionAdminstration] = useState("");
   const [workNumber, setWorkNumber] = useState("");
 
   // Toggle states based on user_details
@@ -205,6 +207,9 @@ export default function UpdateEmployee() {
   const [openVisaNumber, setOpenVisaNumber] = useState(false);
   const [openSocialNumber, setOpenSocialNumber] = useState(false);
   const [openPensionNumber, setOpenPensionNumber] = useState(false);
+  const [openPensionPin, setOpenPensionPin] = useState(false);
+  const [openPensionAdminstration, setOpenPensionAdminstration] =
+    useState(false);
   const [openWorkNumber, setOpenWorkNumber] = useState(false);
   const [openOtherNumber, setOpenOtherNumber] = useState(false);
   const [otherNumberName, setOtherNumberName] = useState("");
@@ -254,6 +259,12 @@ export default function UpdateEmployee() {
 
       setPensionNumber(user_details.pension_number || "");
       setOpenPensionNumber(user_details.pension_number !== null);
+
+      setPensionPin(user_details.pension_pin || "");
+      setOpenPensionPin(user_details.pension_pin !== null);
+
+      setPensionAdminstration(user_details.pension_administrator || "");
+      setOpenPensionAdminstration(user_details.pension_administrator !== null);
 
       setWorkNumber(user_details.work_permit_number || "");
       setOpenWorkNumber(user_details.work_permit_number !== null);
@@ -382,6 +393,9 @@ export default function UpdateEmployee() {
     taxNumber && formData.append("tax_number", taxNumber);
     socialNumber && formData.append("social_security_number", socialNumber);
     pensionNumber && formData.append("pension_number", pensionNumber);
+    pensionPin && formData.append("pension_pin", pensionPin);
+    pensionAdminstration &&
+      formData.append("pension_administrator", pensionAdminstration);
     visaNumber && formData.append("visa_number", visaNumber);
     workNumber && formData.append("work_permit_number", workNumber);
     otherNumbersList.length > 0 &&
@@ -1071,6 +1085,66 @@ export default function UpdateEmployee() {
                             : user_details?.pension_number
                         }
                         onChange={(e) => setPensionNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* Pension PIN */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openPensionPin}
+                            onChange={(e) =>
+                              setOpenPensionPin(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Pension Pin"
+                      />
+                    </FormGroup>
+                    {openPensionPin && (
+                      <TextField
+                        label="Enter Pension Pin"
+                        value={
+                          pensionPin !== ""
+                            ? pensionPin
+                            : user_details?.pension_pin
+                        }
+                        onChange={(e) => setPensionPin(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* Pension Admin */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openPensionAdminstration}
+                            onChange={(e) =>
+                              setOpenPensionAdminstration(e.target.checked)
+                            }
+                          />
+                        }
+                        label="Enter Pension Adminstration"
+                      />
+                    </FormGroup>
+                    {openPensionAdminstration && (
+                      <TextField
+                        label="Enter Pension Adminstration"
+                        value={
+                          pensionAdminstration !== ""
+                            ? pensionAdminstration
+                            : user_details?.pension_administrator
+                        }
+                        onChange={(e) =>
+                          setPensionAdminstration(e.target.value)
+                        }
                         fullWidth
                       />
                     )}

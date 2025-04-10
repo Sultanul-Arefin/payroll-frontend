@@ -130,6 +130,12 @@ export default function AddEmployee() {
   const [openPensionNumber, setOpenPensionNumber] = useState(false);
   const [pensionNumber, setPensionNumber] = useState("");
 
+  const [openPensionPin, setOpenPensionPin] = useState(false);
+  const [pensionPin, setPensionPin] = useState("");
+
+  const [openPensionAdminstration, setOpenPensionAdminstration] = useState(false);
+  const [pensionAdminstration, setPensionAdminstration] = useState("");
+
   const [openWorkNumber, setOpenWorkNumber] = useState(false);
   const [workNumber, setWorkNumber] = useState("");
 
@@ -302,6 +308,8 @@ export default function AddEmployee() {
     formData.append("tax_number", taxNumber);
     formData.append("social_security_number", socialNumber);
     formData.append("pension_number", pensionNumber);
+    formData.append("pension_pin", pensionPin);
+    formData.append("pension_administrator", pensionAdminstration);
     formData.append("visa_number", visaNumber);
     formData.append("work_permit_number", workNumber);
     formData.append("others_number", JSON.stringify(otherNumbersList));
@@ -921,6 +929,56 @@ export default function AddEmployee() {
                       label={t("EnterPensionNumber")}
                       value={pensionNumber}
                       onChange={(e) => setPensionNumber(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* Pension PIN */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openPensionPin}
+                          onChange={(e) =>
+                            setOpenPensionPin(e.target.checked)
+                          }
+                        />
+                      }
+                      label="Enter Pension Pin"
+                    />
+                  </FormGroup>
+                  {openPensionPin && (
+                    <TextField
+                      label="Enter Pension Pin"
+                      value={pensionPin}
+                      onChange={(e) => setPensionPin(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* Pension Admin */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openPensionAdminstration}
+                          onChange={(e) =>
+                            setOpenPensionAdminstration(e.target.checked)
+                          }
+                        />
+                      }
+                      label="Enter Pension Adminstration"
+                    />
+                  </FormGroup>
+                  {openPensionAdminstration && (
+                    <TextField
+                      label="Enter Pension Adminstration"
+                      value={pensionAdminstration}
+                      onChange={(e) => setPensionAdminstration(e.target.value)}
                       fullWidth
                     />
                   )}

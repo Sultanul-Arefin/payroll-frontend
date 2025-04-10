@@ -286,6 +286,20 @@ export default function PayslipInformation({ viewsData }) {
             </p>
           )}
 
+          {viewsData?.user_info?.pension_pin && (
+            <p>
+              <span className="font-semibold">Pension Pin:</span>{" "}
+              {viewsData?.user_info?.pension_pin}
+            </p>
+          )}
+
+          {viewsData?.user_info?.pension_administrator && (
+            <p>
+              <span className="font-semibold">Pension Administrator:</span>{" "}
+              {viewsData?.user_info?.pension_administrator}
+            </p>
+          )}
+
           {viewsData?.user_info?.ni_category && (
             <p>
               <span className="font-semibold">{t("NICategory")}:</span>{" "}
