@@ -323,7 +323,7 @@ export default function AfricanPayslip() {
                 </tr>
               </thead>
               <tbody>
-                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                     <tr key={index} className="border bg-white text-left">
                       <td className="p-8">Total assessabble pay and Allowances</td>
@@ -337,7 +337,7 @@ export default function AfricanPayslip() {
                     </tr>
                   )
                 )}
-                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                     <tr key={index} className="border bg-white text-left">
                       <td className="p-8">Total Tex Deduction</td>
@@ -351,7 +351,7 @@ export default function AfricanPayslip() {
                     </tr>
                   )
                 )}
-                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                     <tr key={index} className="border bg-white text-left">
                       <td className="p-8">Total Deduction</td>
@@ -370,7 +370,7 @@ export default function AfricanPayslip() {
                     </tr>
                   )
                 )}
-                {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map(
+                {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                       <tr className="bg-blue-gray-A700 text-white text-left">
                     <th className="font-semibold p-8">Net Pay to Staff</th>
