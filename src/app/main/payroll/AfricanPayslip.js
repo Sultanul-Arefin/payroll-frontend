@@ -89,7 +89,10 @@ export default function AfricanPayslip() {
                     {viewsData?.payslip_info?.total_gross_pay}
                   </th>
                   <th className="font-semibold p-8">
-                    {viewsData?.payslip_info?.total_gross_pay}
+                    {
+                      viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                        ?.total_gross_pay
+                    }
                   </th>
                 </tr>
               </tbody>
@@ -102,7 +105,7 @@ export default function AfricanPayslip() {
                   <th className="font-semibold p-8">Unit</th>
                   <th className="font-semibold p-8">Rate</th>
                   <th className="font-semibold p-8">This Month</th>
-                  <th className="font-semibold p-8">Cumulative</th>
+                  
                 </tr>
               </thead>
               <tbody>
@@ -113,7 +116,7 @@ export default function AfricanPayslip() {
                       <td className="p-8">{data?.base_amount_or_hours}</td>
                       <td className="p-8">{data?.rate}</td>
                       <td className="p-8">{data?.amount}</td>
-                      <td className="p-8">{data?.yearly_total}</td>
+                     
                     </tr>
                   )
                 )}
@@ -124,8 +127,8 @@ export default function AfricanPayslip() {
                   <th className="font-semibold p-8">
                     {viewsData?.payslip_info?.income_tax?.total_amount}
                   </th>
-                  <th className="font-semibold p-8">Sunday</th>
-                  {/* <th className="font-semibold p-8">{viewsData?.payslip_info?.total_cash_deduction?.income_tax_deductions}</th> */}
+
+                  
                 </tr>
               </tbody>
             </table>
@@ -173,14 +176,14 @@ export default function AfricanPayslip() {
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8">
                     {
-                      viewsData?.payslip_info?.total_company_deduction
-                        ?.total_employee_amount
+                      viewsData?.payslip_info?.overall_calculation?.monthly[0]
+                        ?.total_staff_contribution
                     }
                   </th>
                   <th className="font-semibold p-8">
                     {
-                      viewsData?.payslip_info?.total_company_deduction
-                        ?.yearly_total_employee_amount
+                     viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                     ?.total_staff_contribution
                     }
                   </th>
                 </tr>
@@ -190,7 +193,9 @@ export default function AfricanPayslip() {
             <table className="w-full mt-12">
               <thead>
                 <tr className="bg-navy text-white text-left">
-                  <th className="font-semibold p-8">Cash Deduction (Company)</th>
+                  <th className="font-semibold p-8">
+                    Cash Deduction (Company)
+                  </th>
                   <th className="font-semibold p-8">Unit</th>
                   <th className="font-semibold p-8">Rate</th>
                   <th className="font-semibold p-8">This Month</th>
@@ -206,7 +211,7 @@ export default function AfricanPayslip() {
                       <td className="p-8">{data?.company_rate}</td>
                       <td className="p-8">{data?.company_amount}</td>
                       <td className="p-8">
-                        {data?.yearly_total_employee_amount}
+                        {data?.yearly_total_company_amount}
                       </td>
                     </tr>
                   )
@@ -230,46 +235,161 @@ export default function AfricanPayslip() {
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8">
                     {
-                      viewsData?.payslip_info?.total_company_deduction
-                        ?.total_company_amount
+                      viewsData?.payslip_info?.overall_calculation?.monthly[0]
+                        ?.total_company_contribution
                     }
                   </th>
                   <th className="font-semibold p-8">
                     {
-                      viewsData?.payslip_info?.total_company_deduction
-                        ?.yearly_total_company_amount
+                      viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                      ?.total_company_contribution
                     }
                   </th>
                 </tr>
 
-                <tr className="bg-navy text-white text-left">
-                  <th className="font-semibold p-8">Total Cash Deduction</th>
-                  <th className="font-semibold p-8"></th>
-                  <th className="font-semibold p-8"></th>
-                  <th className="font-semibold p-8">
-                    Missing
-                  </th>
-                  <th className="font-semibold p-8">
-                    Missing
-                  </th>
-                </tr>
-
-                <tr className="bg-navy text-white text-left">
+                <tr className="bg-blue-gray-A700 text-white text-left">
                   <th className="font-semibold p-8">Net Pay to Staff</th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8">
-                    {
-                      viewsData?.payslip_info?.total_net_pay
-                    }
+                    {viewsData?.payslip_info?.total_net_pay}
                   </th>
                   <th className="font-semibold p-8">
-                    Missing
+                    {
+                      viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                        ?.total_net_pay
+                    }
                   </th>
                 </tr>
               </tbody>
             </table>
           </div>
+          <div className="mt-12">
+            <p className="font-semibold">{t("LeaveBalance")}</p>
+            <table className="mt-12 min-w-full">
+              <thead className="bg-blue-gray-A700">
+                <tr className="border">
+                  <td className="p-6 border-l text-white">{t("SickLeave")}</td>
+                  <td className="p-6 border-l text-white">{t("Taken")}</td>
+                  <td className="p-6 border-l text-white">{t("Balance")}</td>
+                  <td className="p-6 border-l text-white">
+                    {t("AnnualLeave")}
+                  </td>
+                  <td className="p-6 border-l text-white">{t("Taken")}</td>
+                  <td className="p-6 border-x text-white">{t("Balance")}</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b">
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {
+                      viewsData?.payslip_info?.annual_leave
+                        ?.remaining_sick_leave
+                    }
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_quota}
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}
+                  </td>
+                  <td className="p-6 border-x bg-white">
+                    {
+                      viewsData?.payslip_info?.annual_leave
+                        ?.remaining_annual_leave
+                    }
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <table className="w-full mt-12">
+              <thead>
+                <tr className="bg-navy text-white text-left">
+                  <th className="font-semibold p-8">
+                    Summery
+                  </th>
+                  <th className="font-semibold p-8"></th>
+                  <th className="font-semibold p-8"></th>
+                  <th className="font-semibold p-8">This Month</th>
+                  <th className="font-semibold p-8">Cumulative</th>
+                </tr>
+              </thead>
+              <tbody>
+                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                  (data, index) => (
+                    <tr key={index} className="border bg-white text-left">
+                      <td className="p-8">Total assessabble pay and Allowances</td>
+                      <td className="p-8"></td>
+                      <td className="p-8"></td>
+                      <td className="p-8">{viewsData?.payslip_info?.total_gross_pay}</td>
+                      <td className="p-8">
+                        {viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                        ?.total_gross_pay}
+                      </td>
+                    </tr>
+                  )
+                )}
+                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                  (data, index) => (
+                    <tr key={index} className="border bg-white text-left">
+                      <td className="p-8">Total Tex Deduction</td>
+                      <td className="p-8"></td>
+                      <td className="p-8"></td>
+                      <td className="p-8">{viewsData?.payslip_info?.income_tax?.total_amount}</td>
+                      <td className="p-8">
+                        { viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                          ?.tax_amount}
+                      </td>
+                    </tr>
+                  )
+                )}
+                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
+                  (data, index) => (
+                    <tr key={index} className="border bg-white text-left">
+                      <td className="p-8">Total Deduction</td>
+                      <td className="p-8"></td>
+                      <td className="p-8"></td>
+                      <td className="p-8">
+                        {
+                          viewsData?.payslip_info?.overall_calculation?.monthly[0]
+                          ?.total_staff_contribution
+                        }
+                      </td>
+                      <td className="p-8">
+                        { viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                        ?.total_staff_contribution}
+                      </td>
+                    </tr>
+                  )
+                )}
+                {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map(
+                  (data, index) => (
+                      <tr className="bg-blue-gray-A700 text-white text-left">
+                    <th className="font-semibold p-8">Net Pay to Staff</th>
+                    <th className="font-semibold p-8"></th>
+                    <th className="font-semibold p-8"></th>
+                    <th className="font-semibold p-8">
+                      {viewsData?.payslip_info?.total_net_pay}
+                    </th>
+                    <th className="font-semibold p-8">
+                      {
+                        viewsData?.payslip_info?.overall_calculation?.yearly[0]
+                          ?.total_net_pay
+                      }
+                    </th>
+                  </tr>
+                  )
+                )}
+              </tbody>
+            </table>
         </div>
       )}
 
