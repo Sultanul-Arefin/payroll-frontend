@@ -99,8 +99,6 @@ export default function AddEmployee() {
   const [userZipCode, setUserZipCode] = useState("");
   const [userState, setUserState] = useState("");
   const [userRegion, setUserRegion] = useState("");
-  const [nationalInsuranceNumber, setNationalInsuranceNumber] = useState("");
-  const [niCategory, setNiCategory] = useState("");
   const [religion, setReligion] = useState("");
   // for india
   const [uanNo, setUanNo] = useState("");
@@ -133,11 +131,21 @@ export default function AddEmployee() {
   const [openPensionPin, setOpenPensionPin] = useState(false);
   const [pensionPin, setPensionPin] = useState("");
 
-  const [openPensionAdminstration, setOpenPensionAdminstration] = useState(false);
+  const [openPensionAdminstration, setOpenPensionAdminstration] =
+    useState(false);
   const [pensionAdminstration, setPensionAdminstration] = useState("");
 
   const [openWorkNumber, setOpenWorkNumber] = useState(false);
   const [workNumber, setWorkNumber] = useState("");
+
+  const [openNICategory, setOpenNICategory] = useState(false);
+  const [niCategory, setNICategory] = useState("");
+
+  const [openInNumber, setOpenInNumber] = useState(false);
+  const [inNumber, setInNumber] = useState("");
+
+  const [openTINNumber, setOpenTINNumber] = useState(false);
+  const [tinNumber, setTINNumber] = useState("");
 
   const handleAddNumber = () => {
     // Create a new object with the current input values
@@ -294,8 +302,9 @@ export default function AddEmployee() {
     formData.append("religion", religion);
     formData.append("state", userState);
     formData.append("region", userRegion);
-    formData.append("national_insurance_number", nationalInsuranceNumber);
+    formData.append("national_insurance_number", inNumber);
     formData.append("ni_category", niCategory);
+    formData.append("tin_number", tinNumber);
     formData.append("health_insurance", healthInsurenceName);
 
     if (selectedCountry === 100) {
@@ -704,7 +713,7 @@ export default function AddEmployee() {
                   onChange={(e) => setUserRegion(e.target.value)}
                 />
 
-                <TextField
+                {/* <TextField
                   label={t("EnterINNumber")}
                   name="national_insurance_number"
                   defaultValue={nationalInsuranceNumber}
@@ -716,7 +725,7 @@ export default function AddEmployee() {
                   name="ni_category"
                   defaultValue={niCategory}
                   onChange={(e) => setNiCategory(e.target.value)}
-                />
+                /> */}
 
                 {/* india  */}
                 {selectedCountry === 100 && (
@@ -772,6 +781,7 @@ export default function AddEmployee() {
 
               <div className="grid sm:grid-cols-2 gap-16 mt-12">
                 <div className="flex flex-col gap-8">
+                  {/* nid number  */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -795,6 +805,7 @@ export default function AddEmployee() {
                 </div>
 
                 <div className="flex flex-col gap-8">
+                  {/* health Insurence */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -818,6 +829,7 @@ export default function AddEmployee() {
                 </div>
 
                 <div className="flex flex-col gap-8">
+                  {/* work number  */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -840,6 +852,7 @@ export default function AddEmployee() {
                 </div>
 
                 <div className="flex flex-col gap-8">
+                  {/* tax number  */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -941,9 +954,7 @@ export default function AddEmployee() {
                       control={
                         <Switch
                           checked={openPensionPin}
-                          onChange={(e) =>
-                            setOpenPensionPin(e.target.checked)
-                          }
+                          onChange={(e) => setOpenPensionPin(e.target.checked)}
                         />
                       }
                       label="Enter Pension Pin"
@@ -979,6 +990,78 @@ export default function AddEmployee() {
                       label="Enter Pension Adminstration"
                       value={pensionAdminstration}
                       onChange={(e) => setPensionAdminstration(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* NI Category */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openNICategory}
+                          onChange={(e) => setOpenNICategory(e.target.checked)}
+                        />
+                      }
+                      label={t("Enter NI Category (UK)")}
+                    />
+                  </FormGroup>
+                  {openNICategory && (
+                    <TextField
+                      label={t("Enter NI Category (UK)")}
+                      name="niCategory"
+                      value={niCategory}
+                      onChange={(e) => setNICategory(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* In Number */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openInNumber}
+                          onChange={(e) => setOpenInNumber(e.target.checked)}
+                        />
+                      }
+                      label={t("Enter In Number")}
+                    />
+                  </FormGroup>
+                  {openInNumber && (
+                    <TextField
+                      label={t("Enter In Number")}
+                      name="inNumber"
+                      value={inNumber}
+                      onChange={(e) => setInNumber(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* TIN Number */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openTINNumber}
+                          onChange={(e) => setOpenTINNumber(e.target.checked)}
+                        />
+                      }
+                      label={t("Enter TIN Number")}
+                    />
+                  </FormGroup>
+                  {openTINNumber && (
+                    <TextField
+                      label={t("Enter TIN Number")}
+                      name="tinNumber"
+                      value={tinNumber}
+                      onChange={(e) => setTINNumber(e.target.value)}
                       fullWidth
                     />
                   )}
