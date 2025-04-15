@@ -343,7 +343,8 @@ export default function AfricanPayslip() {
                       <td className="p-8">Total Tex Deduction</td>
                       <td className="p-8"></td>
                       <td className="p-8"></td>
-                      <td className="p-8">{viewsData?.payslip_info?.income_tax?.total_amount}</td>
+                      <td className="p-8">{viewsData?.payslip_info?.overall_calculation?.monthly[0]
+                          ?.tax_amount}</td>
                       <td className="p-8">
                         { viewsData?.payslip_info?.overall_calculation?.yearly[0]
                           ?.tax_amount}
