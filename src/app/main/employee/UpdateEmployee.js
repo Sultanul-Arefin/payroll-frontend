@@ -777,6 +777,7 @@ export default function UpdateEmployee() {
                     )}
                   </div>
                   <TextField
+                    required
                     label="Enter Religion"
                     name="religion"
                     type="text"
@@ -794,7 +795,7 @@ export default function UpdateEmployee() {
                       shrink: true,
                     }}
                   />
-                  <FormControl fullWidth>
+                  <FormControl fullWidth required>
                     <InputLabel id="gender-label">
                       {t("SelectGender")}
                     </InputLabel>
@@ -1172,12 +1173,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label={t("Enter NI Category (UK)")}
+                        label={t("Enter NI Number (UK)")}
                       />
                     </FormGroup>
                     {openNICategory && (
                       <TextField
-                        label={t("Enter NI Category (UK)")}
+                        label={t("Enter NI Number (UK)")}
                         name="niCategory"
                         value={niCategory}
                         onChange={(e) => setNiCategory(e.target.value)}
@@ -1384,6 +1385,7 @@ export default function UpdateEmployee() {
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
+                  required
                   name="joining_date"
                   type="date"
                   label={t("EnterJoiningDate")}
@@ -1392,7 +1394,7 @@ export default function UpdateEmployee() {
                   }
                   onChange={(e) => setJoiningDate(e.target.value)}
                 />
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="department-label">
                     {t("EnterDepartment")}
                   </InputLabel>
@@ -1410,7 +1412,7 @@ export default function UpdateEmployee() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="department-label">
                     {t("SelectPayslipType")}
                   </InputLabel>
@@ -1431,7 +1433,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={"4"}>{t("Contractual")}</MenuItem>
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="designation-label">
                     {t("EnterDesignation")}
                   </InputLabel>
@@ -1449,7 +1451,7 @@ export default function UpdateEmployee() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="assign-label">{t("LineManager")}</InputLabel>
                   <Select
                     value={assign}
@@ -1465,7 +1467,7 @@ export default function UpdateEmployee() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
                   <Select
                     defaultValue={
@@ -1488,7 +1490,7 @@ export default function UpdateEmployee() {
                   </Select>
                 </FormControl>
 
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="attendance-label">
                     {t("AttendanceType")}
                   </InputLabel>
@@ -1536,12 +1538,14 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("EnterBankName")}
                     name="bank_name"
+                    required
                     defaultValue={bankName ? bankName : user_details?.bank_name}
                     onChange={(e) => setBankName(e.target.value)}
                   />
                   <TextField
                     label={t("EnterSwiftCode")}
                     name="bank_bic_or_swift_code"
+                    required
                     defaultValue={
                       swiftCode
                         ? swiftCode
@@ -1552,6 +1556,7 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("EnterAccountNumber")}
                     name="bank_iban_or_account_no"
+                    required
                     defaultValue={
                       accountNumber
                         ? accountNumber
@@ -1581,85 +1586,103 @@ export default function UpdateEmployee() {
                     <TextField
                       label={t("EnterAmount")}
                       className="w-full sm:w-1/2"
-                      value={updatedWages ? updatedWages : wages}
+                      defaultValue={updatedWages ? updatedWages : wages}
                       onChange={(e) => setUpdatedWages(e.target.value)}
-                      type="text"
+                      type="number"
                     />
                   )}
                 </div>
                 <div className="grid sm:grid-cols-2 gap-16">
-                  <TextField
-                    label={t("Ordinary")}
-                    name="Ordinary Time Rate (Per HR)"
-                    value={
-                      updatedOrdinaryTimeRate
-                        ? updatedOrdinaryTimeRate
-                        : ordinaryTimeRate
-                    }
-                    onChange={(e) => setUpdatedOrdinaryTimeRate(e.target.value)}
-                    type="text"
-                  />
+                  {fixed ? (
+                    <TextField
+                      label={t("Ordinary")}
+                      name="Ordinary Time Rate (Per HR)"
+                      value={
+                        updatedOrdinaryTimeRate
+                          ? updatedOrdinaryTimeRate
+                          : ordinaryTimeRate
+                      }
+                      onChange={(e) =>
+                        setUpdatedOrdinaryTimeRate(e.target.value)
+                      }
+                      type="number"
+                    />
+                  ) : (
+                    <TextField
+                      label={t("Ordinary")}
+                      name="Ordinary Time Rate (Per HR)"
+                      defaultValue={
+                        updatedOrdinaryTimeRate
+                          ? updatedOrdinaryTimeRate
+                          : ordinaryTimeRate
+                      }
+                      onChange={(e) =>
+                        setUpdatedOrdinaryTimeRate(e.target.value)
+                      }
+                      type="number"
+                    />
+                  )}
                   <TextField
                     label={t("Maternity")}
                     name="MATERNITY LEAVE RATE (PER HR)"
                     value={maternityLeaveRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setMaternityLeaveRate(e.target.value)}
                   />
                   <TextField
                     label={t("PaidSick")}
                     name="PAID SICK LEAVE RATE (PER HR)"
                     value={paidSickLeaveRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setPaidSickLeaveRate(e.target.value)}
                   />
                   <TextField
                     label={t("UnPaidSick")}
                     name="UNPAID SICK LEAVE RATE (PER HR)"
                     value={unPaidSickLeaveRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
                   />
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
                     value={absent}
-                    type="text"
+                    type="number"
                     onChange={(e) => setAbsent(e.target.value)}
                   />
                   <TextField
                     label={t("DoubleOvertime")}
                     name="DOUBLE OVERTIME RATE (PER HR)"
                     value={doubleOverTimeRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setDoubleOverTimeRate(e.target.value)}
                   />
                   <TextField
                     label={t("RecuperatedHours")}
                     name="RECUPERATED HOURS (PER HR)"
                     value={recuperatedHours}
-                    type="text"
+                    type="number"
                     onChange={(e) => setRecuperatedHours(e.target.value)}
                   />
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
                     value={bonus}
-                    type="text"
+                    type="number"
                     onChange={(e) => setBonus(e.target.value)}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
                     value={overTimeRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setOverTimeRate(e.target.value)}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
                     value={holidayRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setHolidayRate(e.target.value)}
                   />
                 </div>
