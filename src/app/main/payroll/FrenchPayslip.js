@@ -618,12 +618,14 @@ export default function FrenchPayslip() {
           >
             {t("Print")}
           </Button>
+          {/*
           <Button color="secondary" variant="contained" size="small">
             {t("EmailPayslipVersion")}
           </Button>
           <Button color="success" variant="contained" size="small">
             {t("EmailStaffPayslipInDashboard")}
           </Button>
+          */}
         </div>
       )}
     </section>
