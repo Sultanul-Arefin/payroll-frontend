@@ -12,7 +12,6 @@ export default function AfricanPayslip() {
   const [loader, setLoader] = useState(false);
   const navigate = useNavigate();
   const [viewsData, setViewsData] = useState({});
-  console.log(viewsData);
 
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
