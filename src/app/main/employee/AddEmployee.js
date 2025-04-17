@@ -99,8 +99,6 @@ export default function AddEmployee() {
   const [userZipCode, setUserZipCode] = useState("");
   const [userState, setUserState] = useState("");
   const [userRegion, setUserRegion] = useState("");
-  const [nationalInsuranceNumber, setNationalInsuranceNumber] = useState("");
-  const [niCategory, setNiCategory] = useState("");
   const [religion, setReligion] = useState("");
   // for india
   const [uanNo, setUanNo] = useState("");
@@ -133,11 +131,21 @@ export default function AddEmployee() {
   const [openPensionPin, setOpenPensionPin] = useState(false);
   const [pensionPin, setPensionPin] = useState("");
 
-  const [openPensionAdminstration, setOpenPensionAdminstration] = useState(false);
+  const [openPensionAdminstration, setOpenPensionAdminstration] =
+    useState(false);
   const [pensionAdminstration, setPensionAdminstration] = useState("");
 
   const [openWorkNumber, setOpenWorkNumber] = useState(false);
   const [workNumber, setWorkNumber] = useState("");
+
+  const [openNICategory, setOpenNICategory] = useState(false);
+  const [niCategory, setNICategory] = useState("");
+
+  const [openInNumber, setOpenInNumber] = useState(false);
+  const [inNumber, setInNumber] = useState("");
+
+  const [openTINNumber, setOpenTINNumber] = useState(false);
+  const [tinNumber, setTINNumber] = useState("");
 
   const handleAddNumber = () => {
     // Create a new object with the current input values
@@ -294,8 +302,9 @@ export default function AddEmployee() {
     formData.append("religion", religion);
     formData.append("state", userState);
     formData.append("region", userRegion);
-    formData.append("national_insurance_number", nationalInsuranceNumber);
+    formData.append("national_insurance_number", inNumber);
     formData.append("ni_category", niCategory);
+    formData.append("tin_number", tinNumber);
     formData.append("health_insurance", healthInsurenceName);
 
     if (selectedCountry === 100) {
@@ -645,7 +654,7 @@ export default function AddEmployee() {
                     shrink: true,
                   }}
                 />
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="gender-label">{t("SelectGender")}</InputLabel>
                   <Select
                     defaultValue={gender}
@@ -654,7 +663,6 @@ export default function AddEmployee() {
                     name="gender"
                     id="gender"
                     label={t("SelectGender")}
-                    required
                   >
                     <MenuItem value={0}>{t("Female")}</MenuItem>
                     <MenuItem value={1}>{t("Male")}</MenuItem>
@@ -704,7 +712,7 @@ export default function AddEmployee() {
                   onChange={(e) => setUserRegion(e.target.value)}
                 />
 
-                <TextField
+                {/* <TextField
                   label={t("EnterINNumber")}
                   name="national_insurance_number"
                   defaultValue={nationalInsuranceNumber}
@@ -716,7 +724,7 @@ export default function AddEmployee() {
                   name="ni_category"
                   defaultValue={niCategory}
                   onChange={(e) => setNiCategory(e.target.value)}
-                />
+                /> */}
 
                 {/* india  */}
                 {selectedCountry === 100 && (
@@ -772,6 +780,7 @@ export default function AddEmployee() {
 
               <div className="grid sm:grid-cols-2 gap-16 mt-12">
                 <div className="flex flex-col gap-8">
+                  {/* nid number  */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -795,6 +804,7 @@ export default function AddEmployee() {
                 </div>
 
                 <div className="flex flex-col gap-8">
+                  {/* health Insurence */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -818,6 +828,7 @@ export default function AddEmployee() {
                 </div>
 
                 <div className="flex flex-col gap-8">
+                  {/* work number  */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -840,6 +851,7 @@ export default function AddEmployee() {
                 </div>
 
                 <div className="flex flex-col gap-8">
+                  {/* tax number  */}
                   <FormGroup>
                     <FormControlLabel
                       control={
@@ -941,9 +953,7 @@ export default function AddEmployee() {
                       control={
                         <Switch
                           checked={openPensionPin}
-                          onChange={(e) =>
-                            setOpenPensionPin(e.target.checked)
-                          }
+                          onChange={(e) => setOpenPensionPin(e.target.checked)}
                         />
                       }
                       label="Enter Pension Pin"
@@ -979,6 +989,78 @@ export default function AddEmployee() {
                       label="Enter Pension Adminstration"
                       value={pensionAdminstration}
                       onChange={(e) => setPensionAdminstration(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* NI Category */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openNICategory}
+                          onChange={(e) => setOpenNICategory(e.target.checked)}
+                        />
+                      }
+                      label={t("Enter NI Number (UK)")}
+                    />
+                  </FormGroup>
+                  {openNICategory && (
+                    <TextField
+                      label={t("Enter NI Number (UK)")}
+                      name="niCategory"
+                      value={niCategory}
+                      onChange={(e) => setNICategory(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* In Number */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openInNumber}
+                          onChange={(e) => setOpenInNumber(e.target.checked)}
+                        />
+                      }
+                      label={t("Enter In Number")}
+                    />
+                  </FormGroup>
+                  {openInNumber && (
+                    <TextField
+                      label={t("Enter In Number")}
+                      name="inNumber"
+                      value={inNumber}
+                      onChange={(e) => setInNumber(e.target.value)}
+                      fullWidth
+                    />
+                  )}
+                </div>
+
+                <div className="flex flex-col gap-8">
+                  {/* TIN Number */}
+                  <FormGroup>
+                    <FormControlLabel
+                      control={
+                        <Switch
+                          checked={openTINNumber}
+                          onChange={(e) => setOpenTINNumber(e.target.checked)}
+                        />
+                      }
+                      label={t("Enter TIN Number")}
+                    />
+                  </FormGroup>
+                  {openTINNumber && (
+                    <TextField
+                      label={t("Enter TIN Number")}
+                      name="tinNumber"
+                      value={tinNumber}
+                      onChange={(e) => setTINNumber(e.target.value)}
                       fullWidth
                     />
                   )}
@@ -1129,6 +1211,7 @@ export default function AddEmployee() {
             </Typography>
             <div className="grid sm:grid-cols-2 gap-16">
               <TextField
+                required
                 name="joining_date"
                 type="date"
                 label={t("EnterJoiningDate")}
@@ -1138,7 +1221,7 @@ export default function AddEmployee() {
                 defaultValue={joiningDate}
                 onChange={(e) => setJoiningDate(e.target.value)}
               />
-              <FormControl fullWidth>
+              <FormControl fullWidth required>
                 <InputLabel id="department-label">
                   {t("EnterDepartment")}
                 </InputLabel>
@@ -1156,7 +1239,7 @@ export default function AddEmployee() {
                   ))}
                 </Select>
               </FormControl>
-              <FormControl fullWidth>
+              <FormControl fullWidth required>
                 <InputLabel id="designation-label">
                   {t("EnterDesignation")}
                 </InputLabel>
@@ -1174,7 +1257,7 @@ export default function AddEmployee() {
                   ))}
                 </Select>
               </FormControl>
-              <FormControl fullWidth>
+              <FormControl fullWidth required>
                 <InputLabel id="designation-label">
                   {t("EmployeeType")}
                 </InputLabel>
@@ -1191,7 +1274,7 @@ export default function AddEmployee() {
                   <MenuItem value={"4"}>{t("Contractual")}</MenuItem>
                 </Select>
               </FormControl>
-              <FormControl fullWidth>
+              <FormControl fullWidth required>
                 <InputLabel id="assign-label">{t("LineManager")}</InputLabel>
                 <Select
                   defaultValue={assign}
@@ -1207,7 +1290,7 @@ export default function AddEmployee() {
                   ))}
                 </Select>
               </FormControl>
-              <FormControl fullWidth>
+              <FormControl fullWidth required>
                 <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
                 <Select
                   defaultValue={payslipType}
@@ -1227,7 +1310,7 @@ export default function AddEmployee() {
                   <MenuItem value={7}>Africa</MenuItem>
                 </Select>
               </FormControl>
-              <FormControl fullWidth>
+              <FormControl fullWidth required>
                 <InputLabel id="attendance-label">
                   {t("AttendanceType")}
                 </InputLabel>
@@ -1251,18 +1334,21 @@ export default function AddEmployee() {
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
+                  required
                   label={t("EnterBankName")}
                   name="bank_name"
                   defaultValue={bankName}
                   onChange={(e) => setBankName(e.target.value)}
                 />
                 <TextField
+                  required
                   label={t("EnterSwiftCode")}
                   name="bank_bic_or_swift_code"
                   defaultValue={swiftCode}
                   onChange={(e) => setSwiftCode(e.target.value)}
                 />
                 <TextField
+                  required
                   label={t("EnterAccountNumber")}
                   name="bank_iban_or_account_no"
                   defaultValue={accountNumber}
@@ -1315,7 +1401,7 @@ export default function AddEmployee() {
                       : ""
                   }
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setMaternityLeaveRate(e.target.value)}
                 />
                 <TextField
                   label={t("PaidSick")}
@@ -1326,7 +1412,7 @@ export default function AddEmployee() {
                       : ""
                   }
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setPaidSickLeaveRate(e.target.value)}
                 />
                 <TextField
                   label={t("UnPaidSick")}
@@ -1337,14 +1423,14 @@ export default function AddEmployee() {
                       : ""
                   }
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
                 />
                 <TextField
                   label={t("Absent")}
                   name="ABSENT"
                   value={absent !== null ? absent.toString() : ""}
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setAbsent(e.target.value)}
                 />
                 <TextField
                   label={t("DoubleOvertime")}
@@ -1355,7 +1441,7 @@ export default function AddEmployee() {
                       : ""
                   }
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setDoubleOverTimeRate(e.target.value)}
                 />
                 <TextField
                   label={t("RecuperatedHours")}
@@ -1364,28 +1450,28 @@ export default function AddEmployee() {
                     recuperatedHours !== null ? recuperatedHours.toString() : ""
                   }
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setRecuperatedHours(e.target.value)}
                 />
                 <TextField
                   label={t("Bonus")}
                   name="BONUS (PER HR)"
                   value={bonus !== null ? bonus.toString() : ""}
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setBonus(e.target.value)}
                 />
                 <TextField
                   label={t("Overtime")}
                   name="OVERTIME RATE (PER HR)"
                   value={overTimeRate !== null ? overTimeRate.toString() : ""}
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setOverTimeRate(e.target.value)}
                 />
                 <TextField
                   label={t("HolidayRate")}
                   name="HOLIDAY RATE (PER HR)"
                   value={holidayRate !== null ? holidayRate.toString() : ""}
                   type="number"
-                  inputProps={{ readOnly: true }}
+                  onChange={(e) => setHolidayRate(e.target.value)}
                 />
               </div>
             </div>

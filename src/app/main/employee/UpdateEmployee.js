@@ -141,6 +141,7 @@ export default function UpdateEmployee() {
   //personal information states
   const [userImage, setUserImage] = useState(null);
   const [userName, setUserName] = useState("");
+  const [religion, setReligion] = useState("");
   const [email, setEmail] = useState("");
   const [emailSuccessMsg, setEmailSuccessMsg] = useState("");
   const [emailErrorMsg, setEmailErrorMsg] = useState("");
@@ -187,9 +188,9 @@ export default function UpdateEmployee() {
   const [userZipCode, setUserZipCode] = useState("");
   const [userState, setUserState] = useState("");
   const [userRegion, setUserRegion] = useState("");
-  const [nationalInsuranceNumber, setNationalInsuranceNumber] = useState("");
   const [niCategory, setNiCategory] = useState("");
-
+  const [inNumber, setInNumber] = useState("");
+  const [tinNumber, setTINNumber] = useState("");
   const [userNidNumber, setUserNidNumber] = useState("");
   const [healthInsurenceName, setHealthInsurenceName] = useState("");
   const [taxNumber, setTaxNumber] = useState("");
@@ -212,6 +213,9 @@ export default function UpdateEmployee() {
     useState(false);
   const [openWorkNumber, setOpenWorkNumber] = useState(false);
   const [openOtherNumber, setOpenOtherNumber] = useState(false);
+  const [openNICategory, setOpenNICategory] = useState(false);
+  const [openInNumber, setOpenInNumber] = useState(false);
+  const [openTINNumber, setOpenTINNumber] = useState(false);
   const [otherNumberName, setOtherNumberName] = useState("");
   const [otherNumber, setOtherNumber] = useState("");
   const [otherNumbersList, setOtherNumbersList] = useState([]);
@@ -268,6 +272,15 @@ export default function UpdateEmployee() {
 
       setWorkNumber(user_details.work_permit_number || "");
       setOpenWorkNumber(user_details.work_permit_number !== null);
+
+      setNiCategory(user_details.ni_category || "");
+      setOpenNICategory(user_details.ni_category !== null);
+
+      setInNumber(user_details.national_insurance_number || "");
+      setOpenInNumber(user_details.national_insurance_number !== null);
+
+      setTINNumber(user_details.tin_number || "");
+      setOpenTINNumber(user_details.tin_number !== null);
 
       setOtherNumbersList(user_details.others || []);
       setOpenOtherNumber(user_details.others === null);
@@ -375,6 +388,7 @@ export default function UpdateEmployee() {
     userImage && formData.append("user_image", userImage);
     userName && formData.append("name", userName);
     userEmail && formData.append("email", userEmail);
+    religion && formData.append("religion", religion);
     dob && formData.append("date_of_birth", dob);
     updatedGender && formData.append("gender", updatedGender);
     userPhone && formData.append("user_phone", userPhone);
@@ -384,8 +398,6 @@ export default function UpdateEmployee() {
     selectedCountry && formData.append("country_id", selectedCountry);
     userState && formData.append("state", userState);
     userRegion && formData.append("region", userRegion);
-    nationalInsuranceNumber &&
-      formData.append("national_insurance_number", nationalInsuranceNumber);
     niCategory && formData.append("ni_category", niCategory);
     userNidNumber && formData.append("national_identity_number", userNidNumber);
     healthInsurenceName &&
@@ -398,6 +410,9 @@ export default function UpdateEmployee() {
       formData.append("pension_administrator", pensionAdminstration);
     visaNumber && formData.append("visa_number", visaNumber);
     workNumber && formData.append("work_permit_number", workNumber);
+    inNumber && formData.append("national_insurance_number", inNumber);
+    niCategory && formData.append("ni_category", niCategory);
+    tinNumber && formData.append("tin_number", tinNumber);
     otherNumbersList.length > 0 &&
       formData.append("others_number", JSON.stringify(otherNumbersList));
 
@@ -738,6 +753,37 @@ export default function UpdateEmployee() {
                     onChange={(e) => setUserName(e.target.value)}
                   />
                   <TextField required value={employee?.customer_id} disabled />
+                  <div>
+                    <TextField
+                      required
+                      label={t("EnterEmail")}
+                      name="user_email"
+                      defaultValue={email ? email : employee?.email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      onBlur={handleBlur}
+                      fullWidth
+                    />
+                    {emailSuccessMsg !== "" && (
+                      <p className="mt-8 ml-8 text-navy font-semibold">
+                        {" "}
+                        {emailSuccessMsg}{" "}
+                      </p>
+                    )}
+                    {emailErrorMsg !== "" && (
+                      <p className="mt-8 ml-8 text-red-500 font-semibold">
+                        {" "}
+                        {emailErrorMsg}{" "}
+                      </p>
+                    )}
+                  </div>
+                  <TextField
+                    required
+                    label="Enter Religion"
+                    name="religion"
+                    type="text"
+                    defaultValue={religion ? religion : employee?.religion}
+                    onChange={(e) => setReligion(e.target.value)}
+                  />
                   <TextField
                     required
                     name="date_of_birth"
@@ -749,7 +795,7 @@ export default function UpdateEmployee() {
                       shrink: true,
                     }}
                   />
-                  <FormControl fullWidth>
+                  <FormControl fullWidth required>
                     <InputLabel id="gender-label">
                       {t("SelectGender")}
                     </InputLabel>
@@ -776,29 +822,6 @@ export default function UpdateEmployee() {
                     }
                     onChange={(e) => setUserPhone(e.target.value)}
                   />
-                  <div>
-                    <TextField
-                      required
-                      label={t("EnterEmail")}
-                      name="user_email"
-                      defaultValue={email ? email : employee?.email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      onBlur={handleBlur}
-                      fullWidth
-                    />
-                    {emailSuccessMsg !== "" && (
-                      <p className="mt-8 ml-8 text-navy font-semibold">
-                        {" "}
-                        {emailSuccessMsg}{" "}
-                      </p>
-                    )}
-                    {emailErrorMsg !== "" && (
-                      <p className="mt-8 ml-8 text-red-500 font-semibold">
-                        {" "}
-                        {emailErrorMsg}{" "}
-                      </p>
-                    )}
-                  </div>
                   <Stack spacing={2}>
                     <Autocomplete
                       freeSolo
@@ -833,18 +856,6 @@ export default function UpdateEmployee() {
                     name="user_region"
                     defaultValue={user_details?.region}
                     onChange={(e) => setUserRegion(e.target.value)}
-                  />
-                  <TextField
-                    label={t("EnterInsuranceNumber")}
-                    name="national_insurance_number"
-                    defaultValue={user_details?.national_insurance_number}
-                    onChange={(e) => setNationalInsuranceNumber(e.target.value)}
-                  />
-                  <TextField
-                    label={t("EnterNICategorey")}
-                    name="ni_category"
-                    defaultValue={user_details?.ni_category}
-                    onChange={(e) => setNiCategory(e.target.value)}
                   />
                   {/* india  */}
                   {(user_details?.country_id === 100 ||
@@ -931,12 +942,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label={t("EnterNIDNumber")}
+                        label="Enter Health Insurence"
                       />
                     </FormGroup>
                     {healthInsurence && (
                       <TextField
-                        label={t("EnterNIDNumber")}
+                        label="Enter Health Insurence"
                         name="nid"
                         defaultValue={
                           healthInsurenceName !== ""
@@ -1151,6 +1162,80 @@ export default function UpdateEmployee() {
                   </div>
 
                   <div className="flex flex-col gap-8">
+                    {/* NI Category */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openNICategory}
+                            onChange={(e) =>
+                              setOpenNICategory(e.target.checked)
+                            }
+                          />
+                        }
+                        label={t("Enter NI Number (UK)")}
+                      />
+                    </FormGroup>
+                    {openNICategory && (
+                      <TextField
+                        label={t("Enter NI Number (UK)")}
+                        name="niCategory"
+                        value={niCategory}
+                        onChange={(e) => setNiCategory(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* In Number */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openInNumber}
+                            onChange={(e) => setOpenInNumber(e.target.checked)}
+                          />
+                        }
+                        label={t("Enter In Number")}
+                      />
+                    </FormGroup>
+                    {openInNumber && (
+                      <TextField
+                        label={t("Enter In Number")}
+                        name="inNumber"
+                        value={inNumber}
+                        onChange={(e) => setInNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
+                    {/* TIN Number */}
+                    <FormGroup>
+                      <FormControlLabel
+                        control={
+                          <Switch
+                            checked={openTINNumber}
+                            onChange={(e) => setOpenTINNumber(e.target.checked)}
+                          />
+                        }
+                        label={t("Enter TIN Number")}
+                      />
+                    </FormGroup>
+                    {openTINNumber && (
+                      <TextField
+                        label={t("Enter TIN Number")}
+                        name="tinNumber"
+                        value={tinNumber}
+                        onChange={(e) => setTINNumber(e.target.value)}
+                        fullWidth
+                      />
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-8">
                     <div className="flex justify-between">
                       <FormGroup>
                         <FormControlLabel
@@ -1300,6 +1385,7 @@ export default function UpdateEmployee() {
               </Typography>
               <div className="grid sm:grid-cols-2 gap-16">
                 <TextField
+                  required
                   name="joining_date"
                   type="date"
                   label={t("EnterJoiningDate")}
@@ -1308,7 +1394,7 @@ export default function UpdateEmployee() {
                   }
                   onChange={(e) => setJoiningDate(e.target.value)}
                 />
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="department-label">
                     {t("EnterDepartment")}
                   </InputLabel>
@@ -1326,7 +1412,7 @@ export default function UpdateEmployee() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="department-label">
                     {t("SelectPayslipType")}
                   </InputLabel>
@@ -1347,7 +1433,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={"4"}>{t("Contractual")}</MenuItem>
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="designation-label">
                     {t("EnterDesignation")}
                   </InputLabel>
@@ -1365,7 +1451,7 @@ export default function UpdateEmployee() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="assign-label">{t("LineManager")}</InputLabel>
                   <Select
                     value={assign}
@@ -1381,7 +1467,7 @@ export default function UpdateEmployee() {
                     ))}
                   </Select>
                 </FormControl>
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="payslip-label">{t("PayslipType")}</InputLabel>
                   <Select
                     defaultValue={
@@ -1404,7 +1490,7 @@ export default function UpdateEmployee() {
                   </Select>
                 </FormControl>
 
-                <FormControl fullWidth>
+                <FormControl fullWidth required>
                   <InputLabel id="attendance-label">
                     {t("AttendanceType")}
                   </InputLabel>
@@ -1452,12 +1538,14 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("EnterBankName")}
                     name="bank_name"
+                    required
                     defaultValue={bankName ? bankName : user_details?.bank_name}
                     onChange={(e) => setBankName(e.target.value)}
                   />
                   <TextField
                     label={t("EnterSwiftCode")}
                     name="bank_bic_or_swift_code"
+                    required
                     defaultValue={
                       swiftCode
                         ? swiftCode
@@ -1468,6 +1556,7 @@ export default function UpdateEmployee() {
                   <TextField
                     label={t("EnterAccountNumber")}
                     name="bank_iban_or_account_no"
+                    required
                     defaultValue={
                       accountNumber
                         ? accountNumber
@@ -1497,85 +1586,103 @@ export default function UpdateEmployee() {
                     <TextField
                       label={t("EnterAmount")}
                       className="w-full sm:w-1/2"
-                      value={updatedWages ? updatedWages : wages}
+                      defaultValue={updatedWages ? updatedWages : wages}
                       onChange={(e) => setUpdatedWages(e.target.value)}
-                      type="text"
+                      type="number"
                     />
                   )}
                 </div>
                 <div className="grid sm:grid-cols-2 gap-16">
-                  <TextField
-                    label={t("Ordinary")}
-                    name="Ordinary Time Rate (Per HR)"
-                    value={
-                      updatedOrdinaryTimeRate
-                        ? updatedOrdinaryTimeRate
-                        : ordinaryTimeRate
-                    }
-                    onChange={(e) => setUpdatedOrdinaryTimeRate(e.target.value)}
-                    type="text"
-                  />
+                  {fixed ? (
+                    <TextField
+                      label={t("Ordinary")}
+                      name="Ordinary Time Rate (Per HR)"
+                      value={
+                        updatedOrdinaryTimeRate
+                          ? updatedOrdinaryTimeRate
+                          : ordinaryTimeRate
+                      }
+                      onChange={(e) =>
+                        setUpdatedOrdinaryTimeRate(e.target.value)
+                      }
+                      type="number"
+                    />
+                  ) : (
+                    <TextField
+                      label={t("Ordinary")}
+                      name="Ordinary Time Rate (Per HR)"
+                      defaultValue={
+                        updatedOrdinaryTimeRate
+                          ? updatedOrdinaryTimeRate
+                          : ordinaryTimeRate
+                      }
+                      onChange={(e) =>
+                        setUpdatedOrdinaryTimeRate(e.target.value)
+                      }
+                      type="number"
+                    />
+                  )}
                   <TextField
                     label={t("Maternity")}
                     name="MATERNITY LEAVE RATE (PER HR)"
                     value={maternityLeaveRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setMaternityLeaveRate(e.target.value)}
                   />
                   <TextField
                     label={t("PaidSick")}
                     name="PAID SICK LEAVE RATE (PER HR)"
                     value={paidSickLeaveRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setPaidSickLeaveRate(e.target.value)}
                   />
                   <TextField
                     label={t("UnPaidSick")}
                     name="UNPAID SICK LEAVE RATE (PER HR)"
                     value={unPaidSickLeaveRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setUnPaidSickLeaveRate(e.target.value)}
                   />
                   <TextField
                     label={t("Absent")}
                     name="ABSENT"
                     value={absent}
-                    type="text"
+                    type="number"
                     onChange={(e) => setAbsent(e.target.value)}
                   />
                   <TextField
                     label={t("DoubleOvertime")}
                     name="DOUBLE OVERTIME RATE (PER HR)"
                     value={doubleOverTimeRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setDoubleOverTimeRate(e.target.value)}
                   />
                   <TextField
                     label={t("RecuperatedHours")}
                     name="RECUPERATED HOURS (PER HR)"
                     value={recuperatedHours}
-                    type="text"
+                    type="number"
                     onChange={(e) => setRecuperatedHours(e.target.value)}
                   />
                   <TextField
                     label={t("Bonus")}
                     name="BONUS (PER HR)"
                     value={bonus}
-                    type="text"
+                    type="number"
                     onChange={(e) => setBonus(e.target.value)}
                   />
                   <TextField
                     label={t("Overtime")}
                     name="OVERTIME RATE (PER HR)"
                     value={overTimeRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setOverTimeRate(e.target.value)}
                   />
                   <TextField
                     label={t("HolidayRate")}
                     name="HOLIDAY RATE (PER HR)"
                     value={holidayRate}
-                    type="text"
+                    type="number"
                     onChange={(e) => setHolidayRate(e.target.value)}
                   />
                 </div>
