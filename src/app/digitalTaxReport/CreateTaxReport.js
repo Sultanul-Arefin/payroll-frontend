@@ -261,7 +261,7 @@ export default function CreateTaxReport() {
                   <FormControlLabel
                     value={2}
                     control={<Radio />}
-                    label="DSN Link"
+                    label={t("DSNLink")}
                   />
                 </RadioGroup>
 
@@ -306,21 +306,21 @@ export default function CreateTaxReport() {
                 {is_mailable == 2 && (
                   <>
                     <TextField
-                      label="DSN Link"
+                      label={t("DSNLink")}
                       variant="outlined"
                       onBlur={(e) => setHost(e.target.value)}
                       margin="normal"
                       fullWidth
                     />
                     <TextField
-                      label="DSN User Name"
+                      label={t("DSNUserName")}
                       variant="outlined"
                       onBlur={(e) => setUserName(e.target.value)}
                       margin="normal"
                       fullWidth
                     />
                     <TextField
-                      label="DSN Password"
+                      label={t("DSNPassword")}
                       variant="outlined"
                       onBlur={(e) => setPassword(e.target.value)}
                       margin="normal"

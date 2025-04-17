@@ -288,14 +288,14 @@ export default function PayslipInformation({ viewsData }) {
 
           {viewsData?.user_info?.pension_pin && (
             <p>
-              <span className="font-semibold">{t("Pension Pin")}:</span>{" "}
+              <span className="font-semibold">{t("PensionPin")}:</span>{" "}
               {viewsData?.user_info?.pension_pin}
             </p>
           )}
 
           {viewsData?.user_info?.pension_administrator && (
             <p>
-              <span className="font-semibold">{t("Pension Administrator")}:</span>{" "}
+              <span className="font-semibold">{t("PensionAdministrator")}:</span>{" "}
               {viewsData?.user_info?.pension_administrator}
             </p>
           )}
@@ -348,7 +348,7 @@ export default function PayslipInformation({ viewsData }) {
           )}
           {viewsData?.user_info?.tin_number && (
             <p>
-              <span className="font-semibold"> TIN Number :</span>{" "}
+              <span className="font-semibold"> {t("TINNumber")} :</span>{" "}
               {viewsData?.user_info?.tin_number}
             </p>
           )}

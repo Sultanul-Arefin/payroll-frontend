@@ -59,10 +59,10 @@ export default function AfricanPayslip() {
             <table className="w-full">
               <thead>
                 <tr className="bg-navy text-white text-left">
-                  <th className="font-semibold p-8">{t("Salary Income")}</th>
+                  <th className="font-semibold p-8">{t("SalaryIncome")}</th>
                   <th className="font-semibold p-8">{t("Unit")}</th>
                   <th className="font-semibold p-8">{t("Rate")}</th>
-                  <th className="font-semibold p-8">{t("This Month")}</th>
+                  <th className="font-semibold p-8">{t("ThisMonth")}</th>
                   <th className="font-semibold p-8">{t("Cumulative")}</th>
                 </tr>
               </thead>
@@ -80,7 +80,7 @@ export default function AfricanPayslip() {
                 )}
                 <tr className="bg-gray-800 text-white text-left">
                   <th className="font-semibold p-8">
-                    {t("Total assessabble pay and Allowances")}
+                    {t("TotalAssessabblePayAndAllowances")}
                   </th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
@@ -100,7 +100,7 @@ export default function AfricanPayslip() {
             <table className="w-full mt-12">
               <thead>
                 <tr className="bg-navy text-white text-left">
-                  <th className="font-semibold p-8">{t("Tax Deduction")}</th>
+                  <th className="font-semibold p-8">{t("TaxDeduction")}</th>
                   <th className="font-semibold p-8">{t("Unit")}</th>
                   <th className="font-semibold p-8">{t("Rate")}</th>
                   <th className="font-semibold p-8">{t("This Month")}</th>
@@ -135,10 +135,10 @@ export default function AfricanPayslip() {
             <table className="w-full mt-12">
               <thead>
                 <tr className="bg-navy text-white text-left">
-                  <th className="font-semibold p-8">{t("Cash Deduction (Employee)")}</th>
+                  <th className="font-semibold p-8">{t("CashDeduction(Employee)")}</th>
                   <th className="font-semibold p-8">{t("Unit")}</th>
                   <th className="font-semibold p-8">{t("Rate")}</th>
-                  <th className="font-semibold p-8">{t("This Month")}</th>
+                  <th className="font-semibold p-8">{t("ThisMonth")}</th>
                   <th className="font-semibold p-8">{t("Cumulative")}</th>
                 </tr>
               </thead>
@@ -193,11 +193,11 @@ export default function AfricanPayslip() {
               <thead>
                 <tr className="bg-navy text-white text-left">
                   <th className="font-semibold p-8">
-                    {t("Cash Deduction (Company)")}
+                    {t("CashDeduction(Company)")}
                   </th>
                   <th className="font-semibold p-8">{t("Unit")}</th>
                   <th className="font-semibold p-8">{t("Rate")}</th>
-                  <th className="font-semibold p-8">{t("This Month")}</th>
+                  <th className="font-semibold p-8">{t("ThisMonth")}</th>
                   <th className="font-semibold p-8">{t("Cumulative")}</th>
                 </tr>
               </thead>
@@ -247,7 +247,7 @@ export default function AfricanPayslip() {
                 </tr>
 
                 <tr className="bg-blue-gray-A700 text-white text-left">
-                  <th className="font-semibold p-8">{t("Net Pay to Staff")}</th>
+                  <th className="font-semibold p-8">{t("NetPaytoStaff")}</th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8">
@@ -317,7 +317,7 @@ export default function AfricanPayslip() {
                   </th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
-                  <th className="font-semibold p-8">{t("This Month")}</th>
+                  <th className="font-semibold p-8">{t("ThisMonth")}</th>
                   <th className="font-semibold p-8">{t("Cumulative")}</th>
                 </tr>
               </thead>
@@ -325,7 +325,7 @@ export default function AfricanPayslip() {
                 {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                     <tr key={index} className="border bg-white text-left">
-                      <td className="p-8">{t("Total assessabble pay and Allowances")}</td>
+                      <td className="p-8">{t("TotalAssessabblePayAndAllowances")}</td>
                       <td className="p-8"></td>
                       <td className="p-8"></td>
                       <td className="p-8">{viewsData?.payslip_info?.total_gross_pay}</td>
@@ -339,7 +339,7 @@ export default function AfricanPayslip() {
                 {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                     <tr key={index} className="border bg-white text-left">
-                      <td className="p-8">{t("Total Tex Deduction")}</td>
+                      <td className="p-8">{t("TotalTexDeduction")}</td>
                       <td className="p-8"></td>
                       <td className="p-8"></td>
                       <td className="p-8">{viewsData?.payslip_info?.overall_calculation?.monthly[0]
@@ -354,7 +354,7 @@ export default function AfricanPayslip() {
                 {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                     <tr key={index} className="border bg-white text-left">
-                      <td className="p-8">{t("Total Deduction")}</td>
+                      <td className="p-8">{t("TotalDeduction")}</td>
                       <td className="p-8"></td>
                       <td className="p-8"></td>
                       <td className="p-8">
@@ -373,7 +373,7 @@ export default function AfricanPayslip() {
                 {viewsData?.payslip_info?.overall_calculation?.monthly?.map(
                   (data, index) => (
                       <tr className="bg-blue-gray-A700 text-white text-left">
-                    <th className="font-semibold p-8">{t("Net Pay to Staff")}</th>
+                    <th className="font-semibold p-8">{t("NetPaytoStaff")}</th>
                     <th className="font-semibold p-8"></th>
                     <th className="font-semibold p-8"></th>
                     <th className="font-semibold p-8">

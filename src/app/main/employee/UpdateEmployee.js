@@ -778,7 +778,7 @@ export default function UpdateEmployee() {
                   </div>
                   <TextField
                     required
-                    label="Enter Religion"
+                    label={t("EnterReligion")}
                     name="religion"
                     type="text"
                     defaultValue={religion ? religion : employee?.religion}
@@ -942,12 +942,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Health Insurence"
+                        label={t("EnterHealthInsurence")}
                       />
                     </FormGroup>
                     {healthInsurence && (
                       <TextField
-                        label="Enter Health Insurence"
+                        label={t("EnterHealthInsurence")}
                         name="nid"
                         defaultValue={
                           healthInsurenceName !== ""
@@ -1113,12 +1113,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Pension Pin"
+                        label={t("EnterPensionPin")}
                       />
                     </FormGroup>
                     {openPensionPin && (
                       <TextField
-                        label="Enter Pension Pin"
+                        label={t("EnterPensionPin")}
                         value={
                           pensionPin !== ""
                             ? pensionPin
@@ -1142,12 +1142,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label="Enter Pension Adminstration"
+                        label={t("EnterPensionAdminstration")}
                       />
                     </FormGroup>
                     {openPensionAdminstration && (
                       <TextField
-                        label="Enter Pension Adminstration"
+                        label={t("EnterPensionAdminstration")}
                         value={
                           pensionAdminstration !== ""
                             ? pensionAdminstration
@@ -1173,12 +1173,12 @@ export default function UpdateEmployee() {
                             }
                           />
                         }
-                        label={t("Enter NI Number (UK)")}
+                        label={t("EnterNINumber(UK)")}
                       />
                     </FormGroup>
                     {openNICategory && (
                       <TextField
-                        label={t("Enter NI Number (UK)")}
+                        label={t("EnterNINumber(UK)")}
                         name="niCategory"
                         value={niCategory}
                         onChange={(e) => setNiCategory(e.target.value)}
@@ -1197,12 +1197,12 @@ export default function UpdateEmployee() {
                             onChange={(e) => setOpenInNumber(e.target.checked)}
                           />
                         }
-                        label={t("Enter In Number")}
+                        label={t("EnterInNumber")}
                       />
                     </FormGroup>
                     {openInNumber && (
                       <TextField
-                        label={t("Enter In Number")}
+                        label={t("EnterInNumber")}
                         name="inNumber"
                         value={inNumber}
                         onChange={(e) => setInNumber(e.target.value)}
@@ -1221,12 +1221,12 @@ export default function UpdateEmployee() {
                             onChange={(e) => setOpenTINNumber(e.target.checked)}
                           />
                         }
-                        label={t("Enter TIN Number")}
+                        label={t("EnterTINNumber")}
                       />
                     </FormGroup>
                     {openTINNumber && (
                       <TextField
-                        label={t("Enter TIN Number")}
+                        label={t("EnterTINNumber")}
                         name="tinNumber"
                         value={tinNumber}
                         onChange={(e) => setTINNumber(e.target.value)}
@@ -1485,8 +1485,8 @@ export default function UpdateEmployee() {
                     <MenuItem value={3}>{t("UK")}</MenuItem>
                     <MenuItem value={4}>{t("USA")}</MenuItem>
                     <MenuItem value={5}>{t("India")}</MenuItem>
-                    <MenuItem value={6}>German</MenuItem>
-                    <MenuItem value={7}>Africa</MenuItem>
+                    <MenuItem value={6}>{t("German")}</MenuItem>
+                    <MenuItem value={7}>{t("Africa")}</MenuItem>
                   </Select>
                 </FormControl>
 

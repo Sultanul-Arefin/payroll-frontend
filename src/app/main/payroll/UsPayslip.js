@@ -283,7 +283,7 @@ export default function UsPayslip() {
               </thead>
               <tbody>
                 <tr className="border-b-2">
-                  <td className="p-6 border-l-2 text-center">Gross PAY</td>
+                  <td className="p-6 border-l-2 text-center">{t("GrossPAY")}</td>
                   <td className="p-6 border-x-2 text-center">
                     {viewsData?.payslip_info?.total_gross_pay}
                   </td>
@@ -293,7 +293,7 @@ export default function UsPayslip() {
                 </tr>
                 <tr className="border-b-2">
                   <td className="p-6 border-l-2 text-center">
-                    Taxable Gross PAY
+                    {t("TaxableGrossPAY")}
                   </td>
                   <td className="p-6 border-x-2 text-center">
                     {viewsData?.payslip_info?.taxable_gross_pay}
@@ -306,7 +306,7 @@ export default function UsPayslip() {
                   </td>
                 </tr>
                 <tr className="border-b-2">
-                  <td className="p-6 border-l-2 text-center">Net PAY</td>
+                  <td className="p-6 border-l-2 text-center">{t("NetPAY")}</td>
                   <td className="p-6 border-x-2 text-center">
                     {viewsData?.payslip_info?.total_net_pay}
                   </td>
@@ -318,7 +318,7 @@ export default function UsPayslip() {
             </table>
           </div>
           <div className="flex justify-between p-4 bg-navy text-white">
-            <p>Net Pay</p>
+            <p>{t("NetPAY")}</p>
             <p>{viewsData?.payslip_info?.total_net_pay}</p>
           </div>
         </div>

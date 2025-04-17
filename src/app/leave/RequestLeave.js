@@ -241,7 +241,7 @@ export default function RequestLeave({ setValue }) {
                 />
               </div>
               <div>
-                <div className="mb-8">{t("SelectDocument")} (Prescription)</div>
+                <div className="mb-8">{t("SelectDocument")} ({t("Prescription")})</div>
                 <input
                   type="file"
                   name="image"
