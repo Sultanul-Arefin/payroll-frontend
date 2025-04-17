@@ -820,5 +820,19 @@
   "AccNo": "Acc No",
   "Wages": "Wages",
   "SocialDeduction":"SocialDeduction",
-  "NonTaxableAllowance":"NonTaxableAllowance"
+  "NonTaxableAllowance":"NonTaxableAllowance",
+  "Salary Income":"Salary Income",
+  "his Month" : "his Month",
+  "Cumulative":"Cumulative",
+  "Total assessabble pay and Allowances":"Total assessabble pay and Allowances",
+  "Tax Deduction":"Tax Deduction",
+  "Cash Deduction (Employee)":"Cash Deduction (Employee)",
+  "Cash Deduction (Company)":"Cash Deduction (Company)",
+  "Net Pay to Staff":"Net Pay to Staff",
+  "Summery":"Summery",
+  "Total Tex Deduction":"Total Tex Deduction",
+  "Total Deduction":"Total Deduction",
+  "Pension Pin":"Pension Pin",
+  "Pension Administrator":"Pension Administrator"
+
 }

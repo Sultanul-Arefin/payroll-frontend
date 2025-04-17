@@ -317,6 +317,10 @@ export default function UsPayslip() {
               </tbody>
             </table>
           </div>
+          <div className="flex justify-between p-4 bg-navy text-white">
+            <p>Net Pay</p>
+            <p>{viewsData?.payslip_info?.total_net_pay}</p>
+          </div>
         </div>
       )}
       {!loader && (

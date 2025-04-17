@@ -288,14 +288,14 @@ export default function PayslipInformation({ viewsData }) {
 
           {viewsData?.user_info?.pension_pin && (
             <p>
-              <span className="font-semibold">Pension Pin:</span>{" "}
+              <span className="font-semibold">{t("Pension Pin")}:</span>{" "}
               {viewsData?.user_info?.pension_pin}
             </p>
           )}
 
           {viewsData?.user_info?.pension_administrator && (
             <p>
-              <span className="font-semibold">Pension Administrator:</span>{" "}
+              <span className="font-semibold">{t("Pension Administrator")}:</span>{" "}
               {viewsData?.user_info?.pension_administrator}
             </p>
           )}
