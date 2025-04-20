@@ -636,7 +636,7 @@ export default function AddEmployee() {
                 />
 
                 <TextField
-                  label="Enter Religion"
+                  label={t("EnterReligion")}
                   name="religion"
                   type="text"
                   defaultValue={religion}
@@ -813,12 +813,12 @@ export default function AddEmployee() {
                           onChange={(e) => setHealthInsurence(e.target.checked)}
                         />
                       }
-                      label="Enter Health Insurence"
+                      label={t("EnterHealthInsurence")}
                     />
                   </FormGroup>
                   {healthInsurence && (
                     <TextField
-                      label="Enter Health Insurence"
+                      label={t("EnterHealthInsurence")}
                       name="nid"
                       defaultValue={healthInsurenceName}
                       onChange={(e) => setHealthInsurenceName(e.target.value)}
@@ -956,12 +956,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenPensionPin(e.target.checked)}
                         />
                       }
-                      label="Enter Pension Pin"
+                      label={t("EnterPensionPin")}
                     />
                   </FormGroup>
                   {openPensionPin && (
                     <TextField
-                      label="Enter Pension Pin"
+                      label={t("EnterPensionPin")}
                       value={pensionPin}
                       onChange={(e) => setPensionPin(e.target.value)}
                       fullWidth
@@ -981,12 +981,12 @@ export default function AddEmployee() {
                           }
                         />
                       }
-                      label="Enter Pension Adminstration"
+                      label={t("EnterPensionAdminstration")}
                     />
                   </FormGroup>
                   {openPensionAdminstration && (
                     <TextField
-                      label="Enter Pension Adminstration"
+                      label={t("EnterPensionAdminstration")}
                       value={pensionAdminstration}
                       onChange={(e) => setPensionAdminstration(e.target.value)}
                       fullWidth
@@ -1004,12 +1004,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenNICategory(e.target.checked)}
                         />
                       }
-                      label={t("Enter NI Number (UK)")}
+                      label={t("EnterNINumber(UK)")}
                     />
                   </FormGroup>
                   {openNICategory && (
                     <TextField
-                      label={t("Enter NI Number (UK)")}
+                      label={t("EnterNINumber(UK)")}
                       name="niCategory"
                       value={niCategory}
                       onChange={(e) => setNICategory(e.target.value)}
@@ -1028,12 +1028,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenInNumber(e.target.checked)}
                         />
                       }
-                      label={t("Enter In Number")}
+                      label={t("EnterInNumber")}
                     />
                   </FormGroup>
                   {openInNumber && (
                     <TextField
-                      label={t("Enter In Number")}
+                      label={t("EnterInNumber")}
                       name="inNumber"
                       value={inNumber}
                       onChange={(e) => setInNumber(e.target.value)}
@@ -1052,12 +1052,12 @@ export default function AddEmployee() {
                           onChange={(e) => setOpenTINNumber(e.target.checked)}
                         />
                       }
-                      label={t("Enter TIN Number")}
+                      label={t("EnterTINNumber")}
                     />
                   </FormGroup>
                   {openTINNumber && (
                     <TextField
-                      label={t("Enter TIN Number")}
+                      label={t("EnterTINNumber")}
                       name="tinNumber"
                       value={tinNumber}
                       onChange={(e) => setTINNumber(e.target.value)}
@@ -1178,7 +1178,7 @@ export default function AddEmployee() {
               </div>
 
               <p className="mt-48 mb-12 text-center font-semibold text-navy">
-                Please update all fields to continue.
+                {t("PleaseUpdateAllFieldsToContinue")}
               </p>
               <div className="flex justify-center">
                 <Button
@@ -1306,8 +1306,8 @@ export default function AddEmployee() {
                   <MenuItem value={3}>{t("UK")}</MenuItem>
                   <MenuItem value={4}>{t("USA")}</MenuItem>
                   <MenuItem value={5}>{t("India")}</MenuItem>
-                  <MenuItem value={6}>German</MenuItem>
-                  <MenuItem value={7}>Africa</MenuItem>
+                  <MenuItem value={6}>{t("German")}</MenuItem>
+                  <MenuItem value={7}>{t("Africa")}</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth required>
