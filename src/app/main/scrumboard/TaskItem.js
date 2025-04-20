@@ -27,6 +27,7 @@ import { useTranslation } from "react-i18next";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CommentIcon from "@mui/icons-material/Comment";
 import ChangeCircleIcon from "@mui/icons-material/ChangeCircle";
+import { Delete, DeleteOutline } from "@mui/icons-material";
 
 export default function TaskItem({ d, i, id, refetch, data }) {
   const { t } = useTranslation();
@@ -207,6 +208,66 @@ export default function TaskItem({ d, i, id, refetch, data }) {
       .catch((error) => console.error(error));
   };
 
+  //handle delete column
+  const handleDeleteColumn = (id) => {
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+    };
+
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/delete-project-column/${id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          refetch();
+          // handleCloseChangePosition();
+          toast.success(jsonResponse.message);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
+  //handle delete task
+  const handleDeleteTask = (id) => {
+    const requestOptions = {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+      },
+    };
+
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/remove-task/${id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          refetch();
+          // handleCloseChangePosition();
+          toast.success(jsonResponse.message);
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
+            toast.error(jsonResponse.message);
+          }
+        }
+      })
+      .catch((error) => console.error(error));
+  };
+
   return (
     <Card key={i} className="min-w-[350px] h-[80vh] bg-gray-50 flex flex-col">
       <Droppable droppableId={`${d.id}`}>
@@ -224,18 +285,18 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                     <input
                       defaultValue={d.column}
                       onChange={(e) => setUpdatedColumnName(e.target.value)}
-                      className="w-3/4 p-4 rounded focus:outline-none text-black"
+                      className="w-3/4 p-8 rounded focus:outline-none text-black"
                     />
-                    <div className="w-1/4 flex gap-2 justify-end mr-2">
+                    <div className="w-1/4 flex gap-2 justify-end">
                       <button
-                        className="bg-red-600 rounded-full"
+                        className="bg-red-600 rounded-full text-white"
                         color="error"
                         onClick={() => setAddColumnTitle(false)}
                       >
                         <CloseIcon />
                       </button>
                       <button
-                        className="bg-navy rounded-full"
+                        className="bg-navy rounded-full text-white"
                         onClick={handleRenameTask}
                       >
                         <CheckIcon />
@@ -263,17 +324,26 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                       horizontal: "left",
                     }}
                   >
-                    <MenuItem className="p-8">
-                      <p onClick={() => handleColumnArea(d.id)}>
-                        <EditIcon className="mr-5 text-gray-500" />
-                        {t("RenameList")}
-                      </p>
+                    <MenuItem
+                      onClick={() => handleColumnArea(d.id)}
+                      className="p-8 flex items-center gap-4"
+                    >
+                      <EditIcon className="text-gray-500" />
+                      <p>{t("RenameList")}</p>
                     </MenuItem>
-                    <MenuItem className="p-8">
-                      <p onClick={() => handleOpenChangePosition(d.id)}>
-                        <ChangeCircleIcon className="mr-5 text-gray-500" />
-                        {t("ChangePosition")}
-                      </p>
+                    <MenuItem
+                      onClick={() => handleOpenChangePosition(d.id)}
+                      className="p-8 flex items-center gap-4"
+                    >
+                      <ChangeCircleIcon className="text-gray-500" />
+                      <p>{t("ChangePosition")}</p>
+                    </MenuItem>
+                    <MenuItem
+                      onClick={() => handleDeleteColumn(d.id)}
+                      className="p-8 flex items-center gap-4"
+                    >
+                      <DeleteOutline className="text-gray-500" />
+                      <p>{t("Delete")}</p>
                     </MenuItem>
                   </Popover>
                 </>
@@ -339,15 +409,25 @@ export default function TaskItem({ d, i, id, refetch, data }) {
                               {task.total_comments} {t("Comments")}
                             </p>
                           </div>
-                          <Button
-                            className="flex gap-2 mt-8 text-gray-600"
-                            variant="contained"
-                            size="small"
-                            onClick={() => handleDialogueOpen(task)}
-                          >
-                            <VisibilityIcon />
-                            {t("Details")}
-                          </Button>
+                          <div className="mt-8 flex gap-2">
+                            <Button
+                              className="flex flex-1 gap-2 text-gray-600"
+                              variant="contained"
+                              size="small"
+                              onClick={() => handleDialogueOpen(task)}
+                            >
+                              <VisibilityIcon />
+                              {t("Details")}
+                            </Button>
+                            {d.is_editable === true && (
+                              <button
+                                onClick={() => handleDeleteTask(task.id)}
+                                className="bg-red-100 text-red p-8 rounded-full"
+                              >
+                                <Delete />
+                              </button>
+                            )}
+                          </div>
                           <TaskDetailsModal
                             taskDetails={taskDetails}
                             openDialogue={openDialogue}

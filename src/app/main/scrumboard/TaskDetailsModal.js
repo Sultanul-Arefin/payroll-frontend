@@ -494,7 +494,7 @@ export default function TaskDetailsModal({
                 <div className="w-full">
                   <p className="mb-4">{t("EstimatedTime(Hour)")}</p>
                   <TextField
-                    type="number"
+                    type="text"
                     name="estimation_hour"
                     defaultValue={taskDetails.estimation_hour}
                     fullWidth
