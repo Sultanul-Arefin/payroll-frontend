@@ -30,7 +30,7 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 });
 
 export default function AttendanceManagement() {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [modalData, setModalData] = useState([]);
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
@@ -202,17 +202,17 @@ export default function AttendanceManagement() {
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHead className="bg-navy">
                     <TableRow>
-                      <TableCell className="text-white">
-                        {t("Name")}
-                      </TableCell>
-                      <TableCell className="text-white">
-                        {t("Email")}
-                      </TableCell>
+                      <TableCell className="text-white">{t("Name")}</TableCell>
+                      <TableCell className="text-white">{t("Email")}</TableCell>
                       <TableCell className="text-white">
                         {t("AttendanceTime")}
                       </TableCell>
-                      <TableCell className="text-white">{t("InTime")}</TableCell>
-                      <TableCell className="text-white">{t("OutTime")}</TableCell>
+                      <TableCell className="text-white">
+                        {t("InTime")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("OutTime")}
+                      </TableCell>
                       <TableCell className="text-white font-semibold">
                         {t("OfficeType")}
                       </TableCell>
@@ -224,6 +224,18 @@ export default function AttendanceManagement() {
                       </TableCell>
                       <TableCell className="text-white font-semibold">
                         {t("OfficeHour")}
+                      </TableCell>
+                      <TableCell className="text-white font-semibold">
+                        {t("Overtime")}
+                      </TableCell>
+                      <TableCell className="text-white font-semibold">
+                        {t("DoubleOvertime")}
+                      </TableCell>
+                      <TableCell className="text-white font-semibold">
+                        {t("RecuperatedHour")}
+                      </TableCell>
+                      <TableCell className="text-white font-semibold">
+                        {t("EarlyDayDeparture")}
                       </TableCell>
                       <TableCell className="text-white">
                         {t("Details")}
@@ -238,19 +250,39 @@ export default function AttendanceManagement() {
                           "&:last-child td, &:last-child th": { border: 0 },
                         }}
                       >
-                        <TableCell component="th" scope="row" className="border-b-2">
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="border-b-2"
+                        >
                           {row?.user_name}
                         </TableCell>
-                        <TableCell component="th" scope="row" className="border-b-2">
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="border-b-2"
+                        >
                           {row?.user_email}
                         </TableCell>
-                        <TableCell component="th" scope="row" className="border-b-2">
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="border-b-2"
+                        >
                           {row?.created_at}
                         </TableCell>
-                        <TableCell component="th" scope="row" className="border-b-2">
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="border-b-2"
+                        >
                           {row?.attendance_details[0]?.in_time}
                         </TableCell>
-                        <TableCell component="th" scope="row" className="border-b-2">
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="border-b-2"
+                        >
                           {row?.attendance_details[0]?.out_time}
                         </TableCell>
                         <TableCell className="border-b-2">
@@ -265,8 +297,37 @@ export default function AttendanceManagement() {
                         <TableCell className="border-b-2">
                           {r?.total_office_hours}
                         </TableCell>
-
-                        <TableCell component="th" scope="row" className="border-b-2">
+                        <TableCell className="border-l-2" key="overtime">
+                          {r?.is_overtime === 1 &&
+                            r?.overtime_value?.overtime_type === 0 &&
+                            t("Overtime")}
+                        </TableCell>
+                        <TableCell className="border-l-2" key="double-overtime">
+                          {r?.is_overtime === 1 &&
+                            r?.overtime_value?.overtime_type === 1 &&
+                            t("DoubleOvertime")}
+                        </TableCell>
+                        <TableCell
+                          className="border-l-2"
+                          key="recuperated-hour"
+                        >
+                          {r?.is_overtime === 1 &&
+                            r?.overtime_value?.overtime_type === 2 &&
+                            t("RecuperatedHour")}
+                        </TableCell>
+                        <TableCell
+                          className="border-l-2"
+                          key="early-day-departure"
+                        >
+                          {r?.is_overtime === 1 &&
+                            r?.overtime_value?.overtime_type === 3 &&
+                            t("EarlyDayDeparture")}
+                        </TableCell>
+                        <TableCell
+                          component="th"
+                          scope="row"
+                          className="border-b-2"
+                        >
                           <button
                             aria-describedby={id}
                             variant="contained"

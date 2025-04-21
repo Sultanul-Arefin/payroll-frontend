@@ -234,13 +234,25 @@ export default function CalendarOverview() {
                   {d?.lunch_and_other_hour}
                 </TableCell>
                 <TableCell className="border-l-2">{d?.description}</TableCell>
-                <TableCell className="border-l-2">{d?.overtime}</TableCell>
-                <TableCell className="border-l-2">
-                  {d?.double_overtime}
+                <TableCell className="border-l-2" key="overtime">
+                  {d?.is_overtime === 1 &&
+                    d?.overtime_value?.overtime_type === 0 &&
+                    t("Overtime")}
                 </TableCell>
-                <TableCell className="border-l-2">{d?.recuperated}</TableCell>
-                <TableCell className="border-l-2">
-                  {d?.early_day_departure}
+                <TableCell className="border-l-2" key="double-overtime">
+                  {d?.is_overtime === 1 &&
+                    d?.overtime_value?.overtime_type === 1 &&
+                    t("DoubleOvertime")}
+                </TableCell>
+                <TableCell className="border-l-2" key="recuperated-hour">
+                  {d?.is_overtime === 1 &&
+                    d?.overtime_value?.overtime_type === 2 &&
+                    t("RecuperatedHour")}
+                </TableCell>
+                <TableCell className="border-l-2" key="early-day-departure">
+                  {d?.is_overtime === 1 &&
+                    d?.overtime_value?.overtime_type === 3 &&
+                    t("EarlyDayDeparture")}
                 </TableCell>
                 <TableCell className="border-l-2">{d?.status}</TableCell>
               </TableRow>

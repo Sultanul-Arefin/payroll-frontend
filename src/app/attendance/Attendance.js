@@ -684,7 +684,7 @@ export default function Attendance() {
                         edit.id === null && (
                           <FormControl>
                             <p className="mt-4 ml-4 font-semibold">
-                            {t("Total")} {difference} {t("Hours")}
+                              {t("Total")} {difference} {t("Hours")}
                             </p>
                             <RadioGroup
                               row
@@ -701,7 +701,7 @@ export default function Attendance() {
                               <FormControlLabel
                                 value={1}
                                 control={<Radio />}
-                                label={t("DoubleOvertime.lan")} 
+                                label={t("DoubleOvertime.lan")}
                                 disabled={activeOfficeHours < officeHours}
                               />
                               <FormControlLabel
@@ -790,6 +790,18 @@ export default function Attendance() {
                     {t("WorkedHour")}
                   </TableCell>
                   <TableCell className="text-white font-semibold">
+                    {t("Overtime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("DoubleOvertime")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("RecuperatedHour")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
+                    {t("EarlyDayDeparture")}
+                  </TableCell>
+                  <TableCell className="text-white font-semibold">
                     {t("Status")}
                   </TableCell>
                   <TableCell className="text-white font-semibold">
@@ -824,6 +836,26 @@ export default function Attendance() {
                     </TableCell>
                     <TableCell className="border-l-2">
                       {a?.hours_worked}
+                    </TableCell>
+                    <TableCell className="border-l-2" key="overtime">
+                      {a?.is_overtime === 1 &&
+                        a?.overtime_value?.overtime_type === 0 &&
+                        t("Overtime")}
+                    </TableCell>
+                    <TableCell className="border-l-2" key="double-overtime">
+                      {a?.is_overtime === 1 &&
+                        a?.overtime_value?.overtime_type === 1 &&
+                        t("DoubleOvertime")}
+                    </TableCell>
+                    <TableCell className="border-l-2" key="recuperated-hour">
+                      {a?.is_overtime === 1 &&
+                        a?.overtime_value?.overtime_type === 2 &&
+                        t("RecuperatedHour")}
+                    </TableCell>
+                    <TableCell className="border-l-2" key="early-day-departure">
+                      {a?.is_overtime === 1 &&
+                        a?.overtime_value?.overtime_type === 3 &&
+                        t("EarlyDayDeparture")}
                     </TableCell>
                     <TableCell className="uppercase border-l-2">
                       {a?.status}
@@ -891,7 +923,7 @@ export default function Attendance() {
                               {edit.state &&
                                 activeOfficeHours !== officeHours && (
                                   <TableCell className="text-white">
-                                     {t("Overtime.lan")}
+                                    {t("Overtime.lan")}
                                   </TableCell>
                                 )}
 
@@ -1016,7 +1048,7 @@ export default function Attendance() {
                                           disabled={
                                             (updatedInTime === "" &&
                                               updatedOutTime === "") ||
-                                              updateLoader
+                                            updateLoader
                                           }
                                         >
                                           {t("Update")}
@@ -1073,9 +1105,11 @@ export default function Attendance() {
                       aria-describedby="modal-modal-description"
                     >
                       <DialogContent className="flex flex-col items-center gap-16">
-                        <p className="text-xl font-semibold">{t("AreYouSure?")}</p>
+                        <p className="text-xl font-semibold">
+                          {t("AreYouSure?")}
+                        </p>
                         <p>
-                        {t("YouWantToDeleteAttendanceOf")}{" "}
+                          {t("YouWantToDeleteAttendanceOf")}{" "}
                           <span className="font-semibold">
                             {confirmBoxData?.date}
                           </span>
