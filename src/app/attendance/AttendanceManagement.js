@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
@@ -10,8 +10,16 @@ import TableCell from "@mui/material/TableCell";
 import TableContainer from "@mui/material/TableContainer";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import { Button, MenuItem, Popover } from "@mui/material";
+import {
+  Button,
+  FormControl,
+  FormControlLabel,
+  MenuItem,
+  Popover,
+  Radio,
+  RadioGroup,
+  TextField,
+} from "@mui/material";
 import { toast } from "react-toastify";
 import { useQuery } from "@tanstack/react-query";
 import Loader from "src/components/Loader";
@@ -24,6 +32,7 @@ import MoreVert from "@mui/icons-material/MoreVert";
 import { CheckBox, Visibility } from "@mui/icons-material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useTranslation } from "react-i18next";
+import { MoonLoader } from "react-spinners";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -32,8 +41,76 @@ const Transition = React.forwardRef(function Transition(props, ref) {
 export default function AttendanceManagement() {
   const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
+  const [updateLoader, setUpdateLoader] = useState(false);
   const [modalData, setModalData] = useState([]);
+  const [isEditable, setIsEditable] = useState("");
+  const [employeeType, setEmployeeType] = useState("");
+  const [inTime, setInTime] = useState("09:00");
+  const [outTime, setOutTime] = useState("");
+  //manage updated time
+  const [updatedInTime, setUpdatedInTime] = useState("");
+  const [updatedOutTime, setUpdatedOutTime] = useState("");
+  const [officeHours, setOfficeHours] = useState("");
+  const [overTimeType, setOverTimeType] = useState(null);
+  const [activeOfficeHours, setActiveOfficeHours] = useState("");
+
+  const [edit, setEdit] = useState({
+    state: false,
+    id: null,
+  });
+  const handleOverTime = (e) => {
+    setOverTimeType(e.target.value);
+  };
+
+  // Function to calculate outTime based on officeHours (as a float)
+  useEffect(() => {
+    const calculateOutTime = () => {
+      const inTimeDate = new Date(`1970-01-01T${inTime}:00`);
+
+      const hours = Math.floor(officeHours);
+      const minutes = (officeHours % 1) * 60;
+
+      // Add office hours and minutes to inTime
+      inTimeDate.setHours(inTimeDate.getHours() + hours);
+      inTimeDate.setMinutes(inTimeDate.getMinutes() + minutes);
+
+      const outTimeString = inTimeDate.toTimeString().slice(0, 5);
+      setOutTime(outTimeString);
+    };
+
+    calculateOutTime();
+  }, [officeHours]);
+
+  // Function to calculate the difference and update state
+  const handleTimeChange = (inTime, outTime) => {
+    const inDate = new Date(`1970-01-01T${inTime}:00`);
+    const outDate = new Date(`1970-01-01T${outTime}:00`);
+    const timeDifferenceInMs = outDate - inDate;
+    const hours = timeDifferenceInMs / 3600000;
+    setActiveOfficeHours(hours);
+  };
+
+  useEffect(() => {
+    handleTimeChange(inTime, outTime);
+  }, [inTime, outTime]);
+
   const [selectedRowIndex, setSelectedRowIndex] = useState(null);
+  // Function to calculate the difference between activeOfficeHours and officeHours
+  const [difference, setDifference] = useState(null);
+  const calculateDifference = () => {
+    let calculatedDifference = 0;
+
+    if (activeOfficeHours > officeHours) {
+      calculatedDifference = activeOfficeHours - officeHours;
+    } else if (activeOfficeHours < officeHours) {
+      calculatedDifference = officeHours - activeOfficeHours;
+    }
+    setDifference(calculatedDifference);
+  };
+
+  useEffect(() => {
+    calculateDifference();
+  }, [activeOfficeHours, officeHours]);
 
   const handleClickOpen = (index) => {
     setSelectedRowIndex(index);
@@ -47,9 +124,12 @@ export default function AttendanceManagement() {
   //manage popover
   const [anchorEl, setAnchorEl] = React.useState(null);
 
-  const handlePopoverClick = (event, data) => {
+  const handlePopoverClick = (event, data, is_editable, time, type) => {
     setAnchorEl(event.currentTarget);
     setModalData(data);
+    setIsEditable(is_editable);
+    setOfficeHours(time);
+    setEmployeeType(type);
   };
 
   const handlePopoverClose = () => {
@@ -184,6 +264,47 @@ export default function AttendanceManagement() {
       })
       .catch((error) => console.error(error));
   };
+  //update attendance
+    const handleUpdateAttendance = () => {
+      setUpdateLoader(true);
+      const payload = {
+        in_time: updatedInTime === "" ? modalData[0]?.in_time : updatedInTime,
+        out_time: updatedOutTime === "" ? modalData[0]?.out_time : updatedOutTime,
+        is_overtime: overTimeType,
+        hour: difference,
+      };
+      const requestOptions = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify(payload),
+      };
+      fetch(
+        `${process.env.REACT_APP_API_ROOT}/update-attendance-details/${modalData[0]?.id}`,
+        requestOptions
+      )
+        .then((response) => response.json())
+        .then((jsonResponse) => {
+          if (jsonResponse.status === "success") {
+            setSelectedRowIndex(null);
+            toast.success(jsonResponse.message);
+            window.location.reload();
+          } else if (jsonResponse.status === "error") {
+            if (jsonResponse.message === "Unauthenticated Request!") {
+              navigate("/sign-in");
+            } else {
+              toast.error(jsonResponse.message);
+              setUpdateLoader(false);
+            }
+          } else if (jsonResponse.status === "warning") {
+            toast.error(jsonResponse.message);
+            setUpdateLoader(false);
+          }
+        })
+        .catch((error) => console.error(error));
+    };
   return (
     <div className="p-24">
       <p className="text-xl font-semibold mb-16">{t("AttendanceManagement")}</p>
@@ -297,31 +418,29 @@ export default function AttendanceManagement() {
                         <TableCell className="border-b-2">
                           {r?.total_office_hours}
                         </TableCell>
-                        <TableCell className="border-l-2" key="overtime">
-                          {r?.is_overtime === 1 &&
-                            r?.overtime_value?.overtime_type === 0 &&
-                            t("Overtime")}
+                        <TableCell className="border-b-2">
+                          {row?.is_overtime === 1 &&
+                          row?.overtime_value?.overtime_type === 0
+                            ? row?.overtime_value?.hour
+                            : 0}
                         </TableCell>
-                        <TableCell className="border-l-2" key="double-overtime">
-                          {r?.is_overtime === 1 &&
-                            r?.overtime_value?.overtime_type === 1 &&
-                            t("DoubleOvertime")}
+                        <TableCell className="border-b-2">
+                          {row?.is_overtime === 1 &&
+                          row?.overtime_value?.overtime_type === 1
+                            ? row?.overtime_value?.hour
+                            : 0}
                         </TableCell>
-                        <TableCell
-                          className="border-l-2"
-                          key="recuperated-hour"
-                        >
-                          {r?.is_overtime === 1 &&
-                            r?.overtime_value?.overtime_type === 2 &&
-                            t("RecuperatedHour")}
+                        <TableCell className="border-b-2">
+                          {row?.is_overtime === 1 &&
+                          row?.overtime_value?.overtime_type === 2
+                            ? row?.overtime_value?.hour
+                            : 0}
                         </TableCell>
-                        <TableCell
-                          className="border-l-2"
-                          key="early-day-departure"
-                        >
-                          {r?.is_overtime === 1 &&
-                            r?.overtime_value?.overtime_type === 3 &&
-                            t("EarlyDayDeparture")}
+                        <TableCell className="border-b-2">
+                          {row?.is_overtime === 1 &&
+                          row?.overtime_value?.overtime_type === 3
+                            ? row?.overtime_value?.hour
+                            : 0}
                         </TableCell>
                         <TableCell
                           component="th"
@@ -332,7 +451,13 @@ export default function AttendanceManagement() {
                             aria-describedby={id}
                             variant="contained"
                             onClick={(e) =>
-                              handlePopoverClick(e, row?.attendance_details)
+                              handlePopoverClick(
+                                e,
+                                row?.attendance_details,
+                                row?.is_editable,
+                                row?.total_office_hours,
+                                row?.employee_type
+                              )
                             }
                           >
                             <MoreVert />
@@ -403,14 +528,164 @@ export default function AttendanceManagement() {
                                   <TableCell className="text-white">
                                     {t("OutTime")}
                                   </TableCell>
+                                  {edit.state &&
+                                    activeOfficeHours !== officeHours && (
+                                      <TableCell className="text-white">
+                                        {t("Overtime.lan")}
+                                      </TableCell>
+                                    )}
+                                  {isEditable == 1 && (
+                                    <TableCell className="text-white">
+                                      {t("Action")}
+                                    </TableCell>
+                                  )}
                                 </TableRow>
                               </TableHead>
                               <TableBody>
                                 {modalData?.map((m, i) => (
                                   <TableRow key={i}>
                                     <TableCell>{m?.office_type}</TableCell>
-                                    <TableCell>{m?.in_time}</TableCell>
-                                    <TableCell>{m?.out_time}</TableCell>
+                                    <TableCell>
+                                      {edit.state && edit.id === i ? (
+                                        <TextField
+                                          type="time"
+                                          fullWidth
+                                          name="in_time"
+                                          defaultValue={m.in_time}
+                                          onChange={(e) => {
+                                            setUpdatedInTime(e.target.value);
+                                            setInTime(e.target.value);
+                                          }}
+                                          required
+                                        />
+                                      ) : (
+                                        <> {m.in_time} </>
+                                      )}
+                                    </TableCell>
+                                    <TableCell>
+                                      {edit.state && edit.id === i ? (
+                                        <TextField
+                                          type="time"
+                                          fullWidth
+                                          name="out_time"
+                                          defaultValue={m.out_time}
+                                          onChange={(e) => {
+                                            setUpdatedOutTime(e.target.value);
+                                            setOutTime(e.target.value);
+                                          }}
+                                          required
+                                        />
+                                      ) : (
+                                        <> {m.out_time} </>
+                                      )}
+                                    </TableCell>
+                                    {edit.state &&
+                                      edit.id === i &&
+                                      activeOfficeHours !== officeHours && (
+                                        <FormControl>
+                                          <p className="mt-4 ml-4 font-semibold">
+                                            {t("Total")} {difference}{" "}
+                                            {t("Hours")}
+                                          </p>
+                                          <RadioGroup
+                                            row
+                                            aria-labelledby="demo-row-radio-buttons-group-label"
+                                            name="row-radio-buttons-group"
+                                            onChange={handleOverTime}
+                                          >
+                                            <FormControlLabel
+                                              value={0}
+                                              control={<Radio />}
+                                              label={t("Overtime.lan")}
+                                              disabled={
+                                                activeOfficeHours < officeHours
+                                              }
+                                            />
+                                            <FormControlLabel
+                                              value={1}
+                                              control={<Radio />}
+                                              label={t("DoubleOvertime.lan")}
+                                              disabled={
+                                                activeOfficeHours < officeHours
+                                              }
+                                            />
+                                            <FormControlLabel
+                                              value={2}
+                                              control={<Radio />}
+                                              label={t("RecuperatedHour")}
+                                              disabled={
+                                                activeOfficeHours < officeHours
+                                              }
+                                            />
+                                            <FormControlLabel
+                                              value={3}
+                                              control={<Radio />}
+                                              label={t("EarlyDayDeparture")}
+                                              disabled={
+                                                activeOfficeHours > officeHours
+                                              }
+                                            />
+                                          </RadioGroup>
+                                        </FormControl>
+                                      )}
+                                    {isEditable === 1 && (
+                                      <TableCell>
+                                        {edit.state && edit.id === i ? (
+                                          <div className="flex gap-4">
+                                            <Button
+                                              onClick={() =>
+                                                setEdit({
+                                                  state: false,
+                                                  id: null,
+                                                })
+                                              }
+                                              size="small"
+                                              variant="contained"
+                                              color="error"
+                                            >
+                                              {t("Cancel")}
+                                            </Button>
+                                            <Button
+                                              onClick={handleUpdateAttendance}
+                                              size="small"
+                                              variant="contained"
+                                              color="secondary"
+                                              className="flex items-center gap-8"
+                                              disabled={
+                                                (updatedInTime === "" &&
+                                                  updatedOutTime === "") ||
+                                                updateLoader
+                                              }
+                                            >
+                                              {t("Update")}
+                                              {updateLoader && (
+                                                <MoonLoader
+                                                  color={"#ffffff"}
+                                                  size={14}
+                                                  aria-label="Loading Spinner"
+                                                  data-testid="loader"
+                                                />
+                                              )}
+                                            </Button>
+                                          </div>
+                                        ) : (
+                                          <Button
+                                            onClick={() =>
+                                              setEdit({
+                                                state: true,
+                                                id: i,
+                                              })
+                                            }
+                                            size="small"
+                                            variant="contained"
+                                            color="secondary"
+                                          >
+                                            {" "}
+                                            {t("Edit")}
+                                          </Button>
+                                        )}
+                                      </TableCell>
+                                    )}
                                   </TableRow>
                                 ))}
                               </TableBody>

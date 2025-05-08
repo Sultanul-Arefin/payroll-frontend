@@ -49,6 +49,10 @@ export default function AttendanceReport() {
   const handleClose = () => setOpen(false);
   //get data
   const handleGetData = () => {
+    if (!from || !to) {
+      toast.error("Please fill in all required fields before fetching data.");
+      return;
+    }
     setLoader(true);
     const fetchData = async () => {
       try {
@@ -223,17 +227,25 @@ export default function AttendanceReport() {
 
       {bonusReport.length > 0 && (
         <>
-          <p className="text-xl font-semibold mt-24 text-center">{t("BonusReport")}</p>
+          <p className="text-xl font-semibold mt-24 text-center">
+            {t("BonusReport")}
+          </p>
           <TableContainer component={Paper} className="mt-12">
             <Table sx={{ minWidth: 650 }} aria-label="simple table">
               <TableHead className="bg-navy">
                 <TableRow>
-                  <TableCell className="text-white"> {t("EmployeeName")} </TableCell>
+                  <TableCell className="text-white">
+                    {" "}
+                    {t("EmployeeName")}{" "}
+                  </TableCell>
                   <TableCell className="text-white">
                     {" "}
                     Department Name{" "}
                   </TableCell>
-                  <TableCell className="text-white"> {t("BonusType")} </TableCell>
+                  <TableCell className="text-white">
+                    {" "}
+                    {t("BonusType")}{" "}
+                  </TableCell>
                   <TableCell className="text-white">
                     {" "}
                     {t("GivenAmountBaseOnBonusType")}

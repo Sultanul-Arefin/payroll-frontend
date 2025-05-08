@@ -101,7 +101,13 @@ export default function CalendarOverview() {
   }, [department]);
   //get data
   const handleGetData = () => {
+    if (!department || !employee || !from || !to) {
+      toast.error("Please fill in all required fields before fetching data.");
+      return;
+    }
+
     setLoader(true);
+
     const fetchData = async () => {
       try {
         const response = await fetch(
@@ -113,6 +119,7 @@ export default function CalendarOverview() {
           }
         );
         const jsonData = await response.json();
+
         if (response.status === 401) {
           navigate("/sign-in");
           return;
@@ -127,12 +134,15 @@ export default function CalendarOverview() {
           toast.error(jsonData.message);
           return;
         }
+
         setData(jsonData.data);
-        setLoader(false);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoader(false);
       }
     };
+
     fetchData();
   };
   return (
@@ -234,25 +244,29 @@ export default function CalendarOverview() {
                   {d?.lunch_and_other_hour}
                 </TableCell>
                 <TableCell className="border-l-2">{d?.description}</TableCell>
-                <TableCell className="border-l-2" key="overtime">
+                <TableCell className="border-l-2">
                   {d?.is_overtime === 1 &&
-                    d?.overtime_value?.overtime_type === 0 &&
-                    t("Overtime")}
+                  d?.overtime_value?.overtime_type === 0
+                    ? d?.overtime_value?.hour
+                    : 0}
                 </TableCell>
-                <TableCell className="border-l-2" key="double-overtime">
+                <TableCell className="border-l-2">
                   {d?.is_overtime === 1 &&
-                    d?.overtime_value?.overtime_type === 1 &&
-                    t("DoubleOvertime")}
+                  d?.overtime_value?.overtime_type === 1
+                    ? d?.overtime_value?.hour
+                    : 0}
                 </TableCell>
-                <TableCell className="border-l-2" key="recuperated-hour">
+                <TableCell className="border-l-2">
                   {d?.is_overtime === 1 &&
-                    d?.overtime_value?.overtime_type === 2 &&
-                    t("RecuperatedHour")}
+                  d?.overtime_value?.overtime_type === 2
+                    ? d?.overtime_value?.hour
+                    : 0}
                 </TableCell>
-                <TableCell className="border-l-2" key="early-day-departure">
+                <TableCell className="border-l-2">
                   {d?.is_overtime === 1 &&
-                    d?.overtime_value?.overtime_type === 3 &&
-                    t("EarlyDayDeparture")}
+                  d?.overtime_value?.overtime_type === 3
+                    ? d?.overtime_value?.hour
+                    : 0}
                 </TableCell>
                 <TableCell className="border-l-2">{d?.status}</TableCell>
               </TableRow>

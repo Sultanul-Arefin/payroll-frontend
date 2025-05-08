@@ -51,7 +51,6 @@ export default function Attendance() {
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const navigate = useNavigate();
   const [modalData, setModalData] = useState({});
-
   const [attendances, setAttendances] = useState([]);
   const [metaData, setMetaData] = useState({});
   const [officeHours, setOfficeHours] = useState("");
@@ -103,7 +102,7 @@ export default function Attendance() {
     calculateOutTime();
   }, [officeHours]);
 
-  // function to calculate the difference and update state
+  // Function to calculate the difference and update state
   const handleTimeChange = (inTime, outTime) => {
     const inDate = new Date(`1970-01-01T${inTime}:00`);
     const outDate = new Date(`1970-01-01T${outTime}:00`);
@@ -457,6 +456,42 @@ export default function Attendance() {
       .catch((error) => console.error(error));
   };
 
+  // get employees data for manual attendance
+  const getEmployeeMetaData = async () => {
+    if (employeeId) {
+      try {
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/get-user-data-for-manual-attendance-by-admin`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({ user_id: employeeId }),
+          }
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+          setMetaData(data?.data);
+          setOfficeHours(data?.data?.total_office_hours);
+        } else {
+          console.log("Error:", response.statusText);
+        }
+      } catch (error) {
+        console.error("Error during API call:", error);
+      } finally {
+      }
+    }
+  };
+
+  useEffect(() => {
+    if (employeeId) {
+      getEmployeeMetaData();
+    }
+  }, [employeeId]);
+
   return (
     <div className="p-24">
       {getLoader ? (
@@ -464,47 +499,6 @@ export default function Attendance() {
       ) : (
         <>
           <div className="grid sm:grid-cols-2 gap-16">
-            {/* <div>
-              <p className="font-semibold">{t("AttendanceStatus")}</p>
-              <div className="min-h-[180px] flex items-center justify-between gap-16 mt-16 p-16">
-                <div className="flex flex-col gap-8 items-center ">
-                  <div style={{ width: 120, height: 120 }}>
-                    <CircularProgressbar
-                      value={percentage}
-                      text={`${percentage}%`}
-                      background
-                      backgroundPadding={6}
-                      styles={buildStyles({
-                        backgroundColor: "#3730A3",
-                        textColor: "#fff",
-                        pathColor: "#fff",
-                        trailColor: "transparent",
-                      })}
-                    />
-                  </div>
-                  <p className="text-gray-600 font-semibold">{t("OnTime")}</p>
-                </div>
-                <div className="flex flex-col gap-8 items-center">
-                  <div style={{ width: 120, height: 120 }}>
-                    <CircularProgressbar
-                      value={percentage}
-                      text={`${percentage}%`}
-                      background
-                      backgroundPadding={6}
-                      styles={buildStyles({
-                        backgroundColor: "#3730A3",
-                        textColor: "#fff",
-                        pathColor: "#fff",
-                        trailColor: "transparent",
-                      })}
-                    />
-                  </div>
-                  <p className="text-gray-600 font-semibold">
-                    {t("AverageTime")}
-                  </p>
-                </div>
-              </div>
-            </div> */}
             <div>
               <p className="font-semibold">{t("Timings")}</p>
               <div className="min-h-[180px] mt-16 p-16 rounded-xl flex flex-col gap-16 justify-center bg-white shadow">
@@ -614,6 +608,8 @@ export default function Attendance() {
                           type="time"
                           fullWidth
                           name="in_time"
+                          value={inTime}
+                          onChange={(e) => setInTime(e.target.value)}
                           required
                         />
                         <p className="mt-4 ml-4 font-semibold">{t("InTime")}</p>
@@ -623,12 +619,56 @@ export default function Attendance() {
                           type="time"
                           fullWidth
                           name="out_time"
+                          value={outTime}
+                          onChange={(e) => setOutTime(e.target.value)}
                           required
                         />
                         <p className="mt-4 ml-4 font-semibold">
                           {t("OutTime")}
                         </p>
                       </div>
+
+                      {metaData?.employee_type === "full_time" &&
+                        activeOfficeHours !== officeHours &&
+                        edit.state === false &&
+                        edit.id === null && (
+                          <FormControl>
+                            <p className="mt-4 ml-4 font-semibold">
+                              {t("Total")} {difference} {t("Hours")}
+                            </p>
+                            <RadioGroup
+                              row
+                              aria-labelledby="demo-row-radio-buttons-group-label"
+                              name="row-radio-buttons-group"
+                              onChange={handleOverTime}
+                            >
+                              <FormControlLabel
+                                value={0}
+                                control={<Radio />}
+                                label={t("Overtime.lan")}
+                                disabled={activeOfficeHours < officeHours}
+                              />
+                              <FormControlLabel
+                                value={1}
+                                control={<Radio />}
+                                label={t("DoubleOvertime.lan")}
+                                disabled={activeOfficeHours < officeHours}
+                              />
+                              <FormControlLabel
+                                value={2}
+                                control={<Radio />}
+                                label={t("RecuperatedHour")}
+                                disabled={activeOfficeHours < officeHours}
+                              />
+                              <FormControlLabel
+                                value={3}
+                                control={<Radio />}
+                                label={t("EarlyDayDeparture")}
+                                disabled={activeOfficeHours > officeHours}
+                              />
+                            </RadioGroup>
+                          </FormControl>
+                        )}
                     </div>
                   ) : (
                     <>
@@ -839,23 +879,27 @@ export default function Attendance() {
                     </TableCell>
                     <TableCell className="border-l-2" key="overtime">
                       {a?.is_overtime === 1 &&
-                        a?.overtime_value?.overtime_type === 0 &&
-                        t("Overtime")}
+                      a?.overtime_value?.overtime_type === 0
+                        ? a?.overtime_value?.hour
+                        : 0}
                     </TableCell>
                     <TableCell className="border-l-2" key="double-overtime">
                       {a?.is_overtime === 1 &&
-                        a?.overtime_value?.overtime_type === 1 &&
-                        t("DoubleOvertime")}
+                      a?.overtime_value?.overtime_type === 1
+                        ? a?.overtime_value?.hour
+                        : 0}
                     </TableCell>
                     <TableCell className="border-l-2" key="recuperated-hour">
                       {a?.is_overtime === 1 &&
-                        a?.overtime_value?.overtime_type === 2 &&
-                        t("RecuperatedHour")}
+                      a?.overtime_value?.overtime_type === 2
+                        ? a?.overtime_value?.hour
+                        : 0}
                     </TableCell>
                     <TableCell className="border-l-2" key="early-day-departure">
                       {a?.is_overtime === 1 &&
-                        a?.overtime_value?.overtime_type === 3 &&
-                        t("EarlyDayDeparture")}
+                      a?.overtime_value?.overtime_type === 3
+                        ? a?.overtime_value?.hour
+                        : 0}
                     </TableCell>
                     <TableCell className="uppercase border-l-2">
                       {a?.status}
