@@ -57,7 +57,7 @@ export default function AustralliaPayslip() {
           <PayslipInformation viewsData={viewsData} />
           <div className="mt-12">
             <table className="mt-12 min-w-full">
-              <thead className="bg-navy">
+              <thead className="bg-blue-300">
                 <tr className="border">
                   <td className="p-6 border-l text-white">{t("HourlyRate")}</td>
                   <td className="p-6 border-l text-white">{t("AnnualLeaveBalance")}</td>
@@ -88,14 +88,14 @@ export default function AustralliaPayslip() {
           <div className="mt-12">
             <table className="w-full">
               <thead>
-                <tr className="bg-blue text-white text-left">
+                <tr className="bg-grey-400 text-white text-left">
                   <th className="font-semibold p-8">{t("Entitlements")}</th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
                  
                 </tr>
-                <tr className="bg-navy text-white text-left">
+                <tr className="bg-blue-300 text-white text-left">
                   <th className="font-semibold p-8">{t("SalaryIncome")}</th>
                   <th className="font-semibold p-8">{t("Unit")}</th>
                   <th className="font-semibold p-8">{t("Rate")}</th>
@@ -114,7 +114,7 @@ export default function AustralliaPayslip() {
                     </tr>
                   )
                 )}
-                <tr className="bg-gray-800 text-white text-left">
+                <tr className="bg-gray-600 text-white text-left">
                   <th className="font-semibold p-8">
                     {t("TotalGrossPayment")}
                   </th>
@@ -132,7 +132,7 @@ export default function AustralliaPayslip() {
 
             <table className="w-full mt-12">
               <thead>
-                <tr className="bg-navy text-white text-left">
+                <tr className="bg-grey-400  text-white text-left">
                   <th className="font-semibold p-8">{t("Deductions")}</th>
                   <th className="font-semibold p-8">{t("Unit")}</th>
                   <th className="font-semibold p-8">{t("Rate")}</th>
@@ -171,7 +171,7 @@ export default function AustralliaPayslip() {
                     </tr>
                   )
                 )}
-                <tr className="bg-gray-800 text-white text-left">
+                <tr className="bg-gray-600  text-white text-left">
                   <th className="font-semibold p-8">{t("TotalDeduction")}</th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
@@ -186,7 +186,7 @@ export default function AustralliaPayslip() {
 
             <table className="w-full mt-12">
               <thead>
-                <tr className="bg-navy text-white text-left">
+                <tr className="bg-grey-400  text-white text-left">
                   <th className="font-semibold p-8">
                     {t("EmployerContribution&Superannuation")}
                   </th>
@@ -217,7 +217,7 @@ export default function AustralliaPayslip() {
                     </tr>
                   )
                 )}
-                <tr className="bg-gray-800 text-white text-left">
+                <tr className="bg-gray-600 text-white text-left">
                   <th className="font-semibold p-8">{t("TotalContribution")}</th>
                   <th className="font-semibold p-8"></th>
                   <th className="font-semibold p-8"></th>
