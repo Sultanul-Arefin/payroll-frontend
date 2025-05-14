@@ -850,6 +850,16 @@
   "DSNLink": "DSN-länk",
   "DSNUserName": "DSN användarnamn",
   "DSNPassword": "DSN-lösenord",
-  "PleaseUpdateAllFieldsToContinue": "Vänligen uppdatera alla fält för att fortsätta"
+  "PleaseUpdateAllFieldsToContinue": "Vänligen uppdatera alla fält för att fortsätta",
+  "TotalGrossPayment": "Total brutto betalning",
+  "TotalContribution": "Totalt bidrag",
+  "EmployerContribution&Superannuation": "Arbetsgivarbidrag och pension",
+  "sick/carer'sleaveBalance": "Sjuk-/vårdnadsledighetsbalans (per timme)",
+  "HourlyRate": "Timlön",
+  "AnnualLeaveBalance": "Årssemesterdagbalans (per timme)",
+  "ABN": "Australienskt företagsnummer (ABN)",
+  "BankDetails": "Bankuppgifter",
+  "Entitlements": "Rättigheter",
+  "EnterABNNumber": "Ange ABN-nummer"
   
 }

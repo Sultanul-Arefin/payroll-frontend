@@ -851,5 +851,15 @@
   "DSNUserName": "DSN brukernavn",
   "DSNPassword": "DSN-passord",
   "SocialReportingLink": "Sosial rapportering FTP-lenke",
-  "PleaseUpdateAllFieldsToContinue": "Vennligst oppdater alle feltene for å fortsette"
+  "PleaseUpdateAllFieldsToContinue": "Vennligst oppdater alle feltene for å fortsette",
+  "TotalGrossPayment": "Total brutto betaling",
+  "TotalContribution": "Totalt bidrag",
+  "EmployerContribution&Superannuation": "Arbeidsgiverbidrag og pensjon",
+  "sick/carer'sleaveBalance": "Sykefravær/omsorgspermisjonssaldo (timelønn)",
+  "HourlyRate": "Timelønn",
+  "AnnualLeaveBalance": "Årlig feriesaldo (timelønn)",
+  "ABN": "Australsk virksomhetsnummer (ABN)",
+  "BankDetails": "Bankdetaljer",
+  "Entitlements": "Rettigheter",
+  "EnterABNNumber": "Skriv inn ABN-nummer"
 }

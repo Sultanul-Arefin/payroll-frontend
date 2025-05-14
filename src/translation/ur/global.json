@@ -852,5 +852,15 @@
   "DSNUserName": "DSN صارف کا نام",
   "DSNPassword": "DSN پاس ورڈ",
   "SocialReportingLink": "سوشل رپورٹنگ FTP لنک",
-  "PleaseUpdateAllFieldsToContinue": "جاری رکھنے کے لیے براہ کرم تمام فیلڈز کو اپ ڈیٹ کریں"
+  "PleaseUpdateAllFieldsToContinue": "جاری رکھنے کے لیے براہ کرم تمام فیلڈز کو اپ ڈیٹ کریں",
+  "TotalGrossPayment": "کل بر ٹ ادائیگی",
+  "TotalContribution": "کل شراکت",
+  "EmployerContribution&Superannuation": "آجر کی شراکت اور پنشن",
+  "sick/carer'sleaveBalance": "بیماری/نگہداشت کی رخصت کا بیلنس (گھنٹہ وار)",
+  "HourlyRate": "گھنٹہ وار اجرت",
+  "AnnualLeaveBalance": "سالانہ رخصت کا بیلنس (گھنٹہ وار)",
+  "ABN": "آسٹریلوی کاروباری نمبر (ABN)",
+  "BankDetails": "بینک کی تفصیلات",
+  "Entitlements": "مستحقات",
+  "EnterABNNumber": "ABN نمبر درج کریں"
 }

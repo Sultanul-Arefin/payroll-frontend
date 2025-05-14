@@ -888,7 +888,7 @@ export default function UpdateEmployee() {
                   {(user_details?.country_id === 13 ||
                     selectedCountry === 13) && (
                     <TextField
-                      label="Enter ABN"
+                      label={t("EnterABNNumber")}
                       name="abn_number"
                       defaultValue={user_details?.abn_number}
                       onChange={(e) => setAbn(e.target.value)}

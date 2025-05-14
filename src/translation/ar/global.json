@@ -852,6 +852,16 @@
   "DSNUserName": "اسم مستخدم DSN",
   "DSNPassword": "كلمة مرور DSN",
   "SocialReportingLink": "رابط FTP للتقارير الاجتماعية",
-  "PleaseUpdateAllFieldsToContinue": "يرجى تحديث جميع الحقول للمتابعة"
+  "PleaseUpdateAllFieldsToContinue": "يرجى تحديث جميع الحقول للمتابعة",
+  "TotalGrossPayment": "إجمالي الدفعة الإجمالية",
+  "TotalContribution": "إجمالي المساهمة",
+  "EmployerContribution&Superannuation": "مساهمة صاحب العمل والتقاعد",
+  "Entitlements": "الاستحقاقات",
+  "BankDetails": "تفاصيل البنك",
+  "EnterABNNumber": "أدخل رقم ABN",
+  "sick/carer'sleaveBalance": "رصيد إجازة مرضية/رعاية (بالساعة)",
+  "HourlyRate": "الأجر بالساعة",
+  "AnnualLeaveBalance": "رصيد الإجازة السنوية (بالساعة)",
+  "ABN": "رقم العمل الأسترالي (ABN)"
   
 }

@@ -763,7 +763,7 @@ export default function AddEmployee() {
                 {selectedCountry === 13 && (
                   <TextField
                     required
-                    label="Enter ABN number"
+                    label={t("EnterABNNumber")}
                     name="abn_number"
                     defaultValue={abn}
                     onChange={(e) => setAbn(e.target.value)}

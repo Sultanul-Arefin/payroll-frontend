@@ -851,6 +851,16 @@
   "DSNUserName": "Имя пользователя DSN",
   "DSNPassword": "Пароль DSN",
   "SocialReportingLink": "Ссылка на отчетность по социальным выплатам",
-  "PleaseUpdateAllFieldsToContinue": "Пожалуйста, обновите все поля для продолжения"
+  "PleaseUpdateAllFieldsToContinue": "Пожалуйста, обновите все поля для продолжения",
+  "TotalGrossPayment": "Общая брутто выплата",
+  "TotalContribution": "Общий взнос",
+  "EmployerContribution&Superannuation": "Взнос работодателя и пенсионные накопления",
+  "sick/carer'sleaveBalance": "Баланс больничного/ухода (по часам)",
+  "HourlyRate": "Почасовая ставка",
+  "AnnualLeaveBalance": "Баланс ежегодного отпуска (по часам)",
+  "ABN": "Австралийский номер бизнеса (ABN)",
+  "BankDetails": "Банковские реквизиты",
+  "Entitlements": "Права",
+  "EnterABNNumber": "Введите номер ABN"
 
 }

@@ -851,5 +851,15 @@
   "DSNUserName": "डीएसएन उपयोगकर्ता नाम",
   "DSNPassword": "डीएसएन पासवर्ड",
   "SocialReportingLink": "सामाजिक रिपोर्टिंग एफटीपी लिंक",
-  "PleaseUpdateAllFieldsToContinue": "आगे बढ़ने के लिए सभी फ़ील्ड अपडेट करें"
+  "PleaseUpdateAllFieldsToContinue": "आगे बढ़ने के लिए सभी फ़ील्ड अपडेट करें",
+  "TotalGrossPayment": "कुल सकल भुगतान",
+  "TotalContribution": "कुल योगदान",
+  "EmployerContribution&Superannuation": "नियोक्ता का योगदान और सेवानिवृत्ति लाभ",
+  "sick/carer'sleaveBalance": "बीमारी/देखभाल अवकाश शेष (प्रति घंटा)",
+  "HourlyRate": "प्रति घंटा दर",
+  "AnnualLeaveBalance": "वार्षिक अवकाश शेष (प्रति घंटा)",
+  "ABN": "ऑस्ट्रेलियन व्यवसाय संख्या (ABN)",
+  "BankDetails": "बैंक विवरण",
+  "Entitlements": "अधिकार",
+  "EnterABNNumber": "ABN नंबर दर्ज करें"
 }

@@ -850,6 +850,16 @@
   "DSNUserName": "DSNユーザー名",
   "DSNPassword": "DSNパスワード",
   "SocialReportingLink": "社会報告FTPリンク",
-  "PleaseUpdateAllFieldsToContinue": "続行するにはすべてのフィールドを更新してください"
+  "PleaseUpdateAllFieldsToContinue": "続行するにはすべてのフィールドを更新してください",
+  "TotalGrossPayment": "総支払額",
+  "TotalContribution": "総拠出額",
+  "EmployerContribution&Superannuation": "雇用者の拠出金と年金",
+  "sick/carer'sleaveBalance": "病気／介護休暇残高（時間単位）",
+  "HourlyRate": "時給",
+  "AnnualLeaveBalance": "年次有給休暇残高（時間単位）",
+  "ABN": "オーストラリア事業者番号（ABN）",
+  "BankDetails": "銀行詳細",
+  "Entitlements": "権利",
+  "EnterABNNumber": "ABN番号を入力"
 
 }
