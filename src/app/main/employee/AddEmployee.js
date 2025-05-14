@@ -104,6 +104,8 @@ export default function AddEmployee() {
   const [uanNo, setUanNo] = useState("");
   const [pfNo, setPfNo] = useState("");
   const [esiNo, setEsiNo] = useState("");
+  // for australlia 
+  const [abn, setAbn] = useState("");
 
   const [openNID, setOpenNID] = useState(false);
   const [userNidNumber, setUserNidNumber] = useState("");
@@ -311,6 +313,10 @@ export default function AddEmployee() {
       formData.append("uan_no", uanNo);
       formData.append("pf_no", pfNo);
       formData.append("esi_no", esiNo);
+    }
+
+    if (selectedCountry === 13) {
+      formData.append("abn_number", abn);
     }
 
     formData.append("national_identity_number", userNidNumber);
@@ -753,6 +759,16 @@ export default function AddEmployee() {
                   </>
                 )}
 
+                {/* australlia  */}
+                {selectedCountry === 13 && (
+                  <TextField
+                    required
+                    label="Enter ABN number"
+                    name="abn_number"
+                    defaultValue={abn}
+                    onChange={(e) => setAbn(e.target.value)}
+                  />
+                )}
                 <TextField
                   required
                   label={t("EnterStreetAddress")}
@@ -1308,6 +1324,7 @@ export default function AddEmployee() {
                   <MenuItem value={5}>{t("India")}</MenuItem>
                   <MenuItem value={6}>{t("German")}</MenuItem>
                   <MenuItem value={7}>{t("Africa")}</MenuItem>
+                  <MenuItem value={8}>{t("Australlia")}</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth required>

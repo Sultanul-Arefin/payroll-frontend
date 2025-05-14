@@ -34,7 +34,7 @@ import PropTypes from "prop-types";
 import Loader from "src/components/Loader";
 import { toast } from "react-toastify";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import { CircleLoader, MoonLoader } from "react-spinners";
+import { MoonLoader } from "react-spinners";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -146,6 +146,8 @@ export default function UpdateEmployee() {
   const [emailSuccessMsg, setEmailSuccessMsg] = useState("");
   const [emailErrorMsg, setEmailErrorMsg] = useState("");
   const [userEmail, setUserEmail] = useState("");
+  // for australlia
+  const [abn, setAbn] = useState("");
 
   const handleBlur = async () => {
     // if (email) {
@@ -413,6 +415,7 @@ export default function UpdateEmployee() {
     inNumber && formData.append("national_insurance_number", inNumber);
     niCategory && formData.append("ni_category", niCategory);
     tinNumber && formData.append("tin_number", tinNumber);
+    abn && formData.append("abn_number", abn);
     otherNumbersList.length > 0 &&
       formData.append("others_number", JSON.stringify(otherNumbersList));
 
@@ -880,6 +883,16 @@ export default function UpdateEmployee() {
                         onChange={(e) => setEsiNo(e.target.value)}
                       />
                     </>
+                  )}
+                  {/* Australlia  */}
+                  {(user_details?.country_id === 13 ||
+                    selectedCountry === 13) && (
+                    <TextField
+                      label="Enter ABN"
+                      name="abn_number"
+                      defaultValue={user_details?.abn_number}
+                      onChange={(e) => setAbn(e.target.value)}
+                    />
                   )}
                   <TextField
                     label={t("EnterStreetAddress")}
@@ -1487,6 +1500,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={5}>{t("India")}</MenuItem>
                     <MenuItem value={6}>{t("German")}</MenuItem>
                     <MenuItem value={7}>{t("Africa")}</MenuItem>
+                    <MenuItem value={8}>{t("Australlia")}</MenuItem>
                   </Select>
                 </FormControl>
 
