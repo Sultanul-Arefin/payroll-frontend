@@ -852,8 +852,16 @@
   "DSNLink": "DSN লিঙ্ক",
   "DSNUserName": "DSN ব্যবহারকারীর নাম",
   "DSNPassword": "DSN পাসওয়ার্ড",
-  "PleaseUpdateAllFieldsToContinue": "চালিয়ে যেতে অনুগ্রহ করে সকল তথ্য হালনাগাদ করুন।"
-  
-  
+  "PleaseUpdateAllFieldsToContinue": "চালিয়ে যেতে অনুগ্রহ করে সকল তথ্য হালনাগাদ করুন।",
+  "TotalGrossPayment": "মোট স্থূল বেতন",
+  "TotalContribution": "মোট অবদান",
+  "EmployerContribution&Superannuation": "নিয়োগকর্তার অবদান ও সুপারঅ্যানুয়েশন",
+  "BankDetails": "ব্যাংকের বিবরণ",
+  "Entitlements": "অধিকারসমূহ",
+  "EnterABNNumber": "এবিএন নম্বর লিখুন",
+  "ABN": "অস্ট্রেলিয়ান ব্যবসা নম্বর",
+  "sick/carer'sleaveBalance": "অসুস্থতা/অভিভাবকের ছুটি ব্যালেন্স (ঘণ্টায়)",
+  "HourlyRate": "ঘণ্টা ভিত্তিক হার",
+  "AnnualLeaveBalance": "বার্ষিক ছুটি ব্যালেন্স (ঘণ্টায়)"
   
 }

@@ -849,7 +849,17 @@
   "DSNLink": "DSN-link",
   "DSNUserName": "DSN-brugernavn",
   "DSNPassword": "DSN-adgangskode",
-  "PleaseUpdateAllFieldsToContinue": "Opdater alle felter for at fortsætte"
+  "PleaseUpdateAllFieldsToContinue": "Opdater alle felter for at fortsætte",
+  "TotalGrossPayment": "Samlet bruttobetaling",
+  "TotalContribution": "Samlet bidrag",
+  "EmployerContribution&Superannuation": "Arbejdsgiverbidrag og pensionsordning",
+   "sick/carer'sleaveBalance": "Sygdoms-/omsorgsorlovssaldo (timelønnet)",
+  "HourlyRate": "Timeløn",
+  "AnnualLeaveBalance": "Årlig feriesaldo (timelønnet)",
+  "ABN": "Australsk virksomhedsnummer (ABN)",
+  "Entitlements": "Rettigheder",
+  "BankDetails": "Bankoplysninger",
+  "EnterABNNumber": "Indtast ABN-nummer"
  
 
 }

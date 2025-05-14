@@ -852,6 +852,16 @@
   "DSNUserName": "DSN 用户名",
   "DSNPassword": "DSN 密码",
   "SocialReportingLink": "社会报告 FTP 链接",
-  "PleaseUpdateAllFieldsToContinue": "请更新所有字段以继续"
+  "PleaseUpdateAllFieldsToContinue": "请更新所有字段以继续",
+  "TotalGrossPayment": "总工资支付",
+  "TotalContribution": "总贡献",
+  "EmployerContribution&Superannuation": "雇主缴纳及养老金",
+  "sick/carer'sleaveBalance": "病假/护理假余额（按小时）",
+  "HourlyRate": "小时工资率",
+  "AnnualLeaveBalance": "年假余额（按小时）",
+  "ABN": "澳大利亚商业编号 (ABN)",
+  "Entitlements": "权益",
+  "BankDetails": "银行信息",
+  "EnterABNNumber": "输入ABN号码"
   
 }

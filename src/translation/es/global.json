@@ -851,5 +851,15 @@
   "DSNUserName": "Nombre de usuario DSN",
   "DSNPassword": "Contraseña DSN",
   "SocialReportingLink": "Enlace FTP de reporte social",
-  "PleaseUpdateAllFieldsToContinue": "Por favor actualice todos los campos para continuar"
+  "PleaseUpdateAllFieldsToContinue": "Por favor actualice todos los campos para continuar",
+  "TotalGrossPayment": "Pago bruto total",
+  "TotalContribution": "Contribución total",
+  "EmployerContribution&Superannuation": "Contribución del empleador y jubilación",
+  "sick/carer'sleaveBalance": "Saldo de licencia por enfermedad/cuidador (por hora)",
+  "HourlyRate": "Tarifa por hora",
+  "AnnualLeaveBalance": "Saldo de vacaciones anuales (por hora)",
+  "ABN": "Número comercial australiano (ABN)",
+  "BankDetails": "Detalles bancarios",
+  "Entitlements": "Derechos",
+  "EnterABNNumber": "Ingrese el número ABN"
 }

@@ -852,7 +852,17 @@
   "DSNUserName": "DSN Kullanıcı Adı",
   "DSNPassword": "DSN Şifresi",
   "SocialReportingLink": "Sosyal Raporlama Ftp Bağlantısı",
-  "PleaseUpdateAllFieldsToContinue": "Devam etmek için lütfen tüm alanları güncelleyin"
+  "PleaseUpdateAllFieldsToContinue": "Devam etmek için lütfen tüm alanları güncelleyin",
+  "TotalGrossPayment": "Toplam Brüt Ödeme",
+  "TotalContribution": "Toplam Katkı",
+  "EmployerContribution&Superannuation": "İşveren Katkısı ve Emeklilik",
+   "sick/carer'sleaveBalance": "Hastalık/Bakım izni bakiyesi (saatlik)",
+  "HourlyRate": "Saatlik Ücret",
+  "AnnualLeaveBalance": "Yıllık İzin Bakiyesi (saatlik)",
+  "ABN": "Avustralya İşletme Numarası (ABN)",
+  "BankDetails": "Banka Detayları",
+  "Entitlements": "Haklar",
+  "EnterABNNumber": "ABN Numarasını Girin"
 
 
 }

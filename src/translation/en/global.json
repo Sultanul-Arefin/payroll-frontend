@@ -850,7 +850,18 @@
   "DSNUserName":"DSN User Name",
   "DSNPassword":"DSN Password",
   "SocialReportingLink": "Social Reporting Ftp Link",
-  "PleaseUpdateAllFieldsToContinue":"Please update all fields to continue."
+  "PleaseUpdateAllFieldsToContinue":"Please update all fields to continue.",
+  "TotalGrossPayment":"Total Gross Payment",
+  "TotalContribution" : "Total Contribution",
+  "EmployerContribution&Superannuation" : "Employer Contribution & Superannuation",
+  "sick/carer'sleaveBalance" : "sick/carer's leave balance (Hourly)",
+  "HourlyRate" : "Hourly Rate",
+  "AnnualLeaveBalance" : "Annual Leave Balance (Hourly)",
+  "BankDetails" : "Bank Details",
+  "Entitlements" : "Entitlements",
+  "EnterABNNumber" : "Enter ABN Number",
+  "ABN" : "ABN"
+ 
 
   
 

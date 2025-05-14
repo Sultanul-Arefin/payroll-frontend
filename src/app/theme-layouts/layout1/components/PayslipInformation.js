@@ -352,6 +352,12 @@ export default function PayslipInformation({ viewsData }) {
               {viewsData?.user_info?.tin_number}
             </p>
           )}
+          {viewsData?.user_info?.tin_number && (
+            <p>
+              <span className="font-semibold"> {t("ABN")} :</span>{" "}
+              {viewsData?.user_info?.abn_number}
+            </p>
+          )}
         </div>
       </div>
     </div>

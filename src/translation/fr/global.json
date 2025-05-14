@@ -851,6 +851,16 @@
   "DSNUserName": "Nom d'utilisateur DSN",
   "DSNPassword": "Mot de passe DSN",
   "SocialReportingLink": "Lien FTP de déclaration sociale",
-  "PleaseUpdateAllFieldsToContinue": "Veuillez mettre à jour tous les champs pour continuer"
+  "PleaseUpdateAllFieldsToContinue": "Veuillez mettre à jour tous les champs pour continuer",
+  "TotalGrossPayment": "Paiement brut total",
+  "TotalContribution": "Contribution totale",
+  "EmployerContribution&Superannuation": "Contribution de l'employeur et retraite",
+  "sick/carer'sleaveBalance": "Solde de congé maladie/garde",
+  "HourlyRate": "Taux horaire",
+  "AnnualLeaveBalance": "Solde de congé annuel",
+  "BankDetails": "Coordonnées bancaires",
+  "Entitlements": "Droits",
+  "EnterABNNumber": "Entrez le numéro ABN",
+  "ABN" : "ABN"
 
 }
