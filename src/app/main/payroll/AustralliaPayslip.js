@@ -60,9 +60,14 @@ export default function AustralliaPayslip() {
               <thead className="bg-blue-300">
                 <tr className="border">
                   <td className="p-6 border-l text-white">{t("HourlyRate")}</td>
-                  <td className="p-6 border-l text-white">{t("AnnualLeaveBalance")}</td>
-                  <td className="p-6 border-l text-white">{t("sick/carer'sleaveBalance")}</td>
-          
+                  <td className="p-6 border-l text-white">{t("SickLeave")}</td>
+                  <td className="p-6 border-l text-white">{t("Taken")}</td>
+                  <td className="p-6 border-l text-white">{t("Balance")}</td>
+                  <td className="p-6 border-l text-white">
+                    {t("AnnualLeave")}
+                  </td>
+                  <td className="p-6 border-l text-white">{t("Taken")}</td>
+                  <td className="p-6 border-x text-white">{t("Balance")}</td>
                 </tr>
               </thead>
               <tbody>
@@ -71,19 +76,32 @@ export default function AustralliaPayslip() {
                     {viewsData?.payslip_info?.hourly_rate}
                   </td>
                   <td className="p-6 border-l bg-white">
-                    {viewsData?.payslip_info?.annual_leave?.total_annual_leave_balance_hourly}
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
                   </td>
                   <td className="p-6 border-l bg-white">
                     {
                       viewsData?.payslip_info?.annual_leave
                         ?.total_sick_leave_balance_hourly
                     }
-                  </td>    
-          
+                  </td>  
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_quota}
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}
+                  </td>
+                  <td className="p-6 border-l bg-white">
+                    {viewsData?.payslip_info?.annual_leave?.total_annual_leave_balance_hourly}
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+
+          
 
           <div className="mt-12">
             <table className="w-full">
