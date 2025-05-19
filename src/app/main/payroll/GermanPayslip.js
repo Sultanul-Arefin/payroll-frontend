@@ -59,6 +59,9 @@ export default function GermanPayslip() {
       ) : (
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
+            <p className="text-xl font-bold dark:text-white">
+            {t("EmployeePayslip(GERMAN)")}
+          </p>
             <PayslipInformation viewsData={viewsData} />
             <div className="mt-12">
               <div className="flex justify-between">

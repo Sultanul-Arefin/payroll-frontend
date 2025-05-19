@@ -861,7 +861,23 @@
   "ABN": "Número de identificação empresarial australiano (ABN)",
   "BankDetails": "Detalhes Bancários",
   "Entitlements": "Direitos",
-  "EnterABNNumber": "Digite o Número ABN"
+  "EnterABNNumber": "Digite o Número ABN",
+  "Salary": "Salário",
+  "HourlySalaryRate": "Taxa Salarial por Hora",
+  "DaysPerMonth": "Dias por Mês",
+  "TotalAllowances": "Total de Subsídios",
+  "TotalARecever": "Total a Receber",
+  "Portuguese": "Português",
+  "Australian": "Australiano",
+  "Signature": "Assinatura",
+  "EmployeePayslip(PORTUGUESE)": "Holerite do Funcionário (PORTUGUÊS)",
+  "Earnings&Deductions": "Ganhos & Deduções",
+  "EmployeePayslip(AFRICAN)": "Holerite do Funcionário (AFRICANO)",
+  "EmployeePayslip(AUSTRALIAN)": "Holerite do Funcionário (AUSTRALIANO)",
+  "EmployeePayslip(GERMAN)": "Holerite do Funcionário (ALEMÃO)",
+  "EmployeePayslip(INDIAN)": "Holerite do Funcionário (INDIANO)",
+  "EmployeePayslip(UK)": "Holerite do Funcionário (UK)",
+  "EmployeePayslip(USA)": "Holerite do Funcionário (USA)"
   
   
 

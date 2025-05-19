@@ -54,6 +54,9 @@ export default function UkPayslip() {
       ) : (
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
+            <p className="text-xl font-bold dark:text-white">
+            {t("EmployeePayslip(UK)")}
+          </p>
             <PayslipInformation viewsData={viewsData} />
             <div className="flex gap-8 mt-12">
               <div className="w-1/2">

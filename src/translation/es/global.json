@@ -861,5 +861,21 @@
   "ABN": "Número comercial australiano (ABN)",
   "BankDetails": "Detalles bancarios",
   "Entitlements": "Derechos",
-  "EnterABNNumber": "Ingrese el número ABN"
+  "EnterABNNumber": "Ingrese el número ABN",
+  "Salary": "Salario",
+  "HourlySalaryRate": "Tarifa salarial por hora",
+  "DaysPerMonth": "Días por mes",
+  "TotalAllowances": "Total de asignaciones",
+  "TotalARecever": "Total a recibir",
+  "Portuguese": "Portugués",
+  "Australian": "Australiano",
+  "Signature": "Firma",
+  "EmployeePayslip(PORTUGUESE)": "Recibo de sueldo del empleado (Portugués)",
+  "Earnings&Deductions": "Ingresos y deducciones",
+  "EmployeePayslip(AFRICAN)": "Recibo de sueldo del empleado (Africano)",
+  "EmployeePayslip(AUSTRALIAN)": "Recibo de sueldo del empleado (Australiano)",
+  "EmployeePayslip(GERMAN)": "Recibo de sueldo del empleado (Alemán)",
+  "EmployeePayslip(INDIAN)": "Recibo de sueldo del empleado (Indio)",
+  "EmployeePayslip(UK)": "Recibo de sueldo del empleado (Reino Unido)",
+  "EmployeePayslip(USA)": "Recibo de sueldo del empleado (EE.UU.)"
 }

@@ -861,6 +861,22 @@
   "ABN": "Австралийский номер бизнеса (ABN)",
   "BankDetails": "Банковские реквизиты",
   "Entitlements": "Права",
-  "EnterABNNumber": "Введите номер ABN"
+  "EnterABNNumber": "Введите номер ABN",
+  "Salary": "Зарплата",
+  "HourlySalaryRate": "Почасовая ставка",
+  "DaysPerMonth": "Дней в месяц",
+  "TotalAllowances": "Общая сумма надбавок",
+  "TotalARecever": "Общая сумма к получению",
+  "Portuguese": "Португальский",
+  "Australian": "Австралийский",
+  "Signature": "Подпись",
+  "EmployeePayslip(PORTUGUESE)": "Расчетный лист сотрудника (ПОРТУГАЛЬСКИЙ)",
+  "Earnings&Deductions": "Доходы и удержания",
+  "EmployeePayslip(AFRICAN)": "Расчетный лист сотрудника (АФРИКАНСКИЙ)",
+  "EmployeePayslip(AUSTRALIAN)": "Расчетный лист сотрудника (АВСТРАЛИЙСКИЙ)",
+  "EmployeePayslip(GERMAN)": "Расчетный лист сотрудника (НЕМЕЦКИЙ)",
+  "EmployeePayslip(INDIAN)": "Расчетный лист сотрудника (ИНДИЙСКИЙ)",
+  "EmployeePayslip(UK)": "Расчетный лист сотрудника (Великобритания)",
+  "EmployeePayslip(USA)": "Расчетный лист сотрудника (США)"
 
 }

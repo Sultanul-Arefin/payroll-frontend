@@ -54,6 +54,9 @@ export default function AustralliaPayslip() {
         <Loader />
       ) : (
         <div ref={componentRef} className="mx-12 md:mx-24">
+          <p className="text-xl font-bold dark:text-white">
+            {t("EmployeePayslip(AUSTRALIAN)")}
+          </p>
           <PayslipInformation viewsData={viewsData} />
           <div className="mt-12">
             <table className="mt-12 min-w-full">

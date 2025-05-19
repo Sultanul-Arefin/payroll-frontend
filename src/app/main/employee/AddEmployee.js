@@ -1324,7 +1324,8 @@ export default function AddEmployee() {
                   <MenuItem value={5}>{t("India")}</MenuItem>
                   <MenuItem value={6}>{t("German")}</MenuItem>
                   <MenuItem value={7}>{t("Africa")}</MenuItem>
-                  <MenuItem value={8}>{t("Australlia")}</MenuItem>
+                  <MenuItem value={8}>{t("Australian")}</MenuItem>
+                  <MenuItem value={9}>{t("Portuguese")}</MenuItem>
                 </Select>
               </FormControl>
               <FormControl fullWidth required>
