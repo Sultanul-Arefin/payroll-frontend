@@ -862,6 +862,22 @@
   "ABN": "Número comercial australiano (ABN)",
   "Entitlements": "Ansprüche",
   "BankDetails": "Bankdaten",
-  "EnterABNNumber": "ABN-Nummer eingeben"
+  "EnterABNNumber": "ABN-Nummer eingeben",
+  "Salary": "Gehalt",
+  "HourlySalaryRate": "Stundenlohnsatz",
+  "DaysPerMonth": "Tage pro Monat",
+  "TotalAllowances": "Gesamtzulagen",
+  "TotalARecever": "Gesamtbetrag zu erhalten",
+  "Portuguese": "Portugiesisch",
+  "Australian": "Australisch",
+  "Signature": "Unterschrift",
+  "EmployeePayslip(PORTUGUESE)": "Mitarbeiter-Gehaltsabrechnung (Portugiesisch)",
+  "Earnings&Deductions": "Einnahmen & Abzüge",
+  "EmployeePayslip(AFRICAN)": "Mitarbeiter-Gehaltsabrechnung (Afrikanisch)",
+  "EmployeePayslip(AUSTRALIAN)": "Mitarbeiter-Gehaltsabrechnung (Australisch)",
+  "EmployeePayslip(GERMAN)": "Mitarbeiter-Gehaltsabrechnung (Deutsch)",
+  "EmployeePayslip(INDIAN)": "Mitarbeiter-Gehaltsabrechnung (Indisch)",
+  "EmployeePayslip(UK)": "Mitarbeiter-Gehaltsabrechnung (UK)",
+  "EmployeePayslip(USA)": "Mitarbeiter-Gehaltsabrechnung (USA)"
   
 }

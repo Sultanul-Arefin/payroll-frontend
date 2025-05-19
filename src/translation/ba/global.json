@@ -862,6 +862,22 @@
   "ABN": "অস্ট্রেলিয়ান ব্যবসা নম্বর",
   "sick/carer'sleaveBalance": "অসুস্থতা/অভিভাবকের ছুটি ব্যালেন্স (ঘণ্টায়)",
   "HourlyRate": "ঘণ্টা ভিত্তিক হার",
-  "AnnualLeaveBalance": "বার্ষিক ছুটি ব্যালেন্স (ঘণ্টায়)"
+  "AnnualLeaveBalance": "বার্ষিক ছুটি ব্যালেন্স (ঘণ্টায়)",
+  "Salary": "বেতন",
+  "HourlySalaryRate": "ঘণ্টাপ্রতি বেতনের হার",
+  "DaysPerMonth": "প্রতি মাসে দিন",
+  "TotalAllowances": "মোট ভাতা",
+  "TotalARecever": "প্রাপ্তির মোট পরিমাণ",
+  "Portuguese": "পর্তুগিজ",
+  "Australian": "অস্ট্রেলিয়ান",
+  "Signature": "স্বাক্ষর",
+  "EmployeePayslip(PORTUGUESE)": "কর্মচারীর বেতন স্লিপ (পর্তুগিজ)",
+  "Earnings&Deductions": "আয় এবং কাটছাঁট",
+  "EmployeePayslip(AFRICAN)": "কর্মচারীর বেতন স্লিপ (আফ্রিকান)",
+  "EmployeePayslip(AUSTRALIAN)": "কর্মচারীর বেতন স্লিপ (অস্ট্রেলিয়ান)",
+  "EmployeePayslip(GERMAN)": "কর্মচারীর বেতন স্লিপ (জার্মান)",
+  "EmployeePayslip(INDIAN)": "কর্মচারীর বেতন স্লিপ (ভারতীয়)",
+  "EmployeePayslip(UK)": "কর্মচারীর বেতন স্লিপ (যুক্তরাজ্য)",
+  "EmployeePayslip(USA)": "কর্মচারীর বেতন স্লিপ (মার্কিন যুক্তরাষ্ট্র)"
   
 }

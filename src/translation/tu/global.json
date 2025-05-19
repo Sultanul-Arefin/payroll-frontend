@@ -862,7 +862,23 @@
   "ABN": "Avustralya İşletme Numarası (ABN)",
   "BankDetails": "Banka Detayları",
   "Entitlements": "Haklar",
-  "EnterABNNumber": "ABN Numarasını Girin"
+  "EnterABNNumber": "ABN Numarasını Girin",
+  "Salary": "Maaş",
+  "HourlySalaryRate": "Saatlik Ücret",
+  "DaysPerMonth": "Ayda Gün Sayısı",
+  "TotalAllowances": "Toplam Ödenekler",
+  "TotalARecever": "Toplam Alacak",
+  "Portuguese": "Portekizce",
+  "Australian": "Avustralyalı",
+  "Signature": "İmza",
+  "EmployeePayslip(PORTUGUESE)": "Çalışan Maaş Bordrosu (PORTUGEZCE)",
+  "Earnings&Deductions": "Kazançlar ve Kesintiler",
+  "EmployeePayslip(AFRICAN)": "Çalışan Maaş Bordrosu (AFRİKAN)",
+  "EmployeePayslip(AUSTRALIAN)": "Çalışan Maaş Bordrosu (AVUSTRALYA)",
+  "EmployeePayslip(GERMAN)": "Çalışan Maaş Bordrosu (ALMAN)",
+  "EmployeePayslip(INDIAN)": "Çalışan Maaş Bordrosu (HİNDİ)",
+  "EmployeePayslip(UK)": "Çalışan Maaş Bordrosu (İNGİLTERE)",
+  "EmployeePayslip(USA)": "Çalışan Maaş Bordrosu (ABD)"
 
 
 }

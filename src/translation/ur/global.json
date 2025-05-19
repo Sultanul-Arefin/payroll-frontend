@@ -862,5 +862,21 @@
   "ABN": "آسٹریلوی کاروباری نمبر (ABN)",
   "BankDetails": "بینک کی تفصیلات",
   "Entitlements": "مستحقات",
-  "EnterABNNumber": "ABN نمبر درج کریں"
+  "EnterABNNumber": "ABN نمبر درج کریں",
+  "Salary": "تنخواہ",
+  "HourlySalaryRate": "گھنٹہ وار تنخواہ کی شرح",
+  "DaysPerMonth": "ماہانہ دن",
+  "TotalAllowances": "کل الاؤنس",
+  "TotalARecever": "کل وصولی",
+  "Portuguese": "پرتگالی",
+  "Australian": "آسٹریلوی",
+  "Signature": "دستخط",
+  "EmployeePayslip(PORTUGUESE)": "ملازم کی تنخواہ کی پرچی (پرتگالی)",
+  "Earnings&Deductions": "آمدنی اور کٹوتیاں",
+  "EmployeePayslip(AFRICAN)": "ملازم کی تنخواہ کی پرچی (افریقی)",
+  "EmployeePayslip(AUSTRALIAN)": "ملازم کی تنخواہ کی پرچی (آسٹریلوی)",
+  "EmployeePayslip(GERMAN)": "ملازم کی تنخواہ کی پرچی (جرمن)",
+  "EmployeePayslip(INDIAN)": "ملازم کی تنخواہ کی پرچی (ہندوستانی)",
+  "EmployeePayslip(UK)": "ملازم کی تنخواہ کی پرچی (برطانیہ)",
+  "EmployeePayslip(USA)": "ملازم کی تنخواہ کی پرچی (امریکہ)"
 }

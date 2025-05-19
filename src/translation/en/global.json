@@ -860,7 +860,24 @@
   "BankDetails" : "Bank Details",
   "Entitlements" : "Entitlements",
   "EnterABNNumber" : "Enter ABN Number",
-  "ABN" : "ABN"
+  "ABN" : "ABN",
+  "Salary" :"Salary",
+  "HourlySalaryRate" : "Hourly Salary Rate",
+  "DaysPerMonth" : "Days per Month",
+  "TotalAllowances" : "Total Allowances",
+  "TotalARecever" : "Total a Recever",
+  "Portuguese" : "Portuguese",
+  "Australian" : "Australian",
+  "Signature" : "Signature",
+  "EmployeePayslip(PORTUGUESE)":"Employee Payslip (PORTUGUESE)",
+  "Earnings&Deductions":"Earnings & Deductions",
+  "EmployeePayslip(AFRICAN)" : "Employee Payslip (AFRICAN)",
+  "EmployeePayslip(AUSTRALIAN)" : "Employee Payslip (AUSTRALIAN)",
+  "EmployeePayslip(GERMAN)" : "Employee Payslip (GERMAN)",
+  "EmployeePayslip(INDIAN)" : "Employee Payslip (INDIAN)",
+  "EmployeePayslip(UK)" : "Employee Payslip (UK)",
+  "EmployeePayslip(USA)" : "Employee Payslip (USA)"
+
  
 
   

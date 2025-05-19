@@ -861,6 +861,22 @@
       "ABN": "Numero di impresa australiano (ABN)",
       "BankDetails": "Dettagli Bancari",
       "Entitlements": "Diritti",
-      "EnterABNNumber": "Inserisci il Numero ABN"
+      "EnterABNNumber": "Inserisci il Numero ABN",
+      "Salary": "Stipendio",
+      "HourlySalaryRate": "Tariffa oraria",
+      "DaysPerMonth": "Giorni al mese",
+      "TotalAllowances": "Totale indennità",
+      "TotalARecever": "Totale da ricevere",
+      "Portuguese": "Portoghese",
+      "Australian": "Australiano",
+      "Signature": "Firma",
+      "EmployeePayslip(PORTUGUESE)": "Busta paga del dipendente (Portoghese)",
+      "Earnings&Deductions": "Guadagni e detrazioni",
+      "EmployeePayslip(AFRICAN)": "Busta paga del dipendente (Africano)",
+      "EmployeePayslip(AUSTRALIAN)": "Busta paga del dipendente (Australiano)",
+      "EmployeePayslip(GERMAN)": "Busta paga del dipendente (Tedesco)",
+      "EmployeePayslip(INDIAN)": "Busta paga del dipendente (Indiano)",
+      "EmployeePayslip(UK)": "Busta paga del dipendente (Regno Unito)",
+      "EmployeePayslip(USA)": "Busta paga del dipendente (USA)"
 
 }

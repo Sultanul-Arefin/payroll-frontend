@@ -860,6 +860,22 @@
   "ABN": "Australienskt företagsnummer (ABN)",
   "BankDetails": "Bankuppgifter",
   "Entitlements": "Rättigheter",
-  "EnterABNNumber": "Ange ABN-nummer"
+  "EnterABNNumber": "Ange ABN-nummer",
+  "Salary": "Lön",
+  "HourlySalaryRate": "Timlön",
+  "DaysPerMonth": "Dagar per månad",
+  "TotalAllowances": "Totala tillägg",
+  "TotalARecever": "Totalt att ta emot",
+  "Portuguese": "Portugisiska",
+  "Australian": "Australiensisk",
+  "Signature": "Signatur",
+  "EmployeePayslip(PORTUGUESE)": "Anställds lönebesked (PORTUGISISKA)",
+  "Earnings&Deductions": "Intäkter & Avdrag",
+  "EmployeePayslip(AFRICAN)": "Anställds lönebesked (AFRIKANSKA)",
+  "EmployeePayslip(AUSTRALIAN)": "Anställds lönebesked (AUSTRALIENSISK)",
+  "EmployeePayslip(GERMAN)": "Anställds lönebesked (TYSKA)",
+  "EmployeePayslip(INDIAN)": "Anställds lönebesked (INDISKA)",
+  "EmployeePayslip(UK)": "Anställds lönebesked (UK)",
+  "EmployeePayslip(USA)": "Anställds lönebesked (USA)"
   
 }

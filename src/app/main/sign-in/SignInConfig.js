@@ -11,6 +11,7 @@ import IndianPayslip from '../payroll/IndianPayslip';
 import GermanPayslip from '../payroll/GermanPayslip';
 import AfricanPayslip from '../payroll/AfricanPayslip';
 import AustralliaPayslip from '../payroll/AustralliaPayslip';
+import PortugesePayslip from '../payroll/PortugesePayslip';
 
 const SignInConfig = {
   settings: {
@@ -109,6 +110,14 @@ const SignInConfig = {
       element: (
         <PrivateRoute>
           <AustralliaPayslip />
+        </PrivateRoute>
+      ),
+    },
+    {
+      path: "/payroll/portugese-payslip/:id",
+      element: (
+        <PrivateRoute>
+          <PortugesePayslip />
         </PrivateRoute>
       ),
     },

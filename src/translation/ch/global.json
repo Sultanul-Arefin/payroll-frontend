@@ -862,6 +862,22 @@
   "ABN": "澳大利亚商业编号 (ABN)",
   "Entitlements": "权益",
   "BankDetails": "银行信息",
-  "EnterABNNumber": "输入ABN号码"
+  "EnterABNNumber": "输入ABN号码",
+  "Salary": "薪资",
+  "HourlySalaryRate": "小时工资率",
+  "DaysPerMonth": "每月天数",
+  "TotalAllowances": "津贴总额",
+  "TotalARecever": "应付总额",
+  "Portuguese": "葡萄牙语",
+  "Australian": "澳大利亚语",
+  "Signature": "签名",
+  "EmployeePayslip(PORTUGUESE)": "员工工资单（葡萄牙语）",
+  "Earnings&Deductions": "收入与扣除",
+  "EmployeePayslip(AFRICAN)": "员工工资单（非洲）",
+  "EmployeePayslip(AUSTRALIAN)": "员工工资单（澳大利亚）",
+  "EmployeePayslip(GERMAN)": "员工工资单（德国）",
+  "EmployeePayslip(INDIAN)": "员工工资单（印度）",
+  "EmployeePayslip(UK)": "员工工资单（英国）",
+  "EmployeePayslip(USA)": "员工工资单（美国）"
   
 }

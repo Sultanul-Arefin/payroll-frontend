@@ -52,6 +52,9 @@ export default function UsPayslip() {
         <Loader />
       ) : (
         <div ref={componentRef} className="mx-12 md:mx-24">
+          <p className="text-xl font-bold dark:text-white">
+            {t("EmployeePayslip(USA)")}
+          </p>
           <PayslipInformation viewsData={viewsData} />
           <table className="mt-24 min-w-full bg-white">
             <thead className="bg-navy">

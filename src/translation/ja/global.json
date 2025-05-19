@@ -860,6 +860,22 @@
   "ABN": "オーストラリア事業者番号（ABN）",
   "BankDetails": "銀行詳細",
   "Entitlements": "権利",
-  "EnterABNNumber": "ABN番号を入力"
+  "EnterABNNumber": "ABN番号を入力",
+  "Salary": "給与",
+  "HourlySalaryRate": "時給",
+  "DaysPerMonth": "月あたりの日数",
+  "TotalAllowances": "手当合計",
+  "TotalARecever": "受取総額",
+  "Portuguese": "ポルトガル語",
+  "Australian": "オーストラリア英語",
+  "Signature": "署名",
+  "EmployeePayslip(PORTUGUESE)": "従業員給与明細（ポルトガル語）",
+  "Earnings&Deductions": "収入と控除",
+  "EmployeePayslip(AFRICAN)": "従業員給与明細（アフリカ）",
+  "EmployeePayslip(AUSTRALIAN)": "従業員給与明細（オーストラリア）",
+  "EmployeePayslip(GERMAN)": "従業員給与明細（ドイツ語）",
+  "EmployeePayslip(INDIAN)": "従業員給与明細（インド）",
+  "EmployeePayslip(UK)": "従業員給与明細（イギリス）",
+  "EmployeePayslip(USA)": "従業員給与明細（アメリカ）"
 
 }

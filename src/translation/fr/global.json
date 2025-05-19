@@ -861,6 +861,22 @@
   "BankDetails": "Coordonnées bancaires",
   "Entitlements": "Droits",
   "EnterABNNumber": "Entrez le numéro ABN",
-  "ABN" : "ABN"
+  "ABN" : "ABN",
+  "Salary": "Salaire",
+  "HourlySalaryRate": "Taux horaire",
+  "DaysPerMonth": "Jours par mois",
+  "TotalAllowances": "Total des indemnités",
+  "TotalARecever": "Total à recevoir",
+  "Portuguese": "Portugais",
+  "Australian": "Australien",
+  "Signature": "Signature",
+  "EmployeePayslip(PORTUGUESE)": "Fiche de paie de l'employé (Portugais)",
+  "Earnings&Deductions": "Gains et déductions",
+  "EmployeePayslip(AFRICAN)": "Fiche de paie de l'employé (Africain)",
+  "EmployeePayslip(AUSTRALIAN)": "Fiche de paie de l'employé (Australien)",
+  "EmployeePayslip(GERMAN)": "Fiche de paie de l'employé (Allemand)",
+  "EmployeePayslip(INDIAN)": "Fiche de paie de l'employé (Indien)",
+  "EmployeePayslip(UK)": "Fiche de paie de l'employé (Royaume-Uni)",
+  "EmployeePayslip(USA)": "Fiche de paie de l'employé (États-Unis)"
 
 }

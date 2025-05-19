@@ -862,6 +862,22 @@
   "sick/carer'sleaveBalance": "رصيد إجازة مرضية/رعاية (بالساعة)",
   "HourlyRate": "الأجر بالساعة",
   "AnnualLeaveBalance": "رصيد الإجازة السنوية (بالساعة)",
-  "ABN": "رقم العمل الأسترالي (ABN)"
+  "ABN": "رقم العمل الأسترالي (ABN)",
+  "Salary": "الراتب",
+  "HourlySalaryRate": "معدل الراتب بالساعة",
+  "DaysPerMonth": "عدد الأيام في الشهر",
+  "TotalAllowances": "إجمالي البدلات",
+  "TotalARecever": "إجمالي المستلم",
+  "Portuguese": "البرتغالية",
+  "Australian": "الأسترالية",
+  "Signature": "التوقيع",
+  "EmployeePayslip(PORTUGUESE)": "قسيمة راتب الموظف (البرتغالية)",
+  "Earnings&Deductions": "الأرباح والخصومات",
+  "EmployeePayslip(AFRICAN)": "قسيمة راتب الموظف (الأفريقية)",
+  "EmployeePayslip(AUSTRALIAN)": "قسيمة راتب الموظف (الأسترالية)",
+  "EmployeePayslip(GERMAN)": "قسيمة راتب الموظف (الألمانية)",
+  "EmployeePayslip(INDIAN)": "قسيمة راتب الموظف (الهندية)",
+  "EmployeePayslip(UK)": "قسيمة راتب الموظف (البريطانية)",
+  "EmployeePayslip(USA)": "قسيمة راتب الموظف (الأمريكية)"
   
 }

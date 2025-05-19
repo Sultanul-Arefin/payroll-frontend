@@ -861,5 +861,21 @@
   "ABN": "ऑस्ट्रेलियन व्यवसाय संख्या (ABN)",
   "BankDetails": "बैंक विवरण",
   "Entitlements": "अधिकार",
-  "EnterABNNumber": "ABN नंबर दर्ज करें"
+  "EnterABNNumber": "ABN नंबर दर्ज करें",
+  "Salary": "वेतन",
+  "HourlySalaryRate": "प्रति घंटा वेतन दर",
+  "DaysPerMonth": "प्रति माह दिन",
+  "TotalAllowances": "कुल भत्ते",
+  "TotalARecever": "कुल प्राप्त राशि",
+  "Portuguese": "पुर्तगाली",
+  "Australian": "ऑस्ट्रेलियाई",
+  "Signature": "हस्ताक्षर",
+  "EmployeePayslip(PORTUGUESE)": "कर्मचारी वेतन पर्ची (पुर्तगाली)",
+  "Earnings&Deductions": "आय और कटौतियाँ",
+  "EmployeePayslip(AFRICAN)": "कर्मचारी वेतन पर्ची (अफ्रीकी)",
+  "EmployeePayslip(AUSTRALIAN)": "कर्मचारी वेतन पर्ची (ऑस्ट्रेलियाई)",
+  "EmployeePayslip(GERMAN)": "कर्मचारी वेतन पर्ची (जर्मन)",
+  "EmployeePayslip(INDIAN)": "कर्मचारी वेतन पर्ची (भारतीय)",
+  "EmployeePayslip(UK)": "कर्मचारी वेतन पर्ची (यूके)",
+  "EmployeePayslip(USA)": "कर्मचारी वेतन पर्ची (यूएसए)"
 }
