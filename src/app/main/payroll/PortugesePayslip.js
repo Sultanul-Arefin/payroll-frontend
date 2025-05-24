@@ -67,10 +67,30 @@ export default function PortugesePayslip() {
             {t("EmployeePayslip(PORTUGUESE)")}
           </p>
           <PayslipInformation viewsData={viewsData} />
-          <div>
-             <p className="p-5" > {t("Salary")}: <span>{viewsData?.payslip_info?.total_net_pay}</span> </p>
-             <p className="p-5" > {t("HourlySalaryRate")}: <span>{viewsData?.payslip_info?.hourly_rate}</span> </p>
-             <p className="p-5" > {t("DaysPerMonth")}: <span>{viewsData?.payslip_info?.attendance?.total_working_days}</span> </p>
+          
+          <div className="mt-12">
+            <table className="min-w-full table-auto border border-blue-gray-200">
+              <tbody>
+                <tr className="border-b">
+                  <td className="p-4 text-normal  border-l-2 w-1/3">
+                    {t("HourlySalaryRate")}
+                  </td>
+                  <td className="p-4 bg-white">{viewsData?.payslip_info?.hourly_rate}</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="p-4 text-normal  border-l-2 w-1/3">
+                    {t("DaysPerMonth")}
+                  </td>
+                  <td className="p-4 bg-white">{viewsData?.payslip_info?.attendance?.total_working_days}</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="p-4 text-normal  border-l-2 w-1/3">
+                    {t("Salary")}
+                  </td>
+                  <td className="p-4 bg-white">{viewsData?.payslip_info?.total_net_pay}</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <div>
             <p className="font-semibold mt-24 text-xl">
@@ -514,7 +534,6 @@ export default function PortugesePayslip() {
                     }
                   </td>
                 </tr>
-                */}
                 <tr className="border-b-2 bg-blue-gray-A700">
                   <td></td>
                   <td className="text-normal text-white text-center">
