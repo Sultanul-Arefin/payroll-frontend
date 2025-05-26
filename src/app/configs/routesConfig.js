@@ -64,6 +64,11 @@ import RerunPayslip from "../main/payroll/RerunPayslip";
 import PayslipItemSetupDocs from "../main/payroll/PayslipItemSetupDocs";
 import PayslipHistoryDocs from "../main/payroll/PayslipHistoryDocs";
 import EmployeeView from "../staffObjective/EmployeeView";
+import EmployeeScheduler from "../timeScheduler/EmployeeScheduler";
+import RotaLocation from "../timeScheduler/RotaLocation";
+import CompanyScheduler from "../timeScheduler/CompanyScheduler";
+import EmployeeSchedule from "../timeScheduler/EmployeeSchedule";
+import UpdateEmployeeSchedule from "../timeScheduler/UpdateEmployeeSchedule";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -238,6 +243,51 @@ const routes = [
     element: (
       <PrivateRoute>
         <TerminateEmployee />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/rota_planner",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EmployeeScheduler />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/rota_location",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <RotaLocation />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/rota_employee_schedule",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EmployeeSchedule />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/rota_company_schedule",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CompanyScheduler />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/update_employee_schedule/:id",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <UpdateEmployeeSchedule />{" "}
       </PrivateRoute>
     ),
   },

@@ -47,18 +47,10 @@ export const HRPayrollAdmin = [
   {
     id: "employee",
     title: "Employee",
-    type: "collapse",
+    type: "item",
     icon: "heroicons-outline:user",
     translate: "EMPLOYEE",
-    children: [
-      {
-        id: "employee_list",
-        title: "Employee List",
-        type: "item",
-        url: "/company/employee",
-        end: true,
-      },
-    ],
+    url: "/company/employee",
   },
   {
     id: "StaffInteraction",
@@ -181,6 +173,43 @@ export const HRPayrollAdmin = [
     type: "item",
     icon: "heroicons-outline:clock",
     url: "/time_management",
+  },
+  {
+    id: "rota_planner",
+    title: "Rota Planner",
+    type: "collapse",
+    icon: "heroicons-outline:briefcase",
+    translate: "ROTA PLANNER",
+    children: [
+      {
+        id: "rota_planner",
+        title: "Location",
+        type: "item",
+        url: "/rota_location",
+        end: true,
+      },
+      {
+        id: "rota_planner",
+        title: "Employee Schedule",
+        type: "item",
+        url: "/rota_employee_schedule",
+        end: true,
+      },
+      {
+        id: "rota_planner",
+        title: "Company Schedule",
+        type: "item",
+        url: "/rota_company_schedule",
+        end: true,
+      },
+      {
+        id: "rota_planner",
+        title: "Planner",
+        type: "item",
+        url: "/rota_planner",
+        end: true,
+      },
+    ],
   },
   {
     id: "StaffObjective",

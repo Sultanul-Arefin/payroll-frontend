@@ -514,7 +514,7 @@ export default function PortugesePayslip() {
                     }
                   </td>
                 </tr>
-                */}
+                
                 <tr className="border-b-2 bg-blue-gray-A700">
                   <td></td>
                   <td className="text-normal text-white text-center">
