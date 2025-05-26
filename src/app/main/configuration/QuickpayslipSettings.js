@@ -121,6 +121,10 @@ export default function QuickpayslipSettings() {
       .then((jsonResponse) => {
         if (jsonResponse.status === "success") {
           toast.success(jsonResponse.message);
+          localStorage.setItem(
+            "companyInfo",
+            JSON.stringify(jsonResponse.data)
+          );
           setUpdateCompanyLoader(false);
         } else if (jsonResponse.status === "error") {
           if (jsonResponse.message === "Unauthenticated Request!") {
@@ -290,23 +294,37 @@ export default function QuickpayslipSettings() {
                 {editCompany ? t("EditCompany") : t("CancelEditCompany")}
               </Button>
             </div>
+
             <div className="mt-24 grid sm:grid-cols-2 gap-24">
               <TextField
                 label={t("NumberOfWorkingDays")}
+                type="number"
                 value={workingDayPerWeek}
                 fullWidth
                 disabled={editCompany}
                 onChange={(e) => setWorkingDayPerWeek(e.target.value)}
+                inputProps={{ min: 1 }}
+                error={workingDayPerWeek <= 0}
+                helperText={
+                  workingDayPerWeek <= 0 ? t("ValueMustBeGreaterThanZero") : ""
+                }
               />
               <TextField
                 label={t("WorkingHoursPerDay")}
+                type="number"
                 value={workingHoursPerDay}
                 fullWidth
                 disabled={editCompany}
                 onChange={(e) => setWorkingHoursPerDay(e.target.value)}
+                inputProps={{ min: 1 }}
+                error={workingHoursPerDay <= 0}
+                helperText={
+                  workingHoursPerDay <= 0 ? t("ValueMustBeGreaterThanZero") : ""
+                }
               />
               <TextField
                 label={t("LunchAndOthersPerDay")}
+                type="number"
                 value={lunchHoursPerDay}
                 fullWidth
                 disabled={editCompany}
@@ -314,11 +332,13 @@ export default function QuickpayslipSettings() {
               />
               <TextField
                 label={t("WorkingHoursPerWeek")}
+                type="number"
                 value={workingHoursPerWeek}
                 fullWidth
                 disabled
               />
             </div>
+
             {!editCompany && (
               <Button
                 onClick={handleAddPaySlipSettings}

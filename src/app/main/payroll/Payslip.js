@@ -1034,6 +1034,14 @@ export default function Payslip() {
                           </Link>
                         )}
 
+                        {p.employee_payslip_type === 10 && (
+                          <Link to={`/payroll/japanese-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
                             <Button

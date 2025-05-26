@@ -73,6 +73,10 @@ export default function TimeManagementReport() {
 
   //get data
   const handleGetData = () => {
+    if (!department || !year) {
+          toast.error("Please fill in all required fields before fetching data.");
+          return;
+        }
     setLoader(true);
     const fetchData = async () => {
       try {
