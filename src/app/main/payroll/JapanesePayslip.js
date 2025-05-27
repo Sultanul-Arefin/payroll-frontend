@@ -58,7 +58,7 @@ export default function JapanesePayslip() {
       ) : (
         <div ref={componentRef} className="mx-12 md:mx-24">
           <p className="text-xl font-bold dark:text-white">
-            {t("EmployeePayslip(Japanese)")}
+            {t("EmployeePayslipJapanese")}
           </p>
           <PayslipInformation viewsData={viewsData} />
           {/* <div className="mt-12">
@@ -287,77 +287,121 @@ export default function JapanesePayslip() {
               )}
             </tbody>
           </table> */}
-          <div className="p-12 shadow rounded bg-white">
-            <div className="my-12 grid grid-cols-4">
-              <div>
-                <p>Attendance</p>
-                <div className="border-t p-6 border-navy mt-12">
-                  <p>
-                    Annual Leave Taken:
-                    {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}
-                  </p>
-                  <p>
-                    Annual Leave Remain:
-                    {
-                      viewsData?.payslip_info?.annual_leave
-                        ?.remaining_annual_leave
-                    }
-                  </p>
-                  <p>
-                    Sick Leave Taken:{" "}
-                    {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
-                  </p>
-                  <p>
-                    Sick Leave Remain:{" "}
-                    {
-                      viewsData?.payslip_info?.annual_leave
-                        ?.remaining_sick_leave
-                    }
-                  </p>
-                  <p>
-                    Working Day:{" "}
-                    {
-                      viewsData?.payslip_info?.annual_leave
-                        ?.remaining_sick_leave
-                    }
-                  </p>
+         <div className="p-12 shadow rounded bg-white">
+            <div className="my-12 grid grid-cols-4 gap-4">  
+              {/* Attendance */}
+              <div className="flex flex-col">
+                <p className="font-semibold pl-6 mt-6">{t("Attendance")}</p>
+                <div className="border-t p-6 border-navy mt-12 flex-1">
+                  <p className="p-6">{t("AnnualLeaves")}: {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}</p>
+                  <p className="p-6">{t("AnnualLeaveRemaining")}: {viewsData?.payslip_info?.annual_leave?.remaining_annual_leave}</p>
+                  <p className="p-6">{t("SickLeaveTakens")}: {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}</p>
+                  <p className="p-6">{t("SickLeaveBalance")}: {viewsData?.payslip_info?.annual_leave?.remaining_sick_leave}</p>
+                  <p className="p-6">{t("WorkingDay")}: {viewsData?.payslip_info?.attendance?.attendance}</p>
+                  <p className="p-6">{t("AbsentDays")}: {viewsData?.payslip_info?.attendance?.absent}</p>
                 </div>
-                <div className="border-t p-6 border-navy mt-12">
-                  <p>Payer</p>
-                  <p>Dependent</p>
+                <div className="border-t p-6 border-navy  mt-12">
+                  <p className="p-2">{t("Payer")}: <span>{viewsData?.company_info?.company_name}</span></p>
+                  <p className="p-2">{t("Dependent")}: <span>{viewsData?.user_info?.dependent}</span></p>
                 </div>
               </div>
-              <div>
-                <p>Earnings</p>
-                <div className="border-t border-l p-6 border-navy mt-12">
-                  <div className="flex justify-between">
-                    <p>Item</p>
-                    <p>Amount</p>
+
+              {/* Earnings */}
+              <div className="flex flex-col">
+                <p className="font-semibold pl-6 mt-6">{t("Earnings")}</p>
+                <div className="border-t border-l p-6 border-navy mt-12 flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex justify-between border-b p-6 border-navy">
+                      <p className="font-semibold">{t("Item")}</p>
+                      <p className="font-semibold">{t("Amount")}</p>
+                    </div>
+                    {viewsData?.payslip_info?.items_details?.payslip_details?.map((data, index) => (
+                      <div key={index} className="flex justify-between p-6 py-2">
+                        <p>{data?.pay_details}</p>
+                        <p>{data?.amount}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between border-t p-6 border-navy">
+                    <p className="font-semibold">{t("Total")}</p>
+                    <p className="font-semibold">{viewsData?.payslip_info?.total_gross_pay}</p>
                   </div>
                 </div>
               </div>
-              <div>
-                <p>Deductions</p>
-                <div className="border-t border-l p-6 border-navy mt-12">
-                  <div className="flex justify-between">
-                    <p>Item</p>
-                    <p>Amount</p>
+
+              {/* Deductions */}
+              <div className="flex flex-col">
+                <p className="font-semibold pl-6 mt-6">{t("Deductions")}</p>
+                <div className="border-t border-l p-6 border-navy mt-12 flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex border-b p-6 border-navy justify-between">
+                      <p className="font-semibold">{t("Item")}</p>
+                      <p className="font-semibold">{t("Amount")}</p>
+                    </div>
+                    {viewsData?.payslip_info?.income_tax?.filtered_details?.map((data, index) => (
+                      <div key={index} className="flex justify-between py-2">
+                        <p>{data?.pay_details}</p>
+                        <p>{data?.amount}</p>
+                      </div>
+                    ))}
+                    {viewsData?.payslip_info?.deduction_details?.deductions?.map((data, index) => (
+                      <div key={index} className="flex justify-between py-2">
+                        <p>{data?.title}</p>
+                        <p>{data?.employee_amount}</p>
+                      </div>
+                    ))}
+                    {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map((data, index) => (
+                      <div key={index} className="flex justify-between py-2">
+                        <p>{data?.title}</p>
+                        <p>{data?.employee_amount}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between border-t p-6 border-navy mt-4">
+                    <p className="font-semibold">{t("Total")}</p>
+                    <p>{viewsData?.payslip_info?.total_deduction}</p>
                   </div>
                 </div>
               </div>
-              <div>
-                <p>Other</p>
-                <div className="border-t border-l p-6 border-navy mt-12">
-                  <div className="flex justify-between">
-                    <p>Item</p>
-                    <p>Amount</p>
+
+              {/* Other (Employee Contribution) */}
+              <div className="flex flex-col">
+                <p className="font-semibold pl-6 mt-6">{t("OtherEmployeeContribution")}</p>
+                <div className="border-t border-l p-6 border-navy mt-12 flex flex-col justify-between h-full">
+                  <div>
+                    <div className="flex justify-between border-b p-6 border-navy">
+                      <p className="font-semibold">{t("Item")}</p>
+                      <p className="font-semibold">{t("Amount")}</p>
+                    </div>
+                    {viewsData?.payslip_info?.deduction_details?.deductions?.map((data, index) => (
+                      <div key={index} className="flex justify-between py-2">
+                        <p>{data?.title}</p>
+                        <p>{data?.company_amount}</p>
+                      </div>
+                    ))}
+                    {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map((data, index) => (
+                      <div key={index} className="flex justify-between py-2">
+                        <p>{data?.title}</p>
+                        <p>{data?.company_amount}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex justify-between border-t p-6 border-navy mt-4">
+                    <p className="font-semibold">{t("Total")}</p>
+                    <p>{viewsData?.payslip_info?.total_contribution}</p>
                   </div>
                 </div>
               </div>
+              
             </div>
-            <p>Net Pay:</p>
-            <p>Other Note: Bank Account</p>
+            
+             <p className="pl-6 mt-6 border-t p-6 border-navy">
+                {t("NetPay")}:{" "}
+                  <span>{viewsData?.payslip_info?.total_net_pay}</span>
+                </p>
+              <p className="pl-6 mt-6"> {t("BankAccount")}:{" "}<span>{viewsData?.user_info?.bank_iban_or_account_no}</span></p>
           </div>
+            
         </div>
       )}
 

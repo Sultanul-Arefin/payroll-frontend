@@ -876,6 +876,19 @@
   "EmployeePayslip(GERMAN)": "Anställds lönebesked (TYSKA)",
   "EmployeePayslip(INDIAN)": "Anställds lönebesked (INDISKA)",
   "EmployeePayslip(UK)": "Anställds lönebesked (UK)",
-  "EmployeePayslip(USA)": "Anställds lönebesked (USA)"
+  "EmployeePayslip(USA)": "Anställds lönebesked (USA)",
+  "EmployeePayslipJapanese": "Anställds lönebesked (japanska)",
+  "OtherEmployeeContribution": "Övrigt (anställdas bidrag)",
+  "Item": "Post",
+  "SickLeaveBalance": "Sjukledighetsbalans",
+  "WorkingDay": "Antal arbetsdagar",
+  "AbsentDays": "Antal frånvarodagar",
+  "AnnualLeaveRemaining": "Återstående semester",
+  "AnnualLeaves": "Uttagen semester",
+  "SickLeaveTakens": "Tagen sjukledighet",
+  "BankAccount": "Bankkonto",
+  "Payer": "Betalare",
+  "Dependent": "Underhållsberoende",
+  "InsuranceCompany": "Försäkringsbolag"
   
 }

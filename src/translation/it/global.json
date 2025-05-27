@@ -877,6 +877,19 @@
       "EmployeePayslip(GERMAN)": "Busta paga del dipendente (Tedesco)",
       "EmployeePayslip(INDIAN)": "Busta paga del dipendente (Indiano)",
       "EmployeePayslip(UK)": "Busta paga del dipendente (Regno Unito)",
-      "EmployeePayslip(USA)": "Busta paga del dipendente (USA)"
+      "EmployeePayslip(USA)": "Busta paga del dipendente (USA)",
+      "EmployeePayslipJapanese": "Busta paga dipendente (giapponese)",
+      "OtherEmployeeContribution": "Altro (contributo del dipendente)",
+      "Item": "Voce",
+      "SickLeaveBalance": "Saldo permessi per malattia",
+      "WorkingDay": "Numero di giorni lavorati",
+      "AbsentDays": "Numero di giorni di assenza",
+      "AnnualLeaveRemaining": "Saldo ferie annuali",
+      "AnnualLeaves": "Ferie annuali usufruite",
+      "SickLeaveTakens": "Permessi per malattia usufruiti",
+      "BankAccount": "Conto bancario",
+      "Payer": "Pagatore",
+      "Dependent": "A carico",
+      "InsuranceCompany": "Compagnia assicurativa"
 
 }

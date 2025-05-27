@@ -877,5 +877,20 @@
   "EmployeePayslip(INDIAN)": "Employee Payslip (INDIAN)",
   "EmployeePayslip(UK)": "Employee Payslip (UK)",
   "EmployeePayslip(USA)": "Employee Payslip (USA)",
-  "ValueMustBeGreaterThanZero": "Value Must Be Greater Than Zero"
+  "ValueMustBeGreaterThanZero": "Value Must Be Greater Than Zero",
+  "EmployeePayslipJapanese":"Employee Payslip (Japanese)",
+  "OtherEmployeeContribution": "Other (Employee Contribution)",
+  "Item" : "Item",
+  "SickLeaveBalance" : "Sick Leave Balance",
+  "WorkingDay" : "Number of Working Days",
+  "AbsentDays" : "Number of Absent Days",
+  "AnnualLeaveRemaining" : "Annual Leave Balance",
+  "AnnualLeaves" :"Annual Leave Taken",
+  "SickLeaveTakens" : "Sick Leave Taken",
+  "BankAccount" : "Bank Account",
+  "Payer" : "Payer",
+  "Dependent" : "Dependent",
+  "InsuranceCompany" : "InsuranceCompany"
+  
+  
 }

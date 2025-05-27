@@ -877,6 +877,19 @@
   "EmployeePayslip(GERMAN)": "Расчетный лист сотрудника (НЕМЕЦКИЙ)",
   "EmployeePayslip(INDIAN)": "Расчетный лист сотрудника (ИНДИЙСКИЙ)",
   "EmployeePayslip(UK)": "Расчетный лист сотрудника (Великобритания)",
-  "EmployeePayslip(USA)": "Расчетный лист сотрудника (США)"
+  "EmployeePayslip(USA)": "Расчетный лист сотрудника (США)",
+  "EmployeePayslipJapanese": "Расчетный лист сотрудника (японский)",
+  "OtherEmployeeContribution": "Прочее (взнос сотрудника)",
+  "Item": "Пункт",
+  "SickLeaveBalance": "Остаток больничного",
+  "WorkingDay": "Количество рабочих дней",
+  "AbsentDays": "Количество дней отсутствия",
+  "AnnualLeaveRemaining": "Остаток ежегодного отпуска",
+  "AnnualLeaves": "Использованный ежегодный отпуск",
+  "SickLeaveTakens": "Использованный больничный",
+  "BankAccount": "Банковский счет",
+  "Payer": "Плательщик",
+  "Dependent": "Зависимый",
+  "InsuranceCompany": "Страховая компания"
 
 }

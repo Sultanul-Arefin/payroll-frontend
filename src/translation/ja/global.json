@@ -876,6 +876,19 @@
   "EmployeePayslip(GERMAN)": "従業員給与明細（ドイツ語）",
   "EmployeePayslip(INDIAN)": "従業員給与明細（インド）",
   "EmployeePayslip(UK)": "従業員給与明細（イギリス）",
-  "EmployeePayslip(USA)": "従業員給与明細（アメリカ）"
+  "EmployeePayslip(USA)": "従業員給与明細（アメリカ）",
+  "EmployeePayslipJapanese": "従業員給与明細（日本語）",
+  "OtherEmployeeContribution": "その他（従業員の拠出）",
+  "Item": "項目",
+  "SickLeaveBalance": "病気休暇の残日数",
+  "WorkingDay": "勤務日数",
+  "AbsentDays": "欠勤日数",
+  "AnnualLeaveRemaining": "年次有給休暇の残日数",
+  "AnnualLeaves": "取得した年次有給休暇",
+  "SickLeaveTakens": "取得した病気休暇",
+  "BankAccount": "銀行口座",
+  "Payer": "支払者",
+  "Dependent": "扶養家族",
+  "InsuranceCompany": "保険会社"
 
 }

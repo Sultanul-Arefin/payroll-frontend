@@ -877,7 +877,20 @@
   "EmployeePayslip(GERMAN)": "Holerite do Funcionário (ALEMÃO)",
   "EmployeePayslip(INDIAN)": "Holerite do Funcionário (INDIANO)",
   "EmployeePayslip(UK)": "Holerite do Funcionário (UK)",
-  "EmployeePayslip(USA)": "Holerite do Funcionário (USA)"
+  "EmployeePayslip(USA)": "Holerite do Funcionário (USA)",
+  "EmployeePayslipJapanese": "Holerite do funcionário (japonês)",
+  "OtherEmployeeContribution": "Outros (contribuição do funcionário)",
+  "Item": "Item",
+  "SickLeaveBalance": "Saldo de licença médica",
+  "WorkingDay": "Número de dias trabalhados",
+  "AbsentDays": "Número de dias ausentes",
+  "AnnualLeaveRemaining": "Saldo de férias anuais",
+  "AnnualLeaves": "Férias anuais tiradas",
+  "SickLeaveTakens": "Licença médica tirada",
+  "BankAccount": "Conta bancária",
+  "Payer": "Pagador",
+  "Dependent": "Dependente",
+  "InsuranceCompany": "Companhia de seguros"
   
   
 

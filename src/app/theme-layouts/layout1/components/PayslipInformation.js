@@ -360,7 +360,7 @@ export default function PayslipInformation({ viewsData }) {
           )}
           {viewsData?.user_info?.health_insurance && (
             <p>
-              <span className="font-semibold"> {t("Insurance Company")} :</span>{" "}
+              <span className="font-semibold"> {t("InsuranceCompany")} :</span>{" "}
               {viewsData?.user_info?.health_insurance}
             </p>
           )}
