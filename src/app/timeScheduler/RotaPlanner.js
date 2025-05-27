@@ -341,8 +341,8 @@ const RotaPlanner = () => {
             <div className="py-4 px-4 font-semibold border-b bg-gray-100 text-gray-800">
               Team Members
             </div>
-            {teamMembers.map((member) => (
-              <div key={member.id} className="py-6 px-4 font-medium border-b text-gray-700 hover:bg-gray-100 transition-colors">
+            {teamMembers.map((member, index) => (
+              <div key={index} className="py-6 px-4 font-medium border-b text-gray-700 hover:bg-gray-100 transition-colors">
                 {member.name}
               </div>
             ))}
@@ -484,8 +484,8 @@ const RotaPlanner = () => {
                   onChange={(e) => setSelectedMember(e.target.value)}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                  {teamMembers.map(member => (
-                    <option key={member.id} value={member.name}>{member.name}</option>
+                  {teamMembers.map((member, index) => (
+                    <option key={index} value={member.name}>{member.name}</option>
                   ))}
                 </select>
               </div>
