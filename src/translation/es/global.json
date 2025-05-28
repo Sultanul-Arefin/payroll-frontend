@@ -890,5 +890,7 @@
   "BankAccount": "Cuenta bancaria",
   "Payer": "Pagador",
   "Dependent": "Dependiente",
-  "InsuranceCompany": "Compañía de seguros"
+  "InsuranceCompany": "Compañía de seguros",
+  "EnterDependent": "Ingrese dependiente",
+  "Japanese": "Japonés"
 }

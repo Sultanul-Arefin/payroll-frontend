@@ -891,7 +891,9 @@
   "BankAccount": "Banka Hesabı",
   "Payer": "Ödeyen",
   "Dependent": "Bakmakla Yükümlü",
-  "InsuranceCompany": "Sigorta Şirketi"
+  "InsuranceCompany": "Sigorta Şirketi",
+  "EnterDependent": "Bakmakla yükümlü kişiyi girin",
+  "Japanese": "Japonca"
 
 
 }

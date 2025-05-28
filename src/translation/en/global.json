@@ -890,7 +890,9 @@
   "BankAccount" : "Bank Account",
   "Payer" : "Payer",
   "Dependent" : "Dependent",
-  "InsuranceCompany" : "InsuranceCompany"
+  "InsuranceCompany" : "InsuranceCompany",
+  "EnterDependent" : "Enter Dependent",
+  "Japanese" : "Japanese"
   
   
 }

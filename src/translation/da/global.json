@@ -888,7 +888,9 @@
   "BankAccount": "Bankkonto",
   "Payer": "Betaler",
   "Dependent": "Forsørget",
-  "InsuranceCompany": "Forsikringsselskab"
+  "InsuranceCompany": "Forsikringsselskab",
+  "EnterDependent": "Indtast afhængig",
+  "Japanese": "Japansk"
  
 
 }

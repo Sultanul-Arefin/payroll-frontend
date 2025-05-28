@@ -890,5 +890,7 @@
   "BankAccount": "Bankkonto",
   "Payer": "Betaler",
   "Dependent": "Forsørget",
-  "InsuranceCompany": "Forsikringsselskap"
+  "InsuranceCompany": "Forsikringsselskap",
+  "EnterDependent": "Skriv inn avhengig",
+  "Japanese": "Japansk"
 }

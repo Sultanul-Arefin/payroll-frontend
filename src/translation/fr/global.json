@@ -890,6 +890,8 @@
   "BankAccount": "Compte bancaire",
   "Payer": "Payeur",
   "Dependent": "Personne à charge",
-  "InsuranceCompany": "Compagnie d'assurance"
+  "InsuranceCompany": "Compagnie d'assurance",
+  "EnterDependent": "Saisissez la personne à charge",
+  "Japanese": "Japonais"
 
 }

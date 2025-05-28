@@ -890,6 +890,9 @@
   "BankAccount": "Банковский счет",
   "Payer": "Плательщик",
   "Dependent": "Зависимый",
-  "InsuranceCompany": "Страховая компания"
+  "InsuranceCompany": "Страховая компания",
+  "EnterDependent": "Введите иждивенца",
+  "Japanese": "Японский"
+  
 
 }

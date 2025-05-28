@@ -889,6 +889,8 @@
   "BankAccount": "銀行口座",
   "Payer": "支払者",
   "Dependent": "扶養家族",
-  "InsuranceCompany": "保険会社"
+  "InsuranceCompany": "保険会社",
+  "EnterDependent": "扶養家族を入力してください",
+  "Japanese": "日本語"
 
 }

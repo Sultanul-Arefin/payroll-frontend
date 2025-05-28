@@ -889,6 +889,8 @@
   "BankAccount": "Bankkonto",
   "Payer": "Betalare",
   "Dependent": "Underhållsberoende",
-  "InsuranceCompany": "Försäkringsbolag"
+  "InsuranceCompany": "Försäkringsbolag",
+  "EnterDependent": "Ange beroende",
+  "Japanese": "Japanska"
   
 }

@@ -891,5 +891,7 @@
   "BankAccount": "بینک اکاؤنٹ",
   "Payer": "ادا کرنے والا",
   "Dependent": "منتقل ہونے والا",
-  "InsuranceCompany": "انشورنس کمپنی"
+  "InsuranceCompany": "انشورنس کمپنی",
+  "EnterDependent": "درمحتاج داخل کریں",
+  "Japanese": "جاپانی"
 }

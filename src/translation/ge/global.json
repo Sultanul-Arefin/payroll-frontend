@@ -891,7 +891,9 @@
   "BankAccount": "Bankkonto",
   "Payer": "Zahler",
   "Dependent": "Abhängiger",
-  "InsuranceCompany": "Versicherungsgesellschaft"
+  "InsuranceCompany": "Versicherungsgesellschaft",
+  "EnterDependent": "Abhängige eingeben",
+  "Japanese": "Japanisch"
   
   
 }

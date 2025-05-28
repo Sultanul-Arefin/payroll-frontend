@@ -891,6 +891,8 @@
   "BankAccount": "银行账户",
   "Payer": "付款人",
   "Dependent": "家属",
-  "InsuranceCompany": "保险公司"
+  "InsuranceCompany": "保险公司",
+  "EnterDependent": "输入被扶养人",
+  "Japanese": "日语"
   
 }

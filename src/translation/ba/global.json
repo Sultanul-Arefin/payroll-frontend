@@ -891,6 +891,8 @@
   "BankAccount": "ব্যাংক অ্যাকাউন্ট",
   "Payer": "প্রদানকারী",
   "Dependent": "নির্ভরশীল",
-  "InsuranceCompany": "বীমা কোম্পানি"
+  "InsuranceCompany": "বীমা কোম্পানি",
+  "EnterDependent": "আশ্রিতের নাম লিখুন",
+  "Japanese": "জাপানি"
   
 }

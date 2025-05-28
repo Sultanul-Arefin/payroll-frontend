@@ -890,5 +890,7 @@
   "BankAccount": "बैंक खाता",
   "Payer": "भुगतानकर्ता",
   "Dependent": "आश्रित",
-  "InsuranceCompany": "बीमा कंपनी"
+  "InsuranceCompany": "बीमा कंपनी",
+  "EnterDependent": "निर्भरता दर्ज करें",
+  "Japanese": "जापानी"
 }

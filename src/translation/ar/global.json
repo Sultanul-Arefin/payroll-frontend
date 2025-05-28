@@ -891,6 +891,8 @@
   "BankAccount": "الحساب البنكي",
   "Payer": "الدافع",
   "Dependent": "المُعال",
-  "InsuranceCompany": "شركة التأمين"
+  "InsuranceCompany": "شركة التأمين",
+  "EnterDependent": "أدخل المعال",
+  "Japanese": "ياباني"
   
 }

@@ -890,6 +890,8 @@
       "BankAccount": "Conto bancario",
       "Payer": "Pagatore",
       "Dependent": "A carico",
-      "InsuranceCompany": "Compagnia assicurativa"
+      "InsuranceCompany": "Compagnia assicurativa",
+      "EnterDependent": "Inserisci il dipendente",
+      "Japanese": "Giapponese"
 
 }

@@ -297,7 +297,7 @@ export default function JapanesePayslip() {
                   <p className="p-6">{t("AnnualLeaveRemaining")}: {viewsData?.payslip_info?.annual_leave?.remaining_annual_leave}</p>
                   <p className="p-6">{t("SickLeaveTakens")}: {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}</p>
                   <p className="p-6">{t("SickLeaveBalance")}: {viewsData?.payslip_info?.annual_leave?.remaining_sick_leave}</p>
-                  <p className="p-6">{t("WorkingDay")}: {viewsData?.payslip_info?.attendance?.attendance}</p>
+                  <p className="p-6">{t("WorkingDay")}: {viewsData?.payslip_info?.attendance?.total_working_days}</p>
                   <p className="p-6">{t("AbsentDays")}: {viewsData?.payslip_info?.attendance?.absent}</p>
                 </div>
                 <div className="border-t p-6 border-navy  mt-12">
