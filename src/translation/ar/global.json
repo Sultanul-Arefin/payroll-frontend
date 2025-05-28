@@ -878,6 +878,21 @@
   "EmployeePayslip(GERMAN)": "قسيمة راتب الموظف (الألمانية)",
   "EmployeePayslip(INDIAN)": "قسيمة راتب الموظف (الهندية)",
   "EmployeePayslip(UK)": "قسيمة راتب الموظف (البريطانية)",
-  "EmployeePayslip(USA)": "قسيمة راتب الموظف (الأمريكية)"
+  "EmployeePayslip(USA)": "قسيمة راتب الموظف (الأمريكية)",
+   "EmployeePayslipJapanese": "قسيمة راتب الموظف (باليابانية)",
+  "OtherEmployeeContribution": "مساهمات أخرى (من الموظف)",
+  "Item": "البند",
+  "SickLeaveBalance": "رصيد الإجازات المرضية",
+  "WorkingDay": "عدد أيام العمل",
+  "AbsentDays": "عدد أيام الغياب",
+  "AnnualLeaveRemaining": "رصيد الإجازات السنوية",
+  "AnnualLeaves": "الإجازات السنوية المُستخدمة",
+  "SickLeaveTakens": "الإجازات المرضية المُستخدمة",
+  "BankAccount": "الحساب البنكي",
+  "Payer": "الدافع",
+  "Dependent": "المُعال",
+  "InsuranceCompany": "شركة التأمين",
+  "EnterDependent": "أدخل المعال",
+  "Japanese": "ياباني"
   
 }

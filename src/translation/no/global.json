@@ -877,5 +877,20 @@
   "EmployeePayslip(GERMAN)": "Ansatt lønnsslipp (TYSK)",
   "EmployeePayslip(INDIAN)": "Ansatt lønnsslipp (INDISK)",
   "EmployeePayslip(UK)": "Ansatt lønnsslipp (UK)",
-  "EmployeePayslip(USA)": "Ansatt lønnsslipp (USA)"
+  "EmployeePayslip(USA)": "Ansatt lønnsslipp (USA)",
+  "EmployeePayslipJapanese": "Ansatt lønnsslipp (japansk)",
+  "OtherEmployeeContribution": "Annet (ansattbidrag)",
+  "Item": "Post",
+  "SickLeaveBalance": "Sykefravær saldo",
+  "WorkingDay": "Antall arbeidsdager",
+  "AbsentDays": "Antall fraværsdager",
+  "AnnualLeaveRemaining": "Årlig feriesaldo",
+  "AnnualLeaves": "Årlige feriedager tatt",
+  "SickLeaveTakens": "Sykefravær tatt",
+  "BankAccount": "Bankkonto",
+  "Payer": "Betaler",
+  "Dependent": "Forsørget",
+  "InsuranceCompany": "Forsikringsselskap",
+  "EnterDependent": "Skriv inn avhengig",
+  "Japanese": "Japansk"
 }

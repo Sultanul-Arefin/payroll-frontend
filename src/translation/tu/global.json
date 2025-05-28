@@ -878,7 +878,22 @@
   "EmployeePayslip(GERMAN)": "Çalışan Maaş Bordrosu (ALMAN)",
   "EmployeePayslip(INDIAN)": "Çalışan Maaş Bordrosu (HİNDİ)",
   "EmployeePayslip(UK)": "Çalışan Maaş Bordrosu (İNGİLTERE)",
-  "EmployeePayslip(USA)": "Çalışan Maaş Bordrosu (ABD)"
+  "EmployeePayslip(USA)": "Çalışan Maaş Bordrosu (ABD)",
+  "EmployeePayslipJapanese": "Çalışan Maaş Bordrosu (Japonca)",
+  "OtherEmployeeContribution": "Diğer (Çalışan Katkısı)",
+  "Item": "Kalem",
+  "SickLeaveBalance": "Hastalık İzni Bakiyesi",
+  "WorkingDay": "Çalışma Gün Sayısı",
+  "AbsentDays": "Devamsızlık Gün Sayısı",
+  "AnnualLeaveRemaining": "Yıllık İzin Bakiyesi",
+  "AnnualLeaves": "Kullanılan Yıllık İzin",
+  "SickLeaveTakens": "Kullanılan Hastalık İzni",
+  "BankAccount": "Banka Hesabı",
+  "Payer": "Ödeyen",
+  "Dependent": "Bakmakla Yükümlü",
+  "InsuranceCompany": "Sigorta Şirketi",
+  "EnterDependent": "Bakmakla yükümlü kişiyi girin",
+  "Japanese": "Japonca"
 
 
 }

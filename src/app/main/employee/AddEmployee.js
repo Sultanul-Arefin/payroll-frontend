@@ -106,7 +106,8 @@ export default function AddEmployee() {
   const [esiNo, setEsiNo] = useState("");
   // for australlia 
   const [abn, setAbn] = useState("");
-
+  // for japanese
+  const [dependent, setDependent] = useState("");
   const [openNID, setOpenNID] = useState(false);
   const [userNidNumber, setUserNidNumber] = useState("");
 
@@ -317,6 +318,10 @@ export default function AddEmployee() {
 
     if (selectedCountry === 13) {
       formData.append("abn_number", abn);
+    }
+
+    if (selectedCountry === 111) {
+      formData.append("dependent", dependent);
     }
 
     formData.append("national_identity_number", userNidNumber);
@@ -767,6 +772,17 @@ export default function AddEmployee() {
                     name="abn_number"
                     defaultValue={abn}
                     onChange={(e) => setAbn(e.target.value)}
+                  />
+                )}
+
+                {/* japanese  */}
+                {selectedCountry === 111 && (
+                  <TextField
+                    required
+                    label={t("EnterDependent")}
+                    name="dependent"
+                    defaultValue={dependent}
+                    onChange={(e) => setDependent(e.target.value)}
                   />
                 )}
                 <TextField

@@ -878,6 +878,21 @@
   "EmployeePayslip(GERMAN)": "কর্মচারীর বেতন স্লিপ (জার্মান)",
   "EmployeePayslip(INDIAN)": "কর্মচারীর বেতন স্লিপ (ভারতীয়)",
   "EmployeePayslip(UK)": "কর্মচারীর বেতন স্লিপ (যুক্তরাজ্য)",
-  "EmployeePayslip(USA)": "কর্মচারীর বেতন স্লিপ (মার্কিন যুক্তরাষ্ট্র)"
+  "EmployeePayslip(USA)": "কর্মচারীর বেতন স্লিপ (মার্কিন যুক্তরাষ্ট্র)",
+  "EmployeePayslipJapanese": "কর্মচারীর বেতন স্লিপ (জাপানি)",
+  "OtherEmployeeContribution": "অন্যান্য (কর্মচারীর অবদান)",
+  "Item": "আইটেম",
+  "SickLeaveBalance": "অসুস্থ ছুটির অবশিষ্টাংশ",
+  "WorkingDay": "কর্মদিবসের সংখ্যা",
+  "AbsentDays": "অনুপস্থিত দিনের সংখ্যা",
+  "AnnualLeaveRemaining": "বাৎসরিক ছুটির অবশিষ্টাংশ",
+  "AnnualLeaves": "নেয়া বাৎসরিক ছুটি",
+  "SickLeaveTakens": "নেয়া অসুস্থ ছুটি",
+  "BankAccount": "ব্যাংক অ্যাকাউন্ট",
+  "Payer": "প্রদানকারী",
+  "Dependent": "নির্ভরশীল",
+  "InsuranceCompany": "বীমা কোম্পানি",
+  "EnterDependent": "আশ্রিতের নাম লিখুন",
+  "Japanese": "জাপানি"
   
 }

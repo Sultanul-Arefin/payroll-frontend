@@ -875,7 +875,22 @@
   "EmployeePayslip(GERMAN)": "Medarbejderlønseddel (Tysk)",
   "EmployeePayslip(INDIAN)": "Medarbejderlønseddel (Indisk)",
   "EmployeePayslip(UK)": "Medarbejderlønseddel (Britisk)",
-  "EmployeePayslip(USA)": "Medarbejderlønseddel (Amerikansk)"
+  "EmployeePayslip(USA)": "Medarbejderlønseddel (Amerikansk)",
+  "EmployeePayslipJapanese": "Medarbejders lønseddel (Japansk)",
+  "OtherEmployeeContribution": "Andet (Medarbejderbidrag)",
+  "Item": "Post",
+  "SickLeaveBalance": "Saldo for sygefravær",
+  "WorkingDay": "Antal arbejdsdage",
+  "AbsentDays": "Antal fraværsdage",
+  "AnnualLeaveRemaining": "Årlig feriesaldo",
+  "AnnualLeaves": "Afholdt årlig ferie",
+  "SickLeaveTakens": "Afholdt sygefravær",
+  "BankAccount": "Bankkonto",
+  "Payer": "Betaler",
+  "Dependent": "Forsørget",
+  "InsuranceCompany": "Forsikringsselskab",
+  "EnterDependent": "Indtast afhængig",
+  "Japanese": "Japansk"
  
 
 }

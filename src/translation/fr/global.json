@@ -877,6 +877,21 @@
   "EmployeePayslip(GERMAN)": "Fiche de paie de l'employé (Allemand)",
   "EmployeePayslip(INDIAN)": "Fiche de paie de l'employé (Indien)",
   "EmployeePayslip(UK)": "Fiche de paie de l'employé (Royaume-Uni)",
-  "EmployeePayslip(USA)": "Fiche de paie de l'employé (États-Unis)"
+  "EmployeePayslip(USA)": "Fiche de paie de l'employé (États-Unis)",
+  "EmployeePayslipJapanese": "Bulletin de salaire employé (japonais)",
+  "OtherEmployeeContribution": "Autres (contribution de l'employé)",
+  "Item": "Article",
+  "SickLeaveBalance": "Solde de congé maladie",
+  "WorkingDay": "Nombre de jours travaillés",
+  "AbsentDays": "Nombre de jours d'absence",
+  "AnnualLeaveRemaining": "Solde de congé annuel",
+  "AnnualLeaves": "Congés annuels pris",
+  "SickLeaveTakens": "Congés maladie pris",
+  "BankAccount": "Compte bancaire",
+  "Payer": "Payeur",
+  "Dependent": "Personne à charge",
+  "InsuranceCompany": "Compagnie d'assurance",
+  "EnterDependent": "Saisissez la personne à charge",
+  "Japanese": "Japonais"
 
 }

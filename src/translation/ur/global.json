@@ -878,5 +878,20 @@
   "EmployeePayslip(GERMAN)": "ملازم کی تنخواہ کی پرچی (جرمن)",
   "EmployeePayslip(INDIAN)": "ملازم کی تنخواہ کی پرچی (ہندوستانی)",
   "EmployeePayslip(UK)": "ملازم کی تنخواہ کی پرچی (برطانیہ)",
-  "EmployeePayslip(USA)": "ملازم کی تنخواہ کی پرچی (امریکہ)"
+  "EmployeePayslip(USA)": "ملازم کی تنخواہ کی پرچی (امریکہ)",
+  "EmployeePayslipJapanese": "ملازم کی پے سلپ (جاپانی)",
+  "OtherEmployeeContribution": "دیگر (ملازم کی شراکت)",
+  "Item": "آئٹم",
+  "SickLeaveBalance": "بیماری کی چھٹی کا بیلنس",
+  "WorkingDay": "کام کے دنوں کی تعداد",
+  "AbsentDays": "غیر حاضر دنوں کی تعداد",
+  "AnnualLeaveRemaining": "سالانہ چھٹی کا بیلنس",
+  "AnnualLeaves": "لی گئی سالانہ چھٹیاں",
+  "SickLeaveTakens": "لی گئی بیماری کی چھٹیاں",
+  "BankAccount": "بینک اکاؤنٹ",
+  "Payer": "ادا کرنے والا",
+  "Dependent": "منتقل ہونے والا",
+  "InsuranceCompany": "انشورنس کمپنی",
+  "EnterDependent": "درمحتاج داخل کریں",
+  "Japanese": "جاپانی"
 }

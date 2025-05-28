@@ -878,6 +878,21 @@
   "EmployeePayslip(GERMAN)": "员工工资单（德国）",
   "EmployeePayslip(INDIAN)": "员工工资单（印度）",
   "EmployeePayslip(UK)": "员工工资单（英国）",
-  "EmployeePayslip(USA)": "员工工资单（美国）"
+  "EmployeePayslip(USA)": "员工工资单（美国）",
+  "EmployeePayslipJapanese": "员工工资单（日本语）",
+  "OtherEmployeeContribution": "其他（员工缴纳部分）",
+  "Item": "项目",
+  "SickLeaveBalance": "病假余额",
+  "WorkingDay": "工作天数",
+  "AbsentDays": "缺勤天数",
+  "AnnualLeaveRemaining": "年假余额",
+  "AnnualLeaves": "已休年假",
+  "SickLeaveTakens": "已休病假",
+  "BankAccount": "银行账户",
+  "Payer": "付款人",
+  "Dependent": "家属",
+  "InsuranceCompany": "保险公司",
+  "EnterDependent": "输入被扶养人",
+  "Japanese": "日语"
   
 }

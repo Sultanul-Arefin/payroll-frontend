@@ -877,7 +877,22 @@
   "EmployeePayslip(GERMAN)": "Employee Payslip (German)",
   "EmployeePayslip(INDIAN)": "Employee Payslip (Indian)",
   "EmployeePayslip(UK)": "Employee Payslip (UK)",
-  "EmployeePayslip(USA)": "Employee Payslip (USA)"
+  "EmployeePayslip(USA)": "Employee Payslip (USA)",
+  "EmployeePayslipJapanese": "Employee Payslip (Japanese)",
+  "OtherEmployeeContribution": "Other (Employee Contribution)",
+  "Item": "Item",
+  "SickLeaveBalance": "Sick Leave Balance",
+  "WorkingDay": "Number of Working Days",
+  "AbsentDays": "Number of Absent Days",
+  "AnnualLeaveRemaining": "Annual Leave Balance",
+  "AnnualLeaves": "Annual Leave Taken",
+  "SickLeaveTakens": "Sick Leave Taken",
+  "BankAccount": "Bank Account",
+  "Payer": "Payer",
+  "Dependent": "Dependent",
+  "InsuranceCompany": "Insurance Company",
+  "EnterDependent": "Enter dependent’s name",
+  "Japanese": "Japanese"
   
   
   

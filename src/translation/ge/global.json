@@ -878,6 +878,22 @@
   "EmployeePayslip(GERMAN)": "Mitarbeiter-Gehaltsabrechnung (Deutsch)",
   "EmployeePayslip(INDIAN)": "Mitarbeiter-Gehaltsabrechnung (Indisch)",
   "EmployeePayslip(UK)": "Mitarbeiter-Gehaltsabrechnung (UK)",
-  "EmployeePayslip(USA)": "Mitarbeiter-Gehaltsabrechnung (USA)"
+  "EmployeePayslip(USA)": "Mitarbeiter-Gehaltsabrechnung (USA)",
+   "EmployeePayslipJapanese": "Mitarbeiter Gehaltsabrechnung (Japanisch)",
+  "OtherEmployeeContribution": "Sonstiges (Mitarbeiterbeitrag)",
+  "Item": "Posten",
+  "SickLeaveBalance": "Restkrankheitstage",
+  "WorkingDay": "Anzahl der Arbeitstage",
+  "AbsentDays": "Anzahl der Fehltage",
+  "AnnualLeaveRemaining": "Resturlaub",
+  "AnnualLeaves": "Genommener Jahresurlaub",
+  "SickLeaveTakens": "Genommene Krankheitstage",
+  "BankAccount": "Bankkonto",
+  "Payer": "Zahler",
+  "Dependent": "Abhängiger",
+  "InsuranceCompany": "Versicherungsgesellschaft",
+  "EnterDependent": "Abhängige eingeben",
+  "Japanese": "Japanisch"
+  
   
 }

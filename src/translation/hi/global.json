@@ -877,5 +877,20 @@
   "EmployeePayslip(GERMAN)": "कर्मचारी वेतन पर्ची (जर्मन)",
   "EmployeePayslip(INDIAN)": "कर्मचारी वेतन पर्ची (भारतीय)",
   "EmployeePayslip(UK)": "कर्मचारी वेतन पर्ची (यूके)",
-  "EmployeePayslip(USA)": "कर्मचारी वेतन पर्ची (यूएसए)"
+  "EmployeePayslip(USA)": "कर्मचारी वेतन पर्ची (यूएसए)",
+  "EmployeePayslipJapanese": "कर्मचारी वेतन पर्ची (जापानी)",
+  "OtherEmployeeContribution": "अन्य (कर्मचारी योगदान)",
+  "Item": "आइटम",
+  "SickLeaveBalance": "बीमारी अवकाश शेष",
+  "WorkingDay": "काम के दिन की संख्या",
+  "AbsentDays": "अनुपस्थित दिनों की संख्या",
+  "AnnualLeaveRemaining": "वार्षिक अवकाश शेष",
+  "AnnualLeaves": "वार्षिक अवकाश लिया गया",
+  "SickLeaveTakens": "बीमारी अवकाश लिया गया",
+  "BankAccount": "बैंक खाता",
+  "Payer": "भुगतानकर्ता",
+  "Dependent": "आश्रित",
+  "InsuranceCompany": "बीमा कंपनी",
+  "EnterDependent": "निर्भरता दर्ज करें",
+  "Japanese": "जापानी"
 }

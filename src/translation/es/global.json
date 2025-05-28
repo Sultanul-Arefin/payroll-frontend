@@ -877,5 +877,20 @@
   "EmployeePayslip(GERMAN)": "Recibo de sueldo del empleado (Alemán)",
   "EmployeePayslip(INDIAN)": "Recibo de sueldo del empleado (Indio)",
   "EmployeePayslip(UK)": "Recibo de sueldo del empleado (Reino Unido)",
-  "EmployeePayslip(USA)": "Recibo de sueldo del empleado (EE.UU.)"
+  "EmployeePayslip(USA)": "Recibo de sueldo del empleado (EE.UU.)",
+  "EmployeePayslipJapanese": "Nómina del empleado (japonés)",
+  "OtherEmployeeContribution": "Otros (contribución del empleado)",
+  "Item": "Ítem",
+  "SickLeaveBalance": "Saldo de licencia por enfermedad",
+  "WorkingDay": "Número de días trabajados",
+  "AbsentDays": "Número de días ausentes",
+  "AnnualLeaveRemaining": "Saldo de vacaciones anuales",
+  "AnnualLeaves": "Vacaciones anuales tomadas",
+  "SickLeaveTakens": "Licencia por enfermedad tomada",
+  "BankAccount": "Cuenta bancaria",
+  "Payer": "Pagador",
+  "Dependent": "Dependiente",
+  "InsuranceCompany": "Compañía de seguros",
+  "EnterDependent": "Ingrese dependiente",
+  "Japanese": "Japonés"
 }

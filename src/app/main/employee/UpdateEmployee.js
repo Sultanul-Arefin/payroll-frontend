@@ -149,6 +149,9 @@ export default function UpdateEmployee() {
   // for australlia
   const [abn, setAbn] = useState("");
 
+  // for japanese
+  const [dependent, setDependent] = useState("");
+
   const handleBlur = async () => {
     // if (email) {
     try {
@@ -416,6 +419,7 @@ export default function UpdateEmployee() {
     niCategory && formData.append("ni_category", niCategory);
     tinNumber && formData.append("tin_number", tinNumber);
     abn && formData.append("abn_number", abn);
+    dependent && formData.append("dependent", dependent);
     otherNumbersList.length > 0 &&
       formData.append("others_number", JSON.stringify(otherNumbersList));
 
@@ -892,6 +896,17 @@ export default function UpdateEmployee() {
                       name="abn_number"
                       defaultValue={user_details?.abn_number}
                       onChange={(e) => setAbn(e.target.value)}
+                    />
+                  )}
+
+                  {/* japanese  */}
+                  {(user_details?.country_id === 111 ||
+                    selectedCountry === 111) && (
+                    <TextField
+                      label={t("EnterDependent")}
+                      name="dependent"
+                      defaultValue={user_details?.dependent}
+                      onChange={(e) => setDependent(e.target.value)}
                     />
                   )}
                   <TextField
