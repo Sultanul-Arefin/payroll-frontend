@@ -1,0 +1,87 @@
+// components/RotaHeader.jsx
+import React from "react";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+
+const RotaHeader = ({
+  viewType,
+  selectedDateRange,
+  showCalendar,
+  onViewChange,
+  onDateNavigation,
+  onToggleCalendar,
+}) => {
+  return (
+    <div className="bg-white rounded-lg shadow-sm p-[24px] mb-[24px]">
+      <div className="flex items-center justify-between mb-[16px]">
+        <h1 className="text-2xl font-bold text-gray-900">Rota Planner</h1>
+        <div className="flex items-center space-x-[16px]">
+          {/* View Toggle */}
+          <div className="flex bg-gray-100 rounded-lg p-[4px]">
+            <button
+              onClick={() => onViewChange("week")}
+              className={`px-[12px] py-[4px] rounded-md text-sm font-medium transition-colors ${
+                viewType === "week"
+                  ? "bg-white text-navy shadow-sm"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              Week
+            </button>
+            <button
+              onClick={() => onViewChange("month")}
+              className={`px-[12px] py-[4px] rounded-md text-sm font-medium transition-colors ${
+                viewType === "month"
+                  ? "bg-white text-navy shadow-sm"
+                  : "text-gray-600 hover:text-gray-900"
+              }`}
+            >
+              Month
+            </button>
+          </div>
+
+          {/* Calendar Button */}
+          <button
+            onClick={onToggleCalendar}
+            className="flex items-center space-x-[8px] px-[16px] py-[8px] bg-navy text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            <CalendarTodayIcon className="w-[20px] h-[20px]" />
+            <span className="text-sm">Select Dates</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Date Navigation */}
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => onDateNavigation(-1)}
+          className="p-[8px] hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          <ChevronLeftIcon className="w-[20px] h-[20px]" />
+        </button>
+
+        <h2 className="text-xl font-semibold text-gray-800">
+          {selectedDateRange.start.toLocaleDateString("en-US", {
+            month: "long",
+            year: "numeric",
+          })}
+          {viewType === "week" && (
+            <span className="text-gray-600 text-base ml-[8px]">
+              Week of {selectedDateRange.start.toLocaleDateString()}
+            </span>
+          )}
+        </h2>
+
+        <button
+          onClick={() => onDateNavigation(1)}
+          className="p-[8px] hover:bg-gray-100 rounded-lg transition-colors"
+        >
+          <ChevronRightIcon className="w-[20px] h-[20px]" />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default RotaHeader;

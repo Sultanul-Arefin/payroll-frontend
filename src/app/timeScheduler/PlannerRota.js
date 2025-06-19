@@ -1,0 +1,240 @@
+import React, { useState, useEffect } from "react";
+import { DragDropContext } from "react-beautiful-dnd";
+import RotaHeader from "./PlannerComponents/RotaHeader";
+import RotaGrid from "./PlannerComponents/RotaGrid";
+import ShiftModal from "./PlannerComponents/ShiftModal";
+import CalendarPicker from "./PlannerComponents/CalendarPicker";
+import Loader from "src/components/Loader";
+import { format } from "date-fns";
+
+const PlannerRota = () => {
+  const accessToken = localStorage.getItem("accessToken");
+  
+  // State management
+  const [loading, setLoading] = useState({ get: false, drag: false });
+  const [viewType, setViewType] = useState("week");
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [showCalendar, setShowCalendar] = useState(false);
+  const [selectedDateRange, setSelectedDateRange] = useState({
+    start: new Date(),
+    end: new Date(Date.now() + 6 * 24 * 60 * 60 * 1000),
+  });
+  const [rotaData, setRotaData] = useState([]);
+  const [modal, setModal] = useState({
+    isOpen: false,
+    employee: null,
+    date: "",
+    shift: null,
+  });
+
+  // Utility functions
+  const getDatesInRange = (start, end) => {
+    const dates = [];
+    const current = new Date(start);
+    while (current <= end) {
+      dates.push(new Date(current));
+      current.setDate(current.getDate() + 1);
+    }
+    return dates;
+  };
+
+  const formatDate = (date) => date.toISOString().split("T")[0];
+
+  const normalizeDate = (dateStr) => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+    
+    if (/^\d{1,2}-\d{1,2}-\d{2}$/.test(dateStr)) {
+      const [day, month, year] = dateStr.split('-');
+      return `20${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+    }
+    
+    try {
+      return format(new Date(dateStr), 'yyyy-MM-dd');
+    } catch {
+      throw new Error(`Invalid date format: ${dateStr}`);
+    }
+  };
+
+  // API calls
+  const fetchRotaData = async () => {
+    setLoading(prev => ({ ...prev, get: true }));
+    try {
+      const startDate = format(selectedDateRange.start, "yyyy-MM-dd");
+      const endDate = format(selectedDateRange.end, "yyyy-MM-dd");
+      
+      const response = await fetch(
+        `${process.env.REACT_APP_API_ROOT}/shifts?start_date=${startDate}&end_date=${endDate}`,
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      );
+
+      if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+      
+      const jsonData = await response.json();
+      setRotaData(jsonData?.data || []);
+    } catch (error) {
+      console.error("Failed to fetch employee schedule:", error);
+    } finally {
+      setLoading(prev => ({ ...prev, get: false }));
+    }
+  };
+
+  const changeShiftAPI = async (shiftId, newEmployeeId, newDate) => {
+    const formData = new FormData();
+    formData.append('shift_id', shiftId.toString());
+    formData.append('date', normalizeDate(newDate));
+    formData.append('employee_id', newEmployeeId.toString());
+
+    const response = await fetch(`${process.env.REACT_APP_API_ROOT}/change-shift`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken}` },
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `HTTP error! Status: ${response.status}`);
+    }
+
+    return response.json();
+  };
+
+  // Event handlers
+  const handleViewChange = (type) => {
+    setViewType(type);
+    const start = type === "week" 
+      ? new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate() - currentDate.getDay())
+      : new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+    
+    const end = type === "week"
+      ? new Date(start.getTime() + 6 * 24 * 60 * 60 * 1000)
+      : new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+    
+    setSelectedDateRange({ start, end });
+  };
+
+  const handleDateNavigation = (direction) => {
+    const newDate = new Date(currentDate);
+    viewType === "week" 
+      ? newDate.setDate(newDate.getDate() + direction * 7)
+      : newDate.setMonth(newDate.getMonth() + direction);
+    
+    setCurrentDate(newDate);
+    handleViewChange(viewType);
+  };
+
+  const openModal = (employee, date, shift = null) => {
+    setModal({ isOpen: true, employee, date, shift });
+  };
+
+  const closeModal = () => {
+    setModal({ isOpen: false, employee: null, date: "", shift: null });
+    // fetchRotaData();
+  };
+
+  const onDragEnd = async (result) => {
+    if (!result.destination) return;
+
+    const { draggableId, destination } = result;
+    
+    // Parse IDs
+    const dragParts = draggableId.split("-");
+    const destParts = destination.droppableId.split("-");
+    
+    const parseId = (parts) => {
+      if (parts.length >= 4) {
+        return {
+          employeeId: parts[0],
+          date: `${parts[1]}-${parts[2]}-${parts[3]}`,
+          shiftId: parts[4] // only for drag parts
+        };
+      }
+      return { employeeId: parts[0], date: parts[1], shiftId: parts[2] };
+    };
+
+    const source = parseId(dragParts);
+    const dest = parseId(destParts);
+
+    // Same position check
+    if (source.employeeId === dest.employeeId && source.date === dest.date) return;
+
+    setLoading(prev => ({ ...prev, drag: true }));
+
+    try {
+      await changeShiftAPI(parseInt(source.shiftId), parseInt(dest.employeeId), dest.date);
+      await fetchRotaData();
+    } catch (error) {
+      console.error("Failed to move shift:", error);
+      alert("Failed to move shift. Please try again.");
+    } finally {
+      setLoading(prev => ({ ...prev, drag: false }));
+    }
+  };
+
+  // Effects
+  useEffect(() => {
+    fetchRotaData();
+  }, [selectedDateRange]);
+
+  const dates = getDatesInRange(selectedDateRange.start, selectedDateRange.end);
+
+  return (
+    <section className="space-y-[24px]">
+      <RotaHeader
+        viewType={viewType}
+        selectedDateRange={selectedDateRange}
+        showCalendar={showCalendar}
+        onViewChange={handleViewChange}
+        onDateNavigation={handleDateNavigation}
+        onToggleCalendar={() => setShowCalendar(!showCalendar)}
+      />
+
+      {showCalendar && (
+        <CalendarPicker
+          selectedDateRange={selectedDateRange}
+          onDateRangeChange={setSelectedDateRange}
+          onClose={() => setShowCalendar(false)}
+        />
+      )}
+
+      {loading.drag && (
+        <div className="fixed top-4 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50">
+          Moving shift...
+        </div>
+      )}
+
+      {loading.get ? (
+        <Loader />
+      ) : (
+        <DragDropContext onDragEnd={onDragEnd}>
+          <RotaGrid
+            rotaData={rotaData}
+            dates={dates}
+            onEmployeeClick={openModal}
+            onShiftClick={(shift, employee, date) => openModal(employee, date, shift)}
+            onAddShift={openModal}
+            formatDate={formatDate}
+            isDragDisabled={loading.drag}
+          />
+        </DragDropContext>
+      )}
+
+      {modal.isOpen && (
+        <ShiftModal
+          employee={modal.employee}
+          selectedDate={modal.date}
+          shift={modal.shift}
+          onClose={closeModal}
+          onShiftCreated={closeModal}
+          fetchRotaData={fetchRotaData}
+        />
+      )}
+    </section>
+  );
+};
+
+export default PlannerRota;

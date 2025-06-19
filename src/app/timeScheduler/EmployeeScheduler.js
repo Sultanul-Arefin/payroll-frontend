@@ -1,10 +1,10 @@
 import React from 'react'
-import RotaPlanner from './RotaPlanner'
+import PlannerRota from './PlannerRota'
 
 export default function EmployeeScheduler() {
   return (
     <div className='p-20'>
-        <RotaPlanner/>
+        <PlannerRota/>
     </div>
   )
 }
