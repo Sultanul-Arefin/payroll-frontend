@@ -23,7 +23,7 @@ export default function CompanyScheduler() {
 
   const companySchedulerUrl = `${
     process.env.REACT_APP_API_ROOT
-  }/company_schedule/${1}`;
+  }/company_schedule/${id}`;
 
   useEffect(() => {
     const fetchSchedules = async () => {

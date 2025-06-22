@@ -12,7 +12,6 @@ export default function GermanPayslip() {
   const [loader, setLoader] = useState(false);
   const navigate = useNavigate();
   const [viewsData, setViewsData] = useState({});
-  // console.log(viewsData);
 
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
@@ -38,8 +37,6 @@ export default function GermanPayslip() {
           navigate("/sign-in");
         } else {
           const jsonData = await response.json();
-          console.log(jsonData);
-
           setViewsData(jsonData.data);
           setLoader(false);
         }

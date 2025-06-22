@@ -11,7 +11,6 @@ export default function UsaPayslip() {
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
-  console.log(viewsData);
   const componentRef = useRef();
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,

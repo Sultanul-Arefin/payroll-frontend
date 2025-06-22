@@ -24,7 +24,7 @@ export default function UpdateEmployeeSchedule() {
 
   const employeeScheduleUrl = `${
     process.env.REACT_APP_API_ROOT
-  }/employee_schedule/${1}`;
+  }/employee_schedule/${id}`;
 
   useEffect(() => {
     const fetchSchedules = async () => {

@@ -99,15 +99,6 @@ export default function CreateStaffObjective() {
     const meeting_details = form.meeting_details.value;
     const review_notes = form.review_notes.value;
     const official_review_notes = form.official_review_notes.value;
-    // console.log(
-    //   review_date,
-    //   meeting_details,
-    //   review_notes,
-    //   official_review_notes,
-    //   adminId,
-    //   userId,
-    //   reviewDocs
-    // );
     const formdata = new FormData();
     formdata.append("user_id", adminId);
     formdata.append("review_by", userId);
@@ -127,7 +118,6 @@ export default function CreateStaffObjective() {
     fetch(`${process.env.REACT_APP_API_ROOT}/staff-objective`, requestOptions)
       .then((response) => response.json())
       .then((jsonResponse) => {
-        console.log(jsonResponse);
         if (jsonResponse.status === "200") {
           toast.success(jsonResponse.message);
           setPostLoader(false);
