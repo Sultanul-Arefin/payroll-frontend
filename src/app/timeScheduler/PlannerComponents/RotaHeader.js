@@ -3,6 +3,7 @@ import React from "react";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import { useTranslation } from "react-i18next";
 
 const RotaHeader = ({
   viewType,
@@ -11,12 +12,34 @@ const RotaHeader = ({
   onViewChange,
   onDateNavigation,
   onToggleCalendar,
+  departments,
+  setDepartmentId,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="bg-white rounded-lg shadow-sm p-[24px] mb-[24px]">
       <div className="flex items-center justify-between mb-[16px]">
         <h1 className="text-2xl font-bold text-gray-900">Rota Planner</h1>
         <div className="flex items-center space-x-[16px]">
+          {/* Sort Departments  */}
+          <select
+            defaultValue=""
+            labelId="department-name-label"
+            id="department_name"
+            name="department_name"
+            label={t("SelectDepartmentName")}
+            onChange={(e) => {
+              setDepartmentId(e.target.value);
+            }}
+            className="border border-gray-100 px-[12px] py-[4px] rounded-md"
+          >
+            <option value={""}>Select Department</option>
+            {departments?.map((d, i) => (
+              <option key={i} value={d.id}>
+                {d.department_name}
+              </option>
+            ))}
+          </select>
           {/* View Toggle */}
           <div className="flex bg-gray-100 rounded-lg p-[4px]">
             <button

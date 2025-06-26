@@ -12,9 +12,6 @@ export default function JapanesePayslip() {
   const [loader, setLoader] = useState(false);
   const navigate = useNavigate();
   const [viewsData, setViewsData] = useState({});
-  console.log("====================================");
-  console.log(viewsData);
-  console.log("====================================");
 
   const componentRef = useRef();
   const handlePrint = useReactToPrint({

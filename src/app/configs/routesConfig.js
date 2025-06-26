@@ -64,11 +64,11 @@ import RerunPayslip from "../main/payroll/RerunPayslip";
 import PayslipItemSetupDocs from "../main/payroll/PayslipItemSetupDocs";
 import PayslipHistoryDocs from "../main/payroll/PayslipHistoryDocs";
 import EmployeeView from "../staffObjective/EmployeeView";
-import EmployeeScheduler from "../timeScheduler/EmployeeScheduler";
 import RotaLocation from "../timeScheduler/RotaLocation";
 import CompanyScheduler from "../timeScheduler/CompanyScheduler";
 import EmployeeSchedule from "../timeScheduler/EmployeeSchedule";
 import UpdateEmployeeSchedule from "../timeScheduler/UpdateEmployeeSchedule";
+import PlannerRota from "../timeScheduler/PlannerRota";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -251,7 +251,8 @@ const routes = [
     element: (
       <PrivateRoute>
         {" "}
-        <EmployeeScheduler />{" "}
+        {/* <EmployeeScheduler />{" "} */}
+        <PlannerRota/>
       </PrivateRoute>
     ),
   },

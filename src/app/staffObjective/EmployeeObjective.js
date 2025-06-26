@@ -27,7 +27,6 @@ export default function EmployeeObjective() {
   const [loader, setLoader] = useState(false);
   //manage modal
   const [objective, setObjective] = useState(null);
-  // console.log(objective);
   const [open, setOpen] = React.useState(false);
 
   const handleClickOpen = (data) => {

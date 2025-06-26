@@ -4,10 +4,13 @@ import PersonIcon from "@mui/icons-material/Person";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import CoffeeIcon from "@mui/icons-material/Coffee";
 import AddIcon from "@mui/icons-material/Add";
-import FlightIcon from '@mui/icons-material/Flight';
+import FlightIcon from "@mui/icons-material/Flight";
+import WorkIcon from "@mui/icons-material/Work";
+import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
 
 const RotaGrid = ({
   rotaData,
+  shiftSummaryData,
   dates,
   onEmployeeClick,
   onShiftClick,
@@ -21,6 +24,13 @@ const RotaGrid = ({
 
   const getDateNumber = (date) => {
     return date.getDate();
+  };
+
+  // Get shift summary data for a specific date
+  const getShiftSummaryForDate = (date) => {
+    const dateStr = formatDate(date);
+    const summaryData = shiftSummaryData.find((item) => item.date === dateStr);
+    return summaryData || { total_amount: 0, total_hour: "0Hours 0Minutes" };
   };
 
   const getShiftsForEmployeeAndDate = (employee, date) => {
@@ -60,7 +70,7 @@ const RotaGrid = ({
   ) => {
     if (isHoliday) {
       return (
-        <div className="flex flex-col items-center justify-center h-full text-blue-500 font-semibold">
+        <div className="flex flex-col items-center justify-center h-full text-red-500 font-semibold">
           <FlightIcon className="h-[36px] w-[36px]" />
           <p>Holiday</p>
         </div>
@@ -69,14 +79,15 @@ const RotaGrid = ({
 
     if (isLeave) {
       return (
-        <div className="flex items-center justify-center h-full text-orange-500 font-semibold">
-          Leave
+        <div className="flex flex-col items-center justify-center h-full text-blue-500 font-semibold">
+          <FlightIcon className="h-[36px] w-[36px]" />
+          <p>Leave</p>
         </div>
       );
     }
 
     return (
-      <Droppable 
+      <Droppable
         droppableId={`${employee.id}-${dateStr}`}
         isDropDisabled={isDragDisabled}
       >
@@ -109,15 +120,19 @@ const RotaGrid = ({
                         {...provided.draggableProps}
                         {...provided.dragHandleProps}
                         className={`bg-white rounded p-[8px] shadow transition-all relative group ${
-                          isDragDisabled 
-                            ? "cursor-not-allowed opacity-60" 
+                          isDragDisabled
+                            ? "cursor-not-allowed opacity-60"
                             : "cursor-move hover:shadow-md"
                         } ${
                           snapshot.isDragging && !isDragDisabled
                             ? "shadow-lg transform rotate-2 z-10"
                             : ""
                         }`}
-                        title={isDragDisabled ? "Processing..." : "Drag to move or click to edit"}
+                        title={
+                          isDragDisabled
+                            ? "Processing..."
+                            : "Drag to move or click to edit"
+                        }
                       >
                         <div className="flex items-center mb-[2px] gap-[4px]">
                           <div className="p-[6px] rounded-full flex justify-center items-center bg-blue-50">
@@ -133,7 +148,7 @@ const RotaGrid = ({
                             <div className="p-[4px] rounded-full flex justify-center items-center bg-green-50">
                               <CoffeeIcon className="w-[14px] h-[14px] text-green-500" />
                             </div>
-                            <span className="text-[12px] text-gray-600">
+                            <span className="text-[12px]">
                               {shift.break}min break
                             </span>
                           </div>
@@ -162,13 +177,13 @@ const RotaGrid = ({
                     )}
                   </Draggable>
                 ))}
-                
+
                 {/* Add more shift button */}
                 <div
                   onClick={(e) => handleAddShiftClick(e, employee, dateStr)}
                   className={`w-full py-[6px] border-2 border-dashed border-gray-300 rounded flex items-center justify-center transition-colors ${
-                    isDragDisabled 
-                      ? "text-gray-300 cursor-not-allowed" 
+                    isDragDisabled
+                      ? "text-gray-300 cursor-not-allowed"
                       : "text-gray-400 hover:text-blue-500 hover:border-blue-300 cursor-pointer"
                   }`}
                   title={isDragDisabled ? "Processing..." : "Add another shift"}
@@ -179,12 +194,12 @@ const RotaGrid = ({
               </div>
             ) : (
               <div
-                onClick={() => 
+                onClick={() =>
                   !isDragDisabled && onEmployeeClick(employee, dateStr)
                 }
                 className={`flex flex-col items-center justify-center h-full transition-colors ${
-                  isDragDisabled 
-                    ? "text-gray-300 cursor-not-allowed" 
+                  isDragDisabled
+                    ? "text-gray-300 cursor-not-allowed"
                     : "text-gray-400 hover:text-gray-600 cursor-pointer hover:bg-gray-50"
                 } rounded-lg py-[12px]`}
                 title={isDragDisabled ? "Processing..." : "Click to add shift"}
@@ -228,7 +243,51 @@ const RotaGrid = ({
             </tr>
           </thead>
 
-          {/* Body */}
+          {/* Open Shifts Summary Row */}
+          <tbody className="bg-white">
+            <tr className="bg-blue-50 border-b-2 border-blue-200">
+              <td className="sticky left-0 bg-blue-50 px-[24px] py-[12px] text-sm font-medium text-blue-900 border-r border-blue-200">
+                <div className="flex items-center space-x-[12px]">
+                  <div className="w-[36px] h-[36px] bg-blue-200 rounded-full flex items-center justify-center">
+                    <WorkIcon className="w-[18px] h-[18px] text-blue-700" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-blue-900">Open Shifts</p>
+                    <p className="text-blue-600">Daily Summary</p>
+                  </div>
+                </div>
+              </td>
+              {dates.map((date) => {
+                const summaryData = getShiftSummaryForDate(date);
+                return (
+                  <td
+                    key={formatDate(date)}
+                    className="px-[12px] py-[12px] border-r border-blue-100 text-center"
+                  >
+                    <div className="bg-white rounded-lg shadow-sm p-[8px] w-[200px]">
+                      
+                        {/* Total Hours */}
+                        <div className="flex items-center">
+                          <AccessTimeIcon className="w-[24px] h-[24px] text-blue-500 mr-2" />
+                          <span className="font-semibold text-gray-900">
+                            {summaryData.total_hour}
+                          </span>
+                        </div>
+                        {/* Total Amount */}
+                        <div className="flex items-center mt-5">
+                          <AttachMoneyIcon className="w-[18px] h-[18px] text-green-500 mr-2" />
+                          <span className="text-gray-900">
+                            ${summaryData.total_amount}
+                          </span>
+                        </div>
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+          </tbody>
+
+          {/* Employee Shifts Body */}
           <tbody className="bg-white divide-y divide-gray-200">
             {rotaData.map((employee) => (
               <tr
@@ -256,14 +315,6 @@ const RotaGrid = ({
                   const dateStr = formatDate(date);
                   const { shifts, isHoliday, isLeave } =
                     getShiftsForEmployeeAndDate(employee, date);
-
-                  // Debug logging to verify date formatting
-                  console.log('Rendering cell for:', {
-                    employeeId: employee.id,
-                    date: date,
-                    dateStr: dateStr,
-                    droppableId: `${employee.id}-${dateStr}`
-                  });
 
                   return (
                     <td
