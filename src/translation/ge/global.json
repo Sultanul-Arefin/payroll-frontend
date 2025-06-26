@@ -893,7 +893,18 @@
   "Dependent": "Abhängiger",
   "InsuranceCompany": "Versicherungsgesellschaft",
   "EnterDependent": "Abhängige eingeben",
-  "Japanese": "Japanisch"
+  "Japanese": "Japanisch",
+  "OtherEmployerContribution": "Sonstige (Arbeitgeberbeitrag)",
+  "EmployeeGrossEarnings": "Bruttoverdienst des Arbeitnehmers",
+  "EmployeeTaxesWithheld": "Einbehaltene Steuern des Arbeitnehmers",
+  "EmployeeTax": "Arbeitnehmersteuer",
+  "EmployerDeductions": "Arbeitgeberabzüge",
+  "EmployerContributions/EmployerTax": "Arbeitgeberbeiträge / Arbeitgebersteuer",
+  "GrossEarnings": "Bruttoverdienst",
+  "Taxes": "Steuern",
+  "Post-TaxDeductions/Contributions": "Abzüge / Beiträge nach Steuern",
+  "CheckAmount": "Scheckbetrag",
+  "TotalHoursWorked": "Gesamtarbeitsstunden"
   
   
 }

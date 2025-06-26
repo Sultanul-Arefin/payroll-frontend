@@ -892,6 +892,17 @@
       "Dependent": "A carico",
       "InsuranceCompany": "Compagnia assicurativa",
       "EnterDependent": "Inserisci il dipendente",
-      "Japanese": "Giapponese"
+      "Japanese": "Giapponese",
+      "OtherEmployerContribution": "Altro (Contributo del datore di lavoro)",
+      "EmployeeGrossEarnings": "Retribuzione lorda del dipendente",
+      "EmployeeTaxesWithheld": "Tasse trattenute al dipendente",
+      "EmployeeTax": "Tassa del dipendente",
+      "EmployerDeductions": "Detrazioni del datore di lavoro",
+      "EmployerContributions/EmployerTax": "Contributi / Tasse del datore di lavoro",
+      "GrossEarnings": "Retribuzione lorda",
+      "Taxes": "Tasse",
+      "Post-TaxDeductions/Contributions": "Detrazioni / Contributi post-imposta",
+      "CheckAmount": "Importo dell'assegno",
+      "TotalHoursWorked": "Ore totali lavorate"
 
 }

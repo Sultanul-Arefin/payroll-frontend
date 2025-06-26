@@ -893,6 +893,17 @@
   "Dependent": "নির্ভরশীল",
   "InsuranceCompany": "বীমা কোম্পানি",
   "EnterDependent": "আশ্রিতের নাম লিখুন",
-  "Japanese": "জাপানি"
+  "Japanese": "জাপানি",
+  "OtherEmployerContribution": "অন্যান্য (নিয়োগকর্তার অবদান)",
+  "EmployeeGrossEarnings": "কর্মচারীর মোট উপার্জন",
+  "EmployeeTaxesWithheld": "কর্মচারীর কেটে রাখা কর",
+  "EmployeeTax": "কর্মচারীর কর",
+  "EmployerDeductions": "নিয়োগকর্তার কর্তন",
+  "EmployerContributions/EmployerTax": "নিয়োগকর্তার অবদান / নিয়োগকর্তার কর",
+  "GrossEarnings": "মোট উপার্জন",
+  "Taxes": "কর",
+  "Post-TaxDeductions/Contributions": "কর পরবর্তী কর্তন / অবদান",
+  "CheckAmount": "চেকের পরিমাণ",
+  "TotalHoursWorked": "মোট কাজের ঘণ্টা"
   
 }

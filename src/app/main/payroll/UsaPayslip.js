@@ -62,25 +62,25 @@ export default function UsaPayslip() {
             {/* Employee Gross Earnings */}
             <div>
               <p className="font-semibold mb-[8px]">
-                Employee Gross Earnings
+                {t("EmployeeGrossEarnings")}
               </p>
               <table className="w-full border-collapse">
                 <thead className="bg-navy">
                   <tr>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Description
+                      {t("Description")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Rate
+                      {t("Rate")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Hours
+                      {t("Hours")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Current
+                      {t("Current")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Year To Date
+                      {t("YearToDate")}
                     </td>
                   </tr>
                 </thead>
@@ -114,7 +114,7 @@ export default function UsaPayslip() {
                       {viewsData?.payslip_info?.total_gross_pay}
                     </td>
                     <td className="p-[8px] border border-gray-200 text-right">
-                      {viewsData?.payslip_info?.total_gross_pay}
+                       {viewsData?.payslip_info?.year_to_date?.gross_pay}
                     </td>
                   </tr>
                 </tbody>
@@ -124,19 +124,19 @@ export default function UsaPayslip() {
             {/* Employee Taxes Withheld */}
             <div>
               <p className="font-semibold mb-[8px]">
-                Employee Taxes Withheld
+                {t("EmployeeTaxesWithheld")}
               </p>
               <table className="w-full border-collapse">
                 <thead className="bg-navy">
                   <tr>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Employee Tax
+                      {t("EmployeeTax")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Current
+                     {t("Current")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Year To Date
+                      {t("YearToDate")}
                     </td>
                   </tr>
                 </thead>
@@ -161,27 +161,27 @@ export default function UsaPayslip() {
             </div>
 
             {/* Employee Deduction */}
-            <div>
+            {/* <div>
               <p className="font-semibold mb-[8px]">
-                Employer Deductions
+                {t("EmployeeDeductions")}
               </p>
               <table className="w-full border-collapse">
                 <thead className="bg-navy">
                   <tr>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Description
+                      {t("Description")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Base
+                     {t("Base")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Rate
+                      {t("Rate")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Current
+                      {t("Current")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Year To Date
+                      {t("YearToDate")}
                     </td>
                   </tr>
                 </thead>
@@ -231,30 +231,178 @@ export default function UsaPayslip() {
                   )}
                 </tbody>
               </table>
-            </div>
-
-            {/* Employee Contributions */}
+            </div> */}
+            
+      {/* Employee Deduction */}
             <div>
               <p className="font-semibold mb-[8px]">
-                Employer Contributions
+                {t("EmployeeDeductions")}
               </p>
               <table className="w-full border-collapse">
                 <thead className="bg-navy">
                   <tr>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Description
+                      {t("Description")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Base
+                    {t("Base")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Rate
+                      {t("Rate")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Current
+                      {t("Current")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Year To Date
+                      {t("YearToDate")}
+                    </td>
+                  </tr>
+                </thead>
+                <tbody>
+                  {viewsData?.payslip_info?.deduction_details?.deductions
+                    ?.filter(data => Number(data?.employee_amount) !== 0)
+                    ?.map((data, index) => (
+                      <tr key={`deduction-${index}`} className="bg-white">
+                        <td className="p-[8px] border border-gray-200">
+                          {data?.title}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.base}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.employee_rate}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.employee_amount}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.yearly_total_employee_amount}
+                        </td>
+                      </tr>
+                    ))}
+
+                  {viewsData?.payslip_info?.other_deduction_summary?.deductions
+                    ?.filter(data => Number(data?.employee_amount) !== 0)
+                    ?.map((data, index) => (
+                      <tr key={`other-deduction-${index}`} className="bg-white">
+                        <td className="p-[8px] border border-gray-200">
+                          {data?.title}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.base}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.employee_rate}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.employee_amount}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.yearly_total_employee_amount}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Employer Contributions */}
+
+            <div>
+              <p className="font-semibold mb-[8px]">
+                {t("EmployerContributions/EmployerTax")}
+              </p>
+              <table className="w-full border-collapse">
+                <thead className="bg-navy">
+                  <tr>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Description")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Base")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Rate")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Current")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("YearToDate")}
+                    </td>
+                  </tr>
+                </thead>
+                <tbody>
+                  {viewsData?.payslip_info?.deduction_details?.deductions
+                    ?.filter(data => Number(data?.company_amount) !== 0)
+                    ?.map((data, index) => (
+                      <tr key={`deduction-${index}`} className="bg-white">
+                        <td className="p-[8px] border border-gray-200">
+                          {data?.title}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.base}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.company_rate}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.company_amount}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.yearly_total_company_amount}
+                        </td>
+                      </tr>
+                    ))}
+
+                  {viewsData?.payslip_info?.other_deduction_summary?.deductions
+                    ?.filter(data => Number(data?.company_amount) !== 0)
+                    ?.map((data, index) => (
+                      <tr key={`other-deduction-${index}`} className="bg-white">
+                        <td className="p-[8px] border border-gray-200">
+                          {data?.title}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.base}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.company_rate}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.company_amount}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.yearly_total_company_amount}
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+
+
+
+            {/* <div>
+              <p className="font-semibold mb-[8px]">
+                {t("EmployerContributions/EmployerTax")}
+              </p>
+              <table className="w-full border-collapse">
+                <thead className="bg-navy">
+                  <tr>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                       {t("Description")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Base")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Rate")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Current")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                     {t("YearToDate")}
                     </td>
                   </tr>
                 </thead>
@@ -304,29 +452,29 @@ export default function UsaPayslip() {
                   )}
                 </tbody>
               </table>
-            </div>
+            </div> */}
 
             {/* Summary */}
             <div className="">
-              <p className="font-semibold mb-[8px]">Summary</p>
+              <p className="font-semibold mb-[8px]">{t("Summary")}</p>
               <table className="w-full border-collapse">
                 <thead className="bg-navy">
                   <tr>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Description
+                      {t("Description")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Current
+                      {t("Current")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
-                      Year To Date
+                      {t("YearToDate")}
                     </td>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="bg-white">
                     <td className="p-[8px] border border-gray-200 font-medium">
-                      Gross Earnings
+                      {t("GrossEarnings")}
                     </td>
                     <td className="p-[8px] border border-gray-200 text-right">
                       {viewsData?.payslip_info?.total_gross_pay}
@@ -335,12 +483,105 @@ export default function UsaPayslip() {
                       {viewsData?.payslip_info?.year_to_date?.gross_pay}
                     </td>
                   </tr>
+                  <tr className="bg-white">
+                    <td className="p-[8px] border border-gray-200 font-medium">
+                       {t("Taxes")} 
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.tax_amount}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.year_to_date?.tax}
+                    </td>
+                  </tr>
+                  
+                  <tr className="bg-white">
+                    <td className="p-[8px] border border-gray-200 font-medium">
+                        {t("NetPay")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.total_net_pay}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.overall_calculation?.yearly[0]?.total_net_pay}
+                    </td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="p-[8px] border border-gray-200 font-medium">
+                        {t("EmployeeDeductions")} 
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.total_company_deduction?.total_employee_amount}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.total_company_deduction?.yearly_total_employee_amount}
+                    </td>
+                  </tr>
+
+                  <tr className="bg-white">
+                    <td className="p-[8px] border border-gray-200 font-medium">
+                        {t("EmployerContributions")} 
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.total_company_deduction?.total_company_amount}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.total_company_deduction?.yearly_total_company_amount}
+                    </td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="p-[8px] border border-gray-200 font-medium">
+                         {t("CheckAmount")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.total_net_pay}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                       {viewsData?.payslip_info?.overall_calculation?.yearly[0]?.total_net_pay}
+                    </td>
+                  </tr>
+                  <tr className="bg-white">
+                    <td className="p-[8px] border border-gray-200 font-medium">
+                         {t("TotalHoursWorked")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.overall_calculation?.monthly[0]?.hours}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 text-right">
+                      {viewsData?.payslip_info?.overall_calculation?.yearly[0]?.hours}
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>
           </div>
         </div>
       )}
+      {!loader && (
+              <div className="mt-24 flex flex-wrap justify-center gap-8">
+                <Link to={"/payroll/payslip"}>
+                  <Button color="error" variant="contained" size="small">
+                    {t("Back")}
+                  </Button>
+                </Link>
+                <Button
+                  onClick={handlePrint}
+                  color="success"
+                  variant="contained"
+                  size="small"
+                >
+                  {t("Print")}
+                </Button>
+                {/*
+                <Button color="secondary" variant="contained" size="small">
+                  {t("EmailPayslipVersion")}
+                </Button>
+                <Button color="success" variant="contained" size="small">
+                  {t("EmailStaffPayslipInDashboard")}
+                </Button>
+                */}
+              </div>
+            )}
     </section>
   );
 }

@@ -892,7 +892,18 @@
   "Dependent": "Зависимый",
   "InsuranceCompany": "Страховая компания",
   "EnterDependent": "Введите иждивенца",
-  "Japanese": "Японский"
+  "Japanese": "Японский",
+  "OtherEmployerContribution": "Другое (взнос работодателя)",
+  "EmployeeGrossEarnings": "Валовой доход сотрудника",
+  "EmployeeTaxesWithheld": "Удержанные налоги сотрудника",
+  "EmployeeTax": "Налог сотрудника",
+  "EmployerDeductions": "Вычеты работодателя",
+  "EmployerContributions/EmployerTax": "Взносы работодателя / налог работодателя",
+  "GrossEarnings": "Валовой доход",
+  "Taxes": "Налоги",
+  "Post-TaxDeductions/Contributions": "Вычеты / взносы после налогообложения",
+  "CheckAmount": "Сумма чека",
+  "TotalHoursWorked": "Общее количество отработанных часов"
   
 
 }

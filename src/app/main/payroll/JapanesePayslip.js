@@ -366,7 +366,7 @@ export default function JapanesePayslip() {
 
               {/* Other (Employee Contribution) */}
               <div className="flex flex-col">
-                <p className="font-semibold pl-6 mt-6">{t("OtherEmployeeContribution")}</p>
+                <p className="font-semibold pl-6 mt-6">{t("OtherEmployerContribution")}</p>
                 <div className="border-t border-l p-6 border-navy mt-12 flex flex-col justify-between h-full">
                   <div>
                     <div className="flex justify-between border-b p-6 border-navy">

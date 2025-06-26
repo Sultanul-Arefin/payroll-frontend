@@ -893,6 +893,17 @@
   "Dependent": "家属",
   "InsuranceCompany": "保险公司",
   "EnterDependent": "输入被扶养人",
-  "Japanese": "日语"
+  "Japanese": "日语",
+  "OtherEmployerContribution": "其他（雇主缴款）",
+  "EmployeeGrossEarnings": "员工总收入",
+  "EmployeeTaxesWithheld": "员工预扣税款",
+  "EmployeeTax": "员工税款",
+  "EmployerDeductions": "雇主扣款",
+  "EmployerContributions/EmployerTax": "雇主缴款 / 雇主税款",
+  "GrossEarnings": "总收入",
+  "Taxes": "税款",
+  "Post-TaxDeductions/Contributions": "税后扣款 / 缴款",
+  "CheckAmount": "支票金额",
+  "TotalHoursWorked": "总工作小时数"
   
 }

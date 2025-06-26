@@ -892,5 +892,16 @@
   "Dependent": "आश्रित",
   "InsuranceCompany": "बीमा कंपनी",
   "EnterDependent": "निर्भरता दर्ज करें",
-  "Japanese": "जापानी"
+  "Japanese": "जापानी",
+  "OtherEmployerContribution": "अन्य (नियोक्ता योगदान)",
+  "EmployeeGrossEarnings": "कर्मचारी की कुल आय",
+  "EmployeeTaxesWithheld": "कर्मचारी से रोके गए कर",
+  "EmployeeTax": "कर्मचारी कर",
+  "EmployerDeductions": "नियोक्ता कटौतियाँ",
+  "EmployerContributions/EmployerTax": "नियोक्ता योगदान / नियोक्ता कर",
+  "GrossEarnings": "कुल आय",
+  "Taxes": "कर",
+  "Post-TaxDeductions/Contributions": "कर के बाद कटौतियाँ / योगदान",
+  "CheckAmount": "चेक राशि",
+  "TotalHoursWorked": "कुल कार्य घंटे"
 }

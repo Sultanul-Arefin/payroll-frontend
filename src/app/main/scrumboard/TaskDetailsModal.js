@@ -259,19 +259,19 @@ export default function TaskDetailsModal({
   const stausArray = [
     {
       value: 0,
-      name: "Backlog",
+      name: t("Backlog"),
     },
     {
       value: 1,
-      name: "Completed",
+      name: t("Completed"),
     },
     {
       value: 2,
-      name: "In Progress",
+      name: t("InProgress"),
     },
     {
       value: 3,
-      name: "Cancelled",
+      name: t("Cancelled"),
     },
   ];
   //status management

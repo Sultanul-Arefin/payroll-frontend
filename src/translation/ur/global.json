@@ -893,5 +893,16 @@
   "Dependent": "منتقل ہونے والا",
   "InsuranceCompany": "انشورنس کمپنی",
   "EnterDependent": "درمحتاج داخل کریں",
-  "Japanese": "جاپانی"
+  "Japanese": "جاپانی",
+  "OtherEmployerContribution": "دیگر (آجر کی شراکت)",
+  "EmployeeGrossEarnings": "ملازم کی مجموعی آمدنی",
+  "EmployeeTaxesWithheld": "ملازم سے روکی گئی ٹیکسز",
+  "EmployeeTax": "ملازم کا ٹیکس",
+  "EmployerDeductions": "آجر کی کٹوتیاں",
+  "EmployerContributions/EmployerTax": "آجر کی شراکتیں / آجر کا ٹیکس",
+  "GrossEarnings": "مجموعی آمدنی",
+  "Taxes": "ٹیکسز",
+  "Post-TaxDeductions/Contributions": "ٹیکس کے بعد کٹوتیاں / شراکتیں",
+  "CheckAmount": "چیک کی رقم",
+  "TotalHoursWorked": "کل کام کے گھنٹے"
 }

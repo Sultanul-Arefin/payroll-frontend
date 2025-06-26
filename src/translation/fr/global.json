@@ -892,6 +892,17 @@
   "Dependent": "Personne à charge",
   "InsuranceCompany": "Compagnie d'assurance",
   "EnterDependent": "Saisissez la personne à charge",
-  "Japanese": "Japonais"
+  "Japanese": "Japonais",
+  "OtherEmployerContribution": "Autre (Contribution de l'employeur)",
+  "EmployeeGrossEarnings": "Gains bruts de l'employé",
+  "EmployeeTaxesWithheld": "Impôts retenus de l'employé",
+  "EmployeeTax": "Impôt de l'employé",
+  "EmployerDeductions": "Déductions de l'employeur",
+  "EmployerContributions/EmployerTax": "Contributions / Impôts de l'employeur",
+  "GrossEarnings": "Gains bruts",
+  "Taxes": "Impôts",
+  "Post-TaxDeductions/Contributions": "Déductions / Contributions après impôt",
+  "CheckAmount": "Montant du chèque",
+  "TotalHoursWorked": "Nombre total d'heures travaillées"
 
 }
