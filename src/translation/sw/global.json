@@ -891,6 +891,17 @@
   "Dependent": "Underhållsberoende",
   "InsuranceCompany": "Försäkringsbolag",
   "EnterDependent": "Ange beroende",
-  "Japanese": "Japanska"
+  "Japanese": "Japanska",
+  "OtherEmployerContribution": "Annan (arbetsgivarbidrag)",
+  "EmployeeGrossEarnings": "Anställds bruttolön",
+  "EmployeeTaxesWithheld": "Anställds innehållna skatter",
+  "EmployeeTax": "Anställd skatt",
+  "EmployerDeductions": "Arbetsgivaravdrag",
+  "EmployerContributions/EmployerTax": "Arbetsgivarbidrag / arbetsgivaravgift",
+  "GrossEarnings": "Bruttolön",
+  "Taxes": "Skatter",
+  "Post-TaxDeductions/Contributions": "Avdrag / bidrag efter skatt",
+  "CheckAmount": "Checkbelopp",
+  "TotalHoursWorked": "Totala arbetade timmar"
   
 }

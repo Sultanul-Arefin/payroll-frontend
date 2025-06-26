@@ -879,7 +879,6 @@
   "EmployeePayslip(USA)": "Employee Payslip (USA)",
   "ValueMustBeGreaterThanZero": "Value Must Be Greater Than Zero",
   "EmployeePayslipJapanese":"Employee Payslip (Japanese)",
-  "OtherEmployeeContribution": "Other (Employee Contribution)",
   "Item" : "Item",
   "SickLeaveBalance" : "Sick Leave Balance",
   "WorkingDay" : "Number of Working Days",
@@ -892,7 +891,18 @@
   "Dependent" : "Dependent",
   "InsuranceCompany" : "InsuranceCompany",
   "EnterDependent" : "Enter Dependent",
-  "Japanese" : "Japanese"
+  "Japanese" : "Japanese",
+  "OtherEmployerContribution": "Other (Employer Contribution)",
+  "EmployeeGrossEarnings" :"Employee Gross Earnings",
+  "EmployeeTaxesWithheld" : "Employee Taxes Withheld",
+  "EmployeeTax" : "Employee Tax",
+  "EmployerContributions/EmployerTax" : "Employer Contributions / Employer Tax",
+  "GrossEarnings" : "Gross Earnings",
+  "Taxes" : "Taxes",
+  "Post-TaxDeductions/Contributions" : "Post-TaxDeductions / Contributions",
+  "CheckAmount" : "Check Amount",
+  "TotalHoursWorked" : "Total Hours Worked"
+  
   
   
 }

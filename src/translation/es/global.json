@@ -892,5 +892,16 @@
   "Dependent": "Dependiente",
   "InsuranceCompany": "Compañía de seguros",
   "EnterDependent": "Ingrese dependiente",
-  "Japanese": "Japonés"
+  "Japanese": "Japonés",
+  "OtherEmployerContribution": "Otra (Contribución del Empleador)",
+  "EmployeeGrossEarnings": "Ingresos Brutos del Empleado",
+  "EmployeeTaxesWithheld": "Impuestos Retenidos al Empleado",
+  "EmployeeTax": "Impuesto del Empleado",
+  "EmployerDeductions": "Deducciones del Empleador",
+  "EmployerContributions/EmployerTax": "Contribuciones / Impuestos del Empleador",
+  "GrossEarnings": "Ingresos Brutos",
+  "Taxes": "Impuestos",
+  "Post-TaxDeductions/Contributions": "Deducciones / Contribuciones Después de Impuestos",
+  "CheckAmount": "Importe del Cheque",
+  "TotalHoursWorked": "Total de Horas Trabajadas"
 }

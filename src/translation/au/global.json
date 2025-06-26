@@ -892,7 +892,18 @@
   "Dependent": "Dependent",
   "InsuranceCompany": "Insurance Company",
   "EnterDependent": "Enter dependent’s name",
-  "Japanese": "Japanese"
+  "Japanese": "Japanese",
+  "OtherEmployerContribution": "Other (Employer Contribution)",
+  "EmployeeGrossEarnings": "Employee Gross Earnings",
+  "EmployeeTaxesWithheld": "Employee Taxes Withheld",
+  "EmployeeTax": "Employee Tax",
+  "EmployerDeductions": "Employer Deductions",
+  "EmployerContributions/EmployerTax": "Employer Contributions / Employer Tax",
+  "GrossEarnings": "Gross Earnings",
+  "Taxes": "Taxes",
+  "Post-TaxDeductions/Contributions": "Post-Tax Deductions / Contributions",
+  "CheckAmount": "Cheque Amount",
+  "TotalHoursWorked": "Total Hours Worked"
   
   
   

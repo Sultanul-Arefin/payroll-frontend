@@ -891,6 +891,17 @@
   "Dependent": "扶養家族",
   "InsuranceCompany": "保険会社",
   "EnterDependent": "扶養家族を入力してください",
-  "Japanese": "日本語"
+  "Japanese": "日本語",
+  "OtherEmployerContribution": "その他（雇用主の拠出金）",
+  "EmployeeGrossEarnings": "従業員の総支給額",
+  "EmployeeTaxesWithheld": "従業員の源泉徴収税",
+  "EmployeeTax": "従業員税",
+  "EmployerDeductions": "雇用主の控除",
+  "EmployerContributions/EmployerTax": "雇用主の拠出金 / 雇用主税",
+  "GrossEarnings": "総支給額",
+  "Taxes": "税金",
+  "Post-TaxDeductions/Contributions": "税引後の控除 / 拠出金",
+  "CheckAmount": "小切手金額",
+  "TotalHoursWorked": "総労働時間"
 
 }

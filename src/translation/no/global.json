@@ -892,5 +892,16 @@
   "Dependent": "Forsørget",
   "InsuranceCompany": "Forsikringsselskap",
   "EnterDependent": "Skriv inn avhengig",
-  "Japanese": "Japansk"
+  "Japanese": "Japansk",
+  "OtherEmployerContribution": "Annet (arbeidsgiverbidrag)",
+  "EmployeeGrossEarnings": "Ansattes bruttoinntekt",
+  "EmployeeTaxesWithheld": "Ansattes tilbakeholdte skatter",
+  "EmployeeTax": "Ansatt skatt",
+  "EmployerDeductions": "Arbeidsgiverfradrag",
+  "EmployerContributions/EmployerTax": "Arbeidsgiverbidrag / arbeidsgiverskatt",
+  "GrossEarnings": "Bruttoinntekt",
+  "Taxes": "Skatter",
+  "Post-TaxDeductions/Contributions": "Fradrag / bidrag etter skatt",
+  "CheckAmount": "Sjekkbeløp",
+  "TotalHoursWorked": "Totale arbeidstimer"
 }

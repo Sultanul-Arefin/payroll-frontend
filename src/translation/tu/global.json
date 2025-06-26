@@ -893,7 +893,18 @@
   "Dependent": "Bakmakla Yükümlü",
   "InsuranceCompany": "Sigorta Şirketi",
   "EnterDependent": "Bakmakla yükümlü kişiyi girin",
-  "Japanese": "Japonca"
+  "Japanese": "Japonca",
+  "OtherEmployerContribution": "Diğer (İşveren Katkısı)",
+  "EmployeeGrossEarnings": "Çalışanın Brüt Kazancı",
+  "EmployeeTaxesWithheld": "Çalışandan Kesilen Vergiler",
+  "EmployeeTax": "Çalışan Vergisi",
+  "EmployerDeductions": "İşveren Kesintileri",
+  "EmployerContributions/EmployerTax": "İşveren Katkıları / İşveren Vergisi",
+  "GrossEarnings": "Brüt Kazanç",
+  "Taxes": "Vergiler",
+  "Post-TaxDeductions/Contributions": "Vergi Sonrası Kesintiler / Katkılar",
+  "CheckAmount": "Çek Tutarı",
+  "TotalHoursWorked": "Toplam Çalışma Saatleri"
 
 
 }

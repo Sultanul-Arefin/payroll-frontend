@@ -893,6 +893,17 @@
   "Dependent": "المُعال",
   "InsuranceCompany": "شركة التأمين",
   "EnterDependent": "أدخل المعال",
-  "Japanese": "ياباني"
+  "Japanese": "ياباني",
+  "OtherEmployerContribution": "أخرى (مساهمة صاحب العمل)",
+  "EmployeeGrossEarnings": "الأرباح الإجمالية للموظف",
+  "EmployeeTaxesWithheld": "الضرائب المحتجزة من الموظف",
+  "EmployeeTax": "ضريبة الموظف",
+  "EmployerDeductions": "استقطاعات صاحب العمل",
+  "EmployerContributions/EmployerTax": "مساهمات صاحب العمل / ضريبة صاحب العمل",
+  "GrossEarnings": "الأرباح الإجمالية",
+  "Taxes": "الضرائب",
+  "Post-TaxDeductions/Contributions": "الاستقطاعات / المساهمات بعد الضريبة",
+  "CheckAmount": "قيمة الشيك",
+  "TotalHoursWorked": "إجمالي ساعات العمل"
   
 }
