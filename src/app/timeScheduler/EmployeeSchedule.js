@@ -26,7 +26,7 @@ export default function EmployeeSchedule() {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(15);
   const [cursor, setCursor] = useState("");
-  const employeeUrl = `${process.env.REACT_APP_API_ROOT}/user?is_activated=1&rows=${perPage}&cursor=${cursor}`;
+  const employeeUrl = `${process.env.REACT_APP_API_ROOT}/user?is_staff_panel_given=1&is_activated=1&rows=${perPage}&cursor=${cursor}`;
 
   // fetching employee here
   useEffect(() => {

@@ -1,8 +1,8 @@
 import { Button } from "@mui/material";
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useContext, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { AuthContext } from "../context/AuthProvider";
 
 const daysOfWeek = [
   { key: "sunday_off", label: "Sunday" },
@@ -15,7 +15,7 @@ const daysOfWeek = [
 ];
 
 export default function CompanyScheduler() {
-  const { id } = useParams();
+  const { companyInfo } = useContext(AuthContext);
   const accessToken = localStorage.getItem("accessToken");
   const [getLoading, setGetLoading] = useState(false);
   const [updateLoader, setUpdateLoader] = useState(false);
@@ -23,7 +23,7 @@ export default function CompanyScheduler() {
 
   const companySchedulerUrl = `${
     process.env.REACT_APP_API_ROOT
-  }/company_schedule/${id}`;
+  }/company_schedule/${companyInfo?.company_id}`;
 
   useEffect(() => {
     const fetchSchedules = async () => {
