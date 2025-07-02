@@ -1050,6 +1050,14 @@ export default function Payslip() {
                           </Link>
                         )}
 
+                        {p.employee_payslip_type === 11 && (
+                          <Link to={`/payroll/spanish-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
                             <Button
