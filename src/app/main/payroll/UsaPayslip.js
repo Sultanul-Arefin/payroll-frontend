@@ -132,6 +132,12 @@ export default function UsaPayslip() {
                       {t("EmployeeTax")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
+                    {t("Base")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
+                      {t("Rate")}
+                    </td>
+                    <td className="p-[8px] border border-gray-200 font-medium text-white">
                      {t("Current")}
                     </td>
                     <td className="p-[8px] border border-gray-200 font-medium text-white">
@@ -145,6 +151,12 @@ export default function UsaPayslip() {
                       <tr key={index} className="bg-white">
                         <td className="p-[8px] border border-gray-200">
                           {data?.pay_details}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.base_amount_or_hours}
+                        </td>
+                        <td className="p-[8px] border border-gray-200 text-right">
+                          {data?.rate}
                         </td>
                         <td className="p-[8px] border border-gray-200 text-right">
                           {data?.amount}

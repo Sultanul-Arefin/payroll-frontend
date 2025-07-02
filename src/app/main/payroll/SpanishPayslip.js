@@ -6,7 +6,7 @@ import Loader from "src/components/Loader";
 import { useTranslation } from "react-i18next";
 import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 
-export default function UsPayslip() {
+export default function SpanishPayslip() {
   const { t } = useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
@@ -22,7 +22,7 @@ export default function UsPayslip() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `${process.env.REACT_APP_API_ROOT}/preview-usa-payslip/${id}`,
+          `${process.env.REACT_APP_API_ROOT}/preview-spain-payslip/${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
@@ -53,7 +53,7 @@ export default function UsPayslip() {
       ) : (
         <div ref={componentRef} className="mx-12 md:mx-24">
           <p className="text-xl font-bold dark:text-white">
-            {t("EmployeePayslip(USA)")}
+            {t("EmployeePayslip(SPANISH)")}
           </p>
           <PayslipInformation viewsData={viewsData} />
           <table className="mt-24 min-w-full bg-white">
