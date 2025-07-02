@@ -6,7 +6,7 @@ import PrivateRoute from 'src/routes/PrivateRoutes';
 import ViewPayslip from '../payroll/ViewPayslip';
 import FrenchPayslip from '../payroll/FrenchPayslip';
 import UkPayslip from '../payroll/UkPayslip';
-import UsPayslip from '../payroll/UsPayslip';
+import UsPayslip from '../payroll/SpanishPayslip';
 import IndianPayslip from '../payroll/IndianPayslip';
 import GermanPayslip from '../payroll/GermanPayslip';
 import AfricanPayslip from '../payroll/AfricanPayslip';
