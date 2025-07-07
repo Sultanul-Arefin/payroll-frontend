@@ -903,7 +903,18 @@
   "Taxes": "Impostos",
   "Post-TaxDeductions/Contributions": "Deduções / Contribuições Após Impostos",
   "CheckAmount": "Valor do Cheque",
-  "TotalHoursWorked": "Total de Horas Trabalhadas"
+  "TotalHoursWorked": "Total de Horas Trabalhadas",
+  "Accrued": "Acumulado",
+  "SocialSecurityBase": "Base da Previdência Social",
+  "IncomeTaxBase(IRPFBase)": "Base do Imposto de Renda (Base IRPF)",
+  "TotalAccrued": "Total Acumulado",
+  "CompanySeal": "Selo da Empresa",
+  "Employee’sSignature": "Assinatura do Funcionário",
+  "CompanyTotalContribution": "Contribuição Total da Empresa",
+  "LeaveBalanceSummary": "Resumo do Saldo de Férias",
+  "Entitlement": "Direito",
+  "Remaining": "Restante",
+  "EmployeePayslip(SPANISH)": "Contra-Cheque do Funcionário (ESPANHOL)"
   
   
 

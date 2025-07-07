@@ -904,5 +904,16 @@
   "Taxes": "ٹیکسز",
   "Post-TaxDeductions/Contributions": "ٹیکس کے بعد کٹوتیاں / شراکتیں",
   "CheckAmount": "چیک کی رقم",
-  "TotalHoursWorked": "کل کام کے گھنٹے"
+  "TotalHoursWorked": "کل کام کے گھنٹے",
+  "Accrued": "جمع شدہ",
+  "SocialSecurityBase": "سوشل سیکیورٹی بنیاد",
+  "IncomeTaxBase(IRPFBase)": "آمدنی ٹیکس کی بنیاد (IRPF بنیاد)",
+  "TotalAccrued": "کل جمع شدہ",
+  "CompanySeal": "کمپنی کا مہر",
+  "Employee’sSignature": "ملازم کے دستخط",
+  "CompanyTotalContribution": "کمپنی کی کل شراکت",
+  "LeaveBalanceSummary": "چھٹیوں کا بیلنس خلاصہ",
+  "Entitlement": "حق",
+  "Remaining": "باقی",
+  "EmployeePayslip(SPANISH)": "ملازم کی تنخواہ کی رسید (ہسپانوی)"
 }

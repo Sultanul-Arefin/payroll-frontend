@@ -903,6 +903,17 @@
       "Taxes": "Tasse",
       "Post-TaxDeductions/Contributions": "Detrazioni / Contributi post-imposta",
       "CheckAmount": "Importo dell'assegno",
-      "TotalHoursWorked": "Ore totali lavorate"
+      "TotalHoursWorked": "Ore totali lavorate",
+      "Accrued": "Accumulato",
+      "SocialSecurityBase": "Base della Previdenza Sociale",
+      "IncomeTaxBase(IRPFBase)": "Base dell'Imposta sul Reddito (Base IRPF)",
+      "TotalAccrued": "Totale Accumulato",
+      "CompanySeal": "Timbro Aziendale",
+      "Employee’sSignature": "Firma del Dipendente",
+      "CompanyTotalContribution": "Contributo Totale dell'Azienda",
+      "LeaveBalanceSummary": "Riepilogo del Saldo Ferie",
+      "Entitlement": "Diritto",
+      "Remaining": "Rimanente",
+      "EmployeePayslip(SPANISH)": "Busta Paga del Dipendente (SPAGNOLO)"
 
 }

@@ -903,6 +903,17 @@
   "Taxes": "Impôts",
   "Post-TaxDeductions/Contributions": "Déductions / Contributions après impôt",
   "CheckAmount": "Montant du chèque",
-  "TotalHoursWorked": "Nombre total d'heures travaillées"
+  "TotalHoursWorked": "Nombre total d'heures travaillées",
+  "Accrued": "Cumulé",
+  "SocialSecurityBase": "Base de Sécurité Sociale",
+  "IncomeTaxBase(IRPFBase)": "Base de l’Impôt sur le Revenu (Base IRPF)",
+  "TotalAccrued": "Total Cumulé",
+  "CompanySeal": "Cachet de l’Entreprise",
+  "Employee’sSignature": "Signature de l’Employé",
+  "CompanyTotalContribution": "Contribution Totale de l’Entreprise",
+  "LeaveBalanceSummary": "Résumé du Solde de Congés",
+  "Entitlement": "Droit",
+  "Remaining": "Restant",
+  "EmployeePayslip(SPANISH)": "Bulletin de Paie de l’Employé (ESPAGNOL)"
 
 }

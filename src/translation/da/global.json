@@ -901,7 +901,18 @@
   "Taxes": "Skatter",
   "Post-TaxDeductions/Contributions": "Fradrag / bidrag efter skat",
   "CheckAmount": "Lønseddel beløb",
-  "TotalHoursWorked": "Samlet arbejdstimer"
+  "TotalHoursWorked": "Samlet arbejdstimer",
+  "Accrued": "Optjent",
+  "SocialSecurityBase": "Socialsikringsgrundlag",
+  "IncomeTaxBase(IRPFBase)": "Indkomstskattegrundlag (IRPF Grundlag)",
+  "TotalAccrued": "Samlet Optjent",
+  "CompanySeal": "Firmaets Segl",
+  "Employee’sSignature": "Medarbejderens Underskrift",
+  "CompanyTotalContribution": "Firmaets Samlede Bidrag",
+  "LeaveBalanceSummary": "Oversigt over Ferieafregning",
+  "Entitlement": "Ret",
+  "Remaining": "Resterende",
+  "EmployeePayslip(SPANISH)": "Medarbejderens Lønseddel (SPANSK)"
   
  
 

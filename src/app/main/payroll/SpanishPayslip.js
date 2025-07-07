@@ -56,274 +56,186 @@ export default function SpanishPayslip() {
             {t("EmployeePayslip(SPANISH)")}
           </p>
           <PayslipInformation viewsData={viewsData} />
-          <table className="mt-24 min-w-full bg-white">
-            <thead className="bg-navy">
-              <tr>
-                <td className="text-white p-6 text-center" colSpan={6}>
-                  {t("LeaveBalance")}
-                </td>
-              </tr>
-            </thead>
-            <tbody>
-              <tr className="border-b-2">
-                <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                  {t("SickLeave")}
-                </td>
-                <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                  {t("Taken")}
-                </td>
-                <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                  {t("Balance")}
-                </td>
-                <td className="border-l-1 border-t-1 p-6 bg-navy text-white text-center">
-                  {t("AnnualLeave")}
-                </td>
-                <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
-                  {t("Taken")}
-                </td>
-                <td className="border-x-1 border-t-1 p-6 bg-navy text-white text-center">
-                  {t("Balance")}
-                </td>
-              </tr>
-              <tr className="border-b-2">
-                <td className="border-l-2 p-6 text-center">
-                  {viewsData?.payslip_info?.annual_leave?.sick_leave_quota}
-                </td>
-                <td className="border-l-2 p-6 text-center">
-                  {viewsData?.payslip_info?.annual_leave?.sick_leave_taken}
-                </td>
-                <td className="border-l-2 p-6 text-center">
-                  {viewsData?.payslip_info?.annual_leave?.remaining_sick_leave}
-                </td>
-                <td className="border-l-2 p-6 text-center">
-                  {viewsData?.payslip_info?.annual_leave?.annual_leave_quota}
-                </td>
-                <td className="border-x-2 p-6 text-center">
-                  {viewsData?.payslip_info?.annual_leave?.annual_leave_taken}
-                </td>
-                <td className="border-x-2 p-6 text-center">
-                  {
-                    viewsData?.payslip_info?.annual_leave
-                      ?.remaining_annual_leave
-                  }
-                </td>
-              </tr>
-            </tbody>
-          </table>
 
-          <div className="flex gap-16">
-            <table className="mt-24 w-1/2 h-fit bg-white">
-              <thead className="bg-navy">
-                <tr>
-                  <td className="text-white p-6 text-center">{t("Type")}</td>
-                  <td className="text-white p-6 text-center">{t("Units")}</td>
-                  <td className="text-white p-6 text-center">{t("Rate")}</td>
-                  <td className="text-white p-6 text-center">{t("Earning")}</td>
-                </tr>
-              </thead>
-              <tbody>
-                {viewsData?.payslip_info?.items_details?.payslip_details?.map(
-                  (data, index) => (
-                    <tr key={index} className="border-b-2">
-                      <td className="border-l-2 p-6 text-center">
-                        {data?.pay_details}
-                      </td>
-                      <td className="border-l-2 p-6 text-center">
-                        {data?.base_amount_or_hours}
-                      </td>
-                      <td className="border-l-2 p-6 text-center">
-                        {data?.rate}
-                      </td>
-                      <td className="border-x-2 p-6 text-center">
-                        {data?.amount}
-                      </td>
+          <div className="p-12">
+              {/* Main Salary Breakdown Table */}
+              <table className="w-full border border-gray-800 text-sm mb-12">
+                <thead className="bg-gray-200">
+                  <tr>
+                    <th className="border p-2">{t("Type")}</th>
+                    <th className="border p-2">{t("Base")}</th>
+                    <th className="border p-2">{t("Rate")}</th>
+                    <th className="border p-2">{t("Accrued")}</th>
+                    <th className="border p-2">{t("Deductions")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {viewsData?.payslip_info?.items_details?.payslip_details?.map((data, index) => (
+                    <tr key={index}>
+                      <td className="border p-2">{data?.pay_details}</td>
+                      <td className="border p-2">{data?.base_amount_or_hours}</td>
+                      <td className="border p-2">{data?.rate}</td>
+                      <td className="border p-2">{data?.amount}</td>
+                      <td className="border p-2"> </td>
                     </tr>
-                  )
-                )}
+                  ))}
 
-                <tr className="border-b-2">
-                  <td className="border-l-2 p-6 text-center">{t("Total")}</td>
-                  <td className="border-l-2 p-6 text-center"></td>
-                  <td className="border-l-2 p-6 text-center"></td>
-                  <td className="border-x-2 p-6 text-center">
-                    {viewsData?.payslip_info?.total_gross_pay}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-            <table className="mt-24 w-1/2 h-fit bg-white">
-              <thead className="bg-navy">
-                <tr>
-                  <td className="text-white p-6 text-center">
-                    {t("Deductions")}
-                  </td>
-                  <td className="text-white p-6 text-center">{t("Units")}</td>
-                  <td className="text-white p-6 text-center">{t("Rate")}</td>
-                  <td className="text-white p-6 text-center">
-                    {t("Employee.lan")}
-                  </td>
-                  <td className="text-white p-6 text-center">{t("Rate")}</td>
-                  <td className="text-white p-6 text-center">
-                    {t("Employer")}
-                  </td>
-                </tr>
-              </thead>
-              <tbody>
-                {viewsData?.payslip_info?.income_tax?.filtered_details?.map(
-                  (data, index) => (
-                    <tr key={index} className="border-b-2">
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.pay_details}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.base_amount_or_hours}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.rate}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.amount}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.government_or_company_amount}
-                      </td>
-                      <td className="p-6 border-x-2 text-center"></td>
+                  {viewsData?.payslip_info?.income_tax?.filtered_details?.map((data, index) => (
+                    <tr key={index}>
+                      <td className="border p-2">{data?.pay_details}</td>
+                      <td className="border p-2">{data?.base_amount_or_hours}</td>
+                      <td className="border p-2">{data?.rate}</td>
+                      <td className="border p-2"></td>
+                      <td className="border p-2">{data?.amount}</td>
                     </tr>
-                  )
-                )}
+                  ))}
 
-                {viewsData?.payslip_info?.deduction_details?.deductions?.map(
-                  (data, index) => (
-                    <tr key={index} className="border-b-2">
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.title}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.base}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.employee_rate}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.employee_amount}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.company_rate}
-                      </td>
-                      <td className="p-6 border-x-2 text-center">
-                        {data?.company_amount}
-                      </td>
-                    </tr>
-                  )
-                )}
+                  {viewsData?.payslip_info?.deduction_details?.deductions
+                      ?.filter(data => parseFloat(data?.employee_amount) > 0)
+                      ?.map((data, index) => (
+                        <tr key={`social-${index}`}>
+                          <td className="border p-2">{data?.title}</td>
+                          <td className="border p-2">{data?.base}</td>
+                          <td className="border p-2">{data?.employee_rate}</td>
+                          <td className="border p-2"></td>
+                          <td className="border p-2">{data?.employee_amount}</td>
+                        </tr>
+                  ))}
 
-                {viewsData?.payslip_info?.other_deduction_summary?.deductions?.map(
-                  (data, index) => (
-                    <tr key={index} className="border-b-2">
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.title}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.base}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.employee_rate}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.employee_amount}
-                      </td>
-                      <td className="p-6 border-l-2 text-center">
-                        {data?.company_rate}
-                      </td>
-                      <td className="p-6 border-x-2 text-center">
-                        {data?.company_amount}
-                      </td>
-                    </tr>
-                  )
-                )}
+                  {viewsData?.payslip_info?.other_deduction_summary?.deductions
+                      ?.filter(data => parseFloat(data?.employee_amount) > 0)
+                      ?.map((data, index) => (
+                        <tr key={`other-${index}`}>
+                          <td className="border p-2">{data?.title}</td>
+                          <td className="border p-2">{data?.base}</td>
+                          <td className="border p-2">{data?.employee_rate}</td>
+                          <td className="border p-2"></td>
+                          <td className="border p-2">{data?.employee_amount}</td>
+                        </tr>
+                  ))} 
 
-                <tr className="border-b-2">
-                  <td className="p-6 border-l-2 text-center">{t("Total")}</td>
-                  <td className="p-6 border-l-2 text-center"></td>
-                  <td className="p-6 border-l-2 text-center"></td>
-                  <td className="p-6 border-l-2 text-center">
-                    {viewsData?.payslip_info?.total_deductions?.combined_total}
-                  </td>
-                  <td className="p-6 border-l-2 text-center"></td>
-                  <td className="p-6 border-x-2 text-center">
-                    {
-                      viewsData?.payslip_info?.total_company_deduction
-                        ?.total_company_amount
-                    }
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                    
+                </tbody>
+              </table>
 
-          <div className="flex gap-16">
-            <div className="mt-24 w-1/2">
-              <div className="h-1/2 border border-navy">
-                <h5 className="bg-navy text-white text-center py-2.5">
-                  {t("Warning")}
-                </h5>
-              </div>
-              <div className="h-1/2 border border-navy">
-                <h5 className="bg-navy text-white text-center py-2.5">
-                  {t("MessageAndNotes")}
-                </h5>
-              </div>
-            </div>
-            <table className="mt-24 w-1/2 bg-white">
-              <thead className="bg-navy">
-                <tr>
-                  <td className="text-white p-6 text-center">{t("Summary")}</td>
-                  <td className="text-white p-6 text-center">{t("Current")}</td>
-                  <td className="text-white p-6 text-center">
-                    {t("YearToDate")}
-                  </td>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-b-2">
-                  <td className="p-6 border-l-2 text-center">{t("GrossPAY")}</td>
-                  <td className="p-6 border-x-2 text-center">
-                    {viewsData?.payslip_info?.total_gross_pay}
-                  </td>
-                  <td className="p-6 border-l-2 text-center">
-                    {viewsData?.payslip_info?.summary?.year_to_date?.gross_pay}
-                  </td>
-                </tr>
-                <tr className="border-b-2">
-                  <td className="p-6 border-l-2 text-center">
-                    {t("TaxableGrossPAY")}
-                  </td>
-                  <td className="p-6 border-x-2 text-center">
-                    {viewsData?.payslip_info?.taxable_gross_pay}
-                  </td>
-                  <td className="p-6 border-l-2 text-center">
-                    {
-                      viewsData?.payslip_info?.summary?.year_to_date
-                        ?.taxable_gross
-                    }
-                  </td>
-                </tr>
-                <tr className="border-b-2">
-                  <td className="p-6 border-l-2 text-center">{t("NetPAY")}</td>
-                  <td className="p-6 border-x-2 text-center">
-                    {viewsData?.payslip_info?.total_net_pay}
-                  </td>
-                  <td className="p-6 border-l-2 text-center">
-                    {viewsData?.payslip_info?.summary?.year_to_date?.net_pay}
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div className="flex justify-between p-4 bg-navy text-white">
-            <p>{t("NetPAY")}</p>
-            <p>{viewsData?.payslip_info?.total_net_pay}</p>
-          </div>
+              {/* Summary Section */}
+              <table className="w-full border border-gray-800 text-sm mb-12">
+                <thead className="bg-gray-100">
+                  <tr>
+                    <th className="border p-2">{t("TotalEarnings")}</th>
+                    <th className="border p-2">{t("SocialSecurityBase")}</th>
+                    <th className="border p-2">{t("IncomeTaxBase(IRPFBase)")}</th>
+                    <th className="border p-2">{t("TotalAccrued")}</th>
+                    <th className="border p-2">{t("TotalDeductions")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border p-2">{viewsData?.payslip_info?.total_gross_pay}</td>
+                    <td className="border p-2">{viewsData?.payslip_info?.taxable_gross_pay}</td>
+                    <td className="border p-2">{viewsData?.payslip_info?.taxable_gross_pay}</td>
+                    <td className="border p-2">{viewsData?.payslip_info?.total_gross_pay}</td>
+                    <td className="border p-2">{viewsData?.payslip_info?.total_deductions?.combined_total}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              {/* Footer Info */}
+              <div className="grid grid-cols-2 gap-8 mb-12">
+  <div className="border p-4 text-sm space-y-2">
+    <p><strong>{t("CompanySeal")}:</strong> __________</p>
+    <p><strong>{t("Employee’sSignature")}:</strong> __________</p>
+    <p><strong>{t("Date")}:</strong> __________</p>
+    {/* <p><strong>IBAN:</strong> {viewsData?.user_info?.bank_iban_or_account_no}</p>
+    <p><strong>SWIFT/BIC:</strong> {viewsData?.user_info?.bank_bic_or_swift_code}</p> */}
+  </div>
+  <div className="border p-4 text-sm space-y-2">
+    <p><strong>{t("CompanyTotalContribution")}:</strong> {viewsData?.payslip_info?.total_company_deduction?.total_company_amount}</p>
+    <p><strong>{t("NetPAY")}:</strong> {viewsData?.payslip_info?.total_net_pay}</p>
+  </div>
+</div>
+
+              {/* Employer Social Security Contribution Table */}
+               
+                    
+                  
+              <table className="w-full border border-gray-800 text-sm">
+                <thead className="bg-gray-100">
+                  <th colSpan={6} className="text-center p-3 border-b border-gray-800 font-semibold">
+                      {t("CompanyContribution")}
+                    </th>
+                  <tr>
+                    <th className="border p-2">{t("Type")}</th>
+                    <th className="border p-2">{t("Base")}</th>
+                    <th className="border p-2">{t("Rate")}</th>
+                    <th className="border p-2">{t("Amount")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {viewsData?.payslip_info?.deduction_details?.deductions
+                      ?.filter(data => parseFloat(data?.company_amount) > 0)
+                      ?.map((data, index) => (
+                        <tr key={`social-${index}`}>
+                          <td className="border p-2">{data?.title}</td>
+                          <td className="border p-2">{data?.base}</td>
+                          <td className="border p-2">{data?.company_rate}</td>
+                          <td className="border p-2">{data?.company_amount}</td>
+                        </tr>
+                    ))}
+                    {viewsData?.payslip_info?.other_deduction_summary?.deductions
+                      ?.filter(data => parseFloat(data?.company_amount) > 0)
+                      ?.map((data, index) => (
+                        <tr key={`other-${index}`}>
+                          <td className="border p-2">{data?.title}</td>
+                          <td className="border p-2">{data?.base}</td>
+                          <td className="border p-2">{data?.company_rate}</td>
+                          <td className="border p-2">{data?.company_amount}</td>
+                        </tr>
+                    ))}
+                </tbody>
+              </table> 
+              <table className="mt-24 w-full text-sm border border-gray-800">
+                <thead >
+                  <tr>
+                    <th colSpan={6} className="text-center p-3 border-b border-gray-800 font-semibold">
+                      {t("LeaveBalanceSummary")}
+                    </th>
+                  </tr>
+                  <tr className="text-left bg-gray-200">
+                    <th className="border p-2">{t("LeaveType")}</th>
+                    <th className="border p-2">{t("Entitlement")}</th>
+                    <th className="border p-2">{t("Taken")}</th>
+                    <th className="border p-2">{t("Remaining")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border p-2">{t("SickLeave")}</td>
+                    <td className="border p-2 text-center">
+                      {viewsData?.payslip_info?.annual_leave?.sick_leave_quota ?? "-"}
+                    </td>
+                    <td className="border p-2 text-center">
+                      {viewsData?.payslip_info?.annual_leave?.sick_leave_taken ?? "-"}
+                    </td>
+                    <td className="border p-2 text-center">
+                      {viewsData?.payslip_info?.annual_leave?.remaining_sick_leave ?? "-"}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="border p-2">{t("AnnualLeave")}</td>
+                    <td className="border p-2 text-center">
+                      {viewsData?.payslip_info?.annual_leave?.annual_leave_quota ?? "-"}
+                    </td>
+                    <td className="border p-2 text-center">
+                      {viewsData?.payslip_info?.annual_leave?.annual_leave_taken ?? "-"}
+                    </td>
+                    <td className="border p-2 text-center">
+                      {viewsData?.payslip_info?.annual_leave?.remaining_annual_leave ?? "-"}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>   
         </div>
       )}
       {!loader && (

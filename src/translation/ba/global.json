@@ -904,6 +904,17 @@
   "Taxes": "কর",
   "Post-TaxDeductions/Contributions": "কর পরবর্তী কর্তন / অবদান",
   "CheckAmount": "চেকের পরিমাণ",
-  "TotalHoursWorked": "মোট কাজের ঘণ্টা"
+  "TotalHoursWorked": "মোট কাজের ঘণ্টা",
+  "Accrued": "উপার্জিত",
+  "SocialSecurityBase": "সোশ্যাল সিকিউরিটি ভিত্তি",
+  "IncomeTaxBase(IRPFBase)": "আয়কর ভিত্তি (IRPF ভিত্তি)",
+  "TotalAccrued": "মোট উপার্জিত",
+  "CompanySeal": "কোম্পানির সিল",
+  "Employee’sSignature": "কর্মীর স্বাক্ষর",
+  "CompanyTotalContribution": "কোম্পানির মোট অবদান",
+  "LeaveBalanceSummary": "ছুটির ব্যালেন্স সারাংশ",
+  "Entitlement": "অধিকারপ্রাপ্ত ছুটি",
+  "Remaining": "অবশিষ্ট",
+  "EmployeePayslip(SPANISH)": "কর্মীর পে স্লিপ (স্প্যানিশ)"
   
 }

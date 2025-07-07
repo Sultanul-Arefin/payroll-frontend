@@ -904,7 +904,18 @@
   "Taxes": "Steuern",
   "Post-TaxDeductions/Contributions": "Abzüge / Beiträge nach Steuern",
   "CheckAmount": "Scheckbetrag",
-  "TotalHoursWorked": "Gesamtarbeitsstunden"
+  "TotalHoursWorked": "Gesamtarbeitsstunden",
+  "Accrued": "Angerechnet",
+  "SocialSecurityBase": "Sozialversicherungsbasis",
+  "IncomeTaxBase(IRPFBase)": "Einkommensteuerbasis (IRPF-Basis)",
+  "TotalAccrued": "Gesamtangerechnet",
+  "CompanySeal": "Firmenstempel",
+  "Employee’sSignature": "Unterschrift des Mitarbeiters",
+  "CompanyTotalContribution": "Gesamtbeitrag des Unternehmens",
+  "LeaveBalanceSummary": "Übersicht des Urlaubsstands",
+  "Entitlement": "Anspruch",
+  "Remaining": "Verbleibend",
+  "EmployeePayslip(SPANISH)": "Gehaltsabrechnung des Mitarbeiters (SPANISCH)"
   
   
 }

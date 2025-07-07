@@ -903,7 +903,18 @@
   "Taxes": "Налоги",
   "Post-TaxDeductions/Contributions": "Вычеты / взносы после налогообложения",
   "CheckAmount": "Сумма чека",
-  "TotalHoursWorked": "Общее количество отработанных часов"
+  "TotalHoursWorked": "Общее количество отработанных часов",
+  "Accrued": "Начислено",
+  "SocialSecurityBase": "База социального страхования",
+  "IncomeTaxBase(IRPFBase)": "Налоговая база по доходу (база IRPF)",
+  "TotalAccrued": "Итого начислено",
+  "CompanySeal": "Печать компании",
+  "Employee’sSignature": "Подпись сотрудника",
+  "CompanyTotalContribution": "Общий вклад компании",
+  "LeaveBalanceSummary": "Итоговый баланс отпуска",
+  "Entitlement": "Право",
+  "Remaining": "Остаток",
+  "EmployeePayslip(SPANISH)": "Расчётный лист сотрудника (ИСПАНСКИЙ)"
   
 
 }

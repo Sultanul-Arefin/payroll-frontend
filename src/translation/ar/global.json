@@ -904,6 +904,17 @@
   "Taxes": "الضرائب",
   "Post-TaxDeductions/Contributions": "الاستقطاعات / المساهمات بعد الضريبة",
   "CheckAmount": "قيمة الشيك",
-  "TotalHoursWorked": "إجمالي ساعات العمل"
+  "TotalHoursWorked": "إجمالي ساعات العمل",
+  "Accrued": "المستحق",
+  "SocialSecurityBase": "قاعدة الضمان الاجتماعي",
+  "IncomeTaxBase(IRPFBase)": "قاعدة ضريبة الدخل (قاعدة IRPF)",
+  "TotalAccrued": "إجمالي المستحق",
+  "CompanySeal": "ختم الشركة",
+  "Employee’sSignature": "توقيع الموظف",
+  "CompanyTotalContribution": "إجمالي مساهمة الشركة",
+  "LeaveBalanceSummary": "ملخص رصيد الإجازات",
+  "Entitlement": "الاستحقاق",
+  "Remaining": "المتبقي",
+  "EmployeePayslip(SPANISH)": "قسيمة راتب الموظف (الإسبانية)"
   
 }
