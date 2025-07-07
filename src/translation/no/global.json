@@ -903,5 +903,16 @@
   "Taxes": "Skatter",
   "Post-TaxDeductions/Contributions": "Fradrag / bidrag etter skatt",
   "CheckAmount": "Sjekkbeløp",
-  "TotalHoursWorked": "Totale arbeidstimer"
+  "TotalHoursWorked": "Totale arbeidstimer",
+  "Accrued": "Påløpt",
+  "SocialSecurityBase": "Folketrygdbase",
+  "IncomeTaxBase(IRPFBase)": "Inntektsskattbase (IRPF-base)",
+  "TotalAccrued": "Totalt Påløpt",
+  "CompanySeal": "Firmaets Segl",
+  "Employee’sSignature": "Ansattes Signatur",
+  "CompanyTotalContribution": "Firmaets Totale Bidrag",
+  "LeaveBalanceSummary": "Oppsummering av Feriebalanse",
+  "Entitlement": "Rettighet",
+  "Remaining": "Gjenstående",
+  "EmployeePayslip(SPANISH)": "Ansattes Lønnsslipp (SPANSK)"
 }

@@ -904,7 +904,18 @@
   "Taxes": "Vergiler",
   "Post-TaxDeductions/Contributions": "Vergi Sonrası Kesintiler / Katkılar",
   "CheckAmount": "Çek Tutarı",
-  "TotalHoursWorked": "Toplam Çalışma Saatleri"
+  "TotalHoursWorked": "Toplam Çalışma Saatleri",
+   "Accrued": "Tahakkuk Eden",
+  "SocialSecurityBase": "Sosyal Güvenlik Tabanı",
+  "IncomeTaxBase(IRPFBase)": "Gelir Vergisi Tabanı (IRPF Tabanı)",
+  "TotalAccrued": "Toplam Tahakkuk Eden",
+  "CompanySeal": "Şirket Mührü",
+  "Employee’sSignature": "Çalışanın İmzası",
+  "CompanyTotalContribution": "Şirketin Toplam Katkısı",
+  "LeaveBalanceSummary": "İzin Bakiyesi Özeti",
+  "Entitlement": "Hakkı",
+  "Remaining": "Kalan",
+  "EmployeePayslip(SPANISH)": "Çalışan Maaş Bordrosu (İSPANYOLCA)"
 
 
 }

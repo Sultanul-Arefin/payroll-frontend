@@ -904,6 +904,17 @@
   "Taxes": "税款",
   "Post-TaxDeductions/Contributions": "税后扣款 / 缴款",
   "CheckAmount": "支票金额",
-  "TotalHoursWorked": "总工作小时数"
+  "TotalHoursWorked": "总工作小时数",
+  "Accrued": "应计工资",
+  "SocialSecurityBase": "社保基数",
+  "IncomeTaxBase(IRPFBase)": "个人所得税基数（IRPF基数）",
+  "TotalAccrued": "应计总额",
+  "CompanySeal": "公司印章",
+  "Employee’sSignature": "员工签名",
+  "CompanyTotalContribution": "公司总缴费",
+  "LeaveBalanceSummary": "请假余额摘要",
+  "Entitlement": "应得假期",
+  "Remaining": "剩余",
+  "EmployeePayslip(SPANISH)": "员工工资单（西班牙语）"
   
 }

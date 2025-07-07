@@ -902,6 +902,17 @@
   "Taxes": "税金",
   "Post-TaxDeductions/Contributions": "税引後の控除 / 拠出金",
   "CheckAmount": "小切手金額",
-  "TotalHoursWorked": "総労働時間"
+  "TotalHoursWorked": "総労働時間",
+  "Accrued": "未払額",
+  "SocialSecurityBase": "社会保険基礎額",
+  "IncomeTaxBase(IRPFBase)": "所得税基礎額（IRPF基礎額）",
+  "TotalAccrued": "累計未払額",
+  "CompanySeal": "会社の印鑑",
+  "Employee’sSignature": "従業員の署名",
+  "CompanyTotalContribution": "会社の総拠出額",
+  "LeaveBalanceSummary": "休暇残高の概要",
+  "Entitlement": "権利",
+  "Remaining": "残り",
+  "EmployeePayslip(SPANISH)": "従業員の給与明細（スペイン語）"
 
 }

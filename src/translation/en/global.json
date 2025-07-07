@@ -901,8 +901,17 @@
   "Taxes" : "Taxes",
   "Post-TaxDeductions/Contributions" : "Post-TaxDeductions / Contributions",
   "CheckAmount" : "Check Amount",
-  "TotalHoursWorked" : "Total Hours Worked"
-  
-  
-  
+  "TotalHoursWorked" : "Total Hours Worked",
+  "Accrued" : "Accrued",
+  "SocialSecurityBase" : "Social Security Base",
+  "IncomeTaxBase(IRPFBase)" : "Income Tax Base(IRPF Base)",
+  "TotalAccrued" : "Total Accrued",
+  "CompanySeal" : "Company Seal",
+  "Employee’sSignature" : "Employee’s Signature",
+  "CompanyTotalContribution" : "Company Total Contribution",
+  "LeaveBalanceSummary" : "Leave Balance Summary",
+  "Entitlement" : "Entitlement",
+  "Remaining" : "Remaining",
+  "EmployeePayslip(SPANISH)" : "Employee Payslip (SPANISH)"
+   
 }

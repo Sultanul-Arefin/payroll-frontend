@@ -903,5 +903,16 @@
   "Taxes": "कर",
   "Post-TaxDeductions/Contributions": "कर के बाद कटौतियाँ / योगदान",
   "CheckAmount": "चेक राशि",
-  "TotalHoursWorked": "कुल कार्य घंटे"
+  "TotalHoursWorked": "कुल कार्य घंटे",
+  "Accrued": "संचित",
+  "SocialSecurityBase": "सामाजिक सुरक्षा आधार",
+  "IncomeTaxBase(IRPFBase)": "आयकर आधार (IRPF आधार)",
+  "TotalAccrued": "कुल संचित",
+  "CompanySeal": "कंपनी मुहर",
+  "Employee’sSignature": "कर्मचारी का हस्ताक्षर",
+  "CompanyTotalContribution": "कंपनी का कुल योगदान",
+  "LeaveBalanceSummary": "अवकाश शेष सारांश",
+  "Entitlement": "अधिकार",
+  "Remaining": "शेष",
+  "EmployeePayslip(SPANISH)": "कर्मचारी वेतन पर्ची (स्पेनिश)"
 }
