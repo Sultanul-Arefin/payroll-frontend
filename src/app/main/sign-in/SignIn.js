@@ -15,11 +15,12 @@ import { Email, Visibility, VisibilityOff } from "@mui/icons-material";
 function SignInPage() {
   const navigate = useNavigate();
   const [logo, setLogo] = useState("");
-  // omada unayhr staffmatters
+  // omada unayhr staffmatters bookkeeperatwork
   useEffect(() => {
+    // fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=omada`)
+    // fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=unayhr`)
     // fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=staffmatters`)
-      // fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=unayhr`)
-      fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=omada`)
+    fetch(`${process.env.REACT_APP_API_ROOT}/site-settings?domain=bookkeeperatwork`)
       .then((res) => res.json())
       .then((data) => {
         setLogo(data?.data?.data?.logo);
@@ -41,6 +42,7 @@ function SignInPage() {
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
   };
+  
   //handle sign in
   const handleSubmit = (e) => {
     setLoader(true);
@@ -88,7 +90,7 @@ function SignInPage() {
           // Additional API Call
           fetch(`${process.env.REACT_APP_API_ROOT}/permissions/users`, {
             headers: {
-              Authorization: `Bearer ${data.data.token}`, // Use the newly received token
+              Authorization: `Bearer ${data.data.token}`,
             },
           })
             .then((response) => response.json())
@@ -272,13 +274,12 @@ function SignInPage() {
             </p> */}
           </div>
 
-          <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
-            If you need support or have any query, contact us at
-            finbco@gmail.com or skype: bfin.ltd. We will reply you with in 24
-            hours from Sunday to Thursday and with in 48 hours from Friday to
-            Saturday. While getting response from us you can check the FAQ
-            section.
-          </div>
+          {/* <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
+            f you need support or have any query, contact us at finbco@gmail.com
+            or skype: bfin.ltd. We will reply you with in 24 hours from Sunday
+            to Thursday and with in 48 hours from Friday to Saturday. While
+            getting response from us you can check the FAQ section.
+          </div> */}
 
           {/* <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
             If you need support or have any query, contact us at
@@ -294,6 +295,14 @@ function SignInPage() {
             to Friday. While getting response from us you can check the FAQ
             section or use the Support ticket.
           </div> */}
+
+          <div className="mt-24 text-justify text-lg tracking-tight leading-6 text-gray-400">
+            If you need support or have any query, contact us at
+            maria.roca@bookkeepersatwork.net. We will reply you with in 24
+            hours from Sunday to Thursday and with in 48 hours from Friday to
+            Saturday. While getting response from us you can check the FAQ
+            section.
+          </div>
         </div>
       </Box>
     </div>
