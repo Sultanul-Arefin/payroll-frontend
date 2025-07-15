@@ -1519,6 +1519,7 @@ export default function UpdateEmployee() {
                     <MenuItem value={9}>{t("Portuguese")}</MenuItem>
                     <MenuItem value={10}>{t("Japanese")}</MenuItem>
                     <MenuItem value={11}>{t("Spanish")}</MenuItem>
+                    <MenuItem value={12}>{t("Swidish")}</MenuItem>
                   </Select>
                 </FormControl>
 
