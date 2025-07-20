@@ -3,6 +3,7 @@ import { DragDropContext } from "react-beautiful-dnd";
 import RotaHeader from "./PlannerComponents/RotaHeader";
 import RotaGrid from "./PlannerComponents/RotaGrid";
 import ShiftModal from "./PlannerComponents/ShiftModal";
+import DepartmentShiftModal from "./PlannerComponents/DepartmentShiftModal";
 import CalendarPicker from "./PlannerComponents/CalendarPicker";
 import Loader from "src/components/Loader";
 import { format } from "date-fns";
@@ -23,11 +24,18 @@ const PlannerRota = () => {
   const [shiftSummaryData, setShiftSummaryData] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
+  
+  // Regular shift modal
   const [modal, setModal] = useState({
     isOpen: false,
     employee: null,
     date: "",
     shift: null,
+  });
+
+  // Department shift modal
+  const [modalDepartment, setModalDepartment] = useState({
+    isOpen: false,
   });
 
   // Utility functions
@@ -172,12 +180,22 @@ const PlannerRota = () => {
     handleViewChange(viewType);
   };
 
+  // Regular shift modal handlers
   const openModal = (employee, date, shift = null) => {
     setModal({ isOpen: true, employee, date, shift });
   };
 
   const closeModal = () => {
     setModal({ isOpen: false, employee: null, date: "", shift: null });
+  };
+
+  // Department shift modal handlers
+  const openDepartmentModal = () => {
+    setModalDepartment({ isOpen: true });
+  };
+
+  const closeDepartmentModal = () => {
+    setModalDepartment({ isOpen: false });
   };
 
   const onDragEnd = async (result) => {
@@ -240,7 +258,7 @@ const PlannerRota = () => {
 
         if (response.status === 401) {
           // Handle 401 Unauthorized
-          navigate("/sign-in");
+          // navigate("/sign-in"); // Uncomment if you have navigate
         } else {
           const jsonData = await response.json();
           setDepartments(jsonData.data);
@@ -270,6 +288,7 @@ const PlannerRota = () => {
         onViewChange={handleViewChange}
         onDateNavigation={handleDateNavigation}
         onToggleCalendar={() => setShowCalendar(!showCalendar)}
+        onAddDepartmentShift={openDepartmentModal}
         departments={departments}
         setDepartmentId={setDepartmentId}
       />
@@ -307,6 +326,7 @@ const PlannerRota = () => {
         </DragDropContext>
       )}
 
+      {/* Regular Shift Modal */}
       {modal.isOpen && (
         <ShiftModal
           employee={modal.employee}
@@ -316,6 +336,17 @@ const PlannerRota = () => {
           onShiftCreated={closeModal}
           fetchRotaData={fetchRotaData}
           fetchShiftSummaryData={fetchShiftSummaryData}
+        />
+      )}
+
+      {/* Department Shift Modal */}
+      {modalDepartment.isOpen && (
+        <DepartmentShiftModal
+          onClose={closeDepartmentModal}
+          onShiftCreated={closeDepartmentModal}
+          fetchRotaData={fetchRotaData}
+          departments={departments}
+          preselectedDepartmentId={departmentId}
         />
       )}
     </section>

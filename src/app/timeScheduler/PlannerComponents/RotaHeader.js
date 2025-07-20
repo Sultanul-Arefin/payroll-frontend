@@ -3,6 +3,7 @@ import React from "react";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import AddIcon from "@mui/icons-material/Add";
 import { useTranslation } from "react-i18next";
 
 const RotaHeader = ({
@@ -12,6 +13,7 @@ const RotaHeader = ({
   onViewChange,
   onDateNavigation,
   onToggleCalendar,
+  onAddDepartmentShift,
   departments,
   setDepartmentId,
 }) => {
@@ -21,6 +23,15 @@ const RotaHeader = ({
       <div className="flex items-center justify-between mb-[16px]">
         <h1 className="text-2xl font-bold text-gray-900">Rota Planner</h1>
         <div className="flex items-center space-x-[16px]">
+          {/* Add Department Shift Button */}
+          <button
+            onClick={onAddDepartmentShift}
+            className="flex items-center space-x-[8px] px-[16px] py-[8px] bg-navy text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            <AddIcon className="w-[20px] h-[20px]" />
+            <span className="text-sm">Add Shift</span>
+          </button>
+
           {/* Sort Departments  */}
           <select
             defaultValue=""
@@ -40,6 +51,7 @@ const RotaHeader = ({
               </option>
             ))}
           </select>
+          
           {/* View Toggle */}
           <div className="flex bg-gray-100 rounded-lg p-[4px]">
             <button

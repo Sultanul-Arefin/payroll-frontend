@@ -200,7 +200,7 @@ const RotaGrid = ({
                 className={`flex flex-col items-center justify-center h-full transition-colors ${
                   isDragDisabled
                     ? "text-gray-300 cursor-not-allowed"
-                    : "text-gray-400 hover:text-gray-600 cursor-pointer hover:bg-gray-50"
+                    : "text-black hover:text-navy cursor-pointer hover:bg-gray-50"
                 } rounded-lg py-[12px]`}
                 title={isDragDisabled ? "Processing..." : "Click to add shift"}
               >
