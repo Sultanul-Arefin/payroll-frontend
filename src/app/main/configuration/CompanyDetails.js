@@ -24,6 +24,7 @@ export default function CompanyDetails() {
     company_address,
     company_registration_no,
     company_website,
+    employer_identification_number,
     contact_person_email,
     contact_person_name,
     contact_person_phone,
@@ -135,6 +136,10 @@ export default function CompanyDetails() {
               <p>
                 <span className="font-semibold">{t("CompanyEmployeeNo")}:</span>
                 <br /> {government_employee_no}
+              </p>
+              <p>
+                <span className="font-semibold">{t("Employer Identification Number")}:</span>
+                <br /> {employer_identification_number}
               </p>
             </div>
             <Typography variant="h6" className="font-semibold my-24">

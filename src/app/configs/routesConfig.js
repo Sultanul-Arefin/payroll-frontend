@@ -69,6 +69,7 @@ import CompanyScheduler from "../timeScheduler/CompanyScheduler";
 import EmployeeSchedule from "../timeScheduler/EmployeeSchedule";
 import UpdateEmployeeSchedule from "../timeScheduler/UpdateEmployeeSchedule";
 import PlannerRota from "../timeScheduler/PlannerRota";
+import CreateForm from "../main/irsIntrigation/CreateForm";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -607,6 +608,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <ChangePassword />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create_form",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateForm />{" "}
       </PrivateRoute>
     ),
   },

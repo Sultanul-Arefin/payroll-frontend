@@ -30,6 +30,7 @@ export default function UpdateCompany() {
     company_address,
     company_registration_no,
     company_website,
+    employer_identification_number,
     contact_person_email,
     contact_person_name,
     contact_person_phone,
@@ -91,6 +92,7 @@ export default function UpdateCompany() {
     const company_address = form.company_address.value;
     const company_registration_no = form.company_registration_no.value;
     const company_website = form.company_website.value;
+    const employer_identification_number = form.employer_identification_number.value;
     const government_employee_no = form.government_employee_no.value;
     const bank_name = form.bank_name.value;
     const bank_iban_or_account_no = form.bank_iban_or_account_no.value;
@@ -110,6 +112,7 @@ export default function UpdateCompany() {
     formdata.append("company_address", company_address);
     formdata.append("company_registration_no", company_registration_no);
     formdata.append("company_website", company_website);
+    formdata.append("employer_identification_number", employer_identification_number);
     formdata.append("government_employee_no", government_employee_no);
     formdata.append("bank_name", bank_name);
     formdata.append("bank_iban_or_account_no", bank_iban_or_account_no);
@@ -237,6 +240,11 @@ export default function UpdateCompany() {
               name="government_employee_no"
               defaultValue={government_employee_no}
               label={t("CompanyEmployeeNo")}
+            />
+            <TextField
+              name="employer_identification_number"
+              defaultValue={employer_identification_number}
+              label={t("Employer Identification Number")}
             />
           </div>
           <Typography variant="h6" className="font-semibold my-24">

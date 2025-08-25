@@ -76,17 +76,17 @@ export default function HelpCenter() {
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <CallIcon style={{ fontSize: "40px" }} />
           <p>{t("CallUs")}</p>
-          {/* <p>{t("Skype")}: bfin.ltd</p> */}
+          <p>{t("Team")}: bfin.ltd</p>
           <p>+234 803 624 0116</p>
           {/* <p>+123 456 789</p> */}
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <EmailIcon style={{ fontSize: "40px" }} />
           <p>{t("EmailUs")}</p>
-          {/* <p>finbco@gmail.com</p> */}
+          <p>finbco@gmail.com</p>
           {/* <p>support@unayhr.com</p> */}
           {/* <p>support@staffmatters.ng</p> */}
-          <p>maria.roca@bookkeeperatwork.net</p>
+          {/* <p>maria.roca@bookkeeperatwork.net</p> */}
         </div>
         <div className="p-16 flex flex-col justify-center items-center gap-8 shadow bg-white rounded-xl">
           <YouTubeIcon style={{ fontSize: "40px" }} color="error" />

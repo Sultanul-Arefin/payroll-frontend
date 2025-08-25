@@ -7,16 +7,26 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import {
+  Backdrop,
+  Box,
   Button,
+  Fade,
   FormControl,
   FormControlLabel,
+  IconButton,
   InputLabel,
+  List,
+  ListItem,
+  ListItemIcon,
+  ListItemText,
   MenuItem,
+  Modal,
   Popover,
   Radio,
   RadioGroup,
   Select,
   TextField,
+  Typography,
 } from "@mui/material";
 import { toast } from "react-toastify";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
@@ -32,11 +42,31 @@ import Slide from "@mui/material/Slide";
 import { MoonLoader } from "react-spinners";
 import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import { MoreVert } from "@mui/icons-material";
+import ebfinitLogo from "../../../src/images/ebfinit.png";
+import {
+  CheckCircle,
+  Close,
+  Email,
+  MoreVert,
+  PeopleAlt,
+  Phone,
+} from "@mui/icons-material";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
 });
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  borderRadius: 4,
+  boxShadow: 24,
+  p: 4,
+};
 
 export default function Attendance() {
   const { t } = useTranslation();
@@ -50,6 +80,10 @@ export default function Attendance() {
   const accessToken = localStorage.getItem("accessToken");
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
   const navigate = useNavigate();
+  const [openMachineModal, setOpenMachineModal] = React.useState(false);
+  const handleOpenMachineModal = () => setOpenMachineModal(true);
+  const handleCloseMachineModal = () => setOpenMachineModal(false);
+
   const [modalData, setModalData] = useState({});
   const [attendances, setAttendances] = useState([]);
   const [metaData, setMetaData] = useState({});
@@ -520,7 +554,135 @@ export default function Attendance() {
             </div>
             {metaData?.attendance_type_key === 1 ? (
               <div>
-                <p className="font-semibold">{t("Action")}</p>
+                <div className="flex justify-between items-center">
+                  <p className="font-semibold">{t("Action")}</p>
+
+                  {userInfo?.user_role === "ADMIN" && (
+                    <Button
+                      variant="contained"
+                      color="secondary"
+                      size="small"
+                      onClick={handleOpenMachineModal}
+                    >
+                      Machine Attendance
+                    </Button>
+                  )}
+
+                  <Modal
+                    aria-labelledby="transition-modal-title"
+                    aria-describedby="transition-modal-description"
+                    open={openMachineModal}
+                    onClose={handleCloseMachineModal}
+                    closeAfterTransition
+                    slots={{ backdrop: Backdrop }}
+                    slotProps={{
+                      backdrop: {
+                        timeout: 500,
+                      },
+                    }}
+                  >
+                    <Fade in={openMachineModal}>
+                      <Box sx={style}>
+                        {/* Close button positioned absolutely in top right */}
+                        <IconButton
+                          aria-label="close"
+                          onClick={handleCloseMachineModal}
+                          sx={{
+                            position: "absolute",
+                            right: 8,
+                            top: 8,
+                            color: (theme) => theme.palette.grey[500],
+                          }}
+                        >
+                          <Close />
+                        </IconButton>
+
+                        {/* logo here  */}
+                        <div className="flex justify-center mb-8">
+                          <img src={ebfinitLogo} className="h-[60px]" />
+                        </div>
+
+                        <Typography
+                          id="transition-modal-title"
+                          variant="h6"
+                          component="h2"
+                          sx={{ fontWeight: "bold", mb: 2, pr: 4 }}
+                        >
+                          Machine Attendance System
+                        </Typography>
+                        <Typography
+                          id="transition-modal-description"
+                          sx={{ mt: 2 }}
+                        >
+                          Our automated machine attendance system streamlines
+                          your payroll process:
+                        </Typography>
+
+                        <List sx={{ mt: 1, pl: 2 }}>
+                          <ListItem sx={{ px: 0, py: 0.5 }}>
+                            <ListItemIcon sx={{ minWidth: 32 }}>
+                              <CheckCircle color="success" fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText primary="Attendance has two input options, by default manual option to add employee attendance via private dashboard, or machine input option" />
+                          </ListItem>
+                          <ListItem sx={{ px: 0, py: 0.5 }}>
+                            <ListItemIcon sx={{ minWidth: 32 }}>
+                              <CheckCircle color="success" fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText primary="Automatic payslip calculation - no more manual processing" />
+                          </ListItem>
+                          <ListItem sx={{ px: 0, py: 0.5 }}>
+                            <ListItemIcon sx={{ minWidth: 32 }}>
+                              <CheckCircle color="success" fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText primary="Seamless integration with your existing machines" />
+                          </ListItem>
+                          <ListItem sx={{ px: 0, py: 0.5 }}>
+                            <ListItemIcon sx={{ minWidth: 32 }}>
+                              <CheckCircle color="success" fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText primary="Real-time attendance tracking and reporting" />
+                          </ListItem>
+                          <ListItem sx={{ px: 0, py: 0.5 }}>
+                            <ListItemIcon sx={{ minWidth: 32 }}>
+                              <CheckCircle color="success" fontSize="small" />
+                            </ListItemIcon>
+                            <ListItemText primary="Connect Your Machine With Omada Payroll & Enjoy the Benefits of Using It" />
+                          </ListItem>
+                        </List>
+
+                        <Typography
+                          variant="body2"
+                          sx={{ mt: 3, color: "text.secondary" }}
+                        >
+                          Need help with setup or have questions?
+                        </Typography>
+                        <Box
+                          sx={{ mt: 1, display: "flex", alignItems: "center" }}
+                        >
+                          <PeopleAlt sx={{ mr: 1, color: "primary.main" }} />
+                          <Typography variant="body2">
+                            Team: bfin.ltd
+                          </Typography>
+                        </Box>
+                        <Box
+                          sx={{ mt: 1, display: "flex", alignItems: "center" }}
+                        >
+                          <Email sx={{ mr: 1, color: "primary.main" }} />
+                          <Typography variant="body2">
+                            Email: finbco@gmail.com
+                          </Typography>
+                        </Box>
+                        <Box sx={{ display: "flex", alignItems: "center" }}>
+                          <Phone sx={{ mr: 1, color: "primary.main" }} />
+                          <Typography variant="body2">
+                            Help line: +234 803 624 0116
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </Fade>
+                  </Modal>
+                </div>
                 <form
                   onSubmit={
                     userInfo?.user_role === "ADMIN"
