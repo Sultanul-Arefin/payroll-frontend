@@ -259,7 +259,7 @@ export default function CreateForm() {
 
       // Replace 'YOUR_ENDPOINT_HERE' with your actual endpoint URL
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/generate`,
+        `${process.env.REACT_APP_API_ROOT}/irs/form941/create`,
         {
           method: "POST",
           headers: {
