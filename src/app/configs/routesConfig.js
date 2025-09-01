@@ -70,6 +70,8 @@ import EmployeeSchedule from "../timeScheduler/EmployeeSchedule";
 import UpdateEmployeeSchedule from "../timeScheduler/UpdateEmployeeSchedule";
 import PlannerRota from "../timeScheduler/PlannerRota";
 import CreateForm from "../main/irsIntrigation/CreateForm";
+import ValidateForm from "../main/irsIntrigation/ValidateForm";
+import UpdateForm from "../main/irsIntrigation/UpdateForm";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -617,6 +619,24 @@ const routes = [
       <PrivateRoute>
         {" "}
         <CreateForm />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/validate_form",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ValidateForm />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/update_form/:id",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <UpdateForm />{" "}
       </PrivateRoute>
     ),
   },

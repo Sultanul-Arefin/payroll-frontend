@@ -256,10 +256,8 @@ export default function CreateForm() {
 
     try {
       const payload = generatePayload();
-
-      // Replace 'YOUR_ENDPOINT_HERE' with your actual endpoint URL
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/generat`,
+        `${process.env.REACT_APP_API_ROOT}/irs/form941/create`,
         {
           method: "POST",
           headers: {
@@ -382,7 +380,6 @@ export default function CreateForm() {
   return (
     <Box
       sx={{
-        maxWidth: 1200,
         mx: "auto",
         p: 4,
         backgroundColor: "#fff",
