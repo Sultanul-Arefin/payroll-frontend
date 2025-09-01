@@ -37,12 +37,19 @@ const RotaGrid = ({
     const dateStr = formatDate(date);
     const dateObj = employee.dates.find((d) => d[dateStr]);
     if (!dateObj || !dateObj[dateStr])
-      return { shifts: [], isHoliday: false, isLeave: false };
+      return { shifts: [], isHoliday: false, isLeave: false, leaveType: null };
+
+    const dateData = dateObj[dateStr];
+    
+    // Handle both boolean and string values for is_leave
+    const isLeave = dateData.is_leave && dateData.is_leave !== false;
+    const leaveType = typeof dateData.is_leave === 'string' ? dateData.is_leave : null;
 
     return {
-      shifts: dateObj[dateStr].shifts || [],
-      isHoliday: dateObj[dateStr].is_holiday === 1,
-      isLeave: dateObj[dateStr].is_leave === 1,
+      shifts: dateData.shifts || [],
+      isHoliday: dateData.is_holiday === 1,
+      isLeave: isLeave,
+      leaveType: leaveType,
     };
   };
 
@@ -66,7 +73,8 @@ const RotaGrid = ({
     dateStr,
     shifts,
     isHoliday,
-    isLeave
+    isLeave,
+    leaveType
   ) => {
     if (isHoliday) {
       return (
@@ -81,7 +89,9 @@ const RotaGrid = ({
       return (
         <div className="flex flex-col items-center justify-center h-full text-blue-500 font-semibold">
           <FlightIcon className="h-[36px] w-[36px]" />
-          <p>Leave</p>
+          <p className="text-center text-xs">
+            {leaveType || "Leave"}
+          </p>
         </div>
       );
     }
@@ -313,7 +323,7 @@ const RotaGrid = ({
                 </td>
                 {dates.map((date) => {
                   const dateStr = formatDate(date);
-                  const { shifts, isHoliday, isLeave } =
+                  const { shifts, isHoliday, isLeave, leaveType } =
                     getShiftsForEmployeeAndDate(employee, date);
 
                   return (
@@ -329,7 +339,8 @@ const RotaGrid = ({
                         dateStr,
                         shifts,
                         isHoliday,
-                        isLeave
+                        isLeave,
+                        leaveType
                       )}
                     </td>
                   );

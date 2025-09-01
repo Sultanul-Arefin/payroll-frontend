@@ -13,6 +13,9 @@ import {
   CircularProgress,
   Typography,
   Stack,
+  Modal,
+  Box,
+  TextField,
 } from "@mui/material";
 import Loader from "../../../components/Loader";
 
@@ -20,20 +23,17 @@ export default function ValidateForm() {
   const navigate = useNavigate();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [validatingRows, setValidatingRows] = useState(new Set());
-  const [validatedRows, setValidatedRows] = useState(new Set());
-  const [generatingRows, setGeneratingRows] = useState(new Set());
-  const [generatedRows, setGeneratedRows] = useState(new Set());
-  const [downloadingRows, setDownloadingRows] = useState(new Set());
-  const [deletingRows, setDeletingRows] = useState(new Set());
-  const [transmittingRows, setTransmittingRows] = useState(new Set());
-  const [statusRows, setStatusRows] = useState(new Set());
+  const [actionLoading, setActionLoading] = useState(new Set());
+  const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [selectedRowId, setSelectedRowId] = useState(null);
+  const [uploadFile, setUploadFile] = useState(null);
+
+  const accessToken = localStorage.getItem("accessToken");
 
   // Get company filing data
   const fetchData = async () => {
     setLoading(true);
     try {
-      const accessToken = localStorage.getItem("accessToken");
       const response = await fetch(
         `${process.env.REACT_APP_API_ROOT}/irs/filings`,
         {
@@ -48,7 +48,7 @@ export default function ValidateForm() {
         toast.error(jsonData.message);
         return;
       }
-      setData(jsonData?.data?.data);
+      setData(jsonData?.data?.data || []);
     } catch (error) {
       console.log(error);
       toast.error("Failed to fetch data");
@@ -60,79 +60,83 @@ export default function ValidateForm() {
     fetchData();
   }, [navigate]);
 
-  const handleValidate = async (id) => {
-    setValidatingRows((prev) => new Set([...prev, id]));
+  // Generic action handler to reduce code duplication
+  const handleAction = async (id, action, endpoint, method = 'GET', body = null, shouldRefetch = false) => {
+    const actionKey = `${action}_${id}`;
+    setActionLoading((prev) => new Set([...prev, actionKey]));
 
     try {
-      const accessToken = localStorage.getItem("accessToken");
+      const config = {
+        method,
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      };
+
+      if (body) {
+        config.headers['Content-Type'] = 'application/json';
+        config.body = JSON.stringify(body);
+      }
+
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/validate?id=${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
+        `${process.env.REACT_APP_API_ROOT}${endpoint}`,
+        config
       );
 
       const jsonData = await response.json();
 
       if (response.ok) {
-        setValidatedRows((prev) => new Set([...prev, id]));
-        toast.success("Validation successful!");
+        toast.success(`${action} successful!`);
+        // Only refetch data when specified
+        if (shouldRefetch) {
+          await fetchData();
+        }
+        return jsonData;
       } else {
-        toast.error(jsonData.message || "Validation failed");
+        toast.error(jsonData.message || `${action} failed`);
       }
     } catch (error) {
       console.log(error);
-      toast.error("Validation failed");
+      toast.error(`${action} failed`);
     } finally {
-      setValidatingRows((prev) => {
+      setActionLoading((prev) => {
         const newSet = new Set(prev);
-        newSet.delete(id);
+        newSet.delete(actionKey);
         return newSet;
       });
     }
   };
 
-  const handleGenerate = async (id) => {
-    setGeneratingRows((prev) => new Set([...prev, id]));
-
-    try {
-      const accessToken = localStorage.getItem("accessToken");
-      const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/get/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
-      );
-
-      const jsonData = await response.json();
-
-      if (response.ok) {
-        setGeneratedRows((prev) => new Set([...prev, id]));
-        toast.success("Form generated successfully!");
-      } else {
-        toast.error(jsonData.message || "Generation failed");
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Generation failed");
-    } finally {
-      setGeneratingRows((prev) => {
-        const newSet = new Set(prev);
-        newSet.delete(id);
-        return newSet;
-      });
+  const handleValidate = async (id) => {
+    const result = await handleAction(id, "Validation", `/irs/form941/validate?id=${id}`);
+    if (result) {
+      await fetchData(); // Refetch after validation
+    }
+  };
+  
+  const handleGenerate = (id) => handleAction(id, "Generation", `/irs/form941/get/${id}`); // No refetch
+  
+  const handleTransmit = async (id) => {
+    const result = await handleAction(id, "Transmission", `/transmit/form941/${id}`, 'POST');
+    if (result) {
+      await fetchData(); // Refetch after transmission
+    }
+  };
+  
+  const handleCheckStatus = (id) => handleAction(id, "Status Check", `/irs/form941/status/${id}`); // No refetch
+  
+  const handleDelete = async (id) => {
+    const result = await handleAction(id, "Delete", `/irs/form941/delete/${id}`, 'DELETE');
+    if (result) {
+      await fetchData(); // Refetch after deletion
     }
   };
 
   const handleDownload = async (id) => {
-    setDownloadingRows((prev) => new Set([...prev, id]));
+    const actionKey = `download_${id}`;
+    setActionLoading((prev) => new Set([...prev, actionKey]));
 
     try {
-      const accessToken = localStorage.getItem("accessToken");
       const response = await fetch(
         `${process.env.REACT_APP_API_ROOT}/irs/form941/download/${id}`,
         {
@@ -143,12 +147,11 @@ export default function ValidateForm() {
       );
 
       if (response.ok) {
-        // Handle file download
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `form941_${id}.pdf`; // You can adjust the filename as needed
+        a.download = `form941_${id}.pdf`;
         document.body.appendChild(a);
         a.click();
         window.URL.revokeObjectURL(url);
@@ -162,21 +165,21 @@ export default function ValidateForm() {
       console.log(error);
       toast.error("Download failed");
     } finally {
-      setDownloadingRows((prev) => {
+      setActionLoading((prev) => {
         const newSet = new Set(prev);
-        newSet.delete(id);
+        newSet.delete(actionKey);
         return newSet;
       });
     }
   };
 
-  const handleCheckStatus = async (id) => {
-    setStatusRows((prev) => new Set([...prev, id]));
+  const handleDownload8453 = async (id) => {
+    const actionKey = `download8453_${id}`;
+    setActionLoading((prev) => new Set([...prev, actionKey]));
 
     try {
-      const accessToken = localStorage.getItem("accessToken");
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/status/${id}`,
+        `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/form8453emp/download/${id}`,
         {
           headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -185,105 +188,270 @@ export default function ValidateForm() {
       );
 
       if (response.ok) {
-        setStatusRows((prev) => new Set([...prev, id]));
-        toast.success(jsonData.status_name || "Status checked successfully!");
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `form8453emp_${id}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        toast.success("Form 8453 EMP download started!");
       } else {
         const jsonData = await response.json();
-        toast.error(jsonData.message || "Status checking failed");
+        toast.error(jsonData.message || "Download failed");
       }
     } catch (error) {
       console.log(error);
-      toast.error(jsonData.message || "Status checking failed");
+      toast.error("Download failed");
     } finally {
-      setStatusRows((prev) => {
+      setActionLoading((prev) => {
         const newSet = new Set(prev);
-        newSet.delete(id);
+        newSet.delete(actionKey);
         return newSet;
       });
     }
   };
 
-  const handleTransmit = async (id) => {
-    setTransmittingRows((prev) => new Set([...prev, id]));
+  const handleUpload8453 = async () => {
+    if (!uploadFile) {
+      toast.error("Please select a file to upload");
+      return;
+    }
+
+    const actionKey = `upload8453_${selectedRowId}`;
+    setActionLoading((prev) => new Set([...prev, actionKey]));
 
     try {
-      const accessToken = localStorage.getItem("accessToken");
+      const formData = new FormData();
+      formData.append('file', uploadFile);
+      formData.append('id', selectedRowId);
+
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/transmit/form941/${id}`,
+        `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/upload-8453emp`,
         {
           method: 'POST',
           headers: {
             Authorization: `Bearer ${accessToken}`,
-            'Content-Type': 'application/json',
           },
+          body: formData,
         }
       );
 
       const jsonData = await response.json();
 
       if (response.ok) {
-        toast.success("Form transmitted successfully!");
-        // Optionally refetch data to update status
+        toast.success("Form 8453 EMP uploaded successfully!");
+        setUploadModalOpen(false);
+        setUploadFile(null);
+        setSelectedRowId(null);
         await fetchData();
       } else {
-        toast.error(jsonData.message || "Transmission failed");
+        toast.error(jsonData.message || "Upload failed");
       }
     } catch (error) {
       console.log(error);
-      toast.error("Transmission failed");
+      toast.error("Upload failed");
     } finally {
-      setTransmittingRows((prev) => {
+      setActionLoading((prev) => {
         const newSet = new Set(prev);
-        newSet.delete(id);
+        newSet.delete(actionKey);
         return newSet;
       });
     }
   };
 
-  const handleDelete = async (id) => {
-    setDeletingRows((prev) => new Set([...prev, id]));
+  const openUploadModal = (id) => {
+    setSelectedRowId(id);
+    setUploadModalOpen(true);
+  };
 
-    try {
-      const accessToken = localStorage.getItem("accessToken");
-      const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/delete/${id}`,
-        {
-          method: 'DELETE',
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        }
-      );
+  const closeUploadModal = () => {
+    setUploadModalOpen(false);
+    setUploadFile(null);
+    setSelectedRowId(null);
+  };
 
-      const jsonData = await response.json();
+  // Determine button state based on status
+  const getButtonState = (row) => {
+    const status = row.status?.toLowerCase();
+    
+    switch (status) {
+      case 'draft':
+      case 'created':
+        return 'initial'; // Show Update, Delete, Validate
+      case 'validated':
+        return 'validated'; // Show Transmit, Delete (no Update)
+      case 'generated':
+        return 'generated'; // Show Download, Transmit, Delete
+      case 'transmitted':
+        return 'transmitted'; // Show Check Status, Download 8453, Upload 8453, Delete
+      default:
+        return 'initial';
+    }
+  };
 
-      if (response.ok) {
-        toast.success("Record deleted successfully!");
-        // Remove the deleted row from all state sets
-        setValidatedRows((prev) => {
-          const newSet = new Set(prev);
-          newSet.delete(id);
-          return newSet;
-        });
-        setGeneratedRows((prev) => {
-          const newSet = new Set(prev);
-          newSet.delete(id);
-          return newSet;
-        });
-        // Refetch data to update the table
-        await fetchData();
-      } else {
-        toast.error(jsonData.message || "Delete failed");
-      }
-    } catch (error) {
-      console.log(error);
-      toast.error("Delete failed");
-    } finally {
-      setDeletingRows((prev) => {
-        const newSet = new Set(prev);
-        newSet.delete(id);
-        return newSet;
-      });
+  const renderActionButtons = (row) => {
+    const buttonState = getButtonState(row);
+    const id = row.id;
+
+    const isLoading = (action) => actionLoading.has(`${action}_${id}`);
+
+    switch (buttonState) {
+      case 'initial':
+        return (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Button
+              component={Link}
+              to={`/update_form/${id}`}
+              variant="outlined"
+              color="primary"
+              size="small"
+            >
+              Update
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              size="small"
+              onClick={() => handleDelete(id)}
+              disabled={isLoading('Delete')}
+              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Delete') ? "Deleting..." : "Delete"}
+            </Button>
+            <Button
+              variant="contained"
+              color="primary"
+              size="small"
+              onClick={() => handleValidate(id)}
+              disabled={isLoading('Validation')}
+              startIcon={isLoading('Validation') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Validation') ? "Validating..." : "Validate"}
+            </Button>
+          </Stack>
+        );
+
+      case 'validated':
+        return (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Button
+              variant="contained"
+              color="success"
+              size="small"
+              onClick={() => handleGenerate(id)}
+              disabled={isLoading('Generation')}
+              startIcon={isLoading('Generation') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Generation') ? "Generating..." : "Generate"}
+            </Button>
+            <Button
+              variant="contained"
+              color="info"
+              size="small"
+              onClick={() => handleTransmit(id)}
+              disabled={isLoading('Transmission')}
+              startIcon={isLoading('Transmission') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Transmission') ? "Transmitting..." : "Transmit"}
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              size="small"
+              onClick={() => handleDelete(id)}
+              disabled={isLoading('Delete')}
+              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Delete') ? "Deleting..." : "Delete"}
+            </Button>
+          </Stack>
+        );
+
+      case 'generated':
+        return (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Button
+              variant="contained"
+              color="secondary"
+              size="small"
+              onClick={() => handleDownload(id)}
+              disabled={isLoading('download')}
+              startIcon={isLoading('download') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('download') ? "Downloading..." : "Download"}
+            </Button>
+            <Button
+              variant="contained"
+              color="info"
+              size="small"
+              onClick={() => handleTransmit(id)}
+              disabled={isLoading('Transmission')}
+              startIcon={isLoading('Transmission') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Transmission') ? "Transmitting..." : "Transmit"}
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              size="small"
+              onClick={() => handleDelete(id)}
+              disabled={isLoading('Delete')}
+              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Delete') ? "Deleting..." : "Delete"}
+            </Button>
+          </Stack>
+        );
+
+      case 'transmitted':
+        return (
+          <Stack direction="row" spacing={1} alignItems="center">
+            <Button
+              variant="contained"
+              color="warning"
+              size="small"
+              onClick={() => handleCheckStatus(id)}
+              disabled={isLoading('Status Check')}
+              startIcon={isLoading('Status Check') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Status Check') ? "Checking..." : "Check Status"}
+            </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              size="small"
+              onClick={() => handleDownload8453(id)}
+              disabled={isLoading('download8453')}
+              startIcon={isLoading('download8453') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('download8453') ? "Downloading..." : "Download 8453"}
+            </Button>
+            <Button
+              variant="outlined"
+              color="primary"
+              size="small"
+              onClick={() => openUploadModal(id)}
+            >
+              Upload 8453
+            </Button>
+            <Button
+              variant="contained"
+              color="error"
+              size="small"
+              onClick={() => handleDelete(id)}
+              disabled={isLoading('Delete')}
+              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Delete') ? "Deleting..." : "Delete"}
+            </Button>
+          </Stack>
+        );
+
+      default:
+        return null;
     }
   };
 
@@ -307,158 +475,20 @@ export default function ValidateForm() {
               <TableBody>
                 {data?.map((row) => (
                   <TableRow key={row.id}>
-                    <TableCell
-                      component="th"
-                      scope="row"
-                      className="border-b-2"
-                    >
+                    <TableCell component="th" scope="row" className="border-b-2">
                       {row.created_date}
                     </TableCell>
-                    <TableCell
-                      component="th"
-                      scope="row"
-                      className="border-l-2 border-b-2"
-                    >
+                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
                       {row.form_type}
                     </TableCell>
-                    <TableCell
-                      component="th"
-                      scope="row"
-                      className="border-l-2 border-b-2"
-                    >
+                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
                       {row.quarter}
                     </TableCell>
-                    <TableCell
-                      component="th"
-                      scope="row"
-                      className="border-l-2 border-b-2"
-                    >
+                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
                       {row.status}
                     </TableCell>
-
-                    <TableCell
-                      component="th"
-                      scope="row"
-                      className="border-l-2 border-b-2"
-                    >
-                      <Stack direction="row" spacing={1} alignItems="center">
-                        {!validatedRows.has(row.id) ? (
-                          <Button
-                            variant="contained"
-                            color="primary"
-                            size="small"
-                            onClick={() => handleValidate(row.id)}
-                            disabled={validatingRows.has(row.id)}
-                            startIcon={
-                              validatingRows.has(row.id) ? (
-                                <CircularProgress size={16} />
-                              ) : null
-                            }
-                          >
-                            {validatingRows.has(row.id)
-                              ? "Validating..."
-                              : "Validate"}
-                          </Button>
-                        ) : (
-                          <>
-                            <Button
-                              component={Link}
-                              to={`/update_form/${row.id}`}
-                              variant="outlined"
-                              color="primary"
-                              size="small"
-                            >
-                              Update
-                            </Button>
-
-                            {!generatedRows.has(row.id) ? (
-                              <Button
-                                variant="contained"
-                                color="success"
-                                size="small"
-                                onClick={() => handleGenerate(row.id)}
-                                disabled={generatingRows.has(row.id)}
-                                startIcon={
-                                  generatingRows.has(row.id) ? (
-                                    <CircularProgress size={16} />
-                                  ) : null
-                                }
-                              >
-                                {generatingRows.has(row.id)
-                                  ? "Generating..."
-                                  : "Generate"}
-                              </Button>
-                            ) : (
-                              <Button
-                                variant="contained"
-                                color="secondary"
-                                size="small"
-                                onClick={() => handleDownload(row.id)}
-                                disabled={downloadingRows.has(row.id)}
-                                startIcon={
-                                  downloadingRows.has(row.id) ? (
-                                    <CircularProgress size={16} />
-                                  ) : null
-                                }
-                              >
-                                {downloadingRows.has(row.id)
-                                  ? "Downloading..."
-                                  : "Download"}
-                              </Button>
-                            )}
-
-                            <Button
-                              variant="contained"
-                              color="error"
-                              size="small"
-                              onClick={() => handleDelete(row.id)}
-                              disabled={deletingRows.has(row.id)}
-                              startIcon={
-                                deletingRows.has(row.id) ? (
-                                  <CircularProgress size={16} />
-                                ) : null
-                              }
-                            >
-                              {deletingRows.has(row.id)
-                                ? "Deleting..."
-                                : "Delete"}
-                            </Button>
-
-                            <Button
-                              variant="contained"
-                              color="info"
-                              size="small"
-                              onClick={() => handleTransmit(row.id)}
-                              disabled={transmittingRows.has(row.id)}
-                              startIcon={
-                                transmittingRows.has(row.id) ? (
-                                  <CircularProgress size={16} />
-                                ) : null
-                              }
-                            >
-                              {transmittingRows.has(row.id)
-                                ? "Transmitting..."
-                                : "Transmit"}
-                            </Button>
-                            <Button
-                              variant="contained"
-                              color="warning"
-                              size="small"
-                              onClick={() => handleCheckStatus(row.id)}
-                              disabled={statusRows.has(row.id)}
-                              startIcon={
-                                statusRows.has(row.id) ? (
-                                  <CircularProgress size={16} />
-                                ) : null
-                              }
-                            >
-                              {statusRows.has(row.id)
-                                ? "Status Checking..."
-                                : "Check Status"}
-                            </Button>
-                          </>
-                        )}
-                      </Stack>
+                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
+                      {renderActionButtons(row)}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -473,6 +503,57 @@ export default function ValidateForm() {
               </Typography>
             </div>
           )}
+
+          {/* Upload Modal */}
+          <Modal
+            open={uploadModalOpen}
+            onClose={closeUploadModal}
+            aria-labelledby="upload-modal-title"
+          >
+            <Box
+              sx={{
+                position: 'absolute',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                width: 400,
+                bgcolor: 'background.paper',
+                border: '2px solid #000',
+                boxShadow: 24,
+                p: 4,
+                borderRadius: 2,
+              }}
+            >
+              <Typography id="upload-modal-title" variant="h6" component="h2" mb={2}>
+                Upload Form 8453 EMP
+              </Typography>
+              <TextField
+                type="file"
+                fullWidth
+                accept=".pdf"
+                onChange={(e) => setUploadFile(e.target.files[0])}
+                sx={{ mb: 2 }}
+                helperText="Please select a PDF file"
+              />
+              <Stack direction="row" spacing={2} justifyContent="flex-end">
+                <Button variant="outlined" onClick={closeUploadModal}>
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={handleUpload8453}
+                  disabled={!uploadFile || actionLoading.has(`upload8453_${selectedRowId}`)}
+                  startIcon={
+                    actionLoading.has(`upload8453_${selectedRowId}`) ? (
+                      <CircularProgress size={16} />
+                    ) : null
+                  }
+                >
+                  {actionLoading.has(`upload8453_${selectedRowId}`) ? "Uploading..." : "Upload"}
+                </Button>
+              </Stack>
+            </Box>
+          </Modal>
         </>
       )}
     </div>
