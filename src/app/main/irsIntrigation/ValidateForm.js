@@ -117,7 +117,7 @@ export default function ValidateForm() {
   const handleGenerate = (id) => handleAction(id, "Generation", `/irs/form941/get/${id}`); // No refetch
   
   const handleTransmit = async (id) => {
-    const result = await handleAction(id, "Transmission", `/transmit/form941/${id}`, 'POST');
+    const result = await handleAction(id, "Transmission", `/irs/transmit/form941/${id}`, 'POST');
     if (result) {
       await fetchData(); // Refetch after transmission
     }
@@ -225,15 +225,11 @@ export default function ValidateForm() {
 
     try {
       const formData = new FormData();
-      formData.append('file', uploadFile);
+      formData.append('pdf_file', uploadFile);
       formData.append('id', selectedRowId);
 
       const response = await fetch(
-<<<<<<< HEAD
-        `${process.env.REACT_APP_API_ROOT}/irs/transmit/form941`,
-=======
         `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/upload-8453emp`,
->>>>>>> 6165b476246f00a3c2b69aa1f823aaf4fb184299
         {
           method: 'POST',
           headers: {
@@ -371,6 +367,24 @@ export default function ValidateForm() {
             >
               {isLoading('Delete') ? "Deleting..." : "Delete"}
             </Button>
+            <Button
+              variant="contained"
+              color="secondary"
+              size="small"
+              onClick={() => handleDownload8453(id)}
+              disabled={isLoading('download8453')}
+              startIcon={isLoading('download8453') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('download8453') ? "Downloading..." : "Download 8453"}
+            </Button>
+            <Button
+              variant="outlined"
+              color="primary"
+              size="small"
+              onClick={() => openUploadModal(id)}
+            >
+              Upload 8453
+            </Button>
           </Stack>
         );
 
@@ -425,32 +439,27 @@ export default function ValidateForm() {
             </Button>
             <Button
               variant="contained"
+              color="success"
+              size="small"
+              onClick={() => handleGenerate(id)}
+              disabled={isLoading('Generation')}
+              startIcon={isLoading('Generation') ? <CircularProgress size={16} /> : null}
+            >
+              {isLoading('Generation') ? "Generating..." : "Generate"}
+            </Button>
+             <Button
+              variant="contained"
               color="secondary"
               size="small"
-              onClick={() => handleDownload8453(id)}
-              disabled={isLoading('download8453')}
-              startIcon={isLoading('download8453') ? <CircularProgress size={16} /> : null}
+              onClick={() => handleDownload(id)}
+              disabled={isLoading('download')}
+              startIcon={isLoading('download') ? <CircularProgress size={16} /> : null}
             >
-              {isLoading('download8453') ? "Downloading..." : "Download 8453"}
+              {isLoading('download') ? "Downloading..." : "Download"}
             </Button>
-            <Button
-              variant="outlined"
-              color="primary"
-              size="small"
-              onClick={() => openUploadModal(id)}
-            >
-              Upload 8453
-            </Button>
-            <Button
-              variant="contained"
-              color="error"
-              size="small"
-              onClick={() => handleDelete(id)}
-              disabled={isLoading('Delete')}
-              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
-            >
-              {isLoading('Delete') ? "Deleting..." : "Delete"}
-            </Button>
+            
+            
+            
           </Stack>
         );
 
