@@ -61,7 +61,14 @@ export default function ValidateForm() {
   }, [navigate]);
 
   // Generic action handler to reduce code duplication
-  const handleAction = async (id, action, endpoint, method = 'GET', body = null, shouldRefetch = false) => {
+  const handleAction = async (
+    id,
+    action,
+    endpoint,
+    method = "GET",
+    body = null,
+    shouldRefetch = false
+  ) => {
     const actionKey = `${action}_${id}`;
     setActionLoading((prev) => new Set([...prev, actionKey]));
 
@@ -74,7 +81,7 @@ export default function ValidateForm() {
       };
 
       if (body) {
-        config.headers['Content-Type'] = 'application/json';
+        config.headers["Content-Type"] = "application/json";
         config.body = JSON.stringify(body);
       }
 
@@ -84,9 +91,8 @@ export default function ValidateForm() {
       );
 
       const jsonData = await response.json();
-
       if (response.ok) {
-        toast.success(`${action} successful!`);
+        toast.success(jsonData.message || jsonData.status_name);
         // Only refetch data when specified
         if (shouldRefetch) {
           await fetchData();
@@ -108,25 +114,49 @@ export default function ValidateForm() {
   };
 
   const handleValidate = async (id) => {
-    const result = await handleAction(id, "Validation", `/irs/form941/validate?id=${id}`);
+    const result = await handleAction(
+      id,
+      "Validation",
+      `/irs/form941/validate?id=${id}`
+    );
+    // if (result) {
+    //   await fetchData(); // Refetch after validation
+    // }
+  };
+
+  const handleGenerate = async (id) => {
+    const result = await handleAction(
+      id,
+      "Generation",
+      `/irs/form941/get/${id}`
+    );
     if (result) {
-      await fetchData(); // Refetch after validation
+      await fetchData(); // Refetch after successful generation
     }
   };
-  
-  const handleGenerate = (id) => handleAction(id, "Generation", `/irs/form941/get/${id}`); // No refetch
-  
+
   const handleTransmit = async (id) => {
-    const result = await handleAction(id, "Transmission", `/irs/transmit/form941/${id}`, 'POST');
+    const result = await handleAction(
+      id,
+      "Transmission",
+      `/irs/transmit/form941/${id}`,
+      "POST"
+    );
     if (result) {
       await fetchData(); // Refetch after transmission
     }
   };
-  
-  const handleCheckStatus = (id) => handleAction(id, "Status Check", `/irs/form941/status/${id}`); // No refetch
-  
+
+  const handleCheckStatus = (id) =>
+    handleAction(id, "Status Check", `/irs/form941/status/${id}`); // No refetch
+
   const handleDelete = async (id) => {
-    const result = await handleAction(id, "Delete", `/irs/form941/delete/${id}`, 'DELETE');
+    const result = await handleAction(
+      id,
+      "Delete",
+      `/irs/form941/delete/${id}`,
+      "DELETE"
+    );
     if (result) {
       await fetchData(); // Refetch after deletion
     }
@@ -149,7 +179,7 @@ export default function ValidateForm() {
       if (response.ok) {
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
         a.download = `form941_${id}.pdf`;
         document.body.appendChild(a);
@@ -190,7 +220,7 @@ export default function ValidateForm() {
       if (response.ok) {
         const blob = await response.blob();
         const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
+        const a = document.createElement("a");
         a.href = url;
         a.download = `form8453emp_${id}.pdf`;
         document.body.appendChild(a);
@@ -225,13 +255,13 @@ export default function ValidateForm() {
 
     try {
       const formData = new FormData();
-      formData.append('pdf_file', uploadFile);
-      formData.append('id', selectedRowId);
+      formData.append("pdf_file", uploadFile);
+      formData.append("id", selectedRowId);
 
       const response = await fetch(
         `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/upload-8453emp`,
         {
-          method: 'POST',
+          method: "POST",
           headers: {
             Authorization: `Bearer ${accessToken}`,
           },
@@ -276,19 +306,19 @@ export default function ValidateForm() {
   // Determine button state based on status
   const getButtonState = (row) => {
     const status = row.status?.toLowerCase();
-    
+
     switch (status) {
-      case 'draft':
-      case 'created':
-        return 'initial'; // Show Update, Delete, Validate
-      case 'validated':
-        return 'validated'; // Show Transmit, Delete (no Update)
-      case 'generated':
-        return 'generated'; // Show Download, Transmit, Delete
-      case 'transmitted':
-        return 'transmitted'; // Show Check Status, Download 8453, Upload 8453, Delete
+      case "draft":
+      case "created":
+        return "initial"; // Show Update, Delete, Validate
+      case "validated":
+        return "validated"; // Show Transmit, Delete (no Update)
+      case "generated":
+        return "generated"; // Show Download, Transmit, Delete
+      case "transmitted":
+        return "transmitted"; // Show Check Status, Download 8453, Upload 8453, Delete
       default:
-        return 'initial';
+        return "initial";
     }
   };
 
@@ -299,12 +329,12 @@ export default function ValidateForm() {
     const isLoading = (action) => actionLoading.has(`${action}_${id}`);
 
     switch (buttonState) {
-      case 'initial':
+      case "initial":
         return (
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
               component={Link}
-              to={`/update_form/${id}`}
+              to={`/update_form_941/${id}`}
               variant="outlined"
               color="primary"
               size="small"
@@ -316,25 +346,29 @@ export default function ValidateForm() {
               color="error"
               size="small"
               onClick={() => handleDelete(id)}
-              disabled={isLoading('Delete')}
-              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Delete")}
+              startIcon={
+                isLoading("Delete") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('Delete') ? "Deleting..." : "Delete"}
+              {isLoading("Delete") ? "Deleting..." : "Delete"}
             </Button>
             <Button
               variant="contained"
               color="primary"
               size="small"
               onClick={() => handleValidate(id)}
-              disabled={isLoading('Validation')}
-              startIcon={isLoading('Validation') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Validation")}
+              startIcon={
+                isLoading("Validation") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('Validation') ? "Validating..." : "Validate"}
+              {isLoading("Validation") ? "Validating..." : "Validate"}
             </Button>
           </Stack>
         );
 
-      case 'validated':
+      case "validated":
         return (
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
@@ -342,40 +376,52 @@ export default function ValidateForm() {
               color="success"
               size="small"
               onClick={() => handleGenerate(id)}
-              disabled={isLoading('Generation')}
-              startIcon={isLoading('Generation') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Generation")}
+              startIcon={
+                isLoading("Generation") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('Generation') ? "Generating..." : "Generate"}
+              {isLoading("Generation") ? "Generating..." : "Generate"}
             </Button>
             <Button
               variant="contained"
               color="info"
               size="small"
               onClick={() => handleTransmit(id)}
-              disabled={isLoading('Transmission')}
-              startIcon={isLoading('Transmission') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Transmission")}
+              startIcon={
+                isLoading("Transmission") ? (
+                  <CircularProgress size={16} />
+                ) : null
+              }
             >
-              {isLoading('Transmission') ? "Transmitting..." : "Transmit"}
+              {isLoading("Transmission") ? "Transmitting..." : "Transmit"}
             </Button>
             <Button
               variant="contained"
               color="error"
               size="small"
               onClick={() => handleDelete(id)}
-              disabled={isLoading('Delete')}
-              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Delete")}
+              startIcon={
+                isLoading("Delete") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('Delete') ? "Deleting..." : "Delete"}
+              {isLoading("Delete") ? "Deleting..." : "Delete"}
             </Button>
             <Button
               variant="contained"
               color="secondary"
               size="small"
               onClick={() => handleDownload8453(id)}
-              disabled={isLoading('download8453')}
-              startIcon={isLoading('download8453') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("download8453")}
+              startIcon={
+                isLoading("download8453") ? (
+                  <CircularProgress size={16} />
+                ) : null
+              }
             >
-              {isLoading('download8453') ? "Downloading..." : "Download 8453"}
+              {isLoading("download8453") ? "Downloading..." : "Download 8453"}
             </Button>
             <Button
               variant="outlined"
@@ -388,7 +434,7 @@ export default function ValidateForm() {
           </Stack>
         );
 
-      case 'generated':
+      case "generated":
         return (
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
@@ -396,35 +442,44 @@ export default function ValidateForm() {
               color="secondary"
               size="small"
               onClick={() => handleDownload(id)}
-              disabled={isLoading('download')}
-              startIcon={isLoading('download') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("download")}
+              startIcon={
+                isLoading("download") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('download') ? "Downloading..." : "Download"}
+              {isLoading("download") ? "Downloading..." : "Download"}
             </Button>
             <Button
               variant="contained"
               color="info"
               size="small"
               onClick={() => handleTransmit(id)}
-              disabled={isLoading('Transmission')}
-              startIcon={isLoading('Transmission') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Transmission")}
+              startIcon={
+                isLoading("Transmission") ? (
+                  <CircularProgress size={16} />
+                ) : null
+              }
             >
-              {isLoading('Transmission') ? "Transmitting..." : "Transmit"}
+              {isLoading("Transmission") ? "Transmitting..." : "Transmit"}
             </Button>
             <Button
               variant="contained"
               color="error"
               size="small"
               onClick={() => handleDelete(id)}
-              disabled={isLoading('Delete')}
-              startIcon={isLoading('Delete') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Delete")}
+              startIcon={
+                isLoading("Delete") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('Delete') ? "Deleting..." : "Delete"}
+              {isLoading("Delete") ? "Deleting..." : "Delete"}
             </Button>
           </Stack>
         );
 
-      case 'transmitted':
+      // Updated transmitted case in renderActionButtons
+      case "transmitted":
         return (
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
@@ -432,37 +487,45 @@ export default function ValidateForm() {
               color="warning"
               size="small"
               onClick={() => handleCheckStatus(id)}
-              disabled={isLoading('Status Check')}
-              startIcon={isLoading('Status Check') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Status Check")}
+              startIcon={
+                isLoading("Status Check") ? (
+                  <CircularProgress size={16} />
+                ) : null
+              }
             >
-              {isLoading('Status Check') ? "Checking..." : "Check Status"}
+              {isLoading("Status Check") ? "Checking..." : "Check Status"}
             </Button>
             <Button
               variant="contained"
               color="success"
               size="small"
               onClick={() => handleGenerate(id)}
-              disabled={isLoading('Generation')}
-              startIcon={isLoading('Generation') ? <CircularProgress size={16} /> : null}
+              disabled={isLoading("Generation")}
+              startIcon={
+                isLoading("Generation") ? <CircularProgress size={16} /> : null
+              }
             >
-              {isLoading('Generation') ? "Generating..." : "Generate"}
+              {isLoading("Generation") ? "Generating..." : "Generate"}
             </Button>
-             <Button
-              variant="contained"
-              color="secondary"
-              size="small"
-              onClick={() => handleDownload(id)}
-              disabled={isLoading('download')}
-              startIcon={isLoading('download') ? <CircularProgress size={16} /> : null}
-            >
-              {isLoading('download') ? "Downloading..." : "Download"}
-            </Button>
-            
-            
-            
+            {/* Only show Download button if status indicates generation is complete */}
+            {(row.status?.toLowerCase() === "generated" ||
+              row.generation_complete) && (
+              <Button
+                variant="contained"
+                color="secondary"
+                size="small"
+                onClick={() => handleDownload(id)}
+                disabled={isLoading("download")}
+                startIcon={
+                  isLoading("download") ? <CircularProgress size={16} /> : null
+                }
+              >
+                {isLoading("download") ? "Downloading..." : "Download"}
+              </Button>
+            )}
           </Stack>
         );
-
       default:
         return null;
     }
@@ -488,19 +551,39 @@ export default function ValidateForm() {
               <TableBody>
                 {data?.map((row) => (
                   <TableRow key={row.id}>
-                    <TableCell component="th" scope="row" className="border-b-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-b-2"
+                    >
                       {row.created_date}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2 border-b-2"
+                    >
                       {row.form_type}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2 border-b-2"
+                    >
                       {row.quarter}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2 border-b-2"
+                    >
                       {row.status}
                     </TableCell>
-                    <TableCell component="th" scope="row" className="border-l-2 border-b-2">
+                    <TableCell
+                      component="th"
+                      scope="row"
+                      className="border-l-2 border-b-2"
+                    >
                       {renderActionButtons(row)}
                     </TableCell>
                   </TableRow>
@@ -525,19 +608,24 @@ export default function ValidateForm() {
           >
             <Box
               sx={{
-                position: 'absolute',
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -50%)',
+                position: "absolute",
+                top: "50%",
+                left: "50%",
+                transform: "translate(-50%, -50%)",
                 width: 400,
-                bgcolor: 'background.paper',
-                border: '2px solid #000',
+                bgcolor: "background.paper",
+                border: "2px solid #000",
                 boxShadow: 24,
                 p: 4,
                 borderRadius: 2,
               }}
             >
-              <Typography id="upload-modal-title" variant="h6" component="h2" mb={2}>
+              <Typography
+                id="upload-modal-title"
+                variant="h6"
+                component="h2"
+                mb={2}
+              >
                 Upload Form 8453 EMP
               </Typography>
               <TextField
@@ -555,14 +643,19 @@ export default function ValidateForm() {
                 <Button
                   variant="contained"
                   onClick={handleUpload8453}
-                  disabled={!uploadFile || actionLoading.has(`upload8453_${selectedRowId}`)}
+                  disabled={
+                    !uploadFile ||
+                    actionLoading.has(`upload8453_${selectedRowId}`)
+                  }
                   startIcon={
                     actionLoading.has(`upload8453_${selectedRowId}`) ? (
                       <CircularProgress size={16} />
                     ) : null
                   }
                 >
-                  {actionLoading.has(`upload8453_${selectedRowId}`) ? "Uploading..." : "Upload"}
+                  {actionLoading.has(`upload8453_${selectedRowId}`)
+                    ? "Uploading..."
+                    : "Upload"}
                 </Button>
               </Stack>
             </Box>

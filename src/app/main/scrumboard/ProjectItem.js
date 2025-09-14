@@ -87,7 +87,7 @@ function ProjectItem({ board, setStatus }) {
                 {board?.status === "processing" && (
                   <>
                     <Button onClick={() => handleUpdateStatus(1)}>
-                      {t("Completegd")}
+                      {t("Completed")}
                     </Button>
                     <Button onClick={() => handleUpdateStatus(0)}>
                       {t("Cancelled")}

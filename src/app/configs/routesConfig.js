@@ -72,6 +72,11 @@ import PlannerRota from "../timeScheduler/PlannerRota";
 import CreateForm from "../main/irsIntrigation/CreateForm";
 import ValidateForm from "../main/irsIntrigation/ValidateForm";
 import UpdateForm from "../main/irsIntrigation/UpdateForm";
+import RecordPayments from "../main/eftp/RecordPayments";
+import EFTPRecords from "../main/eftp/EFTPRecords";
+import CreateForm940 from "../main/irsIntrigation940/CreateForm940";
+import ValidateForm940 from "../main/irsIntrigation940/ValidateForm940";
+import UpdateForm940 from "../main/irsIntrigation940/UpdateForm940";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -614,7 +619,7 @@ const routes = [
     ),
   },
   {
-    path: "/create_form",
+    path: "/create_form_941",
     element: (
       <PrivateRoute>
         {" "}
@@ -623,7 +628,7 @@ const routes = [
     ),
   },
   {
-    path: "/validate_form",
+    path: "/validate_form_941",
     element: (
       <PrivateRoute>
         {" "}
@@ -632,11 +637,56 @@ const routes = [
     ),
   },
   {
-    path: "/update_form/:id",
+    path: "/update_form_941/:id",
     element: (
       <PrivateRoute>
         {" "}
         <UpdateForm />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create_form_940",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateForm940 />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/validate_form_940",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ValidateForm940 />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/update_form_940/:id",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <UpdateForm940 />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/record_payments",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <RecordPayments />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/eftp_reports",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <EFTPRecords />{" "}
       </PrivateRoute>
     ),
   },
