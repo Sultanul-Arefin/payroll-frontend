@@ -35,7 +35,7 @@ export default function ValidateForm940() {
     setLoading(true);
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/filings`,
+        `${process.env.REACT_APP_API_ROOT}/irs/filings940`,
         {
           headers: {
             Authorization: `Bearer ${accessToken}`,
