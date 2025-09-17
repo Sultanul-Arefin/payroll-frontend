@@ -119,9 +119,6 @@ export default function ValidateForm() {
       "Validation",
       `/irs/form941/validate?id=${id}`
     );
-    // if (result) {
-    //   await fetchData(); // Refetch after validation
-    // }
   };
 
   const handleGenerate = async (id) => {
@@ -131,7 +128,7 @@ export default function ValidateForm() {
       `/irs/form941/get/${id}`
     );
     if (result) {
-      await fetchData(); // Refetch after successful generation
+      await fetchData();
     }
   };
 
@@ -143,12 +140,12 @@ export default function ValidateForm() {
       "POST"
     );
     if (result) {
-      await fetchData(); // Refetch after transmission
+      await fetchData(); 
     }
   };
 
   const handleCheckStatus = (id) =>
-    handleAction(id, "Status Check", `/irs/form941/status/${id}`); // No refetch
+    handleAction(id, "Status Check", `/irs/form941/status/${id}`);
 
   const handleDelete = async (id) => {
     const result = await handleAction(
@@ -158,7 +155,7 @@ export default function ValidateForm() {
       "DELETE"
     );
     if (result) {
-      await fetchData(); // Refetch after deletion
+      await fetchData();
     }
   };
 
@@ -310,13 +307,13 @@ export default function ValidateForm() {
     switch (status) {
       case "draft":
       case "created":
-        return "initial"; // Show Update, Delete, Validate
+        return "initial";
       case "validated":
-        return "validated"; // Show Transmit, Delete (no Update)
+        return "validated";
       case "generated":
-        return "generated"; // Show Download, Transmit, Delete
+        return "generated";
       case "transmitted":
-        return "transmitted"; // Show Check Status, Download 8453, Upload 8453, Delete
+        return "transmitted"; 
       default:
         return "initial";
     }

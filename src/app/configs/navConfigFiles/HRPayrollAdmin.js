@@ -121,6 +121,14 @@ export const HRPayrollAdmin = [
     translate: "PROJECTS",
   },
   {
+    id: "projects_planner",
+    title: "Projects Planner",
+    type: "item",
+    icon: "heroicons-outline:clipboard",
+    url: "/projects_planner",
+    translate: "PROJECTS PLANNER",
+  },
+  {
     id: "attendance",
     title: "Attendance",
     type: "collapse",

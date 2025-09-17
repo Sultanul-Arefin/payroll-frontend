@@ -77,6 +77,8 @@ import EFTPRecords from "../main/eftp/EFTPRecords";
 import CreateForm940 from "../main/irsIntrigation940/CreateForm940";
 import ValidateForm940 from "../main/irsIntrigation940/ValidateForm940";
 import UpdateForm940 from "../main/irsIntrigation940/UpdateForm940";
+import ProjectPlannerOld from "../main/projectplannerold/ProjectPlanner";
+import ProjectPlannerDetails from "../main/projectplannerold/ProjectPlannerDetails";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -687,6 +689,24 @@ const routes = [
       <PrivateRoute>
         {" "}
         <EFTPRecords />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/projects_planner",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ProjectPlannerOld />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/projects_planner/:id",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ProjectPlannerDetails />{" "}
       </PrivateRoute>
     ),
   },
