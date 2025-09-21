@@ -119,19 +119,16 @@ export default function ValidateForm() {
       "Validation",
       `/irs/form941/validate?id=${id}`
     );
-    // if (result) {
-    //   await fetchData(); // Refetch after validation
-    // }
   };
 
   const handleGenerate = async (id) => {
     const result = await handleAction(
       id,
       "Generation",
-      `/irs/form941/get/${id}`
+      `/irs/form941/download/${id}`
     );
     if (result) {
-      await fetchData(); // Refetch after successful generation
+      await fetchData();
     }
   };
 
@@ -143,12 +140,12 @@ export default function ValidateForm() {
       "POST"
     );
     if (result) {
-      await fetchData(); // Refetch after transmission
+      await fetchData(); 
     }
   };
 
   const handleCheckStatus = (id) =>
-    handleAction(id, "Status Check", `/irs/form941/status/${id}`); // No refetch
+    handleAction(id, "Status Check", `/irs/form941/status/${id}`);
 
   const handleDelete = async (id) => {
     const result = await handleAction(
@@ -158,7 +155,7 @@ export default function ValidateForm() {
       "DELETE"
     );
     if (result) {
-      await fetchData(); // Refetch after deletion
+      await fetchData();
     }
   };
 
@@ -310,13 +307,13 @@ export default function ValidateForm() {
     switch (status) {
       case "draft":
       case "created":
-        return "initial"; // Show Update, Delete, Validate
+        return "initial";
       case "validated":
-        return "validated"; // Show Transmit, Delete (no Update)
+        return "validated";
       case "generated":
-        return "generated"; // Show Download, Transmit, Delete
+        return "generated";
       case "transmitted":
-        return "transmitted"; // Show Check Status, Download 8453, Upload 8453, Delete
+        return "transmitted"; 
       default:
         return "initial";
     }
@@ -480,7 +477,7 @@ export default function ValidateForm() {
 
       // Updated transmitted case in renderActionButtons
       case "transmitted":
-        return (
+        return ( 
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
               variant="contained"
@@ -536,7 +533,9 @@ export default function ValidateForm() {
       {loading ? (
         <Loader />
       ) : (
-        <>
+        <> <h1 className="text-2xl font-bold text-navy mb-6">
+              Form 941 Filing Dashboard
+            </h1>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="form 941 table">
               <TableHead className="bg-navy">

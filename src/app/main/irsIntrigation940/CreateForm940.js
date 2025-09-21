@@ -1,31 +1,56 @@
 import React, { useState } from "react";
+import {
+  Grid,
+  Paper,
+  Typography,
+  TextField,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Checkbox,
+  FormControlLabel,
+  RadioGroup,
+  Radio,
+  Button,
+  CircularProgress,
+  Box,
+  Divider,
+  Menu,
+  Stack,
+  FormHelperText,
+} from "@mui/material";
+import SaveIcon from "@mui/icons-material/Save";
+import { toast } from "react-toastify";
 
-export default function CreateForm940() {
+export default function CreateForm940Mui() {
   const [formData, setFormData] = useState({
+    // SequenceId re-added
+    // sequenceId: "004",
+
     // Basic Info
-    //sequenceId: "004",
     formType: "FORM940",
-    taxYear: " ",
-    
+    taxYear: "",
+
     // Business Info
     phoneExt: "",
     businessType: "CORP",
 
     // Signing Authority
-    signingAuthorityName: " ",
+    signingAuthorityName: "",
     signingAuthorityPhone: "",
-    businessMemberType: " ",
+    businessMemberType: "",
 
     // Business Status
     isBusinessTerminated: false,
     isForeign: false,
 
     // US Address
-    usAddressLine1: " ",
+    usAddressLine1: "",
     usAddressLine2: "",
     usCity: "",
-    usState: " ",
-    usZip: " ",
+    usState: "",
+    usZip: "",
 
     // Foreign Address
     foreignAddressLine1: "",
@@ -43,7 +68,7 @@ export default function CreateForm940() {
 
     // Signature Details
     signatureType: "ONLINE_SIGN_PIN",
-    onlineSignaturePIN: " ",
+    onlineSignaturePIN: "",
 
     // Form 940 Tax Details
     isPymtsMadeToEmployees: true,
@@ -52,7 +77,7 @@ export default function CreateForm940() {
     isSuccessorEmployer: false,
     isBusinessClosed: false,
     isMultiState: false,
-    
+
     wagesAmt: 0,
     exemptWagesAmt: 0,
 
@@ -69,14 +94,14 @@ export default function CreateForm940() {
     thirdQtrTaxLiabilityAmt: 0,
     fourthQtrTaxLiabilityAmt: 0,
 
-    overPaymentRecoveryType: null,
+    overPaymentRecoveryType: "",
 
     // IRS Payment
     irsPaymentType: "EFTPS",
-    bankRoutingNum: " ",
+    bankRoutingNum: "",
     accountType: "CHECKING",
-    bankAccountNum: " ",
-    paymentPhone: " ",
+    bankAccountNum: "",
+    paymentPhone: "",
 
     // Schedule A
     scheduleAStateCd: "NY",
@@ -86,82 +111,74 @@ export default function CreateForm940() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [submitResult, setSubmitResult] = useState(null);
-  const [generatedJSON, setGeneratedJSON] = useState("");
 
+  // Helpers
   const handleChange = (field) => (event) => {
-    const value =
-      event.target.type === "checkbox"
-        ? event.target.checked
-        : event.target.value;
-    setFormData({
-      ...formData,
-      [field]: value,
-    });
+    const value = event?.target?.type === "checkbox"
+      ? event.target.checked
+      : event.target.value;
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleNumberChange = (field) => (event) => {
-    const value = event.target.value === "" ? 0 : parseFloat(event.target.value);
-    setFormData({
-      ...formData,
-      [field]: isNaN(value) ? 0 : value,
-    });
+    const raw = event.target.value;
+    // allow empty -> 0, otherwise parse
+    const parsed = raw === "" ? 0 : parseFloat(raw);
+    setFormData((prev) => ({ ...prev, [field]: isNaN(parsed) ? 0 : parsed }));
   };
 
   const generatePayload = () => {
     const payload = {
       Form940Records: [
         {
-          SequenceId: formData.sequenceId,
+          SequenceId: formData.sequenceId || null,
           ReturnHeader: {
             ReturnType: formData.formType,
-            TaxYr: formData.taxYear,
+            TaxYr: formData.taxYear || null,
             Business: {
               PhoneExtn: formData.phoneExt || null,
               Fax: null,
-              BusinessType: formData.businessType,
+              BusinessType: formData.businessType || null,
               SigningAuthority: {
-                Name: formData.signingAuthorityName,
-                Phone: formData.signingAuthorityPhone,
-                BusinessMemberType: formData.businessMemberType,
+                Name: formData.signingAuthorityName || null,
+                Phone: formData.signingAuthorityPhone || null,
+                BusinessMemberType: formData.businessMemberType || null,
               },
               KindOfEmployer: null,
               KindOfPayer: null,
-              IsBusinessTerminated: formData.isBusinessTerminated,
-              IsForeign: formData.isForeign,
+              IsBusinessTerminated: !!formData.isBusinessTerminated,
+              IsForeign: !!formData.isForeign,
               USAddress: {
-                Address1: formData.usAddressLine1,
+                Address1: formData.usAddressLine1 || null,
                 Address2: formData.usAddressLine2 || null,
-                City: formData.usCity,
-                State: formData.usState,
-                ZipCd: formData.usZip,
+                City: formData.usCity || null,
+                State: formData.usState || null,
+                ZipCd: formData.usZip || null,
               },
               ForeignAddress: formData.isForeign
                 ? {
-                    Address1: formData.foreignAddressLine1,
+                    Address1: formData.foreignAddressLine1 || null,
                     Address2: formData.foreignAddressLine2 || null,
-                    City: formData.foreignCity,
-                    ProvinceOrStateNm: formData.foreignProvince,
-                    Country: formData.foreignCountry,
-                    PostalCd: formData.foreignPostalCode,
+                    City: formData.foreignCity || null,
+                    ProvinceOrStateNm: formData.foreignProvince || null,
+                    Country: formData.foreignCountry || null,
+                    PostalCd: formData.foreignPostalCode || null,
                   }
                 : null,
             },
-            IsThirdPartyDesignee: formData.isThirdPartyDesignee,
+            IsThirdPartyDesignee: !!formData.isThirdPartyDesignee,
             ThirdPartyDesignee: formData.isThirdPartyDesignee
               ? {
-                  Name: formData.thirdPartyName,
-                  Phone: formData.thirdPartyPhone,
-                  PIN: formData.thirdPartyPIN,
+                  Name: formData.thirdPartyName || null,
+                  Phone: formData.thirdPartyPhone || null,
+                  PIN: formData.thirdPartyPIN || null,
                 }
               : null,
             SignatureDetails: {
-              SignatureType: formData.signatureType,
+              SignatureType: formData.signatureType || null,
               OnlineSignaturePIN:
                 formData.signatureType === "ONLINE_SIGN_PIN"
-                  ? {
-                      PIN: formData.onlineSignaturePIN,
-                    }
+                  ? { PIN: formData.onlineSignaturePIN || null }
                   : null,
               ReportingAgentPIN: null,
               Form8453EMP: null,
@@ -169,68 +186,63 @@ export default function CreateForm940() {
           },
           ReturnData: {
             Form940: {
-              IsPymtsMadeToEmployees: formData.isPymtsMadeToEmployees,
-              OneStateCd: formData.oneStateCd,
-              IsCreditReduction: formData.isCreditReduction,
-              IsSuccessorEmployer: formData.isSuccessorEmployer,
-              IsBusinessClosed: formData.isBusinessClosed,
-              IsMultiState: formData.isMultiState,
-              WagesAmt: formData.wagesAmt,
-              ExemptWagesAmt: formData.exemptWagesAmt,
-              IsFringeBenfs: formData.isFringeBenfs,
-              IsGrpTermLifeIns: formData.isGrpTermLifeIns,
-              IsRetrmntOrPension: formData.isRetrmntOrPension,
-              IsDepCare: formData.isDepCare,
-              IsOtherExempt: formData.isOtherExempt,
-              TotDepositAmt: formData.totDepositAmt,
-              FirstQtrTaxLiabilityAmt: formData.firstQtrTaxLiabilityAmt,
-              secondQtrTaxLiabilityAmt: formData.secondQtrTaxLiabilityAmt,
-              ThirdQtrTaxLiabilityAmt: formData.thirdQtrTaxLiabilityAmt,
-              FourthQtrTaxLiabilityAmt: formData.fourthQtrTaxLiabilityAmt,
-              OverPaymentRecoveryType: formData.overPaymentRecoveryType,
+              IsPymtsMadeToEmployees: !!formData.isPymtsMadeToEmployees,
+              OneStateCd: formData.oneStateCd || null,
+              IsCreditReduction: !!formData.isCreditReduction,
+              IsSuccessorEmployer: !!formData.isSuccessorEmployer,
+              IsBusinessClosed: !!formData.isBusinessClosed,
+              IsMultiState: !!formData.isMultiState,
+              WagesAmt: formData.wagesAmt || 0,
+              ExemptWagesAmt: formData.exemptWagesAmt || 0,
+              IsFringeBenfs: !!formData.isFringeBenfs,
+              IsGrpTermLifeIns: !!formData.isGrpTermLifeIns,
+              IsRetrmntOrPension: !!formData.isRetrmntOrPension,
+              IsDepCare: !!formData.isDepCare,
+              IsOtherExempt: !!formData.isOtherExempt,
+              TotDepositAmt: formData.totDepositAmt || 0,
+              FirstQtrTaxLiabilityAmt: formData.firstQtrTaxLiabilityAmt || 0,
+              SecondQtrTaxLiabilityAmt: formData.secondQtrTaxLiabilityAmt || 0,
+              ThirdQtrTaxLiabilityAmt: formData.thirdQtrTaxLiabilityAmt || 0,
+              FourthQtrTaxLiabilityAmt: formData.fourthQtrTaxLiabilityAmt || 0,
+              OverPaymentRecoveryType:
+                formData.overPaymentRecoveryType || null,
             },
-            IRSPaymentType: formData.irsPaymentType,
+            IRSPaymentType: formData.irsPaymentType || null,
             IRSPayment: {
-              BankRoutingNum: formData.bankRoutingNum,
-              AccountType: formData.accountType,
-              BankAccountNum: formData.bankAccountNum,
-              Phone: formData.paymentPhone,
+              BankRoutingNum: formData.bankRoutingNum || null,
+              AccountType: formData.accountType || null,
+              BankAccountNum: formData.bankAccountNum || null,
+              Phone: formData.paymentPhone || null,
             },
             FinalPayRoll: null,
             ScheduleA: [
               {
-                StateCd: formData.scheduleAStateCd,
-                TotTaxableFUTAwagesAmt: formData.totTaxableFUTAwagesAmt,
-                CreditReductionRt: formData.creditReductionRt,
-                CreditReductionAmt: formData.creditReductionAmt,
+                StateCd: formData.scheduleAStateCd || null,
+                TotTaxableFUTAwagesAmt: formData.totTaxableFUTAwagesAmt || 0,
+                CreditReductionRt: formData.creditReductionRt || 0,
+                CreditReductionAmt: formData.creditReductionAmt || 0,
               },
             ],
           },
         },
       ],
     };
-    return payload;
-  };
 
-  const handleGenerateJSON = () => {
-    const payload = generatePayload();
-    setGeneratedJSON(JSON.stringify(payload, null, 2));
+    return payload;
   };
 
   const handleSubmit = async () => {
     setLoading(true);
-    setSubmitResult(null);
-
     try {
       const payload = generatePayload();
-      // Replace with your actual API endpoint
+      // NOTE: replace endpoint with your real API
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form940/create`,
+        `${process.env.REACT_APP_API_ROOT || ""}/irs/form940/create`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            Authorization: `Bearer ${localStorage.getItem("accessToken") || ""}`,
           },
           body: JSON.stringify(payload),
         }
@@ -238,25 +250,21 @@ export default function CreateForm940() {
 
       if (response.ok) {
         const result = await response.json();
-        setSubmitResult({
-          type: "success",
-          message: "Form 940 created successfully!",
-          data: result,
-        });
+        toast.success(result.message);
       } else {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const text = await response.text();
+        throw new Error(
+          `HTTP ${response.status} ${response.statusText} - ${text || "no details"}`
+        );
       }
     } catch (error) {
-      setSubmitResult({
-        type: "error",
-        message: `Error creating form: ${error.message}`,
-      });
-      console.error("Error submitting form:", error);
+      console.error("Submit Error:", error);
     } finally {
       setLoading(false);
     }
   };
 
+  // Options
   const businessTypes = ["ESTE", "PART", "CORP", "EORG", "SPRO"];
   const businessMemberTypes = [
     "CORPORATESECRETARY",
@@ -274,705 +282,655 @@ export default function CreateForm940() {
   ];
   const accountTypes = ["BusinessChecking", "BusinessSaving", "CHECKING", "SAVING"];
   const overPaymentRecoveryTypes = ["REFUND", "APPLYTORETURN"];
-
   const states = [
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA",
-    "HI", "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD",
-    "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ",
-    "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC",
-    "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
+    "AL","AK","AZ","AR","CA","CO","CT","DE","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD",
+    "MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC",
+    "SD","TN","TX","UT","VT","VA","WA","WV","WI","WY",
   ];
 
-  const inputStyles = "w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent";
-  const selectStyles = "w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent";
-  const buttonStyles = "px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors";
-  const sectionStyles = "bg-white p-6 rounded-lg shadow-md mb-6";
-
   return (
-    <div className="max-w-6xl mx-auto p-6 bg-gray-50 min-h-screen">
-      <div className="bg-white p-8 rounded-lg shadow-lg">
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">Create Form 940 - Request JSON Generator</h1>
-
-        {submitResult && (
-          <div className={`p-4 rounded-md mb-6 ${
-            submitResult.type === 'success' ? 'bg-green-100 border border-green-400 text-green-700' : 'bg-red-100 border border-red-400 text-red-700'
-          }`}>
-            {submitResult.message}
-          </div>
-        )}
+    <Box sx={{ p: 3, maxWidth: 1200, mx: "auto" }}>
+      <Paper sx={{ p: 3, mb: 3 }} elevation={6}>
+        <Typography variant="h5" gutterBottom>
+          Create Form 940
+        </Typography>
 
         {/* Basic Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Basic Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Form Type</label>
-              <select
-                className={selectStyles}
-                value={formData.formType}
-                onChange={handleChange("formType")}
-              >
-                <option value="FORM940">FORM940</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Tax Year</label>
-              <input
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Basic Information
+          </Typography>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>Form Type</InputLabel>
+                <Select value={formData.formType} label="Form Type" onChange={handleChange("formType")}>
+                  <MenuItem value="FORM940">FORM940</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Tax Year"
                 type="number"
-                className={inputStyles}
+                fullWidth
                 value={formData.taxYear}
-                onChange={handleChange("taxYear")}
+                onChange={(e) => setFormData((p) => ({ ...p, taxYear: e.target.value }))}
+                placeholder="e.g., 2024"
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Phone Extension</label>
-              <input
-                type="text"
-                className={inputStyles}
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Phone Extension"
+                fullWidth
                 value={formData.phoneExt}
                 onChange={handleChange("phoneExt")}
               />
-            </div>
-          </div>
-        </div>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Business Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Business Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Business Type</label>
-              <select
-                className={selectStyles}
-                value={formData.businessType}
-                onChange={handleChange("businessType")}
-              >
-                {businessTypes.map((b) => (
-                  <option key={b} value={b}>{b}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isBusinessTerminated}
-                onChange={handleChange("isBusinessTerminated")}
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Business Information
+          </Typography>
+
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>Business Type</InputLabel>
+                <Select value={formData.businessType} label="Business Type" onChange={handleChange("businessType")}>
+                  {businessTypes.map((b) => (
+                    <MenuItem key={b} value={b}>
+                      {b}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={formData.isBusinessTerminated}
+                    onChange={handleChange("isBusinessTerminated")}
+                  />
+                }
+                label="Business Terminated"
               />
-              <span className="text-sm font-medium text-gray-700">Business Terminated</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isForeign}
-                onChange={handleChange("isForeign")}
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isForeign} onChange={handleChange("isForeign")} />}
+                label="Foreign Business"
               />
-              <span className="text-sm font-medium text-gray-700">Foreign Business</span>
-            </label>
-          </div>
-        </div>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Signing Authority */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Signing Authority</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Signing Authority Name</label>
-              <input
-                type="text"
-                className={inputStyles}
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Signing Authority
+          </Typography>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Signing Authority Name"
+                fullWidth
                 value={formData.signingAuthorityName}
                 onChange={handleChange("signingAuthorityName")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Signing Authority Phone</label>
-              <input
-                type="text"
-                className={inputStyles}
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Signing Authority Phone"
+                fullWidth
                 value={formData.signingAuthorityPhone}
                 onChange={handleChange("signingAuthorityPhone")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Business Member Type</label>
-              <select
-                className={selectStyles}
-                value={formData.businessMemberType}
-                onChange={handleChange("businessMemberType")}
-              >
-                {businessMemberTypes.map((b) => (
-                  <option key={b} value={b}>{b}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>Business Member Type</InputLabel>
+                <Select
+                  value={formData.businessMemberType}
+                  label="Business Member Type"
+                  onChange={handleChange("businessMemberType")}
+                >
+                  <MenuItem value="">
+                    <em>None</em>
+                  </MenuItem>
+                  {businessMemberTypes.map((b) => (
+                    <MenuItem key={b} value={b}>
+                      {b}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Address Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">US Address</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Address Line 1</label>
-              <input
-                type="text"
-                className={inputStyles}
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            US Address
+          </Typography>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Address Line 1"
+                fullWidth
                 value={formData.usAddressLine1}
                 onChange={handleChange("usAddressLine1")}
-                placeholder="Address Line 1"
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Address Line 2</label>
-              <input
-                type="text"
-                className={inputStyles}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Address Line 2"
+                fullWidth
                 value={formData.usAddressLine2}
                 onChange={handleChange("usAddressLine2")}
               />
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
-              <input
-                type="text"
-                className={inputStyles}
-                value={formData.usCity}
-                onChange={handleChange("usCity")}
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">State</label>
-              <select
-                className={selectStyles}
-                value={formData.usState}
-                onChange={handleChange("usState")}
-              >
-                {states.map((state) => (
-                  <option key={state} value={state}>{state}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Zip Code</label>
-              <input
-                type="text"
-                className={inputStyles}
-                value={formData.usZip}
-                onChange={handleChange("usZip")}
-              />
-            </div>
-          </div>
-        </div>
+            </Grid>
 
-        {/* Foreign Address - only show if isForeign is checked */}
-        {formData.isForeign && (
-          <div className={sectionStyles}>
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Foreign Address</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Foreign Address Line 1</label>
-                <input
-                  type="text"
-                  className={inputStyles}
-                  value={formData.foreignAddressLine1}
-                  onChange={handleChange("foreignAddressLine1")}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Foreign Address Line 2</label>
-                <input
-                  type="text"
-                  className={inputStyles}
-                  value={formData.foreignAddressLine2}
-                  onChange={handleChange("foreignAddressLine2")}
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
-                <input
-                  type="text"
-                  className={inputStyles}
-                  value={formData.foreignCity}
-                  onChange={handleChange("foreignCity")}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Province/State</label>
-                <input
-                  type="text"
-                  className={inputStyles}
-                  value={formData.foreignProvince}
-                  onChange={handleChange("foreignProvince")}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Country</label>
-                <input
-                  type="text"
-                  className={inputStyles}
-                  value={formData.foreignCountry}
-                  onChange={handleChange("foreignCountry")}
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Postal Code</label>
-                <input
-                  type="text"
-                  className={inputStyles}
-                  value={formData.foreignPostalCode}
-                  onChange={handleChange("foreignPostalCode")}
-                />
-              </div>
-            </div>
-          </div>
-        )}
+            <Grid item xs={12} sm={4}>
+              <TextField label="City" fullWidth value={formData.usCity} onChange={handleChange("usCity")} />
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>State</InputLabel>
+                <Select value={formData.usState} label="State" onChange={handleChange("usState")}>
+                  <MenuItem value="">
+                    <em>None</em>
+                  </MenuItem>
+                  {states.map((s) => (
+                    <MenuItem key={s} value={s}>
+                      {s}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <TextField label="Zip Code" fullWidth value={formData.usZip} onChange={handleChange("usZip")} />
+            </Grid>
+          </Grid>
+
+          {/* Foreign Address - conditional */}
+          {formData.isForeign && (
+            <>
+              <Divider sx={{ my: 2 }} />
+              <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                Foreign Address
+              </Typography>
+              <Grid container spacing={2}>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Foreign Address Line 1"
+                    fullWidth
+                    value={formData.foreignAddressLine1}
+                    onChange={handleChange("foreignAddressLine1")}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={6}>
+                  <TextField
+                    label="Foreign Address Line 2"
+                    fullWidth
+                    value={formData.foreignAddressLine2}
+                    onChange={handleChange("foreignAddressLine2")}
+                  />
+                </Grid>
+
+                <Grid item xs={12} sm={3}>
+                  <TextField label="City" fullWidth value={formData.foreignCity} onChange={handleChange("foreignCity")} />
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <TextField
+                    label="Province/State"
+                    fullWidth
+                    value={formData.foreignProvince}
+                    onChange={handleChange("foreignProvince")}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <TextField
+                    label="Country"
+                    fullWidth
+                    value={formData.foreignCountry}
+                    onChange={handleChange("foreignCountry")}
+                  />
+                </Grid>
+                <Grid item xs={12} sm={3}>
+                  <TextField
+                    label="Postal Code"
+                    fullWidth
+                    value={formData.foreignPostalCode}
+                    onChange={handleChange("foreignPostalCode")}
+                  />
+                </Grid>
+              </Grid>
+            </>
+          )}
+        </Paper>
 
         {/* Third Party Designee */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Third Party Designee</h2>
-          <label className="flex items-center space-x-2 mb-4">
-            <input
-              type="checkbox"
-              className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-              checked={formData.isThirdPartyDesignee}
-              onChange={handleChange("isThirdPartyDesignee")}
-            />
-            <span className="text-sm font-medium text-gray-700">Has Third Party Designee</span>
-          </label>
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Third Party Designee
+          </Typography>
+
+          <FormControlLabel
+            control={<Checkbox checked={formData.isThirdPartyDesignee} onChange={handleChange("isThirdPartyDesignee")} />}
+            label="Has Third Party Designee"
+          />
+
           {formData.isThirdPartyDesignee && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Third Party Name</label>
-                <input
-                  type="text"
-                  className={inputStyles}
+            <Grid container spacing={2} sx={{ mt: 1 }}>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  label="Third Party Name"
+                  fullWidth
                   value={formData.thirdPartyName}
                   onChange={handleChange("thirdPartyName")}
                 />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Third Party Phone</label>
-                <input
-                  type="text"
-                  className={inputStyles}
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  label="Third Party Phone"
+                  fullWidth
                   value={formData.thirdPartyPhone}
                   onChange={handleChange("thirdPartyPhone")}
                 />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Third Party PIN</label>
-                <input
-                  type="text"
-                  className={inputStyles}
+              </Grid>
+              <Grid item xs={12} sm={4}>
+                <TextField
+                  label="Third Party PIN"
+                  fullWidth
                   value={formData.thirdPartyPIN}
                   onChange={handleChange("thirdPartyPIN")}
                 />
-              </div>
-            </div>
+              </Grid>
+            </Grid>
           )}
-        </div>
+        </Paper>
 
         {/* Signature Details */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Signature Details</h2>
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-2">Signature Type</label>
-            <div className="flex flex-wrap gap-4">
-              {signatureTypes.map((type) => (
-                <label key={type} className="flex items-center space-x-2">
-                  <input
-                    type="radio"
-                    name="signatureType"
-                    value={type}
-                    checked={formData.signatureType === type}
-                    onChange={handleChange("signatureType")}
-                    className="border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                  />
-                  <span className="text-sm text-gray-700">{type}</span>
-                </label>
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Signature Details
+          </Typography>
+
+          <FormControl component="fieldset" sx={{ mb: 1 }}>
+            <RadioGroup
+              row
+              aria-label="signatureType"
+              name="signatureType"
+              value={formData.signatureType}
+              onChange={handleChange("signatureType")}
+            >
+              {signatureTypes.map((t) => (
+                <FormControlLabel key={t} value={t} control={<Radio />} label={t} />
               ))}
-            </div>
-          </div>
+            </RadioGroup>
+            <FormHelperText>Select a signature type</FormHelperText>
+          </FormControl>
+
           {formData.signatureType === "ONLINE_SIGN_PIN" && (
-            <div className="max-w-sm">
-              <label className="block text-sm font-medium text-gray-700 mb-2">Online Signature PIN</label>
-              <input
-                type="text"
-                className={inputStyles}
-                value={formData.onlineSignaturePIN}
-                onChange={handleChange("onlineSignaturePIN")}
-              />
-            </div>
+            <TextField
+              label="Online Signature PIN"
+              value={formData.onlineSignaturePIN}
+              onChange={handleChange("onlineSignaturePIN")}
+              fullWidth
+            />
           )}
-        </div>
+        </Paper>
 
         {/* Form 940 Tax Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Form 940 Tax Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isPymtsMadeToEmployees}
-                onChange={handleChange("isPymtsMadeToEmployees")}
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Form 940 Tax Information
+          </Typography>
+
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={4}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isPymtsMadeToEmployees} onChange={handleChange("isPymtsMadeToEmployees")} />}
+                label="Payments Made to Employees"
               />
-              <span className="text-sm font-medium text-gray-700">Payments Made to Employees</span>
-            </label>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">One State Code</label>
-              <select
-                className={selectStyles}
-                value={formData.oneStateCd}
-                onChange={handleChange("oneStateCd")}
-              >
-                {states.map((state) => (
-                  <option key={state} value={state}>{state}</option>
-                ))}
-              </select>
-            </div>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isCreditReduction}
-                onChange={handleChange("isCreditReduction")}
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>One State Code</InputLabel>
+                <Select value={formData.oneStateCd} label="One State Code" onChange={handleChange("oneStateCd")}>
+                  {states.map((s) => (
+                    <MenuItem key={s} value={s}>
+                      {s}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isCreditReduction} onChange={handleChange("isCreditReduction")} />}
+                label="Credit Reduction"
               />
-              <span className="text-sm font-medium text-gray-700">Credit Reduction</span>
-            </label>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isSuccessorEmployer}
-                onChange={handleChange("isSuccessorEmployer")}
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isSuccessorEmployer} onChange={handleChange("isSuccessorEmployer")} />}
+                label="Successor Employer"
               />
-              <span className="text-sm font-medium text-gray-700">Successor Employer</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isBusinessClosed}
-                onChange={handleChange("isBusinessClosed")}
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isBusinessClosed} onChange={handleChange("isBusinessClosed")} />}
+                label="Business Closed"
               />
-              <span className="text-sm font-medium text-gray-700">Business Closed</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isMultiState}
-                onChange={handleChange("isMultiState")}
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isMultiState} onChange={handleChange("isMultiState")} />}
+                label="Multi State"
               />
-              <span className="text-sm font-medium text-gray-700">Multi State</span>
-            </label>
-          </div>
-        </div>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Wage Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Wage Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Wages Amount</label>
-              <input
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Wage Information
+          </Typography>
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Wages Amount"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.wagesAmt}
                 onChange={handleNumberChange("wagesAmt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Exempt Wages Amount</label>
-              <input
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <TextField
+                label="Exempt Wages Amount"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.exemptWagesAmt}
                 onChange={handleNumberChange("exemptWagesAmt")}
               />
-            </div>
-          </div>
-        </div>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Benefits Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Benefits Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isFringeBenfs}
-                onChange={handleChange("isFringeBenfs")}
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Benefits Information
+          </Typography>
+
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={6}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isFringeBenfs} onChange={handleChange("isFringeBenfs")} />}
+                label="Fringe Benefits"
               />
-              <span className="text-sm font-medium text-gray-700">Fringe Benefits</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isGrpTermLifeIns}
-                onChange={handleChange("isGrpTermLifeIns")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isGrpTermLifeIns} onChange={handleChange("isGrpTermLifeIns")} />}
+                label="Group Term Life Ins"
               />
-              <span className="text-sm font-medium text-gray-700">Group Term Life Ins</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isRetrmntOrPension}
-                onChange={handleChange("isRetrmntOrPension")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isRetrmntOrPension} onChange={handleChange("isRetrmntOrPension")} />}
+                label="Retirement/Pension"
               />
-              <span className="text-sm font-medium text-gray-700">Retirement/Pension</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isDepCare}
-                onChange={handleChange("isDepCare")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isDepCare} onChange={handleChange("isDepCare")} />}
+                label="Dependent Care"
               />
-              <span className="text-sm font-medium text-gray-700">Dependent Care</span>
-            </label>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                className="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"
-                checked={formData.isOtherExempt}
-                onChange={handleChange("isOtherExempt")}
+            </Grid>
+            <Grid item xs={12} sm={6}>
+              <FormControlLabel
+                control={<Checkbox checked={formData.isOtherExempt} onChange={handleChange("isOtherExempt")} />}
+                label="Other Exempt"
               />
-              <span className="text-sm font-medium text-gray-700">Other Exempt</span>
-            </label>
-          </div>
-        </div>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Tax Liability Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Tax Liability Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Total Deposit Amount</label>
-              <input
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Tax Liability Information
+          </Typography>
+
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Total Deposit Amount"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.totDepositAmt}
                 onChange={handleNumberChange("totDepositAmt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Overpayment Recovery Type</label>
-              <select
-                className={selectStyles}
-                value={formData.overPaymentRecoveryType || ""}
-                onChange={handleChange("overPaymentRecoveryType")}
-              >
-                <option value="">None</option>
-                {overPaymentRecoveryTypes.map((type) => (
-                  <option key={type} value={type}>{type}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">First Quarter Tax Liability</label>
-              <input
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>Overpayment Recovery Type</InputLabel>
+                <Select
+                  value={formData.overPaymentRecoveryType}
+                  label="Overpayment Recovery Type"
+                  onChange={handleChange("overPaymentRecoveryType")}
+                >
+                  <MenuItem value="">
+                    <em>None</em>
+                  </MenuItem>
+                  {overPaymentRecoveryTypes.map((o) => (
+                    <MenuItem key={o} value={o}>
+                      {o}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12}>
+              <Typography variant="subtitle2" sx={{ mt: 1, mb: 1 }}>
+                Quarterly Tax Liability
+              </Typography>
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="First Quarter"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.firstQtrTaxLiabilityAmt}
                 onChange={handleNumberChange("firstQtrTaxLiabilityAmt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Second Quarter Tax Liability</label>
-              <input
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="Second Quarter"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.secondQtrTaxLiabilityAmt}
                 onChange={handleNumberChange("secondQtrTaxLiabilityAmt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Third Quarter Tax Liability</label>
-              <input
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="Third Quarter"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.thirdQtrTaxLiabilityAmt}
                 onChange={handleNumberChange("thirdQtrTaxLiabilityAmt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Fourth Quarter Tax Liability</label>
-              <input
+            </Grid>
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="Fourth Quarter"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.fourthQtrTaxLiabilityAmt}
                 onChange={handleNumberChange("fourthQtrTaxLiabilityAmt")}
               />
-            </div>
-          </div>
-        </div>
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* IRS Payment Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">IRS Payment Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">IRS Payment Type</label>
-              <input
-                type="text"
-                className={inputStyles}
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            IRS Payment Information
+          </Typography>
+
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="IRS Payment Type"
+                fullWidth
                 value={formData.irsPaymentType}
                 onChange={handleChange("irsPaymentType")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Bank Routing Number</label>
-              <input
-                type="text"
-                className={inputStyles}
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Bank Routing Number"
+                fullWidth
                 value={formData.bankRoutingNum}
                 onChange={handleChange("bankRoutingNum")}
-                 placeholder="Bank Routing Number"
               />
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Bank Account Number</label>
-              <input
-                type="number"
-                step="0.01"
-                className={inputStyles}
-                value={formData.bankAccountNum}
-                onChange={handleNumberChange("bankAccountNum")}
-                placeholder="Bank Account Number"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Account Type</label>
-              <select
-                className={selectStyles}
-                value={formData.accountType}
-                onChange={handleChange("accountType")}
-              >
-                {accountTypes.map((type) => (
-                  <option key={type} value={type}>{type}</option>
-                ))}
-              </select>
-            </div>
+            </Grid>
 
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Payment Phone</label>
-              <input
-                type="tel"
-                className={inputStyles}
-                value={formData.paymentPhone}   
-                onChange={handleChange("paymentPhone")}
-                placeholder="Enter Payment Phone"
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Bank Account Number"
+                fullWidth
+                value={formData.bankAccountNum}
+                onChange={(e) => setFormData((p) => ({ ...p, bankAccountNum: e.target.value }))}
               />
-            </div>
-          </div>
-        </div>
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <FormControl fullWidth>
+                <InputLabel>Account Type</InputLabel>
+                <Select value={formData.accountType} label="Account Type" onChange={handleChange("accountType")}>
+                  {accountTypes.map((a) => (
+                    <MenuItem key={a} value={a}>
+                      {a}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12} sm={4}>
+              <TextField
+                label="Payment Phone"
+                fullWidth
+                value={formData.paymentPhone}
+                onChange={handleChange("paymentPhone")}
+              />
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Schedule A Information */}
-        <div className={sectionStyles}>
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">Schedule A Information</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">State Code</label>
-              <select
-                className={selectStyles}
-                value={formData.scheduleAStateCd}
-                onChange={handleChange("scheduleAStateCd")}
-              >
-                {states.map((state) => (
-                  <option key={state} value={state}>{state}</option>
-                ))}
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Total Taxable FUTA Wages</label>
-              <input
+        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+          <Typography variant="subtitle1" sx={{ mb: 1 }}>
+            Schedule A Information
+          </Typography>
+
+          <Grid container spacing={2}>
+            <Grid item xs={12} sm={3}>
+              <FormControl fullWidth>
+                <InputLabel>State Code</InputLabel>
+                <Select value={formData.scheduleAStateCd} label="State Code" onChange={handleChange("scheduleAStateCd")}>
+                  {states.map((s) => (
+                    <MenuItem key={s} value={s}>
+                      {s}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="Total Taxable FUTA Wages"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.totTaxableFUTAwagesAmt}
                 onChange={handleNumberChange("totTaxableFUTAwagesAmt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Credit Reduction Rate</label>
-              <input
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="Credit Reduction Rate"
                 type="number"
-                step="0.001"
-                className={inputStyles}
+                inputProps={{ step: "0.001" }}
+                fullWidth
                 value={formData.creditReductionRt}
                 onChange={handleNumberChange("creditReductionRt")}
               />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Credit Reduction Amount</label>
-              <input
+            </Grid>
+
+            <Grid item xs={12} sm={3}>
+              <TextField
+                label="Credit Reduction Amount"
                 type="number"
-                step="0.01"
-                className={inputStyles}
+                inputProps={{ step: "0.01" }}
+                fullWidth
                 value={formData.creditReductionAmt}
                 onChange={handleNumberChange("creditReductionAmt")}
               />
-            </div>
-          </div>
-        </div>
-
-        {/* Generated JSON Display */}
-        {generatedJSON && (
-          <div className={sectionStyles}>
-            <h2 className="text-xl font-semibold text-gray-800 mb-4">Generated JSON</h2>
-            <pre className="bg-gray-100 p-4 rounded-md overflow-auto max-h-96 text-sm">
-              {generatedJSON}
-            </pre>
-            <button
-              onClick={() => navigator.clipboard.writeText(generatedJSON)}
-              className="mt-4 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors"
-            >
-              Copy JSON to Clipboard
-            </button>
-          </div>
-        )}
+            </Grid>
+          </Grid>
+        </Paper>
 
         {/* Action Buttons */}
-        <div className="flex justify-center space-x-4 mt-8">
-          
-         
-          <button
+        <Stack direction="row" spacing={2} justifyContent="center" sx={{ my: 2 }}>
+          <Button
+            variant="contained"
+            startIcon={<SaveIcon />}
             onClick={handleSubmit}
             disabled={loading}
-            className={`px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors ${loading ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
-            {loading ? 'Creating...' : 'Create Form 940'}
-          </button>
-        </div>
-      </div>
-    </div>
+            {loading ? <CircularProgress size={20} color="inherit" /> : "Create Form 940"}
+          </Button>
+        </Stack>
+      </Paper>
+    </Box>
   );
 }

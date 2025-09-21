@@ -121,6 +121,14 @@ export const HRPayrollAdmin = [
     translate: "PROJECTS",
   },
   {
+    id: "projects_planner",
+    title: "Projects Planner",
+    type: "item",
+    icon: "heroicons-outline:clipboard",
+    url: "/projects_planner",
+    translate: "PROJECTS PLANNER",
+  },
+  {
     id: "attendance",
     title: "Attendance",
     type: "collapse",
@@ -227,7 +235,7 @@ export const HRPayrollAdmin = [
       },
       {
         id: "form_941",
-        title: "Validate 941 Forms",
+        title: "Verify & Manage Form 941",
         type: "item",
         url: "/validate_form_941",
         end: true,
@@ -250,7 +258,7 @@ export const HRPayrollAdmin = [
       },
       {
         id: "form_940",
-        title: "Validate 940 Forms",
+        title: "Verify & Manage Form 940",
         type: "item",
         url: "/validate_form_940",
         end: true,
