@@ -117,7 +117,7 @@ export default function ValidateForm940() {
     const result = await handleAction(
       id,
       "Validation",
-      `/irs/form941/validate?id=${id}`
+      `/irs/form940/validate/${id}`
     );
   };
 
@@ -125,7 +125,7 @@ export default function ValidateForm940() {
     const result = await handleAction(
       id,
       "Generation",
-      `/irs/form941/get/${id}`
+      `/irs/form940/download/${id}`
     );
     if (result) {
       await fetchData();
@@ -136,7 +136,7 @@ export default function ValidateForm940() {
     const result = await handleAction(
       id,
       "Transmission",
-      `/irs/transmit/form941/${id}`,
+      `/irs/transmit/form940/${id}`,
       "POST"
     );
     if (result) {
@@ -145,13 +145,13 @@ export default function ValidateForm940() {
   };
 
   const handleCheckStatus = (id) =>
-    handleAction(id, "Status Check", `/irs/form941/status/${id}`); 
+    handleAction(id, "Status Check", `/irs/form940/status/${id}`); 
 
   const handleDelete = async (id) => {
     const result = await handleAction(
       id,
       "Delete",
-      `/irs/form941/delete/${id}`,
+      `/irs/form940/delete/${id}`,
       "DELETE"
     );
     if (result) {
@@ -165,7 +165,7 @@ export default function ValidateForm940() {
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/download/${id}`,
+        `${process.env.REACT_APP_API_ROOT}/irs/form940/download/${id}`,
         {
           headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -178,7 +178,7 @@ export default function ValidateForm940() {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `form941_${id}.pdf`;
+        a.download = `form940_${id}.pdf`;
         document.body.appendChild(a);
         a.click();
         window.URL.revokeObjectURL(url);
@@ -206,7 +206,7 @@ export default function ValidateForm940() {
 
     try {
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/form8453emp/download/${id}`,
+        `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/form8453empFor940/download/${id}`,
         {
           headers: {
             Authorization: `Bearer ${accessToken}`,
@@ -256,7 +256,7 @@ export default function ValidateForm940() {
       formData.append("id", selectedRowId);
 
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/taxbandits/upload-8453emp`,
+        `${process.env.REACT_APP_API_ROOT}/irs/form940/upload-8453emp`,
         {
           method: "POST",
           headers: {
@@ -331,7 +331,7 @@ export default function ValidateForm940() {
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
               component={Link}
-              to={`/update_form_941/${id}`}
+              to={`/update_form_940/${id}`}
               variant="outlined"
               color="primary"
               size="small"
@@ -533,9 +533,11 @@ export default function ValidateForm940() {
       {loading ? (
         <Loader />
       ) : (
-        <>
+        <> <h1 className="text-2xl font-bold text-navy mb-6">
+              Form 940 Filing Dashboard
+            </h1>
           <TableContainer component={Paper} className="mt-10">
-            <Table sx={{ minWidth: 650 }} aria-label="form 941 table">
+            <Table sx={{ minWidth: 650 }} aria-label="form 940 table">
               <TableHead className="bg-navy">
                 <TableRow>
                   <TableCell className="text-white">Created</TableCell>

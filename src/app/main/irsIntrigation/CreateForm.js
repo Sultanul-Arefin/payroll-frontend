@@ -410,7 +410,7 @@ export default function CreateForm() {
               onChange={handleChange("formType")}
               label="Form Type"
             >
-              {["FORM941", "FORM940", "FORM944"].map((type) => (
+              {["FORM941"].map((type) => (
                 <MenuItem key={type} value={type}>
                   {type}
                 </MenuItem>

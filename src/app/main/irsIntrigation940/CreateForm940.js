@@ -81,7 +81,7 @@ export default function CreateForm940Mui() {
     wagesAmt: 0,
     exemptWagesAmt: 0,
 
-    isFringeBenfs: true,
+    isFringeBenfs: false,
     isGrpTermLifeIns: false,
     isRetrmntOrPension: false,
     isDepCare: false,

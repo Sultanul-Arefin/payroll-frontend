@@ -125,7 +125,7 @@ export default function ValidateForm() {
     const result = await handleAction(
       id,
       "Generation",
-      `/irs/form941/get/${id}`
+      `/irs/form941/download/${id}`
     );
     if (result) {
       await fetchData();
@@ -477,7 +477,7 @@ export default function ValidateForm() {
 
       // Updated transmitted case in renderActionButtons
       case "transmitted":
-        return (
+        return ( 
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
               variant="contained"
@@ -533,7 +533,9 @@ export default function ValidateForm() {
       {loading ? (
         <Loader />
       ) : (
-        <>
+        <> <h1 className="text-2xl font-bold text-navy mb-6">
+              Form 941 Filing Dashboard
+            </h1>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="form 941 table">
               <TableHead className="bg-navy">
