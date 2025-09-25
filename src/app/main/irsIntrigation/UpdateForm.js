@@ -495,9 +495,9 @@ export default function UpdateForm() {
         }}
       >
         <Typography variant="h4" gutterBottom>
-          Update Form 941 - ID: {id}
+          Update Form 941
         </Typography>
-        <Button variant="outlined" onClick={() => navigate("/validate-form")}>
+        <Button variant="outlined" onClick={() => navigate("/validate_form_940")}>
           Back to List
         </Button>
       </Box>

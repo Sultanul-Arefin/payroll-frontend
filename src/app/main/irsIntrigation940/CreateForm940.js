@@ -289,14 +289,13 @@ export default function CreateForm940Mui() {
   ];
 
   return (
-    <Box sx={{ p: 3, maxWidth: 1200, mx: "auto" }}>
-      <Paper sx={{ p: 3, mb: 3 }} elevation={6}>
+    <Box sx={{ p: 4, m: "auto", }}>
         <Typography variant="h5" gutterBottom>
           Create Form 940
         </Typography>
 
         {/* Basic Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Basic Information
           </Typography>
@@ -329,10 +328,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Business Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Business Information
           </Typography>
@@ -370,10 +369,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Signing Authority */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Signing Authority
           </Typography>
@@ -416,10 +415,10 @@ export default function CreateForm940Mui() {
               </FormControl>
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Address Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             US Address
           </Typography>
@@ -521,10 +520,10 @@ export default function CreateForm940Mui() {
               </Grid>
             </>
           )}
-        </Paper>
+        </div>
 
         {/* Third Party Designee */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Third Party Designee
           </Typography>
@@ -562,10 +561,10 @@ export default function CreateForm940Mui() {
               </Grid>
             </Grid>
           )}
-        </Paper>
+        </div>
 
         {/* Signature Details */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Signature Details
           </Typography>
@@ -593,10 +592,10 @@ export default function CreateForm940Mui() {
               fullWidth
             />
           )}
-        </Paper>
+        </div>
 
         {/* Form 940 Tax Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Form 940 Tax Information
           </Typography>
@@ -648,10 +647,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Wage Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Wage Information
           </Typography>
@@ -677,10 +676,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Benefits Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Benefits Information
           </Typography>
@@ -717,10 +716,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Tax Liability Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Tax Liability Information
           </Typography>
@@ -804,10 +803,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* IRS Payment Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             IRS Payment Information
           </Typography>
@@ -862,10 +861,10 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Schedule A Information */}
-        <Paper sx={{ p: 2, mb: 2 }} variant="outlined">
+        <div sx={{ p: 2, mb: 2 }} variant="outlined">
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
             Schedule A Information
           </Typography>
@@ -917,7 +916,7 @@ export default function CreateForm940Mui() {
               />
             </Grid>
           </Grid>
-        </Paper>
+        </div>
 
         {/* Action Buttons */}
         <Stack direction="row" spacing={2} justifyContent="center" sx={{ my: 2 }}>
@@ -930,7 +929,6 @@ export default function CreateForm940Mui() {
             {loading ? <CircularProgress size={20} color="inherit" /> : "Create Form 940"}
           </Button>
         </Stack>
-      </Paper>
     </Box>
   );
 }

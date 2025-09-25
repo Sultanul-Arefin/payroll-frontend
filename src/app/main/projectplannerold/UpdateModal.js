@@ -129,15 +129,6 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
     }));
   };
 
-  const formatDateForAPI = (dateString) => {
-    if (!dateString) return "";
-    const date = new Date(dateString);
-    const day = String(date.getDate()).padStart(2, "0");
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const year = String(date.getFullYear()).slice(-2);
-    return `${day}-${month}-${year}`;
-  };
-
   const validateForm = () => {
     const newErrors = {};
 
@@ -185,8 +176,8 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
       const payload = {
         _method: "PUT",
         title: formData.title,
-        start_date: formatDateForAPI(formData.start_date),
-        end_date: formatDateForAPI(formData.end_date),
+        start_date: formData.start_date, // Send as YYYY-MM-DD (same as CreateModal)
+        end_date: formData.end_date, // Send as YYYY-MM-DD (same as CreateModal)
         manager_id: formData.manager_id,
         employees: formData.employees,
       };
@@ -325,6 +316,9 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                         sx={{ fontSize: 16, mr: 1, color: "grey.500" }}
                       />
                     ),
+                    inputProps: {
+                      min: new Date().toISOString().split("T")[0], // Today's date as minimum
+                    },
                   }}
                   required
                 />
@@ -347,7 +341,9 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                       />
                     ),
                     inputProps: {
-                      min: formData.start_date || new Date().toISOString().split("T")[0],
+                      min:
+                        formData.start_date ||
+                        new Date().toISOString().split("T")[0], // Start date or today as minimum
                     },
                   }}
                   required
@@ -378,6 +374,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                       helperText={
                         errors.employees || "Select at least one employee"
                       }
+                      // Remove required attribute to prevent HTML5 validation conflicts
                     />
                   )}
                   renderTags={(value, getTagProps) =>
