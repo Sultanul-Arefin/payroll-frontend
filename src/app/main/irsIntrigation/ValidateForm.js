@@ -583,9 +583,19 @@ export default function ValidateForm() {
       ) : (
         <>
           {" "}
-          <h1 className="text-2xl font-bold text-navy mb-6">
-            Form 941 Filing Dashboard
-          </h1>
+          <div className="flex justify-between items-center">
+            <h1 className="text-2xl font-bold text-navy mb-6">
+              Form 941 Filing Dashboard
+            </h1>
+            <Button
+              color="secondary"
+              component={Link}
+              variant="contained"
+              to="/manage-irs-form-941"
+            >
+              Help Docs
+            </Button>
+          </div>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="form 941 table">
               <TableHead className="bg-navy">
