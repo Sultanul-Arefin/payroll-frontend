@@ -28,7 +28,7 @@ export default function UpdateForm940() {
 
   const [formData, setFormData] = useState({
     // Return Header
-    formType: "FORM941",
+    formType: "FORM940",
     taxYear: "2025",
     quarter: "Q1",
 
@@ -63,7 +63,7 @@ export default function UpdateForm940() {
 
     // Return Header Details
     kindOfEmployer: "NONEAPPLY",
-    kindOfPayer: "REGULAR941",
+    kindOfPayer: "REGULAR940",
 
     // Third Party Designee
     isThirdPartyDesignee: false,
@@ -121,7 +121,7 @@ export default function UpdateForm940() {
       try {
         const accessToken = localStorage.getItem("accessToken");
         const response = await fetch(
-          `${process.env.REACT_APP_API_ROOT}/irs/form941/get/${id}`,
+          `${process.env.REACT_APP_API_ROOT}/irs/form940/get/${id}`,
           {
             headers: {
               Authorization: `Bearer ${accessToken}`,
@@ -162,7 +162,7 @@ export default function UpdateForm940() {
 
             setFormData({
               // Return Header
-              formType: returnHeader.ReturnType || "FORM941",
+              formType: returnHeader.ReturnType || "FORM940",
               taxYear: returnHeader.TaxYr || "2025",
               quarter: returnHeader.Qtr || "Q1",
 
@@ -198,7 +198,7 @@ export default function UpdateForm940() {
 
               // Return Header Details
               kindOfEmployer: business.KindOfEmployer || "NONEAPPLY",
-              kindOfPayer: business.KindOfPayer || "REGULAR941",
+              kindOfPayer: business.KindOfPayer || "REGULAR940",
 
               // Third Party Designee
               isThirdPartyDesignee: returnHeader.IsThirdPartyDesignee || false,
@@ -317,7 +317,7 @@ export default function UpdateForm940() {
           },
         },
         ReturnData: {
-          Form941: {
+          Form940: {
             EmployeeCnt: formData.employeeCount,
             WagesAmt: formData.wagesAmount,
             TaxableSocSecTipsAmt_Col1: formData.taxableSocSecTipsAmt,
@@ -345,7 +345,7 @@ export default function UpdateForm940() {
     try {
       const payload = generatePayload();
       const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/irs/form941/update?id=${id}`,
+        `${process.env.REACT_APP_API_ROOT}/irs/form940/update?id=${id}`,
         {
           method: "PUT",
           headers: {
@@ -360,7 +360,7 @@ export default function UpdateForm940() {
         const result = await response.json();
         setSubmitResult({
           type: "success",
-          message: "Form 941 updated successfully!",
+          message: "Form 940 updated successfully!",
           data: result,
         });
         toast.success("Form updated successfully!");
@@ -495,9 +495,9 @@ export default function UpdateForm940() {
         }}
       >
         <Typography variant="h4" gutterBottom>
-          Update Form 941 - ID: {id}
+          Update Form 940
         </Typography>
-        <Button variant="outlined" onClick={() => navigate("/validate-form")}>
+        <Button variant="outlined" onClick={() => navigate("/validate_form_940")}>
           Back to List
         </Button>
       </Box>
@@ -1046,7 +1046,7 @@ export default function UpdateForm940() {
           disabled={loading}
           startIcon={loading ? <CircularProgress size={20} /> : null}
         >
-          {loading ? "Updating..." : "Update Form 941"}
+          {loading ? "Updating..." : "Update Form 940"}
         </Button>
       </Box>
     </Box>

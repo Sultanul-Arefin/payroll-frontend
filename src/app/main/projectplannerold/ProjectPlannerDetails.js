@@ -10,14 +10,40 @@ import {
   Card,
   CardContent,
   Avatar,
-  Divider
+  Divider,
+  TextField,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  IconButton,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  Collapse
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import PersonIcon from '@mui/icons-material/Person';
 import GroupIcon from '@mui/icons-material/Group';
 import BusinessIcon from '@mui/icons-material/Business';
-import Loader from "src/components/Loader";
+import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 
 export default function ProjectPlannerDetails() {
   const { id } = useParams();
@@ -25,8 +51,46 @@ export default function ProjectPlannerDetails() {
   const [taskData, setTaskData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [openMainPointDialog, setOpenMainPointDialog] = useState(false);
+  const [openSubPointDialog, setOpenSubPointDialog] = useState(false);
+  const [editingMainPoint, setEditingMainPoint] = useState(null);
+  const [editingSubPoint, setEditingSubPoint] = useState(null);
+  const [selectedMainPointId, setSelectedMainPointId] = useState(null);
+  const [expandedPoints, setExpandedPoints] = useState({});
+  
+  // Sample employees for dropdown (in real app, fetch from API)
+  const [allEmployees] = useState([
+    { id: 1, name: "Admin", email: "admin@bfin.it" },
+    { id: 6, name: "BFIN Test 1", email: "bfin-test-1@bfin.com" },
+    { id: 272, name: "test Indian new", email: "testIndianNew@bfin.com" }
+  ]);
 
-  const accessToken = localStorage.getItem("accessToken");
+  // Form state for main point
+  const [mainPointForm, setMainPointForm] = useState({
+    title: '',
+    manager_id: '',
+    assigned_to: '',
+    given_date: '',
+    start_date: '',
+    end_date: '',
+    progress: 'pending',
+    estimated_time: '',
+    signed_off_by_manager: 'no'
+  });
+
+  // Form state for sub point
+  const [subPointForm, setSubPointForm] = useState({
+    title: '',
+    manager_id: '',
+    assigned_to: '',
+    given_date: '',
+    start_date: '',
+    end_date: '',
+    progress: 'pending',
+    estimated_time: ''
+  });
+
+  const accessToken = "sample-token"; // In real app, get from localStorage
 
   useEffect(() => {
     fetchTaskDetails();
@@ -35,35 +99,92 @@ export default function ProjectPlannerDetails() {
   const fetchTaskDetails = async () => {
     setLoading(true);
     try {
-      const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/staff-tasks/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
+      // Simulated API response based on your data pattern
+      const sampleData = {
+        id: 1,
+        title: "Sample Project",
+        created_by: null,
+        manager: {
+          id: 227,
+          name: "John Manager",
+          email: "john@gmail.com"
+        },
+        start_date: "2025-09-25",
+        end_date: "2025-10-11",
+        status: 1,
+        employees: [
+          {
+            id: 272,
+            name: "test Indian new",
+            email: "testIndianNew@bfin.com"
           },
-        }
-      );
-
-      if (response.status === 401) {
-        navigate("/sign-in");
-      } else if (response.ok) {
-        const jsonData = await response.json();
-        console.log("Task details:", jsonData);
-        setTaskData(jsonData.data);
-      } else {
-        setError("Failed to fetch task details");
-      }
+          {
+            id: 1,
+            name: "Admin",
+            email: "admin@bfin.it"
+          }
+        ],
+        main_points: [
+          {
+            id: 1,
+            title: "Data Collection Phase",
+            manager: {
+              id: 1,
+              name: "Admin",
+              email: "admin@bfin.it"
+            },
+            assigned: {
+              id: 1,
+              name: "Admin",
+              email: "admin@bfin.it"
+            },
+            given_date: "2025-09-14",
+            start_date: "2025-09-10",
+            end_date: "2025-09-12",
+            progress: "in_progress",
+            estimated_time: 2,
+            signed_off_by_manager: "no",
+            signed_off_time: "2025-09-21 13:51:04",
+            sub_points: [
+              {
+                id: 1,
+                title: "Database Setup",
+                manager: {
+                  id: 1,
+                  name: "Admin",
+                  email: "admin@bfin.it"
+                },
+                assigned: {
+                  id: 1,
+                  name: "Admin",
+                  email: "admin@bfin.it"
+                },
+                given_date: "2025-09-02",
+                start_date: "2025-09-10",
+                end_date: "2025-09-12",
+                progress: "pending",
+                estimated_time: null,
+                signed_off_by_manager: null,
+                signed_off_time: "2025-09-21 15:22:20"
+              }
+            ]
+          }
+        ]
+      };
+      setTaskData(sampleData);
+      setLoading(false);
     } catch (error) {
       console.error("Error fetching task details:", error);
       setError("Network error occurred");
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   const formatDate = (dateString) => {
+    if (!dateString) return '';
     return new Date(dateString).toLocaleDateString('en-US', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric'
     });
   };
@@ -79,6 +200,193 @@ export default function ProjectPlannerDetails() {
     );
   };
 
+  const getProgressChip = (progress) => {
+    const colors = {
+      pending: 'warning',
+      in_progress: 'info',
+      completed: 'success',
+      on_hold: 'error'
+    };
+    return (
+      <Chip
+        label={progress.replace('_', ' ').toUpperCase()}
+        color={colors[progress] || 'default'}
+        size="small"
+        variant="outlined"
+      />
+    );
+  };
+
+  const handleMainPointSubmit = () => {
+    if (editingMainPoint) {
+      // Update existing main point
+      setTaskData(prev => ({
+        ...prev,
+        main_points: prev.main_points.map(mp => 
+          mp.id === editingMainPoint.id 
+            ? { 
+                ...mp, 
+                ...mainPointForm,
+                manager: allEmployees.find(e => e.id === parseInt(mainPointForm.manager_id)),
+                assigned: allEmployees.find(e => e.id === parseInt(mainPointForm.assigned_to))
+              }
+            : mp
+        )
+      }));
+    } else {
+      // Add new main point
+      const newMainPoint = {
+        id: Date.now(),
+        ...mainPointForm,
+        manager: allEmployees.find(e => e.id === parseInt(mainPointForm.manager_id)),
+        assigned: allEmployees.find(e => e.id === parseInt(mainPointForm.assigned_to)),
+        signed_off_time: new Date().toISOString(),
+        sub_points: []
+      };
+      setTaskData(prev => ({
+        ...prev,
+        main_points: [...prev.main_points, newMainPoint]
+      }));
+    }
+    
+    setOpenMainPointDialog(false);
+    setEditingMainPoint(null);
+    resetMainPointForm();
+  };
+
+  const handleSubPointSubmit = () => {
+    if (editingSubPoint) {
+      // Update existing sub point
+      setTaskData(prev => ({
+        ...prev,
+        main_points: prev.main_points.map(mp => 
+          mp.id === selectedMainPointId 
+            ? {
+                ...mp,
+                sub_points: mp.sub_points.map(sp => 
+                  sp.id === editingSubPoint.id 
+                    ? {
+                        ...sp,
+                        ...subPointForm,
+                        manager: allEmployees.find(e => e.id === parseInt(subPointForm.manager_id)),
+                        assigned: allEmployees.find(e => e.id === parseInt(subPointForm.assigned_to))
+                      }
+                    : sp
+                )
+              }
+            : mp
+        )
+      }));
+    } else {
+      // Add new sub point
+      const newSubPoint = {
+        id: Date.now(),
+        ...subPointForm,
+        manager: allEmployees.find(e => e.id === parseInt(subPointForm.manager_id)),
+        assigned: allEmployees.find(e => e.id === parseInt(subPointForm.assigned_to)),
+        signed_off_time: new Date().toISOString()
+      };
+      
+      setTaskData(prev => ({
+        ...prev,
+        main_points: prev.main_points.map(mp => 
+          mp.id === selectedMainPointId 
+            ? { ...mp, sub_points: [...mp.sub_points, newSubPoint] }
+            : mp
+        )
+      }));
+    }
+    
+    setOpenSubPointDialog(false);
+    setEditingSubPoint(null);
+    setSelectedMainPointId(null);
+    resetSubPointForm();
+  };
+
+  const resetMainPointForm = () => {
+    setMainPointForm({
+      title: '',
+      manager_id: '',
+      assigned_to: '',
+      given_date: '',
+      start_date: '',
+      end_date: '',
+      progress: 'pending',
+      estimated_time: '',
+      signed_off_by_manager: 'no'
+    });
+  };
+
+  const resetSubPointForm = () => {
+    setSubPointForm({
+      title: '',
+      manager_id: '',
+      assigned_to: '',
+      given_date: '',
+      start_date: '',
+      end_date: '',
+      progress: 'pending',
+      estimated_time: ''
+    });
+  };
+
+  const handleEditMainPoint = (mainPoint) => {
+    setEditingMainPoint(mainPoint);
+    setMainPointForm({
+      title: mainPoint.title,
+      manager_id: mainPoint.manager?.id || '',
+      assigned_to: mainPoint.assigned?.id || '',
+      given_date: mainPoint.given_date,
+      start_date: mainPoint.start_date,
+      end_date: mainPoint.end_date,
+      progress: mainPoint.progress,
+      estimated_time: mainPoint.estimated_time || '',
+      signed_off_by_manager: mainPoint.signed_off_by_manager
+    });
+    setOpenMainPointDialog(true);
+  };
+
+  const handleEditSubPoint = (subPoint, mainPointId) => {
+    setEditingSubPoint(subPoint);
+    setSelectedMainPointId(mainPointId);
+    setSubPointForm({
+      title: subPoint.title,
+      manager_id: subPoint.manager?.id || '',
+      assigned_to: subPoint.assigned?.id || '',
+      given_date: subPoint.given_date,
+      start_date: subPoint.start_date,
+      end_date: subPoint.end_date,
+      progress: subPoint.progress,
+      estimated_time: subPoint.estimated_time || ''
+    });
+    setOpenSubPointDialog(true);
+  };
+
+  const handleDeleteMainPoint = (mainPointId) => {
+    setTaskData(prev => ({
+      ...prev,
+      main_points: prev.main_points.filter(mp => mp.id !== mainPointId)
+    }));
+  };
+
+  const handleDeleteSubPoint = (mainPointId, subPointId) => {
+    setTaskData(prev => ({
+      ...prev,
+      main_points: prev.main_points.map(mp => 
+        mp.id === mainPointId 
+          ? { ...mp, sub_points: mp.sub_points.filter(sp => sp.id !== subPointId) }
+          : mp
+      )
+    }));
+  };
+
+  const toggleExpandPoint = (pointId) => {
+    setExpandedPoints(prev => ({
+      ...prev,
+      [pointId]: !prev[pointId]
+    }));
+  };
+
   const handleBack = () => {
     navigate('/projects-planner');
   };
@@ -86,7 +394,7 @@ export default function ProjectPlannerDetails() {
   if (loading) {
     return (
       <Box sx={{ p: 3 }}>
-        <Loader />
+        <Typography>Loading...</Typography>
       </Box>
     );
   }
@@ -111,9 +419,7 @@ export default function ProjectPlannerDetails() {
   if (!taskData) {
     return (
       <Box sx={{ p: 3 }}>
-        <Typography variant="h6">
-          Task not found
-        </Typography>
+        <Typography variant="h6">Task not found</Typography>
         <Button 
           startIcon={<ArrowBackIcon />} 
           onClick={handleBack}
@@ -130,8 +436,15 @@ export default function ProjectPlannerDetails() {
       {/* Header */}
       <Box display="flex" alignItems="center" justifyContent="space-between" mb={3}>
         <Box display="flex" alignItems="center" gap={2}>
+          <Button 
+            startIcon={<ArrowBackIcon />} 
+            onClick={handleBack}
+            variant="outlined"
+          >
+            Back
+          </Button>
           <Typography variant="h4" component="h1" fontWeight="bold">
-            Staff Task Details
+            {taskData.title}
           </Typography>
         </Box>
         {getStatusChip(taskData.status)}
@@ -140,10 +453,10 @@ export default function ProjectPlannerDetails() {
       <Grid container spacing={3}>
         {/* Main Task Information */}
         <Grid item xs={12} md={8}>
-          <Paper elevation={2} sx={{ p: 3 }}>
+          <Paper elevation={2} sx={{ p: 3, mb: 3 }}>
             <Typography variant="h5" gutterBottom sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
               <BusinessIcon />
-              {taskData.title}
+              Project Information
             </Typography>
             
             <Divider sx={{ my: 2 }} />
@@ -203,6 +516,165 @@ export default function ProjectPlannerDetails() {
               )}
             </Box>
           </Paper>
+
+          {/* Task Points Management */}
+          <Paper elevation={2} sx={{ p: 3 }}>
+            <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
+              <Typography variant="h5" gutterBottom>
+                Task Points Management
+              </Typography>
+              <Button
+                variant="contained"
+                startIcon={<AddIcon />}
+                onClick={() => setOpenMainPointDialog(true)}
+                color="primary"
+              >
+                Add Main Point
+              </Button>
+            </Box>
+
+            {taskData.main_points && taskData.main_points.length > 0 ? (
+              <Box>
+                {taskData.main_points.map((mainPoint) => (
+                  <Card key={mainPoint.id} variant="outlined" sx={{ mb: 2 }}>
+                    <CardContent>
+                      {/* Main Point Header */}
+                      <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+                        <Box display="flex" alignItems="center" gap={2}>
+                          <IconButton
+                            onClick={() => toggleExpandPoint(mainPoint.id)}
+                            size="small"
+                          >
+                            {expandedPoints[mainPoint.id] ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+                          </IconButton>
+                          <Typography variant="h6" fontWeight="bold">
+                            {mainPoint.title}
+                          </Typography>
+                          {getProgressChip(mainPoint.progress)}
+                        </Box>
+                        <Box>
+                          <IconButton
+                            onClick={() => handleEditMainPoint(mainPoint)}
+                            size="small"
+                            color="primary"
+                          >
+                            <EditIcon />
+                          </IconButton>
+                          <IconButton
+                            onClick={() => handleDeleteMainPoint(mainPoint.id)}
+                            size="small"
+                            color="error"
+                          >
+                            <DeleteIcon />
+                          </IconButton>
+                        </Box>
+                      </Box>
+
+                      {/* Main Point Details */}
+                      <Collapse in={expandedPoints[mainPoint.id]}>
+                        <Grid container spacing={2} mb={2}>
+                          <Grid item xs={6} sm={3}>
+                            <Typography variant="caption" color="text.secondary">Manager</Typography>
+                            <Typography variant="body2">
+                              {mainPoint.manager?.name || 'Not Assigned'}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={6} sm={3}>
+                            <Typography variant="caption" color="text.secondary">Assigned To</Typography>
+                            <Typography variant="body2">
+                              {mainPoint.assigned?.name || 'Not Assigned'}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={6} sm={3}>
+                            <Typography variant="caption" color="text.secondary">Start Date</Typography>
+                            <Typography variant="body2">
+                              {formatDate(mainPoint.start_date)}
+                            </Typography>
+                          </Grid>
+                          <Grid item xs={6} sm={3}>
+                            <Typography variant="caption" color="text.secondary">End Date</Typography>
+                            <Typography variant="body2">
+                              {formatDate(mainPoint.end_date)}
+                            </Typography>
+                          </Grid>
+                        </Grid>
+
+                        {/* Sub Points Section */}
+                        <Box mt={2}>
+                          <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+                            <Typography variant="subtitle1" fontWeight="medium">
+                              Sub Points ({mainPoint.sub_points?.length || 0})
+                            </Typography>
+                            <Button
+                              size="small"
+                              variant="outlined"
+                              startIcon={<AddIcon />}
+                              onClick={() => {
+                                setSelectedMainPointId(mainPoint.id);
+                                setOpenSubPointDialog(true);
+                              }}
+                            >
+                              Add Sub Point
+                            </Button>
+                          </Box>
+
+                          {mainPoint.sub_points && mainPoint.sub_points.length > 0 ? (
+                            <TableContainer component={Paper} variant="outlined">
+                              <Table size="small">
+                                <TableHead>
+                                  <TableRow>
+                                    <TableCell>Title</TableCell>
+                                    <TableCell>Assigned To</TableCell>
+                                    <TableCell>Progress</TableCell>
+                                    <TableCell>End Date</TableCell>
+                                    <TableCell align="center">Actions</TableCell>
+                                  </TableRow>
+                                </TableHead>
+                                <TableBody>
+                                  {mainPoint.sub_points.map((subPoint) => (
+                                    <TableRow key={subPoint.id}>
+                                      <TableCell>{subPoint.title}</TableCell>
+                                      <TableCell>{subPoint.assigned?.name || 'Not Assigned'}</TableCell>
+                                      <TableCell>{getProgressChip(subPoint.progress)}</TableCell>
+                                      <TableCell>{formatDate(subPoint.end_date)}</TableCell>
+                                      <TableCell align="center">
+                                        <IconButton
+                                          size="small"
+                                          color="primary"
+                                          onClick={() => handleEditSubPoint(subPoint, mainPoint.id)}
+                                        >
+                                          <EditIcon />
+                                        </IconButton>
+                                        <IconButton
+                                          size="small"
+                                          color="error"
+                                          onClick={() => handleDeleteSubPoint(mainPoint.id, subPoint.id)}
+                                        >
+                                          <DeleteIcon />
+                                        </IconButton>
+                                      </TableCell>
+                                    </TableRow>
+                                  ))}
+                                </TableBody>
+                              </Table>
+                            </TableContainer>
+                          ) : (
+                            <Typography variant="body2" color="text.secondary" textAlign="center" py={2}>
+                              No sub points added yet
+                            </Typography>
+                          )}
+                        </Box>
+                      </Collapse>
+                    </CardContent>
+                  </Card>
+                ))}
+              </Box>
+            ) : (
+              <Typography variant="body2" color="text.secondary" textAlign="center" py={4}>
+                No main points added yet. Click "Add Main Point" to get started.
+              </Typography>
+            )}
+          </Paper>
         </Grid>
 
         {/* Team Members */}
@@ -242,68 +714,244 @@ export default function ProjectPlannerDetails() {
             </Box>
           </Paper>
         </Grid>
-
-        {/* Task Summary */}
-        {/* <Grid item xs={12}>
-          <Paper elevation={2} sx={{ p: 3 }}>
-            <Typography variant="h6" gutterBottom>
-              Task Summary
-            </Typography>
-            
-            <Grid container spacing={2}>
-              <Grid item xs={12} sm={6} md={3}>
-                <Box textAlign="center" p={2} bgcolor="primary.light" borderRadius={2}>
-                  <Typography variant="h4" fontWeight="bold" color="primary.contrastText">
-                    {taskData.employees?.length || 0}
-                  </Typography>
-                  <Typography variant="subtitle2" color="primary.contrastText">
-                    Team Members
-                  </Typography>
-                </Box>
-              </Grid>
-              
-              <Grid item xs={12} sm={6} md={3}>
-                <Box textAlign="center" p={2} bgcolor="success.light" borderRadius={2}>
-                  <Typography variant="h4" fontWeight="bold" color="success.contrastText">
-                    {(() => {
-                      const start = new Date(taskData.start_date);
-                      const end = new Date(taskData.end_date);
-                      const diffTime = Math.abs(end - start);
-                      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                      return diffDays;
-                    })()}
-                  </Typography>
-                  <Typography variant="subtitle2" color="success.contrastText">
-                    Duration (Days)
-                  </Typography>
-                </Box>
-              </Grid>
-              
-              <Grid item xs={12} sm={6} md={3}>
-                <Box textAlign="center" p={2} bgcolor="warning.light" borderRadius={2}>
-                  <Typography variant="h4" fontWeight="bold" color="warning.contrastText">
-                    {taskData.manager ? '1' : '0'}
-                  </Typography>
-                  <Typography variant="subtitle2" color="warning.contrastText">
-                    Manager Assigned
-                  </Typography>
-                </Box>
-              </Grid>
-              
-              <Grid item xs={12} sm={6} md={3}>
-                <Box textAlign="center" p={2} bgcolor={taskData.status === 1 ? 'success.light' : 'grey.300'} borderRadius={2}>
-                  <Typography variant="h4" fontWeight="bold" color={taskData.status === 1 ? 'success.contrastText' : 'text.primary'}>
-                    {taskData.status === 1 ? 'ON' : 'OFF'}
-                  </Typography>
-                  <Typography variant="subtitle2" color={taskData.status === 1 ? 'success.contrastText' : 'text.secondary'}>
-                    Status
-                  </Typography>
-                </Box>
-              </Grid>
-            </Grid>
-          </Paper>
-        </Grid> */}
       </Grid>
+
+      {/* Main Point Dialog */}
+      <Dialog open={openMainPointDialog} onClose={() => setOpenMainPointDialog(false)} maxWidth="md" fullWidth>
+        <DialogTitle>
+          {editingMainPoint ? 'Edit Main Point' : 'Add New Main Point'}
+        </DialogTitle>
+        <DialogContent>
+          <Grid container spacing={2} sx={{ mt: 1 }}>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Point Title"
+                value={mainPointForm.title}
+                onChange={(e) => setMainPointForm({...mainPointForm, title: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl fullWidth>
+                <InputLabel>Manager</InputLabel>
+                <Select
+                  value={mainPointForm.manager_id}
+                  onChange={(e) => setMainPointForm({...mainPointForm, manager_id: e.target.value})}
+                  label="Manager"
+                >
+                  {allEmployees.map((emp) => (
+                    <MenuItem key={emp.id} value={emp.id}>
+                      {emp.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl fullWidth>
+                <InputLabel>Assigned To</InputLabel>
+                <Select
+                  value={mainPointForm.assigned_to}
+                  onChange={(e) => setMainPointForm({...mainPointForm, assigned_to: e.target.value})}
+                  label="Assigned To"
+                >
+                  {allEmployees.map((emp) => (
+                    <MenuItem key={emp.id} value={emp.id}>
+                      {emp.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="date"
+                label="Given Date"
+                InputLabelProps={{ shrink: true }}
+                value={mainPointForm.given_date}
+                onChange={(e) => setMainPointForm({...mainPointForm, given_date: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="date"
+                label="Start Date"
+                InputLabelProps={{ shrink: true }}
+                value={mainPointForm.start_date}
+                onChange={(e) => setMainPointForm({...mainPointForm, start_date: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="date"
+                label="End Date"
+                InputLabelProps={{ shrink: true }}
+                value={mainPointForm.end_date}
+                onChange={(e) => setMainPointForm({...mainPointForm, end_date: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <FormControl fullWidth>
+                <InputLabel>Progress</InputLabel>
+                <Select
+                  value={mainPointForm.progress}
+                  onChange={(e) => setMainPointForm({...mainPointForm, progress: e.target.value})}
+                  label="Progress"
+                >
+                  <MenuItem value="pending">Pending</MenuItem>
+                  <MenuItem value="in_progress">In Progress</MenuItem>
+                  <MenuItem value="completed">Completed</MenuItem>
+                  <MenuItem value="on_hold">On Hold</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="number"
+                label="Estimated Hours"
+                value={mainPointForm.estimated_time}
+                onChange={(e) => setMainPointForm({...mainPointForm, estimated_time: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <FormControl fullWidth>
+                <InputLabel>Signed Off by Manager</InputLabel>
+                <Select
+                  value={mainPointForm.signed_off_by_manager}
+                  onChange={(e) => setMainPointForm({...mainPointForm, signed_off_by_manager: e.target.value})}
+                  label="Signed Off by Manager"
+                >
+                  <MenuItem value="yes">Yes</MenuItem>
+                  <MenuItem value="no">No</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+          </Grid>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenMainPointDialog(false)}>Cancel</Button>
+          <Button onClick={handleMainPointSubmit} variant="contained">
+            {editingMainPoint ? 'Update' : 'Add'} Point
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Sub Point Dialog */}
+      <Dialog open={openSubPointDialog} onClose={() => setOpenSubPointDialog(false)} maxWidth="md" fullWidth>
+        <DialogTitle>
+          {editingSubPoint ? 'Edit Sub Point' : 'Add New Sub Point'}
+        </DialogTitle>
+        <DialogContent>
+          <Grid container spacing={2} sx={{ mt: 1 }}>
+            <Grid item xs={12}>
+              <TextField
+                fullWidth
+                label="Sub Point Title"
+                value={subPointForm.title}
+                onChange={(e) => setSubPointForm({...subPointForm, title: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl fullWidth>
+                <InputLabel>Manager</InputLabel>
+                <Select
+                  value={subPointForm.manager_id}
+                  onChange={(e) => setSubPointForm({...subPointForm, manager_id: e.target.value})}
+                  label="Manager"
+                >
+                  {allEmployees.map((emp) => (
+                    <MenuItem key={emp.id} value={emp.id}>
+                      {emp.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl fullWidth>
+                <InputLabel>Assigned To</InputLabel>
+                <Select
+                  value={subPointForm.assigned_to}
+                  onChange={(e) => setSubPointForm({...subPointForm, assigned_to: e.target.value})}
+                  label="Assigned To"
+                >
+                  {allEmployees.map((emp) => (
+                    <MenuItem key={emp.id} value={emp.id}>
+                      {emp.name}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="date"
+                label="Given Date"
+                InputLabelProps={{ shrink: true }}
+                value={subPointForm.given_date}
+                onChange={(e) => setSubPointForm({...subPointForm, given_date: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="date"
+                label="Start Date"
+                InputLabelProps={{ shrink: true }}
+                value={subPointForm.start_date}
+                onChange={(e) => setSubPointForm({...subPointForm, start_date: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                type="date"
+                label="End Date"
+                InputLabelProps={{ shrink: true }}
+                value={subPointForm.end_date}
+                onChange={(e) => setSubPointForm({...subPointForm, end_date: e.target.value})}
+              />
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl fullWidth>
+                <InputLabel>Progress</InputLabel>
+                <Select
+                  value={subPointForm.progress}
+                  onChange={(e) => setSubPointForm({...subPointForm, progress: e.target.value})}
+                  label="Progress"
+                >
+                  <MenuItem value="pending">Pending</MenuItem>
+                  <MenuItem value="in_progress">In Progress</MenuItem>
+                  <MenuItem value="completed">Completed</MenuItem>
+                  <MenuItem value="on_hold">On Hold</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+            <Grid item xs={6}>
+              <TextField
+                fullWidth
+                type="number"
+                label="Estimated Hours"
+                value={subPointForm.estimated_time}
+                onChange={(e) => setSubPointForm({...subPointForm, estimated_time: e.target.value})}
+              />
+            </Grid>
+          </Grid>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenSubPointDialog(false)} color="inherit">
+            Cancel
+          </Button>
+          <Button onClick={handleSubPointSubmit} variant="contained" color="primary">
+            {editingSubPoint ? 'Update' : 'Add'} Sub Point
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   );
 }

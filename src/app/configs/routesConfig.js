@@ -79,6 +79,7 @@ import ValidateForm940 from "../main/irsIntrigation940/ValidateForm940";
 import UpdateForm940 from "../main/irsIntrigation940/UpdateForm940";
 import ProjectPlannerOld from "../main/projectplannerold/ProjectPlanner";
 import ProjectPlannerDetails from "../main/projectplannerold/ProjectPlannerDetails";
+import CreateFormHelpDocs from "../main/irsIntrigation/CreateFormHelpDocs";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -707,6 +708,15 @@ const routes = [
       <PrivateRoute>
         {" "}
         <ProjectPlannerDetails />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create-irs-form-941",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateFormHelpDocs />{" "}
       </PrivateRoute>
     ),
   },

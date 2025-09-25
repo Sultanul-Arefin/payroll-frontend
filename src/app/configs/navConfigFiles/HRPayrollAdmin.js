@@ -276,7 +276,7 @@ export const HRPayrollAdmin = [
         id: "eftp_payment",
         title: "Pay Via EFTPS Govt.",
         type: "item",
-        url: "/pay_via_eftps_govt.",
+        url: "https://www.eftps.gov/eftps/",
         end: true,
       },
       {

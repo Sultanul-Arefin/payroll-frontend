@@ -27,6 +27,8 @@ export default function ValidateForm() {
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [selectedRowId, setSelectedRowId] = useState(null);
   const [uploadFile, setUploadFile] = useState(null);
+  // Track generation status for each row
+  const [generatedRows, setGeneratedRows] = useState(new Set());
 
   const accessToken = localStorage.getItem("accessToken");
 
@@ -125,10 +127,17 @@ export default function ValidateForm() {
     const result = await handleAction(
       id,
       "Generation",
-      `/irs/form941/download/${id}`
+      `/irs/form941/request-pdf/${id}`
     );
     if (result) {
-      await fetchData();
+      // Check if generation was successful and update the generated rows state
+      if (
+        result.status === "generated" ||
+        result.generation_complete ||
+        result.success
+      ) {
+        setGeneratedRows((prev) => new Set([...prev, id]));
+      }
     }
   };
 
@@ -140,7 +149,7 @@ export default function ValidateForm() {
       "POST"
     );
     if (result) {
-      await fetchData(); 
+      await fetchData();
     }
   };
 
@@ -155,6 +164,12 @@ export default function ValidateForm() {
       "DELETE"
     );
     if (result) {
+      // Remove from generated rows if deleted
+      setGeneratedRows((prev) => {
+        const newSet = new Set(prev);
+        newSet.delete(id);
+        return newSet;
+      });
       await fetchData();
     }
   };
@@ -174,16 +189,21 @@ export default function ValidateForm() {
       );
 
       if (response.ok) {
-        const blob = await response.blob();
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `form941_${id}.pdf`;
-        document.body.appendChild(a);
-        a.click();
-        window.URL.revokeObjectURL(url);
-        document.body.removeChild(a);
-        toast.success("Download started!");
+        const jsonData = await response.json();
+
+        if (jsonData.status === "success" && jsonData.data?.pdfs) {
+          // Create a temporary link element to trigger download
+          const a = document.createElement("a");
+          a.href = jsonData.data.pdfs;
+          a.download = `form941_${id}.zip`;
+          a.target = "_blank";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          toast.success("Download started!");
+        } else {
+          toast.error("PDF not available for download");
+        }
       } else {
         const jsonData = await response.json();
         toast.error(jsonData.message || "Download failed");
@@ -313,10 +333,19 @@ export default function ValidateForm() {
       case "generated":
         return "generated";
       case "transmitted":
-        return "transmitted"; 
+        return "transmitted";
       default:
         return "initial";
     }
+  };
+
+  // Check if a row has been generated (either from API response or original status)
+  const isRowGenerated = (row) => {
+    return (
+      generatedRows.has(row.id) ||
+      row.status?.toLowerCase() === "generated" ||
+      row.generation_complete
+    );
   };
 
   const renderActionButtons = (row) => {
@@ -368,18 +397,36 @@ export default function ValidateForm() {
       case "validated":
         return (
           <Stack direction="row" spacing={1} alignItems="center">
-            <Button
-              variant="contained"
-              color="success"
-              size="small"
-              onClick={() => handleGenerate(id)}
-              disabled={isLoading("Generation")}
-              startIcon={
-                isLoading("Generation") ? <CircularProgress size={16} /> : null
-              }
-            >
-              {isLoading("Generation") ? "Generating..." : "Generate"}
-            </Button>
+            {/* Show Generate or Download button based on generation status */}
+            {isRowGenerated(row) ? (
+              <Button
+                variant="contained"
+                color="secondary"
+                size="small"
+                onClick={() => handleDownload(id)}
+                disabled={isLoading("download")}
+                startIcon={
+                  isLoading("download") ? <CircularProgress size={16} /> : null
+                }
+              >
+                {isLoading("download") ? "Downloading..." : "Download"}
+              </Button>
+            ) : (
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
+                onClick={() => handleGenerate(id)}
+                disabled={isLoading("Generation")}
+                startIcon={
+                  isLoading("Generation") ? (
+                    <CircularProgress size={16} />
+                  ) : null
+                }
+              >
+                {isLoading("Generation") ? "Generating..." : "Generate"}
+              </Button>
+            )}
             <Button
               variant="contained"
               color="info"
@@ -475,9 +522,8 @@ export default function ValidateForm() {
           </Stack>
         );
 
-      // Updated transmitted case in renderActionButtons
       case "transmitted":
-        return ( 
+        return (
           <Stack direction="row" spacing={1} alignItems="center">
             <Button
               variant="contained"
@@ -493,21 +539,8 @@ export default function ValidateForm() {
             >
               {isLoading("Status Check") ? "Checking..." : "Check Status"}
             </Button>
-            <Button
-              variant="contained"
-              color="success"
-              size="small"
-              onClick={() => handleGenerate(id)}
-              disabled={isLoading("Generation")}
-              startIcon={
-                isLoading("Generation") ? <CircularProgress size={16} /> : null
-              }
-            >
-              {isLoading("Generation") ? "Generating..." : "Generate"}
-            </Button>
-            {/* Only show Download button if status indicates generation is complete */}
-            {(row.status?.toLowerCase() === "generated" ||
-              row.generation_complete) && (
+            {/* Show Generate or Download button based on generation status */}
+            {isRowGenerated(row) ? (
               <Button
                 variant="contained"
                 color="secondary"
@@ -519,6 +552,21 @@ export default function ValidateForm() {
                 }
               >
                 {isLoading("download") ? "Downloading..." : "Download"}
+              </Button>
+            ) : (
+              <Button
+                variant="contained"
+                color="success"
+                size="small"
+                onClick={() => handleGenerate(id)}
+                disabled={isLoading("Generation")}
+                startIcon={
+                  isLoading("Generation") ? (
+                    <CircularProgress size={16} />
+                  ) : null
+                }
+              >
+                {isLoading("Generation") ? "Generating..." : "Generate"}
               </Button>
             )}
           </Stack>
@@ -533,9 +581,11 @@ export default function ValidateForm() {
       {loading ? (
         <Loader />
       ) : (
-        <> <h1 className="text-2xl font-bold text-navy mb-6">
-              Form 941 Filing Dashboard
-            </h1>
+        <>
+          {" "}
+          <h1 className="text-2xl font-bold text-navy mb-6">
+            Form 941 Filing Dashboard
+          </h1>
           <TableContainer component={Paper} className="mt-10">
             <Table sx={{ minWidth: 650 }} aria-label="form 941 table">
               <TableHead className="bg-navy">
@@ -590,7 +640,6 @@ export default function ValidateForm() {
               </TableBody>
             </Table>
           </TableContainer>
-
           {data.length === 0 && !loading && (
             <div className="text-center mt-10">
               <Typography variant="h6" className="text-gray-500">
@@ -598,7 +647,6 @@ export default function ValidateForm() {
               </Typography>
             </div>
           )}
-
           {/* Upload Modal */}
           <Modal
             open={uploadModalOpen}

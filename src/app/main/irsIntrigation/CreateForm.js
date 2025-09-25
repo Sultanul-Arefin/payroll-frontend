@@ -18,6 +18,7 @@ import {
   Alert,
   CircularProgress,
 } from "@mui/material";
+import { Link } from "react-router-dom";
 
 export default function CreateForm() {
   const [formData, setFormData] = useState({
@@ -382,14 +383,22 @@ export default function CreateForm() {
       sx={{
         mx: "auto",
         p: 4,
-        backgroundColor: "#fff",
-        borderRadius: 2,
-        boxShadow: 3,
       }}
     >
-      <Typography variant="h4" gutterBottom>
-        Create Form 941 - Complete
-      </Typography>
+      <div className="flex justify-between items-center">
+        <Typography variant="h5" gutterBottom>
+          Create Form 941
+        </Typography>
+
+        <Button
+          color="secondary"
+          component={Link}
+          variant="contained"
+          to="/create-irs-form-941"
+        >
+          Help Docs
+        </Button>
+      </div>
 
       {submitResult && (
         <Alert severity={submitResult.type} sx={{ mb: 3 }}>
