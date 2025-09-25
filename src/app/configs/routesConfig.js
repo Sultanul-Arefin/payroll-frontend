@@ -80,6 +80,9 @@ import UpdateForm940 from "../main/irsIntrigation940/UpdateForm940";
 import ProjectPlannerOld from "../main/projectplannerold/ProjectPlanner";
 import ProjectPlannerDetails from "../main/projectplannerold/ProjectPlannerDetails";
 import CreateFormHelpDocs from "../main/irsIntrigation/CreateFormHelpDocs";
+import ManageIrs941HelpDocs from "../main/irsIntrigation/ManageIrs941HelpDocs";
+import CreateForm940HelpDocs from "../main/irsIntrigation940/CreateForm940HelpDocs";
+import ManageIrs940HelpDocs from "../main/irsIntrigation940/ManageIrs940HelpDocs";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -717,6 +720,33 @@ const routes = [
       <PrivateRoute>
         {" "}
         <CreateFormHelpDocs />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/manage-irs-form-941",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ManageIrs941HelpDocs />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/create-irs-form-940",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <CreateForm940HelpDocs />{" "}
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/manage-irs-form-940",
+    element: (
+      <PrivateRoute>
+        {" "}
+        <ManageIrs940HelpDocs />{" "}
       </PrivateRoute>
     ),
   },

@@ -124,7 +124,7 @@ export default function RecordPayments() {
 
   return (
     <LocalizationProvider dateAdapter={AdapterDateFns}>
-      <Box sx={{ maxWidth: 600, mx: "auto", p: 3 }}>
+      <Box sx={{ maxWidth: 800, mx: "auto", p: 3 }}>
         <Card
           elevation={0}
           sx={{ bgcolor: "#f8f9fa", border: "1px solid #e9ecef" }}
