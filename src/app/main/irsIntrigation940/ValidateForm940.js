@@ -125,7 +125,7 @@ export default function ValidateForm940() {
     const result = await handleAction(
       id,
       "Generation",
-      `/irs/form940/download/${id}`
+      `/irs/form940/request-pdf/${id}`
     );
     if (result) {
       await fetchData();

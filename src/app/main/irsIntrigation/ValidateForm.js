@@ -125,7 +125,7 @@ export default function ValidateForm() {
     const result = await handleAction(
       id,
       "Generation",
-      `/irs/form941/download/${id}`
+      `/irs/form941/request-pdf/${id}`
     );
     if (result) {
       await fetchData();
