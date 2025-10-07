@@ -126,8 +126,8 @@ export default function IndianPayslip() {
                 {viewsData?.payslip_info?.attendance?.leaves_taken}
               </td>
             </tr>
-
-            <tr className="border">
+          </table>
+            {/*<tr className="border">
               <td className="p-6 border-r">
                 <strong>{t("Earning")}</strong>
               </td>
@@ -158,10 +158,10 @@ export default function IndianPayslip() {
               <td className="p-6">
                 <strong>{t("Company")}</strong>
               </td>
-            </tr>
+            </tr> */}
 
             {/* Earnings and Deductions Rows */}
-            {(() => {
+          {/*  {(() => {
               // Combine earnings and deductions into a single array of rows
               const earnings =
                 viewsData?.payslip_info?.items_details?.payslip_details || [];
@@ -244,8 +244,217 @@ export default function IndianPayslip() {
               <td colspan="1" className="p-6">
                 <strong>{viewsData?.payslip_info?.total_net_pay}</strong>
               </td>
-            </tr>
-          </table>
+            </tr> */}
+
+
+            <div className="mt-10">
+              <table className="w-full">
+                <thead className="bg-gray-100">
+                  <tr className="border">
+                    <th className="p-6 border-r text-left">{t("Salary & Components")}</th>
+                    <th className="p-6 border-r text-left">{t("Units")}</th>
+                    <th className="p-6 border-r text-left">{t("Rate")}</th>
+                    <th className="p-6 border-r text-left">{t("Monthly")}</th>
+                    <th className="p-6 text-left">{t("Annual")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {viewsData?.payslip_info?.items_details?.payslip_details?.map(
+                    (earning, index) => (
+                      <tr key={index} className="border">
+                        <td className="border-r p-6">
+          {earning?.pay_details === "Wages" ? "Basic" : earning?.pay_details}
+        </td>
+                        <td className="border-r p-6">
+                          {earning?.base_amount_or_hours}
+                        </td>
+                        <td className="border-r p-6">{earning?.rate}</td>
+                        <td className="border-r p-6">{earning?.amount}</td>
+                        <td className="p-6">{earning?.yearly_total}</td>
+                      </tr>
+                    )
+                  )}
+
+                  <tr className="border font-semibold">
+                    <td className="border-r p-6">{t("Sub-Total")}</td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_earnings}
+                    </td>
+                    <td className="p-6">
+                      {viewsData?.payslip_info?.overall_calculation?.yearly[0]?.pay_due_before_deduction}
+                    </td>
+                  </tr>
+
+                  <tr className="border font-semibold mt-10">
+                    <td className="border-r p-6">{t("Gross Pay")}</td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_gross_pay}
+                    </td>
+                    <td className="p-6">
+                      {viewsData?.payslip_info?.overall_calculation?.yearly[0]?.total_gross_pay}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            
+
+            {/* ========== DEDUCTIONS TABLE ========== */}
+            <div className="mt-10">
+              <table className="w-full border">
+                <thead className="bg-gray-100">
+                  <tr className="border">
+                    <th className="p-6 border-r text-left">{t("Employee's Deductions")}</th>
+                    <th className="p-6 border-r text-left">{t("Units")}</th>
+                    <th className="p-6 border-r text-left">{t("Rate")}</th>
+                    <th className="p-6 border-r text-left">{t("Monthly")}</th>
+                    <th className="p-6 border-r text-left">{t("Annual")}</th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  {(() => {
+                    const socialDeductions =
+                      viewsData?.payslip_info?.social_decution?.deductions || [];
+                    const otherDeductions =
+                      viewsData?.payslip_info?.other_decution?.deductions || [];
+                    const deductions = [...socialDeductions, ...otherDeductions];
+
+                    return deductions.map((deduction, index) => (
+                      <tr key={index} className="border">
+                        <td className="border-r p-6">{deduction?.title}</td>
+                        <td className="border-r p-6">{deduction?.base}</td>
+                        <td className="border-r p-6">{deduction?.employee_rate}</td>
+                        <td className="border-r p-6">
+                          {deduction?.employee_amount}
+                        </td>
+                        <td className="border-r p-6">
+                          {deduction?.yearly_total_employee_amount}
+                        </td>
+                        
+                      </tr>
+                      
+                    ));
+                  })()}
+
+                  <tr className="border font-semibold">
+                    <td className="border-r p-6">{t("Sub-Total	")}</td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_company_deduction?.total_employee_amount?.toFixed(
+                        2
+                      )}
+                    </td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_company_deduction?.yearly_total_employee_amount?.toFixed(
+                        2
+                      )}
+                    </td>
+                    
+                    
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="mt-10">
+              <table className="w-full border">
+                <colgroup>
+                  <col className="w-[40%]" />
+                  <col className="w-[14%]" />
+                  <col className="w-[14%]" />
+                  <col className="w-[16%]" />
+                  <col className="w-[16%]" />
+                </colgroup>
+
+                <thead className="bg-gray-100">
+                  <tr className="border">
+                    <th className="p-6 border-r text-left">{t("Net Pay")}</th>
+                    <th className="p-6 border "></th>
+                    <th className="p-6 border "></th>
+                    <th className="p-6 border-r text-left">{viewsData?.payslip_info?.total_net_pay}</th>
+                    <th className="p-6 text-left">{viewsData?.payslip_info?.overall_calculation?.yearly[0]?.total_net_pay}</th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+           {/*Employer's deductions */}
+            <div className="mt-10">
+              <table className="w-full border">
+                <thead className="bg-gray-100">
+                  <tr className="border">
+                    <th className="p-6 border-r text-left">{t("Employer's Deductions")}</th>
+                    <th className="p-6 border-r text-left">{t("Units")}</th>
+                    <th className="p-6 border-r text-left">{t("Rate")}</th>
+                    <th className="p-6 border-r text-left">{t("Monthly")}</th>
+                    <th className="p-6 border-r text-left">{t("Annual")}</th>
+                    
+                  </tr>
+                </thead>
+                <tbody>
+                  {(() => {
+                    const socialDeductions =
+                      viewsData?.payslip_info?.social_decution?.deductions || [];
+                    const otherDeductions =
+                      viewsData?.payslip_info?.other_decution?.deductions || [];
+                    const deductions = [...socialDeductions, ...otherDeductions];
+
+                    return deductions.map((deduction, index) => (
+                      <tr key={index} className="border">
+                        <td className="border-r p-6">{deduction?.title}</td>
+                        <td className="border-r p-6">{deduction?.base}</td>
+                        <td className="border-r p-6">{deduction?.company_rate}</td>
+                        <td className="border-r p-6">
+                          {deduction?.company_amount}
+                        </td>
+                        <td className="border-r p-6">
+                          {deduction?.yearly_total_company_amount}
+                        </td>
+                        
+                      </tr>
+                    ));
+                  })()}
+
+                  <tr className="border font-semibold">
+                    <td className="border-r p-6">{t("Sub-Total")}</td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_company_deduction?.total_company_amount?.toFixed(
+                        2
+                      )}
+                    </td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_company_deduction?.yearly_total_company_amount?.toFixed(
+                        2
+                      )}
+                    </td> 
+                  </tr>
+                  <tr className="border font-semibold">
+                    <td className="border-r p-6">{t("Total CTC")}</td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6"></td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_ctc?.monthly_ctc}
+                    </td>
+                    <td className="border-r p-6">
+                      {viewsData?.payslip_info?.total_ctc?.yearly_ctc}
+                    </td> 
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            {/* ========== NET PAY ========== */}
+            <div className="mt-8 text-right text-lg font-semibold">
+              {t("NetSalary")}: {viewsData?.payslip_info?.total_net_pay}
+            </div>
+          
 
           <div className="mt-40 flex items-center justify-between gap-16">
             <div className="w-fit">
