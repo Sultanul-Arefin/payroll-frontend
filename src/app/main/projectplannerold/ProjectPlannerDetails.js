@@ -229,7 +229,7 @@ export default function ProjectPlannerDetails() {
   };
 
   const handleBack = () => {
-    navigate(`/projects_planner/${id}`);
+    navigate(`/projects_planner`);
   };
 
   const getEmployeeName = (employeeId) => {
@@ -343,22 +343,22 @@ export default function ProjectPlannerDetails() {
         
         <TableContainer sx={{ bgcolor: '#f5f5f5', borderRadius: 1 }}>
           <Table>
-            <TableHead sx={{ bgcolor: '#a5d6a7' }}>
+            <TableHead className='bg-navy'>
               <TableRow>
-                <TableCell sx={{ minWidth: 60 }}>Point Number</TableCell>
-                <TableCell sx={{ minWidth: 150 }}>Point Details</TableCell>
-                <TableCell sx={{ minWidth: 120 }}>Main Point Manager</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Objective Date</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Assigned To</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Start Date</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Progress</TableCell>
-                <TableCell sx={{ minWidth: 80 }}>Date</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Documents</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Hours Input</TableCell>
-                <TableCell sx={{ minWidth: 120 }}>Task Signed Off By Manager</TableCell>
-                <TableCell sx={{ minWidth: 80 }}>Date</TableCell>
-                <TableCell sx={{ minWidth: 100 }}>Documents</TableCell>
-                <TableCell sx={{ minWidth: 60 }}>Actions</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 60 }}>Point Number</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 150 }}>Point Details</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 120 }}>Main Point Manager</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Objective Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Assigned To</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Start Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Progress</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Hours Input</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 120 }}>Task Signed Off By Manager</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 60 }}>Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -679,7 +679,7 @@ export default function ProjectPlannerDetails() {
           <Button
             variant="contained"
             onClick={addMainPoint}
-            sx={{ bgcolor: '#4caf50', '&:hover': { bgcolor: '#45a049' } }}
+            sx={{ bgcolor: '#3730a3', color:"#ffffff", '&:hover': { bgcolor: '#3730a3' } }}
             startIcon={<AddIcon />}
           >
             Add Main Point
@@ -694,8 +694,8 @@ export default function ProjectPlannerDetails() {
           onClick={handleSave}
           disabled={saving}
           sx={{ 
-            bgcolor: '#8bc34a', 
-            '&:hover': { bgcolor: '#7cb342' },
+            bgcolor: '#3730a3', 
+            '&:hover': { bgcolor: '#3730a3' },
             minWidth: 120,
             color: 'white'
           }}

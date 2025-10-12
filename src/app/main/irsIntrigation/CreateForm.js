@@ -19,6 +19,8 @@ import {
   CircularProgress,
 } from "@mui/material";
 import { Link } from "react-router-dom";
+import { result } from "lodash";
+import { toast } from "react-toastify";
 
 export default function CreateForm() {
   const [formData, setFormData] = useState({
@@ -104,7 +106,6 @@ export default function CreateForm() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [submitResult, setSubmitResult] = useState(null);
 
   const handleChange = (field) => (event) => {
     const value =
@@ -253,7 +254,6 @@ export default function CreateForm() {
 
   const handleSubmit = async () => {
     setLoading(true);
-    setSubmitResult(null);
 
     try {
       const payload = generatePayload();
@@ -271,20 +271,14 @@ export default function CreateForm() {
 
       if (response.ok) {
         const result = await response.json();
-        setSubmitResult({
-          type: "success",
-          message: "Form 941 created successfully!",
-          data: result,
-        });
-      } else {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        if (result.status === "success") {
+          toast.success(result?.message);
+        } else {
+          toast.error(result?.message);
+        }
       }
     } catch (error) {
-      setSubmitResult({
-        type: "error",
-        message: `Error creating form: ${error.message}`,
-      });
-      console.error("Error submitting form:", error);
+      console.error("Submit Error:", error);
     } finally {
       setLoading(false);
     }
@@ -399,12 +393,6 @@ export default function CreateForm() {
           Help Docs
         </Button>
       </div>
-
-      {submitResult && (
-        <Alert severity={submitResult.type} sx={{ mb: 3 }}>
-          {submitResult.message}
-        </Alert>
-      )}
 
       {/* Return Header */}
       <Typography variant="h6" mt={4} mb={2}>

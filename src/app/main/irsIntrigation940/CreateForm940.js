@@ -253,14 +253,11 @@ export default function CreateForm940Mui() {
 
       if (response.ok) {
         const result = await response.json();
-        toast.success(result.message);
-      } else {
-        const text = await response.text();
-        throw new Error(
-          `HTTP ${response.status} ${response.statusText} - ${
-            text || "no details"
-          }`
-        );
+        if (result.status === "success") {
+          toast.success(result?.message);
+        } else {
+          toast.error(result?.message);
+        }
       }
     } catch (error) {
       console.error("Submit Error:", error);
