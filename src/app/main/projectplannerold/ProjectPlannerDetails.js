@@ -316,16 +316,16 @@ export default function ProjectPlannerDetails() {
           <Table>
             <TableHead className='bg-navy'>
               <TableRow>
-                <TableCell className='text-white' sx={{ minWidth: 60 }}>Point Number</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 60 }}>SL No</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 150 }}>Point Details</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 120 }}>Main Point Manager</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Objective Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Given Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Assigned To</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Start Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Progress</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 80 }}>End Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Hours Input</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Hours</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 120 }}>Task Signed Off By Manager</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
