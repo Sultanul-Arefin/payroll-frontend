@@ -7,15 +7,10 @@ import {
   Grid,
   Chip,
   Button,
-  Card,
-  CardContent,
-  Avatar,
-  Divider,
   TextField,
   Select,
   MenuItem,
   FormControl,
-  InputLabel,
   Table,
   TableBody,
   TableCell,
@@ -23,28 +18,20 @@ import {
   TableHead,
   TableRow,
   IconButton,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails
 } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import PersonIcon from '@mui/icons-material/Person';
-import GroupIcon from '@mui/icons-material/Group';
-import BusinessIcon from '@mui/icons-material/Business';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import Loader from "src/components/Loader";
+import { toast } from 'react-toastify';
 
 export default function ProjectPlannerDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [taskData, setTaskData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
   const [allEmployees, setAllEmployees] = useState([]);
   const [mainPoints, setMainPoints] = useState([]);
@@ -53,7 +40,7 @@ export default function ProjectPlannerDetails() {
 
   useEffect(() => {
     fetchTaskDetails();
-    fetchEmployees(); // You'll need to implement this
+    fetchEmployees();
   }, [id]);
 
   const fetchTaskDetails = async () => {
@@ -72,15 +59,13 @@ export default function ProjectPlannerDetails() {
         navigate("/sign-in");
       } else if (response.ok) {
         const jsonData = await response.json();
-        console.log("Task details:", jsonData);
         setTaskData(jsonData.data);
         setMainPoints(jsonData.data.main_points || []);
       } else {
-        setError("Failed to fetch task details");
+        console.log("Failed to fetch task details");
       }
     } catch (error) {
       console.error("Error fetching task details:", error);
-      setError("Network error occurred");
     }
     setLoading(false);
   };
@@ -194,39 +179,42 @@ export default function ProjectPlannerDetails() {
   };
 
   const handleSave = async () => {
-    setSaving(true);
-    try {
-      const response = await fetch(
-        `${process.env.REACT_APP_API_ROOT}/staff-tasks/details/${id}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${accessToken}`,
-          },
-          body: JSON.stringify({
-            main_points: mainPoints.map(mp => ({
-              ...mp,
-              sub_points: mp.sub_points || []
-            }))
-          })
-        }
-      );
-
-      if (response.ok) {
-        // Optionally show success message
-        console.log('Task points updated successfully');
-        // Refresh data
-        fetchTaskDetails();
-      } else {
-        setError("Failed to save task points");
+  setSaving(true);
+  try {
+    const response = await fetch(
+      `${process.env.REACT_APP_API_ROOT}/staff-tasks/details/${id}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          main_points: mainPoints.map(mp => ({
+            ...mp,
+            sub_points: mp.sub_points || []
+          }))
+        })
       }
-    } catch (error) {
-      console.error("Error saving task points:", error);
-      setError("Network error occurred while saving");
+    );
+
+    const data = await response.json();
+
+    if (response.ok) {
+      toast.success('Task points updated successfully');
+      // Refresh data
+      fetchTaskDetails();
+    } else {
+      // Handle error response
+      toast.error(data?.message);
     }
+  } catch (error) {
+    console.error("Error saving task points:", error);
+    toast.error("Network error occurred while saving");
+  } finally {
     setSaving(false);
-  };
+  }
+};
 
   const handleBack = () => {
     navigate(`/projects_planner`);
@@ -247,23 +235,6 @@ export default function ProjectPlannerDetails() {
     return (
       <Box sx={{ p: 3 }}>
         <Loader />
-      </Box>
-    );
-  }
-
-  if (error) {
-    return (
-      <Box sx={{ p: 3 }}>
-        <Typography variant="h6" color="error">
-          {error}
-        </Typography>
-        <Button 
-          startIcon={<ArrowBackIcon />} 
-          onClick={handleBack}
-          sx={{ mt: 2 }}
-        >
-          Back to Project Planner
-        </Button>
       </Box>
     );
   }
@@ -345,16 +316,16 @@ export default function ProjectPlannerDetails() {
           <Table>
             <TableHead className='bg-navy'>
               <TableRow>
-                <TableCell className='text-white' sx={{ minWidth: 60 }}>Point Number</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 60 }}>SL No</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 150 }}>Point Details</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 120 }}>Main Point Manager</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Objective Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Given Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Assigned To</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Start Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Progress</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 80 }}>End Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Hours Input</TableCell>
+                <TableCell className='text-white' sx={{ minWidth: 100 }}>Hours</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 120 }}>Task Signed Off By Manager</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
                 <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
