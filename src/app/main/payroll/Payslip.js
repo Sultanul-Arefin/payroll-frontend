@@ -1066,6 +1066,14 @@ export default function Payslip() {
                           </Link>
                         )}
 
+                        {p.employee_payslip_type === 13 && (
+                          <Link to={`/payroll/turkey-payslip/${p.id}`}>
+                            <Button variant="contained" color="info">
+                              {t("View")}
+                            </Button>
+                          </Link>
+                        )}
+
                         {userInfo?.user_role !== "EMPLOYEE" && (
                           <>
                             <Button
