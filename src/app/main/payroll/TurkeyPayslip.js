@@ -55,11 +55,49 @@ export default function TurkeyPayslip() {
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
             <p className="text-xl font-bold dark:text-white">
-            {/* {t("EmployeePayslip(UK)")} */}
-            Turkey Payslip
+            {t("EmployeePayslip(Turkey)")}
           </p>
             <PayslipInformation viewsData={viewsData} />
-            <div className="flex gap-8 mt-12">
+            <div className="mt-12">
+              <table className="mt-12 min-w-full">
+                <thead className="bg-blue-gray-A700">
+                  <tr className="border">
+                     <td className="p-6 border text-center text-white" colSpan={4}>{t("Payment Summary")}</td>
+                  </tr>
+                  <tr className="border">
+                    <td className="p-6 border-l text-white">{t("Payment Currency")}</td>
+                    <td className="p-6 border-l text-white">{t("Total earnings")}</td>
+                    <td className="p-6 border-l text-white">{t("Total deductions")}</td>
+                    <td className="p-6 border-l text-white">{t("Net Pay")}</td>
+      
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b">
+                    <td className="p-6 border-l bg-white">
+                      <p className="font-semibold">{t("TRY")}</p>
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {viewsData?.payslip_info?.pay_due_before_deduction}
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {
+                          viewsData?.payslip_info?.total_deductions_all
+                            ?.total_employee_amount
+                      }
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      <td>{viewsData?.payslip_info?.total_net_pay}</td>
+                    </td>
+                    
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+               <p className="p-6 font-semibold bg-blue-gray-A700 text-center text-white" colSpan={4}>{t("Details")}</p>
+            </div>
+            <div className="flex gap-8 mt-0">
               <div className="w-1/2">
                 <table className="min-w-full min-h-full border-2">
                   <thead className=" bg-blue-gray-A700">
@@ -142,129 +180,12 @@ export default function TurkeyPayslip() {
               </div>
             </div>
 
-            <div className="flex gap-8 mt-12">
-              <div className="w-1/2   shadow p-12 bg-white">
-                <p className="font-semibold text-center text-3xl">
-                  {t("RunningTotals")}
-                </p>
-                <div className="grid grid-cols-2 mt-12 gap-8">
-                  <table>
-                    <tr>
-                      <td colSpan={2} className="font-semibold text-center">
-                        {t("TaxYearToDate")}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("GrossPay")}</td>
-                      <td>
-                        {viewsData?.payslip_info?.year_to_date?.gross_pay}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("TaxablePay")}</td>
-                      <td>
-                        {viewsData?.payslip_info?.year_to_date?.taxable_gross}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("Tax")}</td>
-                      <td>{viewsData?.payslip_info?.year_to_date?.tax}</td>
-                    </tr>
-                  </table>
-                  <table>
-                    <tr>
-                      <td className="font-semibold text-center" colSpan={2}>
-                        {t("Accumulations")}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("BasicPay")}</td>
-                      <td>{viewsData?.payslip_info?.fixed_pay_details}</td>
-                    </tr>
-                    <tr>
-                      <td>{t("ErsPensionFL")}</td>
-                      <td>{t("NA")}</td>
-                    </tr>
-                  </table>
-                  <table>
-                    <tr>
-                      <td className="font-semibold text-center" colSpan={2}>
-                        {t("ThisEmployment")}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("GrossPay")}</td>
-                      <td>
-                        {viewsData?.payslip_info?.year_to_date?.gross_pay}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("TaxablePay")}</td>
-                      <td>
-                        {viewsData?.payslip_info?.year_to_date?.taxable_gross}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("Tax")}</td>
-                      <td>{viewsData?.payslip_info?.year_to_date?.tax}</td>
-                    </tr>
-                    <tr>
-                      <td>{t("Employee'sNI")}</td>
-                      <td>{t("NA")}</td>
-                    </tr>
-                    <tr>
-                      <td>{t("Employee'sNI")}</td>
-                      <td>{t("NA")}</td>
-                    </tr>
-                    <tr>
-                      <td className="font-semibold text-center" colSpan={2}>
-                        {t("PreviousEmployment")}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td>{t("TaxablePay")}</td>
-                      <td>{t("NA")}</td>
-                    </tr>
-                    <tr>
-                      <td>{t("Tax")}</td>
-                      <td>{t("NA")}</td>
-                    </tr>
-                  </table>
-                </div>
-              </div>
-              <div className="w-1/2 flex flex-col shadow bg-white justify-between p-12">
-                <table className="">
-                  <tr>
-                    <td className="font-semibold text-center" colSpan={2}>
-                      {t("AmountPaid")}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>{t("Earnings")}</td>
-                    <td>{viewsData?.payslip_info?.pay_due_before_deduction}</td>
-                  </tr>
-                  <tr>
-                    <td>Deductions</td>
-                    <td>
-                        {
-                          viewsData?.payslip_info?.total_deductions_all
-                            ?.total_employee_amount
-                        }
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Net Pay</td>
-                    <td>{viewsData?.payslip_info?.total_net_pay}</td>
-                  </tr>
-                  <tr>
-                    <td>Forward</td>
-                    <td>NA</td>
-                  </tr>
-                </table>
+            <div className=" mt-12">
+              <div className="shadow p-12 bg-white">
 
                 <table className="min-w-full my-8">
                   <thead className=" bg-blue-gray-A700">
-                    <td className="font-semibold text-center text-white" colSpan={4}>
+                    <td className="p-6 border font-semibold text-center text-white" colSpan={4}>
                       {t("Employer'sContribution")}
                     </td>
                     <tr>
@@ -310,24 +231,54 @@ export default function TurkeyPayslip() {
                     </tr>
                   </tbody>
                 </table>
-
-                <table className="">
-                  <tr>
-                    <td className="font-semibold p-6">{t("AnnualSalary")}</td>
-                    <td className="p-6">{viewsData?.payslip_info?.year_to_date?.gross_pay}</td>
-                  </tr>
-
-                  <tr>
-                    <td className="font-semibold p-6">{t("NINumber")}</td>
-                    <td className="p-6">{viewsData?.user_info?.national_insurance_number}</td>
-                  </tr>
-
-                  <tr>
-                    <td className="font-semibold p-6">{t("AmountPaid")}</td>
-                    <td className="p-6">{viewsData?.payslip_info?.total_net_pay}</td>
-                  </tr>
-                </table>
               </div>
+            </div> 
+
+              <div className="mt-12">
+             
+              <table className="mt-12 min-w-full">
+                <thead className="bg-blue-gray-A700">
+                  <tr className="border">
+                     <td className="p-6 border text-center text-white" colSpan={6}>{t("Bank Details")}</td>
+                  </tr>
+                  <tr className="border">
+                    <td className="p-6 border-l text-white">{t("Bank Name")}</td>
+                    <td className="p-6 border-l text-white">{t("IBAN")}</td>
+                    <td className="p-6 border-l text-white">{t("Swift")}</td>
+                    <td className="p-6 border-l text-white">{t("Account Holder")}</td>
+                    <td className="p-6 border-l text-white">{t("Currency")}</td>
+                    <td className="p-6 border-l text-white">{t("Account Type")}</td>
+      
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b">
+                    <td className="p-6 border-l bg-white">
+                      {viewsData?.company_info?.bank_name}
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {viewsData?.user_info?.bank_iban_or_account_no}
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {
+                         <p> <span className="font-semibold">{t("BankBIC/SWIFTCode")}:</span>{" "}
+                        {viewsData?.user_info?.bank_bic_or_swift_code}
+                        </p>
+                      }
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      {viewsData?.user_info?.name}
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      
+                    </td>
+                    <td className="p-6 border-l bg-white">
+                      
+                    </td>
+                    
+                  </tr>
+                </tbody>
+              </table>
             </div>
 
             <div className="mt-12">
