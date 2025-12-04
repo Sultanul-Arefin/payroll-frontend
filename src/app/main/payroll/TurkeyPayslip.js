@@ -23,7 +23,7 @@ export default function TurkeyPayslip() {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          `${process.env.REACT_APP_API_ROOT}/preview-uk-payslip/${id}`,
+          `${process.env.REACT_APP_API_ROOT}/preview-turkey-payslip/${id}`,
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
@@ -62,13 +62,13 @@ export default function TurkeyPayslip() {
               <table className="mt-12 min-w-full">
                 <thead className="bg-blue-gray-A700">
                   <tr className="border">
-                     <td className="p-6 border text-center text-white" colSpan={4}>{t("Payment Summary")}</td>
+                     <td className="p-6 border text-center text-white" colSpan={4}>{t("PaymentSummary")}</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-6 border-l text-white">{t("Payment Currency")}</td>
-                    <td className="p-6 border-l text-white">{t("Total earnings")}</td>
-                    <td className="p-6 border-l text-white">{t("Total deductions")}</td>
-                    <td className="p-6 border-l text-white">{t("Net Pay")}</td>
+                    <td className="p-6 border-l text-white">{t("PaymentCurrency")}</td>
+                    <td className="p-6 border-l text-white">{t("Totalearnings")}</td>
+                    <td className="p-6 border-l text-white">{t("TotalDeductions")}</td>
+                    <td className="p-6 border-l text-white">{t("NetPay")}</td>
       
                   </tr>
                 </thead>
@@ -239,15 +239,15 @@ export default function TurkeyPayslip() {
               <table className="mt-12 min-w-full">
                 <thead className="bg-blue-gray-A700">
                   <tr className="border">
-                     <td className="p-6 border text-center text-white" colSpan={6}>{t("Bank Details")}</td>
+                     <td className="p-6 border text-center text-white" colSpan={6}>{t("BankDetails")}</td>
                   </tr>
                   <tr className="border">
-                    <td className="p-6 border-l text-white">{t("Bank Name")}</td>
+                    <td className="p-6 border-l text-white">{t("BankName")}</td>
                     <td className="p-6 border-l text-white">{t("IBAN")}</td>
                     <td className="p-6 border-l text-white">{t("Swift")}</td>
-                    <td className="p-6 border-l text-white">{t("Account Holder")}</td>
+                    <td className="p-6 border-l text-white">{t("AccountHolder")}</td>
                     <td className="p-6 border-l text-white">{t("Currency")}</td>
-                    <td className="p-6 border-l text-white">{t("Account Type")}</td>
+                    <td className="p-6 border-l text-white">{t("AccountType")}</td>
       
                   </tr>
                 </thead>

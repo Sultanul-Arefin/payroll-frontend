@@ -7,6 +7,7 @@ import AddIcon from "@mui/icons-material/Add";
 import FlightIcon from "@mui/icons-material/Flight";
 import WorkIcon from "@mui/icons-material/Work";
 import AttachMoneyIcon from "@mui/icons-material/AttachMoney";
+import { useTranslation } from "react-i18next";
 
 const RotaGrid = ({
   rotaData,
@@ -21,7 +22,7 @@ const RotaGrid = ({
   const getDayName = (date) => {
     return date.toLocaleDateString("en-US", { weekday: "short" });
   };
-
+  const { t } = useTranslation();
   const getDateNumber = (date) => {
     return date.getDate();
   };
@@ -80,7 +81,7 @@ const RotaGrid = ({
       return (
         <div className="flex flex-col items-center justify-center h-full text-red-500 font-semibold">
           <FlightIcon className="h-[36px] w-[36px]" />
-          <p>Holiday</p>
+          <p>{t("Holiday")}</p>
         </div>
       );
     }
@@ -140,8 +141,8 @@ const RotaGrid = ({
                         }`}
                         title={
                           isDragDisabled
-                            ? "Processing..."
-                            : "Drag to move or click to edit"
+                            ? t("Processing...")
+                            : t("DragToMove")
                         }
                       >
                         <div className="flex items-center mb-[2px] gap-[4px]">
@@ -168,12 +169,12 @@ const RotaGrid = ({
                         <div className="flex gap-1 mt-[6px]">
                           {shift.published === 1 && (
                             <span className="px-[6px] py-[4px] bg-green-100 text-green-700 text-[10px] rounded">
-                              Published
+                              {t("Published")}
                             </span>
                           )}
                           {shift.sent_notification === 1 && (
                             <span className="px-[6px] py-[4px] bg-blue-100 text-blue-700 text-[10px] rounded">
-                              Notified
+                              {t("Notified")}
                             </span>
                           )}
                         </div>
@@ -196,10 +197,10 @@ const RotaGrid = ({
                       ? "text-gray-300 cursor-not-allowed"
                       : "text-gray-400 hover:text-blue-500 hover:border-blue-300 cursor-pointer"
                   }`}
-                  title={isDragDisabled ? "Processing..." : "Add another shift"}
+                  title={isDragDisabled ? t("Processing.") : t("AddAnotherShift")}
                 >
                   <AddIcon className="w-[16px] h-[16px]" />
-                  <span className="text-[10px] ml-1">Add Shift</span>
+                  <span className="text-[10px] ml-1">{t("AddShift")}</span>
                 </div>
               </div>
             ) : (
@@ -212,10 +213,10 @@ const RotaGrid = ({
                     ? "text-gray-300 cursor-not-allowed"
                     : "text-black hover:text-navy cursor-pointer hover:bg-gray-50"
                 } rounded-lg py-[12px]`}
-                title={isDragDisabled ? "Processing..." : "Click to add shift"}
+                title={isDragDisabled ? "Processing..." : "ClickToAddShift"}
               >
                 <AddIcon className="w-[24px] h-[24px] mb-1" />
-                <span className="text-[10px] text-center">Add Shift</span>
+                <span className="text-[10px] text-center">{t("AddShift")}</span>
               </div>
             )}
             {provided.placeholder}
@@ -233,7 +234,7 @@ const RotaGrid = ({
           <thead className="bg-gray-50">
             <tr>
               <th className="sticky left-0 bg-gray-50 px-[24px] py-[12px] text-left text-sm font-medium text-gray-900 border-b border-gray-200 min-w-[200px]">
-                Employee
+                {t("Employee")}
               </th>
               {dates.map((date) => (
                 <th
@@ -262,8 +263,8 @@ const RotaGrid = ({
                     <WorkIcon className="w-[18px] h-[18px] text-blue-700" />
                   </div>
                   <div>
-                    <p className="font-semibold text-blue-900">Open Shifts</p>
-                    <p className="text-blue-600">Daily Summary</p>
+                    <p className="font-semibold text-blue-900">{t("OpenShifts")}</p>
+                    <p className="text-blue-600">{t("DailySummary")}</p>
                   </div>
                 </div>
               </td>

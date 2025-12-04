@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import CloseIcon from "@mui/icons-material/Close";
+import { useTranslation } from "react-i18next";
 
 const DepartmentShiftModal = ({
   onClose,
@@ -8,6 +9,7 @@ const DepartmentShiftModal = ({
   departments,
   preselectedDepartmentId = "",
 }) => {
+  const { t } = useTranslation();
   const accessToken = localStorage.getItem("accessToken");
   const [isAllDepartments, setIsAllDepartments] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -85,7 +87,7 @@ const DepartmentShiftModal = ({
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-[16px]">
       <div className="bg-white rounded-[8px] p-[24px] w-full max-w-[448px] max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-[16px]">
-          <h2 className="text-[20px] font-semibold">Add Department Shift</h2>
+          <h2 className="text-[20px] font-semibold">{t("AddDepartmentShift")}</h2>
           <button
             onClick={onClose}
             className="text-gray-400 hover:text-gray-600 p-[4px]"
@@ -107,7 +109,7 @@ const DepartmentShiftModal = ({
           shiftForm.start_time >= shiftForm.end_time && (
             <div className="mb-[16px] p-[12px] bg-yellow-50 border border-yellow-200 rounded-[8px]">
               <p className="text-[14px] text-yellow-600">
-                End time must be after start time
+                {t("EndTimeMustBeAfterStarttime")}
               </p>
             </div>
           )}
@@ -124,14 +126,14 @@ const DepartmentShiftModal = ({
                 className="h-[16px] w-[16px] text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <span className="ml-[8px] text-[14px] text-gray-700">
-                All Departments
+                {t("AllDepartments")}
               </span>
             </label>
 
             {!isAllDepartments && (
               <>
                 <label className="block text-[14px] font-medium text-gray-700 my-[4px]">
-                  Departments
+                  {t("Departments")}
                 </label>
                 <select
                   value={shiftForm.department_id}
@@ -140,7 +142,7 @@ const DepartmentShiftModal = ({
                   }
                   className="w-full border border-gray-300 rounded-[8px] px-[12px] py-[8px] focus:outline-none focus:ring-[2px] focus:ring-blue-500"
                 >
-                  <option value="">Select Department</option>
+                  <option value="">{t("SelectDepartment")}</option>
                   {departments?.map((department) => (
                     <option key={department.id} value={department.id}>
                       {department.department_name}
@@ -153,7 +155,7 @@ const DepartmentShiftModal = ({
 
           <div>
             <label className="block text-[14px] font-medium text-gray-700 mb-[4px]">
-              Date *
+              {t("Date")} *
             </label>
             <input
               type="date"
@@ -167,7 +169,7 @@ const DepartmentShiftModal = ({
           <div className="grid grid-cols-2 gap-[16px]">
             <div>
               <label className="block text-[14px] font-medium text-gray-700 mb-[4px]">
-                Start Time *
+                {t("StartTime")} *
               </label>
               <input
                 type="time"
@@ -181,7 +183,7 @@ const DepartmentShiftModal = ({
             </div>
             <div>
               <label className="block text-[14px] font-medium text-gray-700 mb-[4px]">
-                End Time *
+                {t("EndTime")} *
               </label>
               <input
                 type="time"
@@ -195,7 +197,7 @@ const DepartmentShiftModal = ({
 
           <div>
             <label className="block text-[14px] font-medium text-gray-700 mb-[4px]">
-              Break (minutes)
+              {t("BreakMinutes")}
             </label>
             <input
               type="number"
@@ -211,14 +213,14 @@ const DepartmentShiftModal = ({
 
           <div>
             <label className="block text-[14px] font-medium text-gray-700 mb-[4px]">
-              Notes
+              {t("Notes")}
             </label>
             <textarea
               value={shiftForm.notes}
               onChange={(e) => handleInputChange("notes", e.target.value)}
               className="w-full border border-gray-300 rounded-[8px] px-[12px] py-[8px] focus:outline-none focus:ring-[2px] focus:ring-blue-500 resize-none"
               rows="3"
-              placeholder="Optional notes..."
+              placeholder={t("OptionalNotes")}
               maxLength="500"
             />
           </div>
@@ -234,7 +236,7 @@ const DepartmentShiftModal = ({
                 className="h-[16px] w-[16px] text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <span className="ml-[8px] text-[14px] text-gray-700">
-                Published
+                {t("Published")}
               </span>
             </label>
             <label className="flex items-center">
@@ -250,7 +252,7 @@ const DepartmentShiftModal = ({
                 className="h-[16px] w-[16px] text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
               />
               <span className="ml-[8px] text-[14px] text-gray-700">
-                Send Notification
+                {t("SendNotification")}
               </span>
             </label>
           </div>
@@ -262,14 +264,14 @@ const DepartmentShiftModal = ({
               disabled={loading}
               className="flex-1 px-[16px] py-[8px] border border-gray-300 rounded-[8px] text-gray-700 hover:bg-gray-50 disabled:opacity-50"
             >
-              Cancel
+              {t("Cancel")}
             </button>
             <button
               type="submit"
               disabled={loading || !isFormValid()}
               className="flex-1 px-[16px] py-[8px] bg-blue-600 text-white rounded-[8px] hover:bg-blue-700 disabled:opacity-50"
             >
-              {loading ? "Creating..." : "Create Shift"}
+              {loading ? t("Creating...") : t("CreateShift")}
             </button>
           </div>
         </form>

@@ -7,8 +7,10 @@ import {
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
+import { useTranslation } from "react-i18next";
 
 export default function ActionPopover({ isOpen, onClose, onEdit, onDelete, anchorEl, taskId }) {
+const { t } = useTranslation();
   return (
     <Popover
       open={isOpen}
@@ -27,7 +29,7 @@ export default function ActionPopover({ isOpen, onClose, onEdit, onDelete, ancho
         onClick={onClose}
       >
         <VisibilityIcon className="mr-5 text-navy" sx={{ color: '#1e3a8a' }} />
-        View
+        {t("View")}
       </MenuItem>
       
       <MenuItem
@@ -35,7 +37,7 @@ export default function ActionPopover({ isOpen, onClose, onEdit, onDelete, ancho
         onClick={onEdit}
       >
         <EditIcon className="mr-5 text-yellow-800" sx={{ color: '#92400e' }} />
-        Update
+        {t("Update")}
       </MenuItem>
 
       <MenuItem
@@ -43,7 +45,7 @@ export default function ActionPopover({ isOpen, onClose, onEdit, onDelete, ancho
         onClick={onDelete}
       >
         <DeleteIcon className="mr-5 text-red-500" sx={{ color: '#ef4444' }} />
-        Delete
+        {t("Delete")}
       </MenuItem>
     </Popover>
   );

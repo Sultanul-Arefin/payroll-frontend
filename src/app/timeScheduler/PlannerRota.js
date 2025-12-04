@@ -7,6 +7,7 @@ import DepartmentShiftModal from "./PlannerComponents/DepartmentShiftModal";
 import CalendarPicker from "./PlannerComponents/CalendarPicker";
 import Loader from "src/components/Loader";
 import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
 
 const PlannerRota = () => {
   const accessToken = localStorage.getItem("accessToken");
@@ -24,6 +25,7 @@ const PlannerRota = () => {
   const [shiftSummaryData, setShiftSummaryData] = useState([]);
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
+  const { t } = useTranslation();
   
   // Regular shift modal
   const [modal, setModal] = useState({
@@ -303,7 +305,7 @@ const PlannerRota = () => {
 
       {loading.drag && (
         <div className="fixed top-4 right-4 bg-blue-500 text-white px-4 py-2 rounded-lg shadow-lg z-50">
-          Moving shift...
+          {t("MovingShift...")}
         </div>
       )}
 

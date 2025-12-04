@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import { useTranslation } from "react-i18next";
 
 const daysOfWeek = [
   { key: "sunday_off", label: "Sunday" },
@@ -15,6 +16,7 @@ const daysOfWeek = [
 ];
 
 export default function UpdateEmployeeSchedule() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const accessToken = localStorage.getItem("accessToken");
   const [getLoading, setGetLoading] = useState(false);
@@ -99,9 +101,9 @@ export default function UpdateEmployeeSchedule() {
         throw new Error("Failed to update schedule");
       }
       navigate("/rota_employee_schedule");
-      toast.success("Schedule updated successfully.");
+      toast.success(t("ScheduleUpdatedSuccessfully."));
     } catch (error) {
-      toast.error("Error updating schedule:", error);
+      toast.error(t("ErrorUpdatingSchedule:"), error);
     } finally {
       setUpdateLoader(false);
     }
@@ -110,9 +112,7 @@ export default function UpdateEmployeeSchedule() {
   return (
     <div className="p-24 lg:max-w-4xl lg:mx-auto">
       <p className="mb-16">
-        Use the work schedule to set your employee's regular days off. They will
-        then display on the rota accordingly. Changes to work schedules will
-        apply from the current day forwards.
+        {t("ruta_employee_schedule")}
       </p>
       {getLoading ? (
         <Loader />
@@ -130,8 +130,8 @@ export default function UpdateEmployeeSchedule() {
                   onChange={(e) => handleDayChange(key, e.target.value)}
                   className="border border-gray-300 rounded px-8 py-8 mt-8 focus:outline-none"
                 >
-                  <option value="1">Day Off</option>
-                  <option value="0">Working</option>
+                  <option value="1">{t("DayOff")}</option>
+                  <option value="0">{t("Working")}</option>
                 </select>
               </div>
             ))}
@@ -144,10 +144,10 @@ export default function UpdateEmployeeSchedule() {
               color="secondary"
               size="small"
             >
-              Update
+              {t("Update")}
             </Button>
             <Button variant="contained" color="error" size="small">
-              Cancel
+              {t("Cancel")}
             </Button>
           </div>
         </form>

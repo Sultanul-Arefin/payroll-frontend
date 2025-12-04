@@ -20,8 +20,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import PersonIcon from "@mui/icons-material/Person";
 import GroupIcon from "@mui/icons-material/Group";
-
+import { useTranslation } from "react-i18next";
 export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     title: "",
     manager_id: null,
@@ -229,7 +230,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
       <DialogTitle sx={{ pb: 1 }}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography variant="h6" component="div">
-            Update Staff Task
+            {t("UpdateStaffTask")}
           </Typography>
           <IconButton
             aria-label="close"
@@ -245,14 +246,14 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
         <DialogContent dividers sx={{ py: 3 }}>
           {fetchingTask ? (
             <Box display="flex" justifyContent="center" py={4}>
-              <Typography>Loading task data...</Typography>
+              <Typography>{t("LoadingTasData")}...</Typography>
             </Box>
           ) : (
             <>
               {/* Title */}
               <TextField
                 fullWidth
-                label="Title"
+                label={t("Title")}
                 name="title"
                 value={formData.title}
                 onChange={handleInputChange}
@@ -268,7 +269,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                 <InputLabel>
                   <Box display="flex" alignItems="center" gap={1}>
                     <PersonIcon sx={{ fontSize: 16 }} />
-                    Manager
+                    {t("Manager")}
                   </Box>
                 </InputLabel>
                 <Select
@@ -277,7 +278,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                   label="Manager"
                 >
                   <MenuItem value="">
-                    <em>No Manager</em>
+                    <em>{t("NoManager")}</em>
                   </MenuItem>
                   {users.map((user) => (
                     <MenuItem key={user.id} value={user.id}>
@@ -300,7 +301,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
               <Box display="flex" gap={2} mt={2}>
                 <TextField
                   fullWidth
-                  label="Start Date"
+                  label={t("StartDate")}
                   name="start_date"
                   type="date"
                   value={formData.start_date}
@@ -324,7 +325,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                 />
                 <TextField
                   fullWidth
-                  label="End Date"
+                  label={t("EndDate")}
                   name="end_date"
                   type="date"
                   value={formData.end_date}
@@ -366,13 +367,13 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                       label={
                         <Box display="flex" alignItems="center" gap={1}>
                           <GroupIcon sx={{ fontSize: 16 }} />
-                          Employees *
+                          {t("Employees")} *
                         </Box>
                       }
-                      placeholder="Select employees"
+                      placeholder={t("SelectEmployees")}
                       error={!!errors.employees}
                       helperText={
-                        errors.employees || "Select at least one employee"
+                        errors.employees || t("SelectatLeastOneEmployee")
                       }
                       // Remove required attribute to prevent HTML5 validation conflicts
                     />
@@ -395,7 +396,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
                     </Box>
                   )}
                   isOptionEqualToValue={(option, value) => option.id === value.id}
-                  noOptionsText="No employees found"
+                  noOptionsText={t("NoEmployeesFound")}
                 />
                 {errors.employees && (
                   <Typography
@@ -418,7 +419,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
             variant="outlined"
             color="inherit"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
@@ -426,7 +427,7 @@ export default function UpdateModal({ isOpen, onClose, onTaskUpdated, taskId }) 
             variant="contained"
             sx={{ minWidth: 120 }}
           >
-            {loading ? "Updating..." : "Update Task"}
+            {loading ? t("Updating...") : t("UpdateTask")}
           </Button>
         </DialogActions>
       </form>

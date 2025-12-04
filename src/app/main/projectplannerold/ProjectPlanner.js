@@ -20,8 +20,9 @@ import ActionPopover from "./ActionPopover";
 import CreateModal from "./CreateModal";
 import UpdateModal from "./UpdateModal";
 import { toast } from "react-toastify";
-
+import { useTranslation } from "react-i18next";
 export default function ProjectPlanner() {
+  const { t } = useTranslation();
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [popover, setPopover] = useState({ isOpen: false, taskId: null, anchorEl: null });
@@ -154,7 +155,7 @@ export default function ProjectPlanner() {
       {/* Header */}
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
         <Typography variant="h4" component="h1" fontWeight="bold">
-          Project Planner
+          {t("ProjectPlanner")}
         </Typography>
         <Button
           variant="contained"
@@ -162,7 +163,7 @@ export default function ProjectPlanner() {
           onClick={() => setCreateModalOpen(true)}
           className="bg-navy text-white hover:bg-navy hover:text-white"
         >
-          Create Staff Task
+          {t("CreateStaffTask")}
         </Button>
       </Box>
 
@@ -172,25 +173,25 @@ export default function ProjectPlanner() {
           <TableHead className="bg-navy">
             <TableRow>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>
-                Title
+                {t("Title")}
               </TableCell>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>
-                Manager
+                {t("Manager")}
               </TableCell>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>
-                Start Date
+                {t("StartDate")}
               </TableCell>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>
-                End Date
+               {t("EndDate")}
               </TableCell>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>
-                Status
+                {t("Status")}
               </TableCell>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }}>
-                Employees
+                {t("Employees")}
               </TableCell>
               <TableCell sx={{ color: 'white', fontWeight: 'bold' }} align="center">
-                Action
+                {t("Action")}
               </TableCell>
             </TableRow>
           </TableHead>
@@ -297,7 +298,7 @@ export default function ProjectPlanner() {
         {data.length === 0 && (
           <Box textAlign="center" py={4}>
             <Typography variant="body1" color="text.secondary">
-              No staff tasks found
+              {t("NoStaffTasksFund")}
             </Typography>
           </Box>
         )}
