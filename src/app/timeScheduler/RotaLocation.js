@@ -189,15 +189,15 @@ export default function RotaLocation() {
           onSubmit={handleSubmit}
           className="flex flex-col gap-16 rounded-xl shadow p-16 bg-white lg:w-1/2 h-fit"
         >
-          <h5 className="text-xl font-semibold text-navy">Add Location</h5>
+          <h5 className="text-xl font-semibold text-navy">{t("AddLocation")}</h5>
           <TextField
-            label="Enter Name"
+            label={t("EnterName")}
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
           />
           <TextField
-            label="Enter Address"
+            label={t("EnterAddress")}
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             required
@@ -210,7 +210,7 @@ export default function RotaLocation() {
             size="large"
             disabled={postLoader}
           >
-            {postLoader ? <MoonLoader color={"#ffffff"} size={18} /> : "Submit"}
+            {postLoader ? <MoonLoader color={"#ffffff"} size={18} /> : t("Submit")}
           </Button>
         </form>
 
@@ -287,15 +287,15 @@ export default function RotaLocation() {
       >
         <Box sx={style}>
           <form className="flex flex-col gap-16">
-            <h5 className="text-xl font-semibold text-navy">Update Location</h5>
+            <h5 className="text-xl font-semibold text-navy">{t("UpdateLocation")}</h5>
             <TextField
-              label="Enter Name"
+              label={t("EnterName")}
               // value={name}
               defaultValue={modalData?.name}
               onChange={(e) => setUpdatedName(e.target.value)}
             />
             <TextField
-              label="Enter Address"
+              label={t("EnterAddress")}
               // value={address}
               defaultValue={modalData?.address}
               onChange={(e) => setUpdatedAddress(e.target.value)}
@@ -311,7 +311,7 @@ export default function RotaLocation() {
               {updateLoader ? (
                 <MoonLoader color={"#ffffff"} size={18} />
               ) : (
-                "Update"
+                t("Update")
               )}
             </Button>
           </form>
@@ -327,14 +327,14 @@ export default function RotaLocation() {
       >
         <Box sx={style}>
           <div>
-            <h5 className="text-xl font-semibold text-navy text-center">Cofirm Delete</h5>
+            <h5 className="text-xl font-semibold text-navy text-center">{t("CofirmDelete")}</h5>
             <p className="mt-4 mb-2 text-center">
-              Do you really want to delete{" "}
+              {t("DoYouReallyWantToDelete")}{" "}
               <span className="font-semibold text-navy">
                 {modalData?.name}?
               </span>
             </p>
-            <p className="text-center">This action can not be undone.</p>
+            <p className="text-center">{t("ThisActionCanNotBeUndone")}.</p>
           </div>
 
           <div className="flex items-center justify-between gap-4">
@@ -346,7 +346,7 @@ export default function RotaLocation() {
               size="small"
               disabled={deleteLoader}
             >
-              Cancel
+              {t("Cancel")}
             </Button>
 
             <Button
@@ -360,7 +360,7 @@ export default function RotaLocation() {
               {deleteLoader ? (
                 <MoonLoader color={"#ffffff"} size={18} />
               ) : (
-                "Delete"
+                t("Delete")
               )}
             </Button>
           </div>

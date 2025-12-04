@@ -20,6 +20,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import PersonIcon from "@mui/icons-material/Person";
 import GroupIcon from "@mui/icons-material/Group";
+import { useTranslation } from "react-i18next";
 
 export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
   const [formData, setFormData] = useState({
@@ -30,6 +31,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
     employees: [],
   });
   const [users, setUsers] = useState([]);
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
 
@@ -204,7 +206,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
       <DialogTitle sx={{ pb: 1 }}>
         <Box display="flex" justifyContent="space-between" alignItems="center">
           <Typography variant="h6" component="div">
-            Create Staff Task
+            {t("CreateStaffTask")}
           </Typography>
           <IconButton
             aria-label="close"
@@ -221,7 +223,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
           {/* Title */}
           <TextField
             fullWidth
-            label="Title"
+            label={t("Title")}
             name="title"
             value={formData.title}
             onChange={handleInputChange}
@@ -237,7 +239,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
             <InputLabel>
               <Box display="flex" alignItems="center" gap={1}>
                 <PersonIcon sx={{ fontSize: 16 }} />
-                Manager
+                {t("Manager")}
               </Box>
             </InputLabel>
             <Select
@@ -246,7 +248,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
               label="Manager"
             >
               <MenuItem value="">
-                <em>No Manager</em>
+                <em>{t("NoManager")}</em>
               </MenuItem>
               {users.map((user) => (
                 <MenuItem key={user.id} value={user.id}>
@@ -269,7 +271,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
           <Box display="flex" gap={2} mt={2}>
             <TextField
               fullWidth
-              label="Start Date"
+              label={t("StartDate")}
               name="start_date"
               type="date"
               value={formData.start_date}
@@ -293,7 +295,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
             />
             <TextField
               fullWidth
-              label="End Date"
+              label={t("EndDate")}
               name="end_date"
               type="date"
               value={formData.end_date}
@@ -335,13 +337,13 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
                   label={
                     <Box display="flex" alignItems="center" gap={1}>
                       <GroupIcon sx={{ fontSize: 16 }} />
-                      Employees *
+                      {t("Employees")} *
                     </Box>
                   }
-                  placeholder="Select employees"
+                  placeholder={t("SelectEmployees")}
                   error={!!errors.employees}
                   helperText={
-                    errors.employees || "Select at least one employee"
+                    errors.employees || t("SelectatLeastOneEmployee")
                   }
                   // Remove required attribute to prevent HTML5 validation conflicts
                 />
@@ -364,7 +366,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
                 </Box>
               )}
               isOptionEqualToValue={(option, value) => option.id === value.id}
-              noOptionsText="No employees found"
+              noOptionsText={t("NoEmployeesFound")}
             />
             {errors.employees && (
               <Typography
@@ -385,7 +387,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
             variant="outlined"
             color="inherit"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             type="submit"
@@ -393,7 +395,7 @@ export default function CreateModal({ isOpen, onClose, onTaskCreated }) {
             variant="contained"
             sx={{ minWidth: 120 }}
           >
-            {loading ? "Creating..." : "Create Task"}
+            {loading ? t("Creating...") : t("CreateTask")}
           </Button>
         </DialogActions>
       </form>

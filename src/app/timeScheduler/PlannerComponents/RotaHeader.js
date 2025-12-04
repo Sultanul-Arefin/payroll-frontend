@@ -21,7 +21,7 @@ const RotaHeader = ({
   return (
     <div className="bg-white rounded-lg shadow-sm p-[24px] mb-[24px]">
       <div className="flex items-center justify-between mb-[16px]">
-        <h1 className="text-2xl font-bold text-gray-900">Rota Planner</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t("RotaPlanner")}</h1>
         <div className="flex items-center space-x-[16px]">
           {/* Add Department Shift Button */}
           <button
@@ -29,7 +29,7 @@ const RotaHeader = ({
             className="flex items-center space-x-[8px] px-[16px] py-[8px] bg-navy text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <AddIcon className="w-[20px] h-[20px]" />
-            <span className="text-sm">Add Shift</span>
+            <span className="text-sm">{t("AddShift")}</span>
           </button>
 
           {/* Sort Departments  */}
@@ -44,7 +44,7 @@ const RotaHeader = ({
             }}
             className="border border-gray-100 px-[12px] py-[4px] rounded-md"
           >
-            <option value={""}>Select Department</option>
+            <option value={""}>{t("SelectDepartment")}</option>
             {departments?.map((d, i) => (
               <option key={i} value={d.id}>
                 {d.department_name}
@@ -62,7 +62,7 @@ const RotaHeader = ({
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              Week
+              {t("Week")}
             </button>
             <button
               onClick={() => onViewChange("month")}
@@ -72,7 +72,7 @@ const RotaHeader = ({
                   : "text-gray-600 hover:text-gray-900"
               }`}
             >
-              Month
+              {t("Month")}
             </button>
           </div>
 
@@ -82,7 +82,7 @@ const RotaHeader = ({
             className="flex items-center space-x-[8px] px-[16px] py-[8px] bg-navy text-white rounded-lg hover:bg-blue-700 transition-colors"
           >
             <CalendarTodayIcon className="w-[20px] h-[20px]" />
-            <span className="text-sm">Select Dates</span>
+            <span className="text-sm">{t("SelectDates")}</span>
           </button>
         </div>
       </div>
@@ -103,7 +103,7 @@ const RotaHeader = ({
           })}
           {viewType === "week" && (
             <span className="text-gray-600 text-base ml-[8px]">
-              Week of {selectedDateRange.start.toLocaleDateString()}
+              {t("WeekOf")} {selectedDateRange.start.toLocaleDateString()}
             </span>
           )}
         </h2>

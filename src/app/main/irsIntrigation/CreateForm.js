@@ -21,8 +21,10 @@ import {
 import { Link } from "react-router-dom";
 import { result } from "lodash";
 import { toast } from "react-toastify";
+import { useTranslation } from "react-i18next";
 
 export default function CreateForm() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     // Return Header
     formType: "FORM941",
@@ -381,7 +383,7 @@ export default function CreateForm() {
     >
       <div className="flex justify-between items-center">
         <Typography variant="h5" gutterBottom>
-          Create Form 941
+          {t("CreateForm941")}
         </Typography>
 
         <Button
@@ -390,18 +392,18 @@ export default function CreateForm() {
           variant="contained"
           to="/create-irs-form-941"
         >
-          Help Docs
+          {t("HelpDocs")}
         </Button>
       </div>
 
       {/* Return Header */}
       <Typography variant="h6" mt={4} mb={2}>
-        Return Header
+        {t("ReturnHeader")}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} md={4}>
           <FormControl fullWidth>
-            <InputLabel>Form Type</InputLabel>
+            <InputLabel>{t("FormType")}</InputLabel>
             <Select
               value={formData.formType}
               onChange={handleChange("formType")}
@@ -418,7 +420,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={4}>
           <TextField
             fullWidth
-            label="Tax Year"
+            label={t("TaxYear")}
             type="number"
             value={formData.taxYear}
             onChange={handleChange("taxYear")}
@@ -426,7 +428,7 @@ export default function CreateForm() {
         </Grid>
         <Grid item xs={12} md={4}>
           <FormControl fullWidth>
-            <InputLabel>Quarter</InputLabel>
+            <InputLabel>{t("Quarter")}</InputLabel>
             <Select
               value={formData.quarter}
               onChange={handleChange("quarter")}
@@ -446,13 +448,13 @@ export default function CreateForm() {
 
       {/* Business Information */}
       <Typography variant="h6" mb={2}>
-        Business Information
+        {t("BusinessInformation")}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Contact Name"
+            label={t("ContactName")}
             value={formData.contactName}
             onChange={handleChange("contactName")}
           />
@@ -460,7 +462,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Phone"
+            label={t("Phone")}
             value={formData.phone}
             onChange={handleChange("phone")}
           />
@@ -468,14 +470,14 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Phone Extension"
+            label={t("PhoneExtension")}
             value={formData.phoneExt}
             onChange={handleChange("phoneExt")}
           />
         </Grid>
         <Grid item xs={12} md={4}>
           <FormControl fullWidth>
-            <InputLabel>Business Type</InputLabel>
+            <InputLabel>{t("BusinessType")}</InputLabel>
             <Select
               value={formData.businessType}
               onChange={handleChange("businessType")}
@@ -491,7 +493,7 @@ export default function CreateForm() {
         </Grid>
         <Grid item xs={12} md={4}>
           <FormControl fullWidth>
-            <InputLabel>Kind of Employer</InputLabel>
+            <InputLabel>{t("KindOfEmployer")}</InputLabel>
             <Select
               value={formData.kindOfEmployer}
               onChange={handleChange("kindOfEmployer")}
@@ -507,7 +509,7 @@ export default function CreateForm() {
         </Grid>
         <Grid item xs={12} md={4}>
           <FormControl fullWidth>
-            <InputLabel>Kind of Payer</InputLabel>
+            <InputLabel>{t("KindOfPayer")}</InputLabel>
             <Select
               value={formData.kindOfPayer}
               onChange={handleChange("kindOfPayer")}
@@ -532,7 +534,7 @@ export default function CreateForm() {
               onChange={handleChange("isBusinessTerminated")}
             />
           }
-          label="Business Terminated"
+          label={t("BusinessTerminated")}
         />
         <FormControlLabel
           control={
@@ -541,7 +543,7 @@ export default function CreateForm() {
               onChange={handleChange("isForeign")}
             />
           }
-          label="Foreign Business"
+          label={t("ForeignBusiness")}
         />
         <FormControlLabel
           control={
@@ -550,7 +552,7 @@ export default function CreateForm() {
               onChange={handleChange("isBusinessClosed")}
             />
           }
-          label="Business Closed"
+          label={t("BusinessClosed")}
         />
         <FormControlLabel
           control={
@@ -559,7 +561,7 @@ export default function CreateForm() {
               onChange={handleChange("isBusinessTransferred")}
             />
           }
-          label="Business Transferred"
+          label={t("BusinessTransferred")}
         />
         <FormControlLabel
           control={
@@ -568,7 +570,7 @@ export default function CreateForm() {
               onChange={handleChange("isSeasonalEmployer")}
             />
           }
-          label="Seasonal Employer"
+          label={t("SeasonalEmployer")}
         />
       </Box>
 
@@ -576,13 +578,13 @@ export default function CreateForm() {
 
       {/* Signing Authority */}
       <Typography variant="h6" mb={2}>
-        Signing Authority
+        {t("SigningAuthority")}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} md={4}>
           <TextField
             fullWidth
-            label="Signing Authority Name"
+            label={t("SigningAuthorityName")}
             value={formData.signingAuthorityName}
             onChange={handleChange("signingAuthorityName")}
           />
@@ -590,7 +592,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={4}>
           <TextField
             fullWidth
-            label="Signing Authority Phone"
+            label={t("SigningAuthorityPhone")}
             value={formData.signingAuthorityPhone}
             onChange={handleChange("signingAuthorityPhone")}
           />
@@ -601,7 +603,7 @@ export default function CreateForm() {
             <Select
               value={formData.businessMemberType}
               onChange={handleChange("businessMemberType")}
-              label="Business Member Type"
+              label={t("BusinessMemberType")}
             >
               {businessMemberTypes.map((b) => (
                 <MenuItem key={b} value={b}>
@@ -617,24 +619,24 @@ export default function CreateForm() {
 
       {/* Address Information */}
       <Typography variant="h6" mb={2}>
-        Address Information
+        {t("AddressInformation")}
       </Typography>
       <Grid container spacing={4}>
         {/* US Address */}
         <Grid item xs={12} md={6}>
           <Typography variant="subtitle1" gutterBottom>
-            US Address
+            {t("USAddress")}
           </Typography>
           <TextField
             fullWidth
-            label="Address Line 1"
+            label={t("AddressLine1")}
             value={formData.usAddressLine1}
             onChange={handleChange("usAddressLine1")}
             sx={{ mb: 2 }}
           />
           <TextField
             fullWidth
-            label="City"
+            label={t("City")}
             value={formData.usCity}
             onChange={handleChange("usCity")}
             sx={{ mb: 2 }}
@@ -642,7 +644,7 @@ export default function CreateForm() {
           <Grid container spacing={2}>
             <Grid item xs={6}>
               <FormControl fullWidth>
-                <InputLabel>State</InputLabel>
+                <InputLabel>{t("State")}</InputLabel>
                 <Select
                   value={formData.usState}
                   onChange={handleChange("usState")}
@@ -659,7 +661,7 @@ export default function CreateForm() {
             <Grid item xs={6}>
               <TextField
                 fullWidth
-                label="Zip Code"
+                label={t("ZipCode")}
                 value={formData.usZip}
                 onChange={handleChange("usZip")}
               />
@@ -671,25 +673,25 @@ export default function CreateForm() {
         {formData.isForeign && (
           <Grid item xs={12} md={6}>
             <Typography variant="subtitle1" gutterBottom>
-              Foreign Address
+              {t("ForeignAddress")}
             </Typography>
             <TextField
               fullWidth
-              label="Address Line 1"
+              label={t("AddressLine1")}
               value={formData.foreignAddressLine1}
               onChange={handleChange("foreignAddressLine1")}
               sx={{ mb: 2 }}
             />
             <TextField
               fullWidth
-              label="Address Line 2"
+              label={t("AddressLine2")}
               value={formData.foreignAddressLine2}
               onChange={handleChange("foreignAddressLine2")}
               sx={{ mb: 2 }}
             />
             <TextField
               fullWidth
-              label="City"
+              label={t("City")}
               value={formData.foreignCity}
               onChange={handleChange("foreignCity")}
               sx={{ mb: 2 }}
@@ -698,7 +700,7 @@ export default function CreateForm() {
               <Grid item xs={4}>
                 <TextField
                   fullWidth
-                  label="Province/State"
+                  label={t("ProvinceState")}
                   value={formData.foreignProvince}
                   onChange={handleChange("foreignProvince")}
                 />
@@ -706,7 +708,7 @@ export default function CreateForm() {
               <Grid item xs={4}>
                 <TextField
                   fullWidth
-                  label="Country"
+                  label={t("Country")}
                   value={formData.foreignCountry}
                   onChange={handleChange("foreignCountry")}
                 />
@@ -714,7 +716,7 @@ export default function CreateForm() {
               <Grid item xs={4}>
                 <TextField
                   fullWidth
-                  label="Postal Code"
+                  label={t("PostalCode")}
                   value={formData.foreignPostalCode}
                   onChange={handleChange("foreignPostalCode")}
                 />
@@ -728,7 +730,7 @@ export default function CreateForm() {
 
       {/* Third Party Designee */}
       <Typography variant="h6" mb={2}>
-        Third Party Designee
+        {t("ThirdPartyDesignee")}
       </Typography>
       <FormControlLabel
         control={
@@ -737,14 +739,14 @@ export default function CreateForm() {
             onChange={handleChange("isThirdPartyDesignee")}
           />
         }
-        label="Has Third Party Designee"
+        label={t("HasThirdPartyDesignee")}
       />
       {formData.isThirdPartyDesignee && (
         <Grid container spacing={3} sx={{ mt: 1 }}>
           <Grid item xs={12} md={4}>
             <TextField
               fullWidth
-              label="Third Party Name"
+              label={t("ThirdPartyName")}
               value={formData.thirdPartyName}
               onChange={handleChange("thirdPartyName")}
             />
@@ -752,7 +754,7 @@ export default function CreateForm() {
           <Grid item xs={12} md={4}>
             <TextField
               fullWidth
-              label="Third Party Phone"
+              label={t("ThirdPartyPhone")}
               value={formData.thirdPartyPhone}
               onChange={handleChange("thirdPartyPhone")}
             />
@@ -760,7 +762,7 @@ export default function CreateForm() {
           <Grid item xs={12} md={4}>
             <TextField
               fullWidth
-              label="Third Party PIN"
+              label={t("ThirdPartyPIN")}
               value={formData.thirdPartyPIN}
               onChange={handleChange("thirdPartyPIN")}
             />
@@ -772,10 +774,10 @@ export default function CreateForm() {
 
       {/* Signature Type */}
       <Typography variant="h6" mb={2}>
-        Signature Type
+        {t("SignatureType")}
       </Typography>
       <FormControl component="fieldset">
-        <FormLabel component="legend">Choose one</FormLabel>
+        <FormLabel component="legend">{t("ChooseOne")}</FormLabel>
         <RadioGroup
           row
           name="signatureType"
@@ -795,7 +797,7 @@ export default function CreateForm() {
       {formData.signatureType === "ONLINE_SIGN_PIN" && (
         <TextField
           fullWidth
-          label="Online Signature PIN"
+          label={t("OnlineSignaturePIN")}
           value={formData.onlineSignaturePIN}
           onChange={handleChange("onlineSignaturePIN")}
           sx={{ mt: 2, maxWidth: 300 }}
@@ -806,7 +808,7 @@ export default function CreateForm() {
 
       {/* Tax Information */}
       <Typography variant="h6" mb={2}>
-        Tax Information
+        {t("TaxInformation")}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12}>
@@ -817,13 +819,13 @@ export default function CreateForm() {
                 onChange={handleChange("wagesNotSubjToSSMedcrTaxInd")}
               />
             }
-            label="Wages Not Subject to SS/Medicare Tax"
+            label={t("WagesNotSubjectToSSMedicareTax")}
           />
         </Grid>
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Taxable Social Security Tips Amount"
+            label={t("TaxableSocialSecurityTipsAmount")}
             type="number"
             value={formData.taxableSocSecTipsAmt}
             onChange={handleNumberChange("taxableSocSecTipsAmt")}
@@ -832,7 +834,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Taxable Wage Tips Subject to Additional Medicare"
+            label={t("TaxableWageTipsSubjectToAdditionalMedicare")}
             type="number"
             value={formData.txblWageTipsSubjAddnlMedcrAmt}
             onChange={handleNumberChange("txblWageTipsSubjAddnlMedcrAmt")}
@@ -841,7 +843,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Tax on Social Security Tips Amount"
+            label={t("TaxOnSocialSecurityTipsAmount")}
             type="number"
             value={formData.taxOnSocialSecurityTipsAmt}
             onChange={handleNumberChange("taxOnSocialSecurityTipsAmt")}
@@ -850,7 +852,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Tax on Wage Tips Subject to Additional Medicare"
+            label={t("TaxOnWageTipsSubjectToAdditionalMedicare")}
             type="number"
             value={formData.taxOnWageTipsSubjAddnlMedcrAmt}
             onChange={handleNumberChange("taxOnWageTipsSubjAddnlMedcrAmt")}
@@ -859,7 +861,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Tax on Unreported Tips"
+            label={t("TaxOnUnreportedTips")}
             type="number"
             value={formData.taxOnUnreportedTips3121qAmt}
             onChange={handleNumberChange("taxOnUnreportedTips3121qAmt")}
@@ -877,7 +879,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Current Quarter Sick Payment"
+            label={t("CurrentQuarterSickPayment")}
             type="number"
             value={formData.currentQuarterSickPaymentAmt}
             onChange={handleNumberChange("currentQuarterSickPaymentAmt")}
@@ -886,7 +888,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Current Quarter Group Term Life Insurance Adjustment"
+            label={t("CurrentQuarterGroupTermLifeInsuranceAdjustment")}
             type="number"
             value={formData.currQtrTipGrpTermLifeInsAdjAmt}
             onChange={handleNumberChange("currQtrTipGrpTermLifeInsAdjAmt")}
@@ -895,7 +897,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Overpaid Amount"
+            label={t("OverpaidAmount")}
             type="number"
             value={formData.overpaidAmt}
             onChange={handleNumberChange("overpaidAmt")}
@@ -903,13 +905,13 @@ export default function CreateForm() {
         </Grid>
         <Grid item xs={12} md={6}>
           <FormControl fullWidth>
-            <InputLabel>Over Payment Recovery Type</InputLabel>
+            <InputLabel>{t("OverPaymentRecoveryType")}</InputLabel>
             <Select
               value={formData.overPaymentRecoveryType || ""}
               onChange={handleChange("overPaymentRecoveryType")}
               label="Over Payment Recovery Type"
             >
-              <MenuItem value="">None</MenuItem>
+              <MenuItem value="">{t("None")}</MenuItem>
               {overPaymentRecoveryTypes.map((type) => (
                 <MenuItem key={type} value={type}>
                   {type}
@@ -924,13 +926,13 @@ export default function CreateForm() {
 
       {/* IRS Payment Information */}
       <Typography variant="h6" mb={2}>
-        IRS Payment Information
+        {t("IRSPaymentInformation")}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="IRS Payment Type"
+            label={t("IRSPaymentType")}
             value={formData.irsPaymentType}
             onChange={handleChange("irsPaymentType")}
           />
@@ -938,14 +940,14 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Bank Routing Number"
+            label={t("BankRoutingNumber")}
             value={formData.bankRoutingNum}
             onChange={handleChange("bankRoutingNum")}
           />
         </Grid>
         <Grid item xs={12} md={3}>
           <FormControl fullWidth>
-            <InputLabel>Account Type</InputLabel>
+            <InputLabel>{t("AccountType")}</InputLabel>
             <Select
               value={formData.accountType}
               onChange={handleChange("accountType")}
@@ -962,7 +964,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={3}>
           <TextField
             fullWidth
-            label="Bank Account Number"
+            label={t("BankAccountNumber")}
             value={formData.bankAccountNum}
             onChange={handleChange("bankAccountNum")}
           />
@@ -970,7 +972,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Payment Phone"
+            label={t("PaymentPhone")}
             value={formData.paymentPhone}
             onChange={handleChange("paymentPhone")}
           />
@@ -981,12 +983,12 @@ export default function CreateForm() {
 
       {/* Deposit Schedule */}
       <Typography variant="h6" mb={2}>
-        Deposit Schedule
+        {t("DepositSchedule")}
       </Typography>
       <Grid container spacing={3}>
         <Grid item xs={12} md={6}>
           <FormControl fullWidth>
-            <InputLabel>Depositor Type</InputLabel>
+            <InputLabel>{t("DepositorType")}</InputLabel>
             <Select
               value={formData.depositorType}
               onChange={handleChange("depositorType")}
@@ -1005,7 +1007,7 @@ export default function CreateForm() {
             <Grid item xs={12} md={4}>
               <TextField
                 fullWidth
-                label="Tax Liability Month 1"
+                label={t("TaxLiabilityMonth1")}
                 type="number"
                 value={formData.taxLiabilityMonth1}
                 onChange={handleNumberChange("taxLiabilityMonth1")}
@@ -1015,7 +1017,7 @@ export default function CreateForm() {
             <Grid item xs={12} md={4}>
               <TextField
                 fullWidth
-                label="Tax Liability Month 2"
+                label={t("TaxLiabilityMonth2")}
                 type="number"
                 value={formData.taxLiabilityMonth2}
                 onChange={handleNumberChange("taxLiabilityMonth2")}
@@ -1025,7 +1027,7 @@ export default function CreateForm() {
             <Grid item xs={12} md={4}>
               <TextField
                 fullWidth
-                label="Tax Liability Month 3"
+                label={t("TaxLiabilityMonth3")}
                 type="number"
                 value={formData.taxLiabilityMonth3}
                 onChange={handleNumberChange("taxLiabilityMonth3")}
@@ -1037,7 +1039,7 @@ export default function CreateForm() {
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Total Quarter Tax Liability"
+            label={t("TotalQuarterTaxLiability")}
             type="number"
             value={formData.totalQuarterTaxLiabilityAmt}
             onChange={handleNumberChange("totalQuarterTaxLiabilityAmt")}
@@ -1054,7 +1056,7 @@ export default function CreateForm() {
           disabled={loading}
           startIcon={loading ? <CircularProgress size={20} /> : null}
         >
-          {loading ? "Creating..." : "Create Form 941"}
+          {loading ? t("Creating...") : t("CreateForm941")}
         </Button>
       </Box>
     </Box>

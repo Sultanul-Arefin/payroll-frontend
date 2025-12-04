@@ -26,8 +26,10 @@ import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
 import Loader from "src/components/Loader";
 import { toast } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 
 export default function ProjectPlannerDetails() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
   const [taskData, setTaskData] = useState(null);
@@ -112,7 +114,7 @@ export default function ProjectPlannerDetails() {
     const isActive = status === 1;
     return (
       <Chip
-        label={isActive ? "Active" : "Inactive"}
+        label={isActive ? t("Active") : t("Inactive")}
         color={isActive ? "success" : "default"}
         variant="outlined"
       />
@@ -226,9 +228,9 @@ export default function ProjectPlannerDetails() {
   };
 
   const getProgressOptions = () => [
-    { value: 1, label: 'Complete' },
-    { value: 2, label: 'Incomplete' },
-    { value: 3, label: 'Pending' }
+    { value: 1, label: t("Complete") },
+    { value: 2, label: t('Incomplete') },
+    { value: 3, label: t('Pending') }
   ];
 
   if (loading) {
@@ -242,13 +244,13 @@ export default function ProjectPlannerDetails() {
   if (!taskData) {
     return (
       <Box sx={{ p: 3 }}>
-        <Typography variant="h6">Task not found</Typography>
+        <Typography variant="h6">{("TaskNotFound")}</Typography>
         <Button 
           startIcon={<ArrowBackIcon />} 
           onClick={handleBack}
           sx={{ mt: 2 }}
         >
-          Back to Project Planner
+          {("BackToProjectPlanner")}
         </Button>
       </Box>
     );
@@ -264,10 +266,10 @@ export default function ProjectPlannerDetails() {
             onClick={handleBack}
             variant="outlined"
           >
-            Back
+            {t("Back")}
           </Button>
           <Typography variant="h4" component="h1" fontWeight="bold">
-            Task Point Details
+            {t("TaskPointDetails")}
           </Typography>
         </Box>
         {getStatusChip(taskData.status)}
@@ -278,7 +280,7 @@ export default function ProjectPlannerDetails() {
         <Grid item xs={12} md={4}>
           <TextField
             fullWidth
-            label="Task Name"
+            label={t("TaskName")}
             value={taskData.title}
             disabled
             variant="outlined"
@@ -287,7 +289,7 @@ export default function ProjectPlannerDetails() {
         <Grid item xs={12} md={4}>
           <TextField
             fullWidth
-            label="Start Date"
+            label={t("StartDate")}
             type="date"
             value={formatDateForInput(taskData.start_date)}
             disabled
@@ -297,7 +299,7 @@ export default function ProjectPlannerDetails() {
         <Grid item xs={12} md={4}>
           <TextField
             fullWidth
-            label="Delivery Date"
+            label={t("DeliveryDate")}
             type="date"
             value={formatDateForInput(taskData.end_date)}
             disabled
@@ -309,28 +311,28 @@ export default function ProjectPlannerDetails() {
       {/* Task Points Table */}
       <Paper elevation={2} sx={{ p: 3, mb: 3 }}>
         <Typography variant="h5" gutterBottom>
-          Task Planner Points Assignments
+          {t("TaskPlannerPointsAssignments")}
         </Typography>
         
         <TableContainer sx={{ bgcolor: '#f5f5f5', borderRadius: 1 }}>
           <Table>
             <TableHead className='bg-navy'>
               <TableRow>
-                <TableCell className='text-white' sx={{ minWidth: 60 }}>SL No</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 150 }}>Point Details</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 120 }}>Main Point Manager</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Given Date</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Assigned To</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Start Date</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Progress</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 80 }}>End Date</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Hours</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 120 }}>Task Signed Off By Manager</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 80 }}>Date</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 100 }}>Documents</TableCell>
-                <TableCell className='text-white' sx={{ minWidth: 60 }}>Actions</TableCell>
-              </TableRow>
+              <TableCell className='text-white' sx={{ minWidth: 60 }}>{t("SLNo")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 150 }}>{t("PointDetails")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 120 }}>{t("MainPointManager")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("GivenDate")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("AssignedTo")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("StartDate")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("Progress")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 80 }}>{t("EndDate")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("Documents")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("Hours")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 120 }}>{t("TaskSignedOffByManager")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 80 }}>{t("Date")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 100 }}>{t("Documents")}</TableCell>
+              <TableCell className='text-white' sx={{ minWidth: 60 }}>{t("Actions")}</TableCell>
+            </TableRow>
             </TableHead>
             <TableBody>
               {mainPoints.map((mainPoint, mainIndex) => (
@@ -349,7 +351,7 @@ export default function ProjectPlannerDetails() {
                         size="small"
                         value={mainPoint.title}
                         onChange={(e) => updateMainPoint(mainIndex, 'title', e.target.value)}
-                        placeholder="Main Point"
+                        placeholder={t("MainPoint")}
                       />
                     </TableCell>
                     <TableCell>
@@ -359,7 +361,7 @@ export default function ProjectPlannerDetails() {
                           onChange={(e) => updateMainPoint(mainIndex, 'manager_id', e.target.value)}
                           displayEmpty
                         >
-                          <MenuItem value="">Select Manager</MenuItem>
+                          <MenuItem value="">{t("SelectManager")}</MenuItem>
                           {allEmployees.map((emp) => (
                             <MenuItem key={emp.id} value={emp.id}>
                               {emp.name}
@@ -384,7 +386,7 @@ export default function ProjectPlannerDetails() {
                           onChange={(e) => updateMainPoint(mainIndex, 'assigned_to', e.target.value)}
                           displayEmpty
                         >
-                          <MenuItem value="">Select One</MenuItem>
+                          <MenuItem value="">{t("SelectOne")}</MenuItem>
                           {allEmployees.map((emp) => (
                             <MenuItem key={emp.id} value={emp.id}>
                               {emp.name}
@@ -431,7 +433,7 @@ export default function ProjectPlannerDetails() {
                         variant="outlined"
                         sx={{ fontSize: '10px', minWidth: 'auto', px: 1 }}
                       >
-                        Choose file
+                        {t("ChooseFile")}
                       </Button>
                     </TableCell>
                     <TableCell>
@@ -440,7 +442,7 @@ export default function ProjectPlannerDetails() {
                         size="small"
                         value={mainPoint.estimated_time || ''}
                         onChange={(e) => updateMainPoint(mainIndex, 'estimated_time', e.target.value)}
-                        placeholder="Hours"
+                        placeholder={t("Hours")}
                       />
                     </TableCell>
                     <TableCell>
@@ -449,9 +451,9 @@ export default function ProjectPlannerDetails() {
                           value={''}
                           displayEmpty
                         >
-                          <MenuItem value="">Select One</MenuItem>
-                          <MenuItem value="yes">Yes</MenuItem>
-                          <MenuItem value="no">No</MenuItem>
+                          <MenuItem value="">{t("SelectOne")}</MenuItem>
+                          <MenuItem value="yes">{t("Yes")}</MenuItem>
+                          <MenuItem value="no">{t("No")}</MenuItem>
                         </Select>
                       </FormControl>
                     </TableCell>
@@ -468,7 +470,7 @@ export default function ProjectPlannerDetails() {
                         variant="outlined"
                         sx={{ fontSize: '10px', minWidth: 'auto', px: 1 }}
                       >
-                        Choose file
+                        {t("ChooseFile")}
                       </Button>
                     </TableCell>
                     <TableCell>
@@ -506,7 +508,7 @@ export default function ProjectPlannerDetails() {
                           size="small"
                           value={subPoint.title}
                           onChange={(e) => updateSubPoint(mainIndex, subIndex, 'title', e.target.value)}
-                          placeholder="Sub Point"
+                          placeholder={t("SubPoint")}
                         />
                       </TableCell>
                       <TableCell>
@@ -516,7 +518,7 @@ export default function ProjectPlannerDetails() {
                             onChange={(e) => updateSubPoint(mainIndex, subIndex, 'manager_id', e.target.value)}
                             displayEmpty
                           >
-                            <MenuItem value="">Select Manager</MenuItem>
+                            <MenuItem value="">{t("SelectManager")}</MenuItem>
                             {allEmployees.map((emp) => (
                               <MenuItem key={emp.id} value={emp.id}>
                                 {emp.name}
@@ -541,7 +543,7 @@ export default function ProjectPlannerDetails() {
                             onChange={(e) => updateSubPoint(mainIndex, subIndex, 'assigned_to', e.target.value)}
                             displayEmpty
                           >
-                            <MenuItem value="">Select One</MenuItem>
+                            <MenuItem value="">{t("SelectOne")}</MenuItem>
                             {allEmployees.map((emp) => (
                               <MenuItem key={emp.id} value={emp.id}>
                                 {emp.name}
@@ -588,7 +590,7 @@ export default function ProjectPlannerDetails() {
                           variant="outlined"
                           sx={{ fontSize: '10px', minWidth: 'auto', px: 1 }}
                         >
-                          Choose file
+                          {t("ChooseFile")}
                         </Button>
                       </TableCell>
                       <TableCell>
@@ -597,7 +599,7 @@ export default function ProjectPlannerDetails() {
                           size="small"
                           value={subPoint.estimated_time || ''}
                           onChange={(e) => updateSubPoint(mainIndex, subIndex, 'estimated_time', e.target.value)}
-                          placeholder="Hours"
+                          placeholder={t("Hours")}
                         />
                       </TableCell>
                       <TableCell>
@@ -606,9 +608,9 @@ export default function ProjectPlannerDetails() {
                             value={''}
                             displayEmpty
                           >
-                            <MenuItem value="">Select One</MenuItem>
-                            <MenuItem value="yes">Yes</MenuItem>
-                            <MenuItem value="no">No</MenuItem>
+                            <MenuItem value="">{t("SelectOne")}</MenuItem>
+                            <MenuItem value="yes">{t("Yes")}</MenuItem>
+                            <MenuItem value="no">{t("No")}</MenuItem>
                           </Select>
                         </FormControl>
                       </TableCell>
@@ -625,7 +627,7 @@ export default function ProjectPlannerDetails() {
                           variant="outlined"
                           sx={{ fontSize: '10px', minWidth: 'auto', px: 1 }}
                         >
-                          Choose file
+                          {t("ChooseFile")}
                         </Button>
                       </TableCell>
                       <TableCell>
@@ -653,7 +655,7 @@ export default function ProjectPlannerDetails() {
             sx={{ bgcolor: '#3730a3', color:"#ffffff", '&:hover': { bgcolor: '#3730a3' } }}
             startIcon={<AddIcon />}
           >
-            Add Main Point
+            {t("AddMainPoint")}
           </Button>
         </Box>
       </Paper>
@@ -671,7 +673,7 @@ export default function ProjectPlannerDetails() {
             color: 'white'
           }}
         >
-          {saving ? 'Updating...' : 'Update'}
+          {saving ? t('Updating...') : t('Update')}
         </Button>
         <Button
           variant="contained"
@@ -683,7 +685,7 @@ export default function ProjectPlannerDetails() {
             color: 'white'
           }}
         >
-          CANCEL
+          {t("Cancel")}
         </Button>
       </Box>
     </Box>

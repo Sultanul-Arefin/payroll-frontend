@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   format,
   startOfMonth,
@@ -12,6 +13,7 @@ import {
 } from "date-fns";
 
 const CalendarPicker = ({ selectedDateRange, onDateRangeChange, onClose }) => {
+  const { t } = useTranslation();
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectingRange, setSelectingRange] = useState(false);
   const [tempRange, setTempRange] = useState(selectedDateRange);
@@ -132,7 +134,7 @@ const CalendarPicker = ({ selectedDateRange, onDateRangeChange, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between mb-[16px]">
           <h3 className="text-lg font-semibold text-gray-900">
-            Select Date Range
+            {t("SelectDateRange")}
           </h3>
           <button
             onClick={handleCancel}
@@ -148,19 +150,19 @@ const CalendarPicker = ({ selectedDateRange, onDateRangeChange, onClose }) => {
             onClick={() => handleQuickSelect("week")}
             className="px-[12px] py-[4px] text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
           >
-            This Week
+            {t("ThisWeek")}
           </button>
           <button
             onClick={() => handleQuickSelect("nextWeek")}
             className="px-[12px] py-[4px] text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
           >
-            Next Week
+            {t("NextWeek")}
           </button>
           <button
             onClick={() => handleQuickSelect("month")}
             className="px-[12px] py-[4px] text-sm bg-blue-100 text-blue-700 rounded hover:bg-blue-200"
           >
-            This Month
+            {t("ThisMonth")}
           </button>
         </div>
 
@@ -240,13 +242,13 @@ const CalendarPicker = ({ selectedDateRange, onDateRangeChange, onClose }) => {
             onClick={handleCancel}
             className="px-[16px] py-[8px] text-gray-600 border border-gray-300 rounded hover:bg-gray-50"
           >
-            Cancel
+            {t("Cancel")}
           </button>
           <button
             onClick={handleApply}
             className="px-[16px] py-[8px] bg-blue-600 text-white rounded hover:bg-blue-700"
           >
-            Apply
+            {t("Apply")}
           </button>
         </div>
       </div>

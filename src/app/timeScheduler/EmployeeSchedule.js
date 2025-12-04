@@ -129,7 +129,7 @@ export default function EmployeeSchedule() {
                           size="small"
                           color="secondary"
                         >
-                          Update
+                          {t("Update")}
                         </Button>
                       </Link>
                     </TableCell>
