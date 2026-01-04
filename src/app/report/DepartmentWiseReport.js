@@ -123,7 +123,7 @@ export default function DepartmentWiseReport() {
           <h2 className="text-xl font-semibold text-navy">
             {t("DepartmentWiseReport")}
           </h2>
-          <FormControl fullWidth>
+          {/* <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
               {t("SelectDepartment")}
             </InputLabel>
@@ -133,6 +133,32 @@ export default function DepartmentWiseReport() {
               label={t("SelectDepartment")}
               onChange={(e) => setDepartment(e.target.value)}
             >
+              {departments.map((e, i) => (
+                <MenuItem key={i} value={e.id}>
+                  {e.department_name}
+                </MenuItem>
+              ))}
+            </Select>
+          </FormControl> */}
+
+          <FormControl fullWidth>
+            <InputLabel id="department-label">
+              {t("SelectDepartment")}
+            </InputLabel>
+
+            <Select
+              labelId="department-label"
+              id="department_id"
+              label={t("SelectDepartment")}
+              value={department}
+              onChange={(e) => setDepartment(e.target.value)}
+            >
+              {/* ✅ All option */}
+              <MenuItem value="all">
+                All
+              </MenuItem>
+
+              {/* ✅ Department list */}
               {departments.map((e, i) => (
                 <MenuItem key={i} value={e.id}>
                   {e.department_name}
