@@ -3,6 +3,7 @@ import {
   Dialog,
   DialogActions,
   DialogContent,
+  DialogContentText,
   DialogTitle,
   FormControl,
   FormControlLabel,
@@ -29,6 +30,7 @@ import { Link, useNavigate } from "react-router-dom";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "src/app/context/AuthProvider";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 export default function ViewStaff() {
   const navigate = useNavigate();
@@ -48,6 +50,17 @@ export default function ViewStaff() {
   const [currentPage, setCurrentPage] = useState(1);
   const [perPage, setPerPage] = useState(15);
   const [cursor, setCursor] = useState("");
+
+  // manage help docs dialog
+  const [openDocs, setOpenDocs] = React.useState(false);
+
+  const handleClickOpenDocs = (d) => {
+    setOpenDocs(true);
+  };
+
+  const handleCloseDocs = () => {
+    setOpenDocs(false);
+  };
 
   //manage dialogue
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -233,14 +246,17 @@ export default function ViewStaff() {
       <div className="flex gap-8 items-center">
         <Typography variant="h6">{t("StaffPanel")}</Typography>
         {videos !== null && (
-            <Button
-              target="_blank"
-              component={Link}
-              to={videos[6]?.video_link}
-            >
-              <YouTubeIcon color="error" />
-            </Button>
-          )}
+          <Button target="_blank" component={Link} to={videos[6]?.video_link}>
+            <YouTubeIcon color="error" />
+          </Button>
+        )}
+        <Button
+          component={Link}
+          variant="contained"
+          onClick={handleClickOpenDocs}
+        >
+          <QuestionMarkIcon color="error" />
+        </Button>
       </div>
       {loader ? (
         <Loader />
@@ -340,10 +356,12 @@ export default function ViewStaff() {
               variant="contained"
               className="bg-navy text-white hover:text-blue"
             >
-             {t("Next")}
+              {t("Next")}
             </Button>
             <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
-              <InputLabel id="demo-simple-select-label">{t("PerPage")}</InputLabel>
+              <InputLabel id="demo-simple-select-label">
+                {t("PerPage")}
+              </InputLabel>
               <Select
                 labelId="demo-simple-select-label"
                 id="demo-simple-select"
@@ -369,7 +387,9 @@ export default function ViewStaff() {
           fullWidth={true}
           maxWidth={"xs"}
         >
-          <DialogTitle id="alert-dialog-title">{t("UpdatePassword")}</DialogTitle>
+          <DialogTitle id="alert-dialog-title">
+            {t("UpdatePassword")}
+          </DialogTitle>
           <DialogContent>
             <TextField
               type="password"
@@ -413,7 +433,7 @@ export default function ViewStaff() {
             <div className="py-5 flex flex-col gap-5">
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">
-                {t("UpdateRole")}
+                  {t("UpdateRole")}
                 </InputLabel>
                 <Select
                   labelId="demo-simple-select-label"
@@ -437,7 +457,7 @@ export default function ViewStaff() {
               size="sm"
               className="bg-red-500 text-white rounded-full hover:text-red-500"
             >
-              {t("Cancel")} 
+              {t("Cancel")}
             </Button>
             <Button
               onClick={handleUpdateRole}
@@ -446,11 +466,61 @@ export default function ViewStaff() {
               className="bg-navy text-white rounded-full hover:text-navy"
               disabled={updateLoading}
             >
-             {t("Update")} 
+              {t("Update")}
             </Button>
           </DialogActions>
         </Dialog>
       </React.Fragment>
+
+      {/* help doc informations  */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">View Staff Panel</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            <p>
+              To manage all employee leave requests efficiently and track their
+              approval status.
+            </p>
+
+            <p className="font-semibold mt-8">Procedure</p>
+            <ul>
+              <li>
+                <span className="font-semibold">Step 1:</span> Navigate to Time
+                Management → Individual Request
+              </li>
+              <li>
+                <span className="font-semibold">Step 2:</span> Choose from the
+                tabs — Pending, Approved, or Denied — to view relevant leave
+                requests
+              </li>
+              <li>
+                <span className="font-semibold">Step 3:</span> Use the filter
+                options to locate a specific department or employee.
+              </li>
+              <li>
+                <span className="font-semibold">Step 4:</span> Click the View
+                button beside an employee’s name to open full leave details.
+              </li>
+              <li>
+                <span className="font-semibold">Step 5:</span> Enter your
+                message or comments in the Employee Message field (optional).
+              </li>
+              <li>
+                <span className="font-semibold">Step 6:</span> Approve or deny
+                the request as required
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </div>
   );
 }

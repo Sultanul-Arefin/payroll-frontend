@@ -12,6 +12,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import {
   Button,
+  DialogContentText,
   FormControl,
   FormControlLabel,
   MenuItem,
@@ -33,6 +34,7 @@ import { CheckBox, Visibility } from "@mui/icons-material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { useTranslation } from "react-i18next";
 import { MoonLoader } from "react-spinners";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 const Transition = React.forwardRef(function Transition(props, ref) {
   return <Slide direction="up" ref={ref} {...props} />;
@@ -53,6 +55,16 @@ export default function AttendanceManagement() {
   const [officeHours, setOfficeHours] = useState("");
   const [overTimeType, setOverTimeType] = useState(null);
   const [activeOfficeHours, setActiveOfficeHours] = useState("");
+  const [openDocs, setOpenDocs] = React.useState(false);
+
+  //manage docs modal
+  const handleClickOpenDocs = (d) => {
+    setOpenDocs(true);
+  };
+
+  const handleCloseDocs = () => {
+    setOpenDocs(false);
+  };
 
   const [edit, setEdit] = useState({
     state: false,
@@ -265,49 +277,56 @@ export default function AttendanceManagement() {
       .catch((error) => console.error(error));
   };
   //update attendance
-    const handleUpdateAttendance = () => {
-      setUpdateLoader(true);
-      const payload = {
-        in_time: updatedInTime === "" ? modalData[0]?.in_time : updatedInTime,
-        out_time: updatedOutTime === "" ? modalData[0]?.out_time : updatedOutTime,
-        is_overtime: overTimeType,
-        hour: difference,
-      };
-      const requestOptions = {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
-        },
-        body: JSON.stringify(payload),
-      };
-      fetch(
-        `${process.env.REACT_APP_API_ROOT}/update-attendance-details/${modalData[0]?.id}`,
-        requestOptions
-      )
-        .then((response) => response.json())
-        .then((jsonResponse) => {
-          if (jsonResponse.status === "success") {
-            setSelectedRowIndex(null);
-            toast.success(jsonResponse.message);
-            window.location.reload();
-          } else if (jsonResponse.status === "error") {
-            if (jsonResponse.message === "Unauthenticated Request!") {
-              navigate("/sign-in");
-            } else {
-              toast.error(jsonResponse.message);
-              setUpdateLoader(false);
-            }
-          } else if (jsonResponse.status === "warning") {
+  const handleUpdateAttendance = () => {
+    setUpdateLoader(true);
+    const payload = {
+      in_time: updatedInTime === "" ? modalData[0]?.in_time : updatedInTime,
+      out_time: updatedOutTime === "" ? modalData[0]?.out_time : updatedOutTime,
+      is_overtime: overTimeType,
+      hour: difference,
+    };
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(payload),
+    };
+    fetch(
+      `${process.env.REACT_APP_API_ROOT}/update-attendance-details/${modalData[0]?.id}`,
+      requestOptions
+    )
+      .then((response) => response.json())
+      .then((jsonResponse) => {
+        if (jsonResponse.status === "success") {
+          setSelectedRowIndex(null);
+          toast.success(jsonResponse.message);
+          window.location.reload();
+        } else if (jsonResponse.status === "error") {
+          if (jsonResponse.message === "Unauthenticated Request!") {
+            navigate("/sign-in");
+          } else {
             toast.error(jsonResponse.message);
             setUpdateLoader(false);
           }
-        })
-        .catch((error) => console.error(error));
-    };
+        } else if (jsonResponse.status === "warning") {
+          toast.error(jsonResponse.message);
+          setUpdateLoader(false);
+        }
+      })
+      .catch((error) => console.error(error));
+  };
   return (
     <div className="p-24">
-      <p className="text-xl font-semibold mb-16">{t("AttendanceManagement")}</p>
+      <div className="flex justify-between items-center mb-16">
+        <p className="text-xl font-semibold mb-16">
+          {t("AttendanceManagement")}
+        </p>
+        <Button variant="contained" onClick={handleClickOpenDocs}>
+          <QuestionMarkIcon color="error" />
+        </Button>
+      </div>
       <div>
         {data?.data?.map((r, i) => (
           <Accordion key={i}>
@@ -719,6 +738,57 @@ export default function AttendanceManagement() {
           </Accordion>
         ))}
       </div>
+
+      {/* help doc informations  */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Attendance Management</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            <p>
+              To enable the admin to manage and record attendance for any
+              employee, including in/out times, office type, leave schedules,
+              and overtime entries
+            </p>
+
+            <p className="font-semibold mt-8">Procedure</p>
+            <ul>
+              <li>
+                <span className="font-semibold">Step 1:</span> Navigate to Time
+                Management → Individual Request
+              </li>
+              <li>
+                <span className="font-semibold">Step 2:</span> Choose from the
+                tabs — Pending, Approved, or Denied — to view relevant leave
+                requests
+              </li>
+              <li>
+                <span className="font-semibold">Step 3:</span> Use the filter
+                options to locate a specific department or employee.
+              </li>
+              <li>
+                <span className="font-semibold">Step 4:</span> Click the View
+                button beside an employee’s name to open full leave details.
+              </li>
+              <li>
+                <span className="font-semibold">Step 5:</span> Enter your
+                message or comments in the Employee Message field (optional).
+              </li>
+              <li>
+                <span className="font-semibold">Step 6:</span> Approve or deny
+                the request as required
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </div>
   );
 }

@@ -17,8 +17,14 @@ import React, { useEffect, useState } from "react";
 import Loader from "src/components/Loader";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import HolidayDetailsDialogue from "./HolidayDetailsDialogue";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogContentText from "@mui/material/DialogContentText";
+import DialogTitle from "@mui/material/DialogTitle";
 
 export default function HolidayTimeManagement() {
   const { t } = useTranslation();
@@ -33,6 +39,7 @@ export default function HolidayTimeManagement() {
   //dialogue manage
   const [leaveDetails, setLeaveDetails] = useState("");
   const [open, setOpen] = React.useState(false);
+  const [openDocs, setOpenDocs] = React.useState(false);
 
   const handleClickOpen = (d) => {
     setOpen(true);
@@ -44,15 +51,26 @@ export default function HolidayTimeManagement() {
     setLeaveMessage("");
   };
 
+  const handleClickOpenDocs = (d) => {
+    setOpenDocs(true);
+  };
+
+  const handleCloseDocs = () => {
+    setOpenDocs(false);
+  };
+
   // get departments data
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_API_ROOT}/departments`, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/departments`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
         if (response.status === 401) {
           // Handle 401 Unauthorized
@@ -72,11 +90,14 @@ export default function HolidayTimeManagement() {
   //get employees data
   useEffect(() => {
     if (departmentId) {
-      fetch(`${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`, {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      })
+      fetch(
+        `${process.env.REACT_APP_API_ROOT}/user?department_id=${departmentId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      )
         .then((res) => res.json())
         .then((data) => setEmployees(data.data));
     }
@@ -131,7 +152,12 @@ export default function HolidayTimeManagement() {
 
   return (
     <div>
-      <p className="text-xl font-semibold">{t("HolidayManagement")}</p>
+      <div className="flex justify-between mb-16">
+        <p className="text-xl font-semibold">{t("HolidayManagement")}</p>
+        <Button component={Link} variant="contained" onClick={handleClickOpenDocs}>
+          <QuestionMarkIcon color="error" />
+        </Button>
+      </div>
       <div className="my-8 flex flex-col sm:flex-row sm:justify-between sm:items-center">
         <div className="flex justify-between sm:justify-normal gap-4">
           <Button
@@ -223,10 +249,7 @@ export default function HolidayTimeManagement() {
             {data.data
               .filter((d) => d.leave_status === status)
               .map((d) => (
-                <TableRow
-                  key={d.id}
-                  className="border-b-2"
-                >
+                <TableRow key={d.id} className="border-b-2">
                   <TableCell component="th" scope="row">
                     {d.employee_name}
                   </TableCell>
@@ -271,6 +294,52 @@ export default function HolidayTimeManagement() {
         setLeaveMessage={setLeaveMessage}
         refetch={refetch}
       />
+
+      {/* help doc informations  */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Individual Request</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            <p>
+              To manage all employee leave requests efficiently and track their
+              approval status.
+            </p>
+
+            <p className="font-semibold mt-8">Procedure</p>
+            <ul>
+              <li>
+                <span className="font-semibold">Step 1:</span> Navigate to Time
+                Management → Individual Request
+              </li>
+              <li>
+                <span className="font-semibold">Step 2:</span> Choose from the
+                tabs — Pending, Approved, or Denied — to view relevant leave
+                requests
+              </li>
+              <li>
+                <span className="font-semibold">Step 3:</span> Use the filter options to locate a specific department or employee.
+              </li>
+              <li>
+                <span className="font-semibold">Step 4:</span>   Click the View button beside an employee’s name to open full leave details.
+              </li>
+              <li>
+                <span className="font-semibold">Step 5:</span>  Enter your message or comments in the Employee Message field (optional).
+              </li>
+              <li>
+                <span className="font-semibold">Step 6:</span> Approve or deny the request as required
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </div>
   );
 }

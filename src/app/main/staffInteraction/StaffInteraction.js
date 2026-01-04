@@ -2,6 +2,11 @@ import React, { useContext, useEffect, useState } from "react";
 import {
   Button,
   CircularProgress,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   IconButton,
   InputAdornment,
   Paper,
@@ -18,6 +23,7 @@ import { Visibility, VisibilityOff } from "@mui/icons-material";
 import YouTubeIcon from "@mui/icons-material/YouTube";
 import { useTranslation } from "react-i18next";
 import { AuthContext } from "src/app/context/AuthProvider";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 export default function StaffInteraction() {
   const { t } = useTranslation();
@@ -37,6 +43,17 @@ export default function StaffInteraction() {
 
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
+  };
+
+  // manage dialog states 
+  const [openDocs, setOpenDocs] = React.useState(false);
+
+  const handleClickOpenDocs = (d) => {
+    setOpenDocs(true);
+  };
+
+  const handleCloseDocs = () => {
+    setOpenDocs(false);
   };
 
   //get employees
@@ -151,14 +168,17 @@ export default function StaffInteraction() {
             {t("CreateStaffPanel")}
           </Typography>
           {videos !== null && (
-            <Button
-              target="_blank"
-              component={Link}
-              to={videos[5]?.video_link}
-            >
+            <Button target="_blank" component={Link} to={videos[5]?.video_link}>
               <YouTubeIcon color="error" />
             </Button>
           )}
+          <Button
+            component={Link}
+            variant="contained"
+            onClick={handleClickOpenDocs}
+          >
+            <QuestionMarkIcon color="error" />
+          </Button>
         </div>
 
         <FormControl fullWidth>
@@ -241,6 +261,56 @@ export default function StaffInteraction() {
       <p className="text-justify font-semibold text-navy sm:w-1/2">
         {t("StaffPanelNote")}
       </p>
+
+      {/* help doc informations  */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+      >
+        <DialogTitle id="alert-dialog-title">Create Staff Panel</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="alert-dialog-description">
+            <p>
+              To manage all employee leave requests efficiently and track their
+              approval status.
+            </p>
+
+            <p className="font-semibold mt-8">Procedure</p>
+            <ul>
+              <li>
+                <span className="font-semibold">Step 1:</span> Navigate to Time
+                Management → Individual Request
+              </li>
+              <li>
+                <span className="font-semibold">Step 2:</span> Choose from the
+                tabs — Pending, Approved, or Denied — to view relevant leave
+                requests
+              </li>
+              <li>
+                <span className="font-semibold">Step 3:</span> Use the filter
+                options to locate a specific department or employee.
+              </li>
+              <li>
+                <span className="font-semibold">Step 4:</span> Click the View
+                button beside an employee’s name to open full leave details.
+              </li>
+              <li>
+                <span className="font-semibold">Step 5:</span> Enter your
+                message or comments in the Employee Message field (optional).
+              </li>
+              <li>
+                <span className="font-semibold">Step 6:</span> Approve or deny
+                the request as required
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }
