@@ -114,7 +114,7 @@ export default function TimeManagementReport() {
   return (
     <section>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
-        <FormControl fullWidth>
+        {/* <FormControl fullWidth>
           <InputLabel id="department-label">
             {" "}
             {t("SelectDepartment")}
@@ -132,7 +132,31 @@ export default function TimeManagementReport() {
               </MenuItem>
             ))}
           </Select>
-        </FormControl>
+        </FormControl> */}
+
+            <FormControl fullWidth>
+              <InputLabel id="department-label">
+                {t("SelectDepartment")}
+              </InputLabel>
+
+              <Select
+                labelId="department-label"
+                id="department_id"
+                label={t("SelectDepartment")}
+                value={department}
+                onChange={(e) => setDepartment(e.target.value)}
+              >
+                <MenuItem value="all">
+                  All
+                </MenuItem>
+                {departments.map((e, i) => (
+                  <MenuItem key={i} value={e.id}>
+                    {e.department_name}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+        
         <TextField
           select
           label={t("SelectYear")}
