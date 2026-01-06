@@ -9,12 +9,13 @@ export default function PayslipHistoryDocs() {
     payslipHistory: {
       header: t("PayslipHistoryHeader"),
       purpose: [
-        t("PayslipHistoryPurpose1"),
+        "The Payslip History feature allows you to review the salary history of employees for any selected period.You can filter by department, employee, and date range to view past payslips."
       ],
       procedure: [
-        t("PayslipHistoryProcedure1"),
-        t("PayslipHistoryProcedure2"),
-        t("PayslipHistoryProcedure3"),
+        "Choose a department from the dropdown. To view all employees across departments, select 'All Department'.",
+        "If a specific department is selected, the employee dropdown will populate automatically with employees from that department. To view all employees in the selected department, leave the Employee field blank or select 'All Employee'.",
+        "Choose the From and To months using the date pickers. The system will display payslips within this date range.",
+        "After selecting the filters, the list of payslips will appear below. Each entry shows the employee name, email, department, month, payment date, and an action button to view the full payslip."
       ],
     },
   };

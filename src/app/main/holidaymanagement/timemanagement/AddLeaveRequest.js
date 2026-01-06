@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   InputLabel,
   MenuItem,
@@ -12,9 +17,21 @@ import DatePicker from "react-multi-date-picker";
 import DatePanel from "react-multi-date-picker/plugins/date_panel";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+import { Link } from "react-router-dom";
 
 export default function AddLeaveRequest() {
   const accessToken = localStorage.getItem("accessToken");
+  // manage help docs dialog
+    const [openDocs, setOpenDocs] = React.useState(false);
+    
+    const handleClickOpenDocs = (d) => {
+        setOpenDocs(true);
+    };
+    
+    const handleCloseDocs = () => {
+        setOpenDocs(false);
+    };
   const { t } = useTranslation();
   const [departments, setDepartments] = useState([]);
   const [employees, setEmployees] = useState([]);
@@ -180,8 +197,17 @@ export default function AddLeaveRequest() {
   };
   return (
     <section>
+      <div className="flex justify-end mb-16">
+                    <Button
+                      component={Link}
+                      variant="contained"
+                      onClick={handleClickOpenDocs}
+                    >
+                      <QuestionMarkIcon color="error" />
+                    </Button>
+        </div>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
-        <div>
+        <div> 
           <FormControl fullWidth>
             <InputLabel id="gender-label">{t("SelectDepartment")}</InputLabel>
             <Select
@@ -298,6 +324,62 @@ export default function AddLeaveRequest() {
           </>
         )}
       </div>
+
+        {/* help doc informations */}
+        <Dialog
+          open={openDocs}
+          onClose={handleCloseDocs}
+          aria-labelledby="alert-dialog-title"
+          aria-describedby="alert-dialog-description"
+          maxWidth="md"
+          fullWidth
+        >
+          <DialogTitle id="alert-dialog-title">Add Leave Request</DialogTitle>
+          <DialogContent dividers>
+            <DialogContentText id="alert-dialog-description">
+              {/* Purpose Section */}
+              <p>
+                <strong>Purpose:</strong><br />
+                To allow employees or administrators to create and submit new leave requests for approval. 
+                This section helps manage leave applications systematically by selecting the department, employee, leave type, and duration.
+              </p>
+
+              {/* Procedure Section */}
+              <p className="font-semibold mt-4">Procedure:</p>
+              <ul className="list-disc pl-5 space-y-2">
+                <li>
+                  <strong>Step 1:</strong> Go to <strong>Time Management → Leave → Add Leave Request</strong>.
+                </li>
+                <li>
+                  <strong>Step 2:</strong> Click on the <strong>Add Leave Request</strong> tab at the top.
+                </li>
+                <li>
+                  <strong>Step 3:</strong> From the dropdown, select the <strong>Department</strong>.
+                </li>
+                <li>
+                  <strong>Step 4:</strong> Choose the <strong>Employee Name</strong>.
+                </li>
+                <li>
+                  <strong>Step 5:</strong> Fill in all required fields:
+                  <ul className="list-disc pl-5 space-y-1 mt-1">
+                    <li>Select Dates</li>
+                    <li>Select Reason</li>
+                    <li>Enter Message</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong>Step 6:</strong> Click <strong>Submit</strong> to create the leave request.
+                </li>
+                <li>
+                  <strong>Step 7:</strong> The request will appear under <strong>Individual Request → Pending</strong> for admin review.
+                </li>
+              </ul>
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions>
+            <Button onClick={handleCloseDocs}>Close</Button>
+          </DialogActions>
+        </Dialog>
     </section>
   );
 }

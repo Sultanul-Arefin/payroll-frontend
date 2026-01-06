@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   InputLabel,
   MenuItem,
@@ -17,9 +22,21 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
 import { useTranslation } from "react-i18next";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+
 
 export default function DepartmentWiseReport() {
   const{t}=useTranslation();
+  // manage help docs dialog
+    const [openDocs, setOpenDocs] = React.useState(false);
+    
+    const handleClickOpenDocs = (d) => {
+        setOpenDocs(true);
+    };
+    
+    const handleCloseDocs = () => {
+        setOpenDocs(false);
+    };
   const accessToken = localStorage.getItem("accessToken");
   const [loader, setLoader] = useState(false);
   const [reports, setReports] = useState([]);
@@ -120,9 +137,20 @@ export default function DepartmentWiseReport() {
     <section className="m-24 p-24">
       <div className="md:flex justify-center">
         <Paper className="flex flex-col md:w-1/3 gap-12 p-24 rounded-xl">
-          <h2 className="text-xl font-semibold text-navy">
-            {t("DepartmentWiseReport")}
-          </h2>
+          
+          <div className="flex items-center justify-between mb-16">
+            <h2 className="text-xl font-semibold text-navy">
+              {t("DepartmentWiseReport")}
+            </h2>
+
+            <Button
+              component={Link}
+              variant="contained"
+              onClick={handleClickOpenDocs}
+            >
+              <QuestionMarkIcon color="error" />
+            </Button>
+          </div>
           {/* <FormControl fullWidth>
             <InputLabel id="demo-simple-select-label">
               {t("SelectDepartment")}
@@ -247,6 +275,56 @@ export default function DepartmentWiseReport() {
           )}
         </>
       )}
+      {/* help doc informations */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle id="alert-dialog-title">Department Wise Payslip Report</DialogTitle>
+        <DialogContent dividers>
+          <DialogContentText id="alert-dialog-description">
+            {/* Purpose Section */}
+            <p>
+              <strong>Purpose:</strong><br />
+              To generate a payslip report filtered by department and month. This feature allows managers or HR personnel to review salary records for employees in a specific department for any selected month.
+            </p>
+
+            {/* Procedure Section */}
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong>Step 1:</strong> Select a department from the dropdown list.
+              </li>
+              <li>
+                <strong>Step 2:</strong> To view all departments together, select <strong>“All”</strong>.
+              </li>
+              <li>
+                <strong>Step 3:</strong> Pick the month for which you want to generate the report.
+              </li>
+              <li>
+                <strong>Step 4:</strong> After selecting department and month, the system will display a list of payslips for employees matching the selected criteria.
+              </li>
+              <li>
+                <strong>Step 5:</strong> Each record shows the employee details and salary for the selected month.
+              </li>
+            </ul>
+
+            {/* Notes */}
+            <p className="font-semibold mt-4">Notes:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>If <strong>All Departments</strong> is selected, payslips for all employees across departments for the chosen month will be shown.</li>
+              <li>The month filter works with partial matches, so selecting "2026-01" will show all payslips for January 2026.</li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }

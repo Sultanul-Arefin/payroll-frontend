@@ -8,6 +8,7 @@ import CalendarPicker from "./PlannerComponents/CalendarPicker";
 import Loader from "src/components/Loader";
 import { format } from "date-fns";
 import { useTranslation } from "react-i18next";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 
 const PlannerRota = () => {
   const accessToken = localStorage.getItem("accessToken");
@@ -26,6 +27,16 @@ const PlannerRota = () => {
   const [departments, setDepartments] = useState([]);
   const [departmentId, setDepartmentId] = useState("");
   const { t } = useTranslation();
+  // manage help docs dialog
+      const [openDocs, setOpenDocs] = React.useState(false);
+      
+      const handleClickOpenDocs = (d) => {
+          setOpenDocs(true);
+      };
+      
+      const handleCloseDocs = () => {
+          setOpenDocs(false);
+      };
   
   // Regular shift modal
   const [modal, setModal] = useState({

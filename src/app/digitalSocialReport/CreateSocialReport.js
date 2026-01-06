@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   FormControlLabel,
   FormLabel,
@@ -16,6 +21,8 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import Loader from "src/components/Loader";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+
 
 export default function CreateSocialReport() {
   const { t } = useTranslation();
@@ -31,6 +38,16 @@ export default function CreateSocialReport() {
   const [year, setYear] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  // manage help docs dialog
+        const [openDocs, setOpenDocs] = React.useState(false);
+        
+        const handleClickOpenDocs = (d) => {
+            setOpenDocs(true);
+        };
+        
+        const handleCloseDocs = () => {
+            setOpenDocs(false);
+        };
   //manage radio
   const [is_mailable, set_is_mailable] = useState(1);
 
@@ -168,9 +185,19 @@ export default function CreateSocialReport() {
         <Loader />
       ) : (
         <Paper className="m-24 p-24">
-          <h2 className="text-xl font-semibold text-navy">
-            {t("GovernmentDeduction")}
-          </h2>
+          
+          <div className="flex items-center justify-between mb-16">
+                      <h2 className="text-xl font-semibold text-navy">
+                        {t("GovernmentDeduction")}
+                      </h2>
+                      <Button
+                        component={Link}
+                        variant="contained"
+                        onClick={handleClickOpenDocs}
+                      >
+                        <QuestionMarkIcon color="error" />
+                      </Button>
+                    </div>
           <form className="mt-16">
             <div className="grid md:grid-cols-2 gap-12">
               <TextField
@@ -393,6 +420,98 @@ export default function CreateSocialReport() {
             >
               {t("Preview")}
             </Button>
+
+            {/* Help Document Dialog: Social Reports */}
+            <Dialog
+              open={openDocs}
+              onClose={handleCloseDocs}
+              aria-labelledby="alert-dialog-title"
+              aria-describedby="alert-dialog-description"
+              maxWidth="md"
+              fullWidth
+            >
+              <DialogTitle id="alert-dialog-title">
+                Create Social Report
+              </DialogTitle>
+
+              <DialogContent>
+                <DialogContentText id="alert-dialog-description" className="space-y-4">
+                  <p>
+                    <strong>Purpose:</strong><br />
+                    To allow administrators to generate and manage government deduction and contribution
+                    reports for employees or clients. This section ensures compliance by tracking staff
+                    and company contributions and submitting them to the appropriate government department
+                    through secure communication channels.
+                  </p>
+
+                  <p className="font-semibold mt-4">Procedure:</p>
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li>
+                      <strong>Step 1:</strong> Go to <strong>Digital Social Report → Create Social Report</strong>.
+                    </li>
+                    <li>
+                      <strong>Step 2:</strong> Click on the <strong>Government Deduction and Contribution Report</strong> tab.
+                    </li>
+                    <li>
+                      <strong>Step 3:</strong> Fill in the required basic information:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li><strong>Name:</strong> Enter the client or employee name.</li>
+                        <li><strong>Address:</strong> Provide the complete address.</li>
+                        <li><strong>Employee Government No:</strong> Enter the government-issued identification number.</li>
+                        <li><strong>Bank Name:</strong> Enter the name of the bank.</li>
+                        <li><strong>BIC/Swift Code:</strong> Provide the bank’s international identification code.</li>
+                        <li><strong>IBAN/Account No:</strong> Enter the IBAN or bank account number.</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 4:</strong> From the dropdown lists, select the <strong>Period</strong> and <strong>Year</strong> for which you want to generate the report.
+                    </li>
+                    <li>
+                      <strong>Step 5:</strong> Under <strong>Email Options</strong>, choose one of the following methods:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li><strong>Government Email Address</strong> – send the report directly to the official government email.</li>
+                        <li><strong>Social Reporting FTP Link</strong> – upload through the provided FTP credentials.</li>
+                        <li><strong>DSN Link</strong> – transmit data through a DSN connection.</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 6:</strong> If you selected Government Email Address, enter the correct government email in the input box below.
+                    </li>
+                    <li>
+                      <strong>Step 7:</strong> If you selected Social Reporting FTP Link, fill in:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li>Social Reporting FTP Link</li>
+                        <li>FTP Username</li>
+                        <li>FTP Password</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 8:</strong> If you selected DSN Link, fill in:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li>DSN FTP Link</li>
+                        <li>DSN Username</li>
+                        <li>DSN Password</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 9:</strong> Click <strong>Preview</strong> to view the report summary before submission.
+                    </li>
+                    <li>
+                      <strong>Step 10:</strong> Review all the data carefully.
+                    </li>
+                    <li>
+                      <strong>Step 11:</strong> Once verified, submit or export the report according to your selected communication method.
+                    </li>
+                  </ul>
+                </DialogContentText>
+              </DialogContent>
+
+              <DialogActions>
+                <Button onClick={handleCloseDocs} variant="outlined">
+                  Close
+                </Button>
+              </DialogActions>
+            </Dialog>
           </div>
         </Paper>
       )}

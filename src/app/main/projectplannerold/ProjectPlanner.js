@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Table,
   TableBody,
@@ -11,7 +11,12 @@ import {
   Button,
   Chip,
   Box,
-  Typography
+  Typography,
+  Dialog,
+  DialogTitle,
+  DialogContentText,
+  DialogContent,
+  DialogActions
 } from '@mui/material';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import AddIcon from '@mui/icons-material/Add';
@@ -21,6 +26,7 @@ import CreateModal from "./CreateModal";
 import UpdateModal from "./UpdateModal";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 export default function ProjectPlanner() {
   const { t } = useTranslation();
   const [data, setData] = useState([]);
@@ -31,6 +37,16 @@ export default function ProjectPlanner() {
   
   const accessToken = localStorage.getItem("accessToken");
   const navigate = useNavigate();
+   // manage dialog states 
+    const [openDocs, setOpenDocs] = React.useState(false);
+  
+    const handleClickOpenDocs = (d) => {
+      setOpenDocs(true);
+    };
+  
+    const handleCloseDocs = () => {
+      setOpenDocs(false);
+    };
 
   const fetchData = async () => {
     setLoading(true);
@@ -55,6 +71,8 @@ export default function ProjectPlanner() {
     }
     setLoading(false);
   };
+
+  
 
   useEffect(() => {
     fetchData();
@@ -156,7 +174,15 @@ export default function ProjectPlanner() {
       <Box display="flex" justifyContent="space-between" alignItems="center" mb={3}>
         <Typography variant="h4" component="h1" fontWeight="bold">
           {t("ProjectPlanner")}
+          <Button
+                  component={Link}
+                  variant="contained"
+                  onClick={handleClickOpenDocs}
+                >
+                  <QuestionMarkIcon color="error" />
+          </Button>
         </Typography>
+        
         <Button
           variant="contained"
           startIcon={<AddIcon />}
@@ -165,6 +191,100 @@ export default function ProjectPlanner() {
         >
           {t("CreateStaffTask")}
         </Button>
+
+        {/* help doc informations  */}
+        <Dialog
+          open={openDocs}
+          onClose={handleCloseDocs}
+          maxWidth="md"
+          fullWidth
+        >
+        <DialogTitle>Project Planner – Help Guide</DialogTitle>
+
+          <DialogContent dividers>
+            <DialogContentText component="div">
+
+              <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                Purpose
+              </Typography>
+              <Typography paragraph>
+                The Project Planner module allows managers to create, assign, and track
+                projects and tasks with team members, deadlines, and progress status.
+              </Typography>
+
+              <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
+                Procedure
+              </Typography>
+
+              <Typography fontWeight="bold" mt={2}>
+                Create a New Project / Task
+              </Typography>
+              <ul>
+                <li>Go to: <b>Project Planner → Create Staff Task</b></li>
+                <li>Fill in the required fields:</li>
+                <ul>
+                  <li><b>Title:</b> Enter the project name</li>
+                  <li><b>Manager:</b> Select the project manager from the dropdown list</li>
+                  <li><b>Start Date:</b> Choose a start date using the calendar icon</li>
+                  <li><b>End Date:</b> Choose an end date using the calendar icon</li>
+                  <li><b>Employees:</b> Select at least one team member</li>
+                </ul>
+                <li>Click <b>Create Staff Task</b></li>
+                <li>Click <b>Create Task</b> to save or <b>Cancel</b> to discard changes</li>
+              </ul>
+
+              <Typography fontWeight="bold" mt={3}>
+                Manage Existing Projects
+              </Typography>
+              <ul>
+                <li>
+                  In the Project Table, click the <b>⋮ (three dots)</b> in the Action column to:
+                </li>
+                <ul>
+                  <li>Edit project details</li>
+                  <li>Change manager</li>
+                  <li>Update timeline</li>
+                  <li>Add or remove team members</li>
+                  <li>Change project status</li>
+                  <li>Delete project</li>
+                </ul>
+              </ul>
+
+              <Typography fontWeight="bold" mt={3}>
+                Task Planner – Points Assignments
+              </Typography>
+              <ul>
+                <li>
+                  Go to: <b>Project Planner → View</b> (from Action column)
+                </li>
+                <li>Click <b>Add Main Point</b> to create a task assignment</li>
+                <li>Fill in the following details:</li>
+                <ul>
+                  <li><b>Task Title</b></li>
+                  <li><b>Manager</b></li>
+                  <li><b>Task Date</b></li>
+                  <li><b>Assigned To</b></li>
+                  <li><b>Task Start Date</b></li>
+                  <li><b>Progress</b> (Pending / Incomplete / Complete)</li>
+                  <li><b>End Date</b></li>
+                  <li><b>Document Upload</b> (if required)</li>
+                  <li><b>Hours</b></li>
+                  <li><b>Task Signed Off By Manager</b></li>
+                  <li><b>Sign-Off Date</b></li>
+                </ul>
+                <li>To create a Sub Point, click the <b>+</b> icon</li>
+                <li>To delete a task or sub-task, use the <b>Delete</b> button</li>
+              </ul>
+
+            </DialogContentText>
+          </DialogContent>
+
+          <DialogActions>
+            <Button onClick={handleCloseDocs} variant="contained">
+              Close
+            </Button>
+          </DialogActions>
+        </Dialog>
       </Box>
 
       {/* Table */}
@@ -330,4 +450,6 @@ export default function ProjectPlanner() {
       />
     </Box>
   );
+
+  
 }

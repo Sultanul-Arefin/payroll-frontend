@@ -483,36 +483,33 @@ export default function ViewStaff() {
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             <p>
-              To manage all employee leave requests efficiently and track their
-              approval status.
+              The Staff Management module allows administrators to manage all staff members efficiently, including viewing staff, updating passwords, and changing roles.
             </p>
 
-            <p className="font-semibold mt-8">Procedure</p>
-            <ul>
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
               <li>
-                <span className="font-semibold">Step 1:</span> Navigate to Time
-                Management → Individual Request
+                <strong>Step 1: View Staff Panel</strong>
+                <ul className="list-disc pl-5 mt-1 space-y-1">
+                  <li>View all staff members in a clear table format.</li>
+                  <li>Easily check each staff member’s Name, Role, and Email.</li>
+                  <li>Quickly identify which staff members have pending actions.</li>
+                </ul>
               </li>
               <li>
-                <span className="font-semibold">Step 2:</span> Choose from the
-                tabs — Pending, Approved, or Denied — to view relevant leave
-                requests
+                <strong>Step 2: Update Password</strong>
+                <ul className="list-disc pl-5 mt-1 space-y-1">
+                  <li>Click <strong>Update Password</strong> in the Action column.</li>
+                  <li>Enter a new password for the selected staff member.</li>
+                  <li>Click <strong>Enter</strong> to confirm or <strong>Cancel</strong> to discard changes.</li>
+                </ul>
               </li>
               <li>
-                <span className="font-semibold">Step 3:</span> Use the filter
-                options to locate a specific department or employee.
-              </li>
-              <li>
-                <span className="font-semibold">Step 4:</span> Click the View
-                button beside an employee’s name to open full leave details.
-              </li>
-              <li>
-                <span className="font-semibold">Step 5:</span> Enter your
-                message or comments in the Employee Message field (optional).
-              </li>
-              <li>
-                <span className="font-semibold">Step 6:</span> Approve or deny
-                the request as required
+                <strong>Step 3: Update Role</strong>
+                <ul className="list-disc pl-5 mt-1 space-y-1">
+                  <li>Click <strong>Update Role</strong> in the Action column.</li>
+                  <li>Select a new role from the dropdown menu.</li>
+                </ul>
               </li>
             </ul>
           </DialogContentText>

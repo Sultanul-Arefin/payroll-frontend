@@ -739,54 +739,51 @@ export default function AttendanceManagement() {
         ))}
       </div>
 
-      {/* help doc informations  */}
+      {/* Help Document Dialog: Attendance Management & Staff Interaction */}
       <Dialog
         open={openDocs}
         onClose={handleCloseDocs}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
+        maxWidth="md"
+        fullWidth
       >
         <DialogTitle id="alert-dialog-title">Attendance Management</DialogTitle>
+
         <DialogContent>
-          <DialogContentText id="alert-dialog-description">
+          <DialogContentText id="alert-dialog-description" className="space-y-4">
+            {/* Attendance Management Purpose */}
             <p>
-              To enable the admin to manage and record attendance for any
-              employee, including in/out times, office type, leave schedules,
-              and overtime entries
+              <strong>Purpose:</strong><br />
+              To allow the admin or manager to review, approve, or delete employee attendance requests submitted through the system.
             </p>
 
-            <p className="font-semibold mt-8">Procedure</p>
-            <ul>
+            {/* Attendance Management Procedure */}
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li><strong>Step 1:</strong> Go to <strong>Appearance → Attendance Management</strong>.</li>
+              <li><strong>Step 2:</strong> Select a date and click <strong>Accept All</strong> to approve all pending attendance requests for that date.</li>
               <li>
-                <span className="font-semibold">Step 1:</span> Navigate to Time
-                Management → Individual Request
+                <strong>Step 3:</strong> In the table, each record shows:
+                <ul className="list-disc pl-5 mt-1 space-y-1">
+                  <li>Attendance Time</li>
+                  <li>In Time / Out Time</li>
+                  <li>Office Type</li>
+                  <li>Work Time / Lunch Time / Office Hour</li>
+                  <li>Overtime / Double Overtime / Recuperated Hour</li>
+                  <li>Early Day Departure</li>
+                  <li>Details</li>
+                </ul>
               </li>
-              <li>
-                <span className="font-semibold">Step 2:</span> Choose from the
-                tabs — Pending, Approved, or Denied — to view relevant leave
-                requests
-              </li>
-              <li>
-                <span className="font-semibold">Step 3:</span> Use the filter
-                options to locate a specific department or employee.
-              </li>
-              <li>
-                <span className="font-semibold">Step 4:</span> Click the View
-                button beside an employee’s name to open full leave details.
-              </li>
-              <li>
-                <span className="font-semibold">Step 5:</span> Enter your
-                message or comments in the Employee Message field (optional).
-              </li>
-              <li>
-                <span className="font-semibold">Step 6:</span> Approve or deny
-                the request as required
-              </li>
+              <li><strong>Step 4:</strong> Click <strong>Details</strong> to edit or delete a specific attendance record.</li>
             </ul>
           </DialogContentText>
         </DialogContent>
+
         <DialogActions>
-          <Button onClick={handleCloseDocs}>Close</Button>
+          <Button onClick={handleCloseDocs} variant="outlined">
+            Close
+          </Button>
         </DialogActions>
       </Dialog>
     </div>

@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   InputLabel,
   MenuItem,
@@ -16,6 +21,8 @@ import RadioGroup from "@mui/material/RadioGroup";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormLabel from "@mui/material/FormLabel";
 import { useTranslation } from "react-i18next";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+
 
 export default function CreateTaxReport() {
   const { t } = useTranslation();
@@ -31,6 +38,16 @@ export default function CreateTaxReport() {
   const [year, setYear] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  // manage help docs dialog
+      const [openDocs, setOpenDocs] = React.useState(false);
+      
+      const handleClickOpenDocs = (d) => {
+          setOpenDocs(true);
+      };
+      
+      const handleCloseDocs = () => {
+          setOpenDocs(false);
+      };
   //manage radio
   const [is_mailable, set_is_mailable] = useState(1);
 
@@ -168,7 +185,17 @@ export default function CreateTaxReport() {
         <Loader />
       ) : (
         <Paper className="m-24 p-24">
-          <h2 className="text-xl font-semibold text-navy">{t("CreateTax")}</h2>
+          
+          <div className="flex items-center justify-between mb-16">
+            <h2 className="text-xl font-semibold text-navy">{t("CreateTax")}</h2>
+            <Button
+              component={Link}
+              variant="contained"
+              onClick={handleClickOpenDocs}
+            >
+              <QuestionMarkIcon color="error" />
+            </Button>
+          </div>
           <form className="mt-16">
             <div className="grid md:grid-cols-2 gap-12">
               <TextField
@@ -420,9 +447,101 @@ export default function CreateTaxReport() {
             >
               {t("Preview")}
             </Button>
+            {/* Help Document Dialog: Payroll Reports */}
+            <Dialog
+              open={openDocs}
+              onClose={handleCloseDocs}
+              aria-labelledby="alert-dialog-title"
+              aria-describedby="alert-dialog-description"
+              maxWidth="md"
+              fullWidth
+            >
+              <DialogTitle id="alert-dialog-title">
+                Create Tax Report
+              </DialogTitle>
+
+              <DialogContent>
+                <DialogContentText id="alert-dialog-description" className="space-y-4">
+                  <p>
+                    <strong>Purpose:</strong><br />
+                    To allow administrators to generate and manage payroll reports for each client or
+                    country. This section helps maintain accurate payroll tax reporting by collecting
+                    employee, bank, and reporting period details, and sending reports to the appropriate
+                    government channels.
+                  </p>
+
+                  <p className="font-semibold mt-4">Procedure:</p>
+                  <ul className="list-disc pl-5 space-y-2">
+                    <li>
+                      <strong>Step 1:</strong> Go to <strong>Digital Tax Report → Create Tax Report</strong>.
+                    </li>
+                    <li>
+                      <strong>Step 2:</strong> Click on the <strong>Dedicated Digital Payroll Reporting per Country/Client</strong> tab.
+                    </li>
+                    <li>
+                      <strong>Step 3:</strong> Fill in the required basic information:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li><strong>Name:</strong> Enter the client or employee name.</li>
+                        <li><strong>Address:</strong> Provide the full address.</li>
+                        <li><strong>Employee Government No:</strong> Enter the assigned government ID.</li>
+                        <li><strong>Bank Name:</strong> Enter the name of the bank.</li>
+                        <li><strong>BIC/Swift Code:</strong> Provide the international bank code.</li>
+                        <li><strong>IBAN/Account No:</strong> Enter the bank account or IBAN number.</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 4:</strong> From the dropdowns, select the <strong>Period</strong> and <strong>Year</strong> for the report.
+                    </li>
+                    <li>
+                      <strong>Step 5:</strong> Under <strong>Email Options</strong>, choose one of the following methods:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li><strong>Government Email Address</strong> – send the report directly to an official address.</li>
+                        <li><strong>Tax Reporting FTP Link</strong> – upload through an FTP connection.</li>
+                        <li><strong>DSN Link</strong> – transmit data via DSN connection.</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 6:</strong> If you selected Government Email Address, enter the correct government email in the field below.
+                    </li>
+                    <li>
+                      <strong>Step 7:</strong> If you selected Tax Reporting FTP Link, fill in:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li>Tax Reporting FTP Link</li>
+                        <li>FTP Username</li>
+                        <li>FTP Password</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 8:</strong> If you selected DSN Link, fill in:
+                      <ul className="list-disc pl-5 mt-1 space-y-1">
+                        <li>DSN FTP Link</li>
+                        <li>DSN Username</li>
+                        <li>DSN Password</li>
+                      </ul>
+                    </li>
+                    <li>
+                      <strong>Step 9:</strong> Click <strong>Preview</strong> to display the payroll summary report.
+                    </li>
+                    <li>
+                      <strong>Step 10:</strong> Review the data carefully before submission.
+                    </li>
+                    <li>
+                      <strong>Step 11:</strong> Once verified, proceed to <strong>Send</strong> or <strong>Export</strong> the report based on your selected email option.
+                    </li>
+                  </ul>
+                </DialogContentText>
+              </DialogContent>
+
+              <DialogActions>
+                <Button onClick={handleCloseDocs} variant="outlined">
+                  Close
+                </Button>
+              </DialogActions>
+            </Dialog>
           </div>
         </Paper>
       )}
     </>
   );
+  
 }

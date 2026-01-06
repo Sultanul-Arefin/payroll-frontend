@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   Paper,
   Table,
   TableBody,
@@ -17,6 +22,8 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+import { Link } from "react-router-dom";
 
 const style = {
   position: "absolute",
@@ -34,6 +41,17 @@ export default function AttendanceReport() {
   const { t } = useTranslation();
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
+  // manage help docs dialog
+    const [openDocs, setOpenDocs] = React.useState(false);
+    
+    const handleClickOpenDocs = (d) => {
+        setOpenDocs(true);
+    };
+    
+    const handleCloseDocs = () => {
+        setOpenDocs(false);
+    };
+  
 
   const [loader, setLoader] = useState(false);
   const [postLoader, setPostLoader] = useState(false);
@@ -141,6 +159,15 @@ export default function AttendanceReport() {
 
   return (
     <section>
+      <div className="flex justify-end mb-16">
+              <Button
+                component={Link}
+                variant="contained"
+                onClick={handleClickOpenDocs}
+              >
+                <QuestionMarkIcon color="error" />
+              </Button>
+      </div>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
         <p>{t("SelectFromDate")}</p>
         <TextField type="date" onChange={(e) => setFrom(e.target.value)} />
@@ -338,6 +365,46 @@ export default function AttendanceReport() {
           </div>
         </Box>
       </Modal>
+      {/* help doc informations */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle id="alert-dialog-title">Attendance & Bonus Reports</DialogTitle>
+        <DialogContent dividers>
+          <DialogContentText id="alert-dialog-description">
+            {/* Purpose Section */}
+            <p>
+              <strong>Purpose:</strong><br />
+              To track employees attendance records and calculate attendance-based bonuses or incentives.
+            </p>
+
+            {/* Procedure Section */}
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong>Step 1:</strong> Navigate to <strong>Time Management → Attendance & Bonus Reports</strong>.
+              </li>
+              <li>
+                <strong>Step 2:</strong> Select the <strong>From Date</strong> to define the start of the report period.
+              </li>
+              <li>
+                <strong>Step 3:</strong> Select the <strong>To Date</strong> to define the end of the report period.
+              </li>
+              <li>
+                <strong>Step 4:</strong> Click <strong>Submit</strong> to view the report.
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }
