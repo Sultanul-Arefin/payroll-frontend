@@ -1376,38 +1376,31 @@ export default function Attendance() {
         <DialogTitle id="alert-dialog-title">Attendance</DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
+            <p className="font-semibold mt-8">Purpose</p>
             <p>
-              To enable the admin to manage and record attendance for any
-              employee, including in/out times, office type, leave schedules,
-              and overtime entries
+              To enable the admin to manage and record attendance for any employee, including in/out
+              times, office type, leave schedules, and overtime entries.
             </p>
 
             <p className="font-semibold mt-8">Procedure</p>
             <ul>
               <li>
-                <span className="font-semibold">Step 1:</span> Navigate to Time
-                Management → Individual Request
+                <span className="font-semibold">Step 1:</span> Go to: Appearance → Attendance.
               </li>
               <li>
-                <span className="font-semibold">Step 2:</span> Choose from the
-                tabs — Pending, Approved, or Denied — to view relevant leave
-                requests
+                <span className="font-semibold">Step 2:</span> CSelect Department and Employee from the dropdown menus.
               </li>
               <li>
-                <span className="font-semibold">Step 3:</span> Use the filter
-                options to locate a specific department or employee.
+                <span className="font-semibold">Step 3:</span> Choose Attendance Date for the record.
               </li>
               <li>
-                <span className="font-semibold">Step 4:</span> Click the View
-                button beside an employee’s name to open full leave details.
+                <span className="font-semibold">Step 4:</span> Select Office Type: From Office or From Home.
               </li>
               <li>
-                <span className="font-semibold">Step 5:</span> Enter your
-                message or comments in the Employee Message field (optional).
+                <span className="font-semibold">Step 5:</span> Enter In Time and Out Time for the employee.
               </li>
               <li>
-                <span className="font-semibold">Step 6:</span> Approve or deny
-                the request as required
+                <span className="font-semibold">Step 6:</span> Click “Add Attendance” to create the attendance entry.
               </li>
             </ul>
           </DialogContentText>

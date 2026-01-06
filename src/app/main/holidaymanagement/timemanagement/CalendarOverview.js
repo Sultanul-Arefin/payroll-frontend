@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   InputLabel,
   MenuItem,
@@ -17,6 +22,8 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+import { Link } from "react-router-dom";
 
 export default function CalendarOverview() {
   const accessToken = localStorage.getItem("accessToken");
@@ -25,6 +32,16 @@ export default function CalendarOverview() {
   const [employees, setEmployees] = useState([]);
   const [data, setData] = useState([]);
   const [loader, setLoader] = useState(false);
+  // manage help docs dialog
+    const [openDocs, setOpenDocs] = React.useState(false);
+    
+    const handleClickOpenDocs = (d) => {
+        setOpenDocs(true);
+    };
+    
+    const handleCloseDocs = () => {
+        setOpenDocs(false);
+    };
 
   const [department, setDepartment] = useState("");
   const [employee, setEmployee] = useState("");
@@ -147,6 +164,15 @@ export default function CalendarOverview() {
   };
   return (
     <section>
+      <div className="flex justify-end mb-16">
+              <Button
+                component={Link}
+                variant="contained"
+                onClick={handleClickOpenDocs}
+              >
+                <QuestionMarkIcon color="error" />
+              </Button>
+      </div>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
         <FormControl fullWidth>
           <InputLabel id="department-label">{t("SelectDepartment")}</InputLabel>
@@ -274,6 +300,47 @@ export default function CalendarOverview() {
           </TableBody>
         </Table>
       </TableContainer>
+      {/* help doc informations */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle id="alert-dialog-title" className="mt-4">Calendar Overview</DialogTitle>
+        <DialogContent dividers>
+          <DialogContentText id="alert-dialog-description">
+            {/* Purpose Section */}
+            <p>
+              <strong>Purpose:</strong><br />
+              To provide a visual calendar view of specific employee attendance details, including in/out times, leave days, and work type (office or remote).
+            </p>
+
+            {/* Procedure Section */}
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                Go to: <strong>Time Management → Calendar Overview</strong>.
+              </li>
+              <li>
+                Use Filters to select the Department and Employee.
+              </li>
+              <li>
+                Select Date Range: Choose the From Date and To Date.
+              </li>
+              <li>
+                Click <strong>Submit</strong> to view the attendance calendar report.
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }

@@ -97,57 +97,49 @@ export default function Leave() {
           <LeaveReport />
         </CustomTabPanel>
       </Box>
-      {/* help doc informations  */}
+      {/* help doc informations */}
       <Dialog
         open={open}
         onClose={handleClose}
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle id="alert-dialog-title">Add Leave Request</DialogTitle>
+        <DialogTitle id="alert-dialog-title">
+          Add Leave Request
+        </DialogTitle>
+
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             <p>
-              To allow employees or administrators to create and submit new
-              leave requests for approval. This section helps manage leave
-              applications systematically by selecting the department, employee,
-              leave type, and duration
+              <span className="font-semibold">Purpose:</span><br />
+              To allow employees to apply for leave requests with necessary details
+              and attachments.
             </p>
 
-            <p className="font-semibold mt-8">Procedure</p>
-            <ul>
+            <p className="font-semibold mt-6">Procedure</p>
+
+            <ul className="list-disc pl-5 space-y-2">
               <li>
-                <span className="font-semibold">Step 1:</span> Go to Time
-                Management → Leave → Add Leave Request.
+                <span className="font-semibold">Step 1:</span> Go to Leave → Leave Request.
               </li>
+
               <li>
-                <span className="font-semibold">Step 2:</span> Click on the Add
-                Leave Request tab at the top.
+                <span className="font-semibold">Step 2:</span> Fill in all required fields:
+                <ul className="list-disc pl-5 mt-1">
+                  <li>Select Dates – Choose the start and end date of your leave</li>
+                  <li>Select Reason – Pick the reason for leave from the dropdown list</li>
+                  <li>Upload File – Attach supporting documents (if required)</li>
+                  <li>Enter Message – Optionally, write a short note or message for the manager</li>
+                </ul>
               </li>
+
               <li>
-                <span className="font-semibold">Step 3:</span> From the
-                dropdown, select the Department.
-              </li>
-              <li>
-                <span className="font-semibold">Step 4:</span> Choose the
-                Employee Name.
-              </li>
-              <li>
-                <span className="font-semibold">Step 5:</span> Fill in all
-                required fields:
-              </li>
-              <p>Select Dates > Select Reason > Enter massage</p>
-              <li>
-                <span className="font-semibold">Step 6:</span> Click Submit to
-                create the leave request.
-              </li>
-              <li>
-                <span className="font-semibold">Step 7:</span> The request will
-                appear under Individual Request → Pending for admin review.
+                <span className="font-semibold">Step 3:</span> Click <span className="font-semibold">Submit</span> to create and send the leave request for approval.
               </li>
             </ul>
           </DialogContentText>
         </DialogContent>
+
         <DialogActions>
           <Button onClick={handleClose}>Close</Button>
         </DialogActions>

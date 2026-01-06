@@ -1,5 +1,10 @@
 import {
   Button,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogContentText,
+  DialogTitle,
   FormControl,
   InputLabel,
   MenuItem,
@@ -15,6 +20,8 @@ import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MoonLoader } from "react-spinners";
 import { toast } from "react-toastify";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
+import { Link } from "react-router-dom";
 
 export default function AddOvertime() {
   const accessToken = localStorage.getItem("accessToken");
@@ -29,6 +36,17 @@ export default function AddOvertime() {
   const [bonusType, setBonusType] = useState("");
   const [overtimeHours, setOvertimeHours] = useState("");
   const [selectDate, setSelectDate] = useState("");
+  // manage help docs dialog
+    const [openDocs, setOpenDocs] = React.useState(false);
+    
+    const handleClickOpenDocs = (d) => {
+        setOpenDocs(true);
+    };
+    
+    const handleCloseDocs = () => {
+        setOpenDocs(false);
+    };
+  
   //get department
   useEffect(() => {
     const fetchData = async () => {
@@ -136,6 +154,15 @@ export default function AddOvertime() {
   };
   return (
     <section>
+      <div className="flex justify-end mb-16">
+              <Button
+                component={Link}
+                variant="contained"
+                onClick={handleClickOpenDocs}
+              >
+                <QuestionMarkIcon color="error" />
+              </Button>
+      </div>
       <div className="md:w-1/3 mx-auto flex flex-col gap-16">
         <div>
           <FormControl fullWidth>
@@ -282,6 +309,52 @@ export default function AddOvertime() {
           </>
         )}
       </div>
+      {/* help doc informations */}
+      <Dialog
+        open={openDocs}
+        onClose={handleCloseDocs}
+        aria-labelledby="alert-dialog-title"
+        aria-describedby="alert-dialog-description"
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle id="alert-dialog-title">Add Overtime / Double Overtime / Bonus</DialogTitle>
+        <DialogContent dividers>
+          <DialogContentText id="alert-dialog-description">
+            {/* Purpose Section */}
+            <p>
+              <strong>Purpose:</strong><br />
+              To record and manage employee overtime work, double overtime, and bonus payments.
+            </p>
+
+            {/* Procedure Section */}
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong>Step 1:</strong> Go to <strong>Time Management → Add Overtime/Double Overtime/Bonus</strong>.
+              </li>
+              <li>
+                <strong>Step 2:</strong> Select the Department and Employee.
+              </li>
+              <li>
+                <strong>Step 3:</strong> Select Dates.
+              </li>
+              <li>
+                <strong>Step 4:</strong> Select Type (Overtime, Double Overtime, Recuperated, Bonus).
+              </li>
+              <li>
+                <strong>Step 5:</strong> Enter Overtime Hour.
+              </li>
+              <li>
+                <strong>Step 6:</strong> Click <strong>Submit</strong> to view the report.
+              </li>
+            </ul>
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleCloseDocs}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </section>
   );
 }

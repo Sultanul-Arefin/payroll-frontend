@@ -302,36 +302,34 @@ export default function HolidayTimeManagement() {
         aria-labelledby="alert-dialog-title"
         aria-describedby="alert-dialog-description"
       >
-        <DialogTitle id="alert-dialog-title">Individual Request</DialogTitle>
+        <DialogTitle id="alert-dialog-title">Leave Management</DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             <p>
-              To manage all employee leave requests efficiently and track their
-              approval status.
+              <strong>Purpose:</strong><br />
+              To manage all employee leave requests efficiently and track their approval status.
             </p>
 
-            <p className="font-semibold mt-8">Procedure</p>
-            <ul>
+            {/* Procedure Section */}
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
               <li>
-                <span className="font-semibold">Step 1:</span> Navigate to Time
-                Management → Individual Request
+                <strong>Step 1:</strong> Navigate to <strong>Leave Management</strong>.
               </li>
               <li>
-                <span className="font-semibold">Step 2:</span> Choose from the
-                tabs — Pending, Approved, or Denied — to view relevant leave
-                requests
+                <strong>Step 2:</strong> Choose from the tabs — Pending, Approved, or Denied — to view relevant leave requests.
               </li>
               <li>
-                <span className="font-semibold">Step 3:</span> Use the filter options to locate a specific department or employee.
+                <strong>Step 3:</strong> Use the filter options to locate a specific department or employee.
               </li>
               <li>
-                <span className="font-semibold">Step 4:</span>   Click the View button beside an employee’s name to open full leave details.
+                <strong>Step 4:</strong> Click the <strong>View</strong> button beside an employee’s name to open full leave details.
               </li>
               <li>
-                <span className="font-semibold">Step 5:</span>  Enter your message or comments in the Employee Message field (optional).
+                <strong>Step 5:</strong> Enter your message or comments in the Employee Message field (optional).
               </li>
               <li>
-                <span className="font-semibold">Step 6:</span> Approve or deny the request as required
+                <strong>Step 6:</strong> Approve or deny the request as required.
               </li>
             </ul>
           </DialogContentText>

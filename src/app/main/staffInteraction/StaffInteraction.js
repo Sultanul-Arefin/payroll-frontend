@@ -273,36 +273,23 @@ export default function StaffInteraction() {
         <DialogContent>
           <DialogContentText id="alert-dialog-description">
             <p>
-              To manage all employee leave requests efficiently and track their
-              approval status.
+              <strong>Purpose:</strong><br />
+              Create and manage secure staff dashboards for employees to access their payslips, view holiday schedules, and communicate with administrators.
             </p>
 
-            <p className="font-semibold mt-8">Procedure</p>
-            <ul>
+            <p className="font-semibold mt-4">Procedure:</p>
+            <ul className="list-disc pl-5 space-y-2">
               <li>
-                <span className="font-semibold">Step 1:</span> Navigate to Time
-                Management → Individual Request
+                <strong>Step 1:</strong> Select an employee from the dropdown list.
               </li>
               <li>
-                <span className="font-semibold">Step 2:</span> Choose from the
-                tabs — Pending, Approved, or Denied — to view relevant leave
-                requests
+                <strong>Step 2:</strong> Assign the appropriate role for the staff member (e.g., Employee, Manager, etc.).
               </li>
               <li>
-                <span className="font-semibold">Step 3:</span> Use the filter
-                options to locate a specific department or employee.
+                <strong>Step 3:</strong> Set a secure password for the staff member. Passwords must meet system security requirements.
               </li>
               <li>
-                <span className="font-semibold">Step 4:</span> Click the View
-                button beside an employee’s name to open full leave details.
-              </li>
-              <li>
-                <span className="font-semibold">Step 5:</span> Enter your
-                message or comments in the Employee Message field (optional).
-              </li>
-              <li>
-                <span className="font-semibold">Step 6:</span> Approve or deny
-                the request as required
+                <strong>Step 4:</strong> Click the <strong>Save</strong> button to create the staff panel.
               </li>
             </ul>
           </DialogContentText>
