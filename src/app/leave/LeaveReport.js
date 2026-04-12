@@ -43,7 +43,7 @@ export default function LeaveReport() {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
         },
-      }
+      },
     );
 
     if (!response.ok) {
@@ -74,15 +74,13 @@ export default function LeaveReport() {
                 <TableCell className="text-white">{t("Email")}</TableCell>
                 <TableCell className="text-white">{t("LeaveReason")}</TableCell>
                 <TableCell className="text-white">{t("Status")}</TableCell>
+                <TableCell className="text-white">{t("Leave Dates")}</TableCell>
                 <TableCell className="text-white">{t("Action")}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               {data.data.map((d) => (
-                <TableRow
-                  key={d.id}
-                  className="border-b-2"
-                >
+                <TableRow key={d.id} className="border-b-2">
                   <TableCell component="th" scope="row">
                     {d.employee_name}
                   </TableCell>
@@ -94,6 +92,15 @@ export default function LeaveReport() {
                   </TableCell>
                   <TableCell component="th" scope="row" className="border-l-2">
                     {d.leave_status}
+                  </TableCell>
+                  <TableCell component="th" scope="row" className="border-l-2">
+                    {d.leave_details
+                      .map((item) => (
+                        <span className="ml-4 px-8 py-4 rounded-full border border-creamline">
+                          {item.date}
+                        </span>
+                      ))
+                      }
                   </TableCell>
                   <TableCell component="th" scope="row" className="border-l-2">
                     <Button
