@@ -1,13 +1,22 @@
 import React, { useEffect, useState, useRef } from "react";
 import { useReactToPrint } from "react-to-print";
-import { Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
+import {
+  Button,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+} from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 import Loader from "src/components/Loader";
 import PayslipInformation from "app/theme-layouts/layout1/components/PayslipInformation";
 import { useTranslation } from "react-i18next";
 
 export default function ViewPayslip() {
-  const{t}=useTranslation();
+  const { t } = useTranslation();
   const { id } = useParams();
   const [loader, setLoader] = useState(false);
   const [viewsData, setViewsData] = useState({});
@@ -34,7 +43,7 @@ export default function ViewPayslip() {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
             },
-          }
+          },
         );
 
         if (response.status === 401) {
@@ -61,57 +70,61 @@ export default function ViewPayslip() {
       ) : (
         <>
           <div ref={componentRef} className="mx-12 md:mx-24">
-            <p className="font-semibold dark:text-white">{t("EmployeePayslip")}</p>
+            <p className="font-semibold dark:text-white">
+              {t("EmployeePayslip")}
+            </p>
             <PayslipInformation viewsData={viewsData} />
             <div>
               <p className="font-semibold mt-24">
-              {t("GovernmentEmploymentConventionRegulationReferences")}:
+                {t("GovernmentEmploymentConventionRegulationReferences")}:
               </p>
               <table className="min-w-full mt-12 overflow-x-scroll bg-white">
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="text-white text-sm text-center p-6">
-                    {t("PayDetails")}
+                      {t("PayDetails")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("BaseAmount/Hours")}
-                    </td>
-                    <td className="text-white text-sm text-center p-6">{t("Rate")}</td>
-                    <td className="text-white text-sm text-center p-6">
-                    {t("FixedPayDetails")}
+                      {t("BaseAmount/Hours")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("AdditionalPay")}
+                      {t("Rate")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("WageDeductions")}
+                      {t("FixedPayDetails")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("TotalFixedPay")}
+                      {t("AdditionalPay")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("TaxableAllowances")}
+                      {t("WageDeductions")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("Non-TaxableAllowances")}
+                      {t("TotalFixedPay")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("TotalGrossPay")}
+                      {t("TaxableAllowances")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("TaxableGrossPay")}
+                      {t("Non-TaxableAllowances")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("TaxAmount")}
+                      {t("TotalGrossPay")}
+                    </td>
+                    <td className="text-white text-sm text-center p-6">
+                      {t("TaxableGrossPay")}
+                    </td>
+                    <td className="text-white text-sm text-center p-6">
+                      {t("TaxAmount")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
                       {t("PayDueBeforeDeductions")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                    {t("StaffSocialCharges")}
+                      {t("StaffSocialCharges")}
                     </td>
                     <td className="text-white text-sm text-center p-6">
-                     {t("TotalNetPay")}
+                      {t("TotalNetPay")}
                     </td>
                   </tr>
                 </thead>
@@ -214,13 +227,13 @@ export default function ViewPayslip() {
                 <thead className="bg-blue-gray-A700">
                   <tr>
                     <td className="p-6 text-white text-sm text-center">
-                    {t("SocialDeductions")}
+                      {t("SocialDeductions")}
                     </td>
                     <td
                       className="p-6 text-white text-sm text-center"
                       colSpan={3}
                     >
-                     {t("Employee(Staff)SocialCharges")}
+                      {t("Employee(Staff)SocialCharges")}
                     </td>
                     <td
                       className="p-6 text-white text-sm text-center"
@@ -233,16 +246,20 @@ export default function ViewPayslip() {
                 <tbody>
                   <tr className="border-b-2">
                     <td className="border-l-2"></td>
-                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
+                    <td className="p-6 text-sm text-center border-l-2">
+                      {t("Base")}
+                    </td>
                     <td className="p-6 text-sm text-center border-l-2">
                       {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-l-2">
                       {t("Amount")}
                     </td>
-                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
                     <td className="p-6 text-sm text-center border-l-2">
-                    {t("Rate/Percentage")}
+                      {t("Base")}
+                    </td>
+                    <td className="p-6 text-sm text-center border-l-2">
+                      {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-x-2">
                       {t("Amount")}
@@ -331,19 +348,23 @@ export default function ViewPayslip() {
                 <tbody>
                   <tr className="border-b-2">
                     <td className="p-6 text-sm text-center border-l-2"></td>
-                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
+                    <td className="p-6 text-sm text-center border-l-2">
+                      {t("Base")}
+                    </td>
                     <td className="p-6 text-sm text-center border-l-2">
                       {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-l-2">
                       {t("Amount")}
                     </td>
-                    <td className="p-6 text-sm text-center border-l-2">{t("Base")}</td>
                     <td className="p-6 text-sm text-center border-l-2">
-                    {t("Rate/Percentage")}
+                      {t("Base")}
+                    </td>
+                    <td className="p-6 text-sm text-center border-l-2">
+                      {t("Rate/Percentage")}
                     </td>
                     <td className="p-6 text-sm text-center border-x-2">
-                    {t("Amount")}
+                      {t("Amount")}
                     </td>
                   </tr>
                   {payslip_info?.other_deduction?.map((s, i) => {
@@ -618,7 +639,7 @@ export default function ViewPayslip() {
                   </tr>
                   <tr className="border-b-2">
                     <td className="text-sm p-6 text-center border-l-2">
-                    {t("HolidayDue")}
+                      {t("HolidayDue")}
                     </td>
                     <td className="text-sm text-center border-l-2">
                       {payslip_info?.annual_leave?.annual_leave_quota}
@@ -683,6 +704,109 @@ export default function ViewPayslip() {
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+            <div className="mx-12 md:mx-24">
+              <p className="font-semibold mt-12">{t("Attendance")}:</p>
+              <TableContainer component={Paper} className="mt-12">
+                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                  <TableHead className="bg-blue-gray-A700">
+                    <TableRow>
+                      <TableCell className="text-white">{t("Date")}</TableCell>
+                      <TableCell className="text-white">{t("Entry")}</TableCell>
+                      <TableCell className="text-white">{t("Exit")}</TableCell>
+                      <TableCell className="text-white">
+                        {t("Details")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("OfficeHour")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("HoursWorked")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("LunchHour")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("Description")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("Overtime")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("DoubleOvertime")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("Recuperated")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("EarlyDeparture")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("AttendanceStatus")}
+                      </TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {payslip_info?.attendance_list?.map((d, i) => (
+                      <TableRow key={i} className="border-b-2">
+                        <TableCell>{d?.date}</TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.entry_time}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.exit_time}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.details}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.total_office_hours}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.hours_worked}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.lunch_and_other_hour}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.description}
+                        </TableCell>
+
+                        {/* Overtime types */}
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 0
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 1
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 2
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 3
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+
+                        <TableCell className="border-l-2">
+                          {d?.status}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
             </div>
           </div>
 
@@ -1307,70 +1431,109 @@ export default function ViewPayslip() {
                 </tbody>
               </table>
             </div>
-          </div>
-          <div className="mx-12 md:mx-24">
-            <p className="font-semibold mt-12">
-              {t("Attendance")}:
-              </p>
-            <TableContainer component={Paper} className="mt-12">
-              <Table sx={{ minWidth: 650 }} aria-label="simple table">
-              <TableHead className="bg-blue-gray-A700">
-                <TableRow>
-                  <TableCell className="text-white">{t("Date")}</TableCell>
-                  <TableCell className="text-white">{t("Entry")}</TableCell>
-                  <TableCell className="text-white">{t("Exit")}</TableCell>
-                  <TableCell className="text-white">{t("Details")}</TableCell>
-                  <TableCell className="text-white">{t("OfficeHour")}</TableCell>
-                  <TableCell className="text-white">{t("HoursWorked")}</TableCell>
-                  <TableCell className="text-white">{t("LunchHour")}</TableCell>
-                  <TableCell className="text-white">{t("Description")}</TableCell>
-                  <TableCell className="text-white">{t("Overtime")}</TableCell>
-                  <TableCell className="text-white">{t("DoubleOvertime")}</TableCell>
-                  <TableCell className="text-white">{t("Recuperated")}</TableCell>
-                  <TableCell className="text-white">{t("EarlyDeparture")}</TableCell>
-                  <TableCell className="text-white">{t("AttendanceStatus")}</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {payslip_info?.attendance_list?.map((d, i) => (
-                  <TableRow key={i} className="border-b-2">
-                    <TableCell>{d?.date}</TableCell>
-                    <TableCell className="border-l-2">{d?.entry_time}</TableCell>
-                    <TableCell className="border-l-2">{d?.exit_time}</TableCell>
-                    <TableCell className="border-l-2">{d?.details}</TableCell>
-                    <TableCell className="border-l-2">{d?.total_office_hours}</TableCell>
-                    <TableCell className="border-l-2">{d?.hours_worked}</TableCell>
-                    <TableCell className="border-l-2">{d?.lunch_and_other_hour}</TableCell>
-                    <TableCell className="border-l-2">{d?.description}</TableCell>
 
-                    {/* Overtime types */}
-                    <TableCell className="border-l-2">
-                      {d?.is_overtime === 1 && d?.overtime_value?.overtime_type === 0
-                        ? d?.overtime_value?.hour
-                        : 0}
-                    </TableCell>
-                    <TableCell className="border-l-2">
-                      {d?.is_overtime === 1 && d?.overtime_value?.overtime_type === 1
-                        ? d?.overtime_value?.hour
-                        : 0}
-                    </TableCell>
-                    <TableCell className="border-l-2">
-                      {d?.is_overtime === 1 && d?.overtime_value?.overtime_type === 2
-                        ? d?.overtime_value?.hour
-                        : 0}
-                    </TableCell>
-                    <TableCell className="border-l-2">
-                      {d?.is_overtime === 1 && d?.overtime_value?.overtime_type === 3
-                        ? d?.overtime_value?.hour
-                        : 0}
-                    </TableCell>
+            <div className="mx-12 md:mx-24">
+              <p className="font-semibold mt-12">{t("Attendance")}:</p>
+              <TableContainer component={Paper} className="mt-12">
+                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                  <TableHead className="bg-blue-gray-A700">
+                    <TableRow>
+                      <TableCell className="text-white">{t("Date")}</TableCell>
+                      <TableCell className="text-white">{t("Entry")}</TableCell>
+                      <TableCell className="text-white">{t("Exit")}</TableCell>
+                      <TableCell className="text-white">
+                        {t("Details")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("OfficeHour")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("HoursWorked")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("LunchHour")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("Description")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("Overtime")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("DoubleOvertime")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("Recuperated")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("EarlyDeparture")}
+                      </TableCell>
+                      <TableCell className="text-white">
+                        {t("AttendanceStatus")}
+                      </TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {payslip_info?.attendance_list?.map((d, i) => (
+                      <TableRow key={i} className="border-b-2">
+                        <TableCell>{d?.date}</TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.entry_time}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.exit_time}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.details}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.total_office_hours}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.hours_worked}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.lunch_and_other_hour}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.description}
+                        </TableCell>
 
-                    <TableCell className="border-l-2">{d?.status}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-            </TableContainer>
+                        {/* Overtime types */}
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 0
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 1
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 2
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+                        <TableCell className="border-l-2">
+                          {d?.is_overtime === 1 &&
+                          d?.overtime_value?.overtime_type === 3
+                            ? d?.overtime_value?.hour
+                            : 0}
+                        </TableCell>
+
+                        <TableCell className="border-l-2">
+                          {d?.status}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </div>
           </div>
         </>
       )}
