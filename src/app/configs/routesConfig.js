@@ -83,6 +83,8 @@ import CreateFormHelpDocs from "../main/irsIntrigation/CreateFormHelpDocs";
 import ManageIrs941HelpDocs from "../main/irsIntrigation/ManageIrs941HelpDocs";
 import CreateForm940HelpDocs from "../main/irsIntrigation940/CreateForm940HelpDocs";
 import ManageIrs940HelpDocs from "../main/irsIntrigation940/ManageIrs940HelpDocs";
+import AdminNotices from "../main/notice/AdminNotices";
+import NoticeBoard from "../main/notice/NoticeBoard";
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -749,6 +751,23 @@ const routes = [
         <ManageIrs940HelpDocs />{" "}
       </PrivateRoute>
     ),
+  },
+  {
+  path: "/notice-board",
+  element: (
+    <PrivateRoute>
+      <NoticeBoard />
+    </PrivateRoute>
+  ),
+  },
+
+  {
+  path: "/admin/notices",
+  element: (
+    <PrivateRoute>
+      <AdminNotices />
+    </PrivateRoute>
+  ),
   },
 ];
 

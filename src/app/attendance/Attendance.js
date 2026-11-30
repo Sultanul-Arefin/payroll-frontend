@@ -1032,7 +1032,7 @@ export default function Attendance() {
                   <TableRow key={i} className="border-b-2">
                     <TableCell>{a?.date}</TableCell>
                     <TableCell className="border-l-2">
-                      {a?.created_at}
+                      {a?.custom_given_time}
                     </TableCell>
                     <TableCell className="border-l-2">
                       {a?.details[0]?.in_time}

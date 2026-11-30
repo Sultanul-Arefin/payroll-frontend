@@ -49,5 +49,41 @@ else if (packageId == 14  && role == 1) {
   navigationConfig = FreePayroll;
 }
 
+// Notice Management Navigation
+if (Array.isArray(navigationConfig)) {
+  if (role == 1 || role == 4) {
+    // Admin
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "notice-management",
+        title: "Manage Notices",
+        type: "item",
+        icon: "heroicons-outline:clipboard-list",
+        url: "/admin/notices",
+      },
+      {
+        id: "notice-board",
+        title: "Notice Board",
+        type: "item",
+        icon: "heroicons-outline:speakerphone",
+        url: "/notice-board",
+      },
+    ];
+  } else if (role == 2 || role == 3) {
+    // Department Manager and Employee
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "notice-board",
+        title: "Notice Board",
+        type: "item",
+        icon: "heroicons-outline:speakerphone",
+        url: "/notice-board",
+      },
+    ];
+  }
+}
+
 export default navigationConfig;
 
