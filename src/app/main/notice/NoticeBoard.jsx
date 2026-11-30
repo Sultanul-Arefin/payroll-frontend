@@ -14,6 +14,16 @@ function formatSize(bytes) {
   return bytes > 1048576 ? `${(bytes / 1048576).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
 }
 
+/** "2026-11-30 14:49:39" -> "30 Nov 2026, 02:49 PM" */
+function formatDate(value) {
+  if (!value) return '';
+  const d = new Date(value.replace(' ', 'T'));
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true,
+  });
+}
+
 export default function NoticeBoard() {
   const [params, setParams] = useSearchParams();
   const [items, setItems] = useState([]);
@@ -75,7 +85,7 @@ export default function NoticeBoard() {
   }, []);
 
   return (
-    <Box className="p-24" sx={{ maxWidth: 900, mx: 'auto' }}>
+    <Box className="p-24" sx={{ width: '100%', maxWidth: 960, mx: 'auto' }}>
       <Typography variant="h5" fontWeight={700} gutterBottom>Notice Board</Typography>
 
       <Box className="flex flex-wrap items-center gap-12 mb-16">
@@ -99,27 +109,32 @@ export default function NoticeBoard() {
         <Paper
           key={n.id} variant="outlined" onClick={() => openNotice(n)}
           sx={{
-            p: 2, mb: 1.5, cursor: 'pointer',
+            p: 2, mb: 1.5, cursor: 'pointer', borderRadius: 2,
             borderLeft: 4, borderLeftColor: n.is_read ? 'divider' : 'primary.main',
-            bgcolor: n.is_read ? 'background.paper' : 'action.hover',
+            bgcolor: n.is_read ? 'background.paper' : 'rgba(55, 48, 163, 0.06)',
+            '&:hover': { boxShadow: 2 },
           }}
         >
-          <Box className="flex items-center gap-8 mb-4 flex-wrap">
-            <Typography fontWeight={n.is_read ? 500 : 800}>{n.title}</Typography>
-            {n.is_pinned && <Chip size="small" label="Pinned" />}
-            {n.priority !== 'normal' && (
-              <Chip size="small" color={PRIORITY_COLOR[n.priority]} label={n.priority} sx={{ textTransform: 'capitalize' }} />
-            )}
-            {!n.is_read && <Chip size="small" color="primary" label="New" />}
+          <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1.5 }}>
+            <Typography fontWeight={n.is_read ? 500 : 800} sx={{ flex: 1 }}>{n.title}</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexShrink: 0 }}>
+              {n.priority !== 'normal' && (
+                <Chip size="small" color={PRIORITY_COLOR[n.priority]} label={n.priority} sx={{ textTransform: 'capitalize' }} />
+              )}
+              {n.is_pinned && <Chip size="small" variant="outlined" label="Pinned" />}
+              {!n.is_read && <Chip size="small" color="primary" label="New" />}
+            </Box>
           </Box>
           <Typography
             variant="body2" color="text.secondary"
-            sx={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', whiteSpace: 'pre-wrap' }}
+            sx={{ mt: 0.5, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', whiteSpace: 'pre-wrap' }}
           >
             {n.body}
           </Typography>
-          <Typography variant="caption" color="text.secondary">
-            {n.published_at} {n.created_by?.name ? `· ${n.created_by.name}` : ''}
+          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
+            {formatDate(n.published_at)}
+            {n.created_by?.name ? ` · ${n.created_by.name}` : ''}
+            {n.attachments?.length ? ` · ${n.attachments.length} attachment${n.attachments.length > 1 ? 's' : ''}` : ''}
           </Typography>
         </Paper>
       ))}
@@ -140,7 +155,7 @@ export default function NoticeBoard() {
                   <Chip size="small" color={PRIORITY_COLOR[open.priority]} label={open.priority} sx={{ textTransform: 'capitalize' }} />
                 )}
                 <Typography variant="caption" color="text.secondary">
-                  {open.published_at} {open.created_by?.name ? `· ${open.created_by.name}` : ''}
+                  {formatDate(open.published_at)} {open.created_by?.name ? `· ${open.created_by.name}` : ''}
                 </Typography>
               </Box>
             </DialogTitle>
