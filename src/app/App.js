@@ -15,6 +15,7 @@ import FuseAuthorization from "@fuse/core/FuseAuthorization";
 import settingsConfig from "app/configs/settingsConfig";
 import withAppProviders from "./withAppProviders";
 import AuthProvider from "./context/AuthProvider";
+import NoticePopup from "./main/notice/NoticePopup";
 
 
 const emotionCacheOptions = {
