@@ -85,6 +85,9 @@ import CreateForm940HelpDocs from "../main/irsIntrigation940/CreateForm940HelpDo
 import ManageIrs940HelpDocs from "../main/irsIntrigation940/ManageIrs940HelpDocs";
 import AdminNotices from "../main/notice/AdminNotices";
 import NoticeBoard from "../main/notice/NoticeBoard";
+import AdminAssets from "../main/asset/AdminAssets";
+import MyAssets from "../main/asset/MyAssets";
+
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -768,6 +771,23 @@ const routes = [
       <AdminNotices />
     </PrivateRoute>
   ),
+  },
+
+    {
+    path: "/admin/assets",
+    element: (
+      <PrivateRoute>
+        <AdminAssets />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/my-assets",
+    element: (
+      <PrivateRoute>
+        <MyAssets />
+      </PrivateRoute>
+    ),
   },
 ];
 

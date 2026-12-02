@@ -85,5 +85,34 @@ if (Array.isArray(navigationConfig)) {
   }
 }
 
+// Asset Management Navigation
+if (Array.isArray(navigationConfig)) {
+  if (role == 1) {
+    // Admin
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "asset-management",
+        title: "Asset Management",
+        type: "item",
+        icon: "heroicons-outline:desktop-computer",
+        url: "/admin/assets",
+      },
+    ];
+  } else if (role == 2 || role == 3) {
+    // Department Manager and Employee
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "my-assets",
+        title: "My Assets",
+        type: "item",
+        icon: "heroicons-outline:desktop-computer",
+        url: "/my-assets",
+      },
+    ];
+  }
+}
+
 export default navigationConfig;
 
