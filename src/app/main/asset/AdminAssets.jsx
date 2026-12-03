@@ -147,14 +147,14 @@ export default function AdminAssets() {
         <Table sx={tableSx}>
           <TableHead sx={{ bgcolor: 'action.hover', '& th': { fontWeight: 700 } }}>
             <TableRow>
-              <TableCell>Tag</TableCell><TableCell>Asset</TableCell><TableCell>Category</TableCell>
+              <TableCell>Tag</TableCell><TableCell>Asset</TableCell><TableCell>Serial No</TableCell><TableCell>Category</TableCell>
               <TableCell>Condition</TableCell><TableCell>Status</TableCell><TableCell>Assigned to</TableCell>
               <TableCell>Warranty</TableCell><TableCell align="right">Actions</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {loading && (
-              <TableRow><TableCell colSpan={8} align="center"><CircularProgress size={24} /></TableCell></TableRow>
+              <TableRow><TableCell colSpan={9} align="center"><CircularProgress size={24} /></TableCell></TableRow>
             )}
             {!loading && items.map((a) => (
               <TableRow key={a.id} hover>
@@ -165,6 +165,7 @@ export default function AdminAssets() {
                     <Typography variant="caption" display="block" color="text.secondary">{[a.brand, a.model].filter(Boolean).join(' ')}</Typography>
                   )}
                 </TableCell>
+                <TableCell>{a.serial_number || '-'}</TableCell>
                 <TableCell>{a.category?.name || '-'}</TableCell>
                 <TableCell sx={{ textTransform: 'capitalize' }}>{a.condition}</TableCell>
                 <TableCell><Chip size="small" color={STATUS_META[a.status]?.color} label={STATUS_META[a.status]?.label || a.status} /></TableCell>
@@ -192,7 +193,7 @@ export default function AdminAssets() {
             ))}
             {!loading && items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={8} align="center" sx={{ py: 6, color: loadError ? 'error.main' : 'text.secondary' }}>
+                <TableCell colSpan={9} align="center" sx={{ py: 6, color: loadError ? 'error.main' : 'text.secondary' }}>
                   {loadError ? `Could not load assets: ${loadError}` : 'No assets found.'}
                 </TableCell>
               </TableRow>

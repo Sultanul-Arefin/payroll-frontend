@@ -41,7 +41,7 @@ export default function MyAssets() {
         <Table sx={tableSx}>
           <TableHead>
             <TableRow>
-              <TableCell>Tag</TableCell><TableCell>Asset</TableCell><TableCell>Category</TableCell>
+              <TableCell>Tag</TableCell><TableCell>Asset</TableCell><TableCell>Serial No</TableCell><TableCell>Category</TableCell>
               <TableCell>Assigned on</TableCell><TableCell>Condition</TableCell><TableCell>Note</TableCell>
             </TableRow>
           </TableHead>
@@ -50,6 +50,7 @@ export default function MyAssets() {
               <TableRow key={r.id}>
                 <TableCell sx={{ fontWeight: 600 }}>{r.asset?.asset_tag}</TableCell>
                 <TableCell>{r.asset?.name}</TableCell>
+                <TableCell>{r.asset?.serial_number || '-'}</TableCell>
                 <TableCell>{r.asset?.category || '-'}</TableCell>
                 <TableCell>{r.assigned_at}</TableCell>
                 <TableCell sx={cap}>{r.condition_on_assign || '-'}</TableCell>
@@ -74,7 +75,7 @@ export default function MyAssets() {
             <Table sx={tableSx}>
               <TableHead>
                 <TableRow>
-                  <TableCell>Tag</TableCell><TableCell>Asset</TableCell><TableCell>Assigned on</TableCell>
+                  <TableCell>Tag</TableCell><TableCell>Asset</TableCell><TableCell>Serial No</TableCell><TableCell>Assigned on</TableCell>
                   <TableCell>Returned on</TableCell><TableCell>Condition back</TableCell>
                 </TableRow>
               </TableHead>
@@ -83,6 +84,7 @@ export default function MyAssets() {
                   <TableRow key={r.id}>
                     <TableCell sx={{ fontWeight: 600 }}>{r.asset?.asset_tag}</TableCell>
                     <TableCell>{r.asset?.name}</TableCell>
+                    <TableCell>{r.asset?.serial_number || '-'}</TableCell>
                     <TableCell>{r.assigned_at}</TableCell>
                     <TableCell>{r.returned_at}</TableCell>
                     <TableCell sx={cap}>{r.condition_on_return || '-'}</TableCell>
