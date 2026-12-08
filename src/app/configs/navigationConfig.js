@@ -114,5 +114,52 @@ if (Array.isArray(navigationConfig)) {
   }
 }
 
+if (Array.isArray(navigationConfig)) {
+  if (role == 1) {
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "pension-scheme",
+        title: "Pension Scheme",
+        type: "item",
+        icon: "heroicons-outline:cash",
+        url: "/admin/pension",
+      },
+    ];
+  } 
+  // else if (role == 2 || role == 3) {
+  //   navigationConfig = [
+  //     ...navigationConfig,
+  //     {
+  //       id: "my-pension",
+  //       title: "My Pension",
+  //       type: "item",
+  //       icon: "heroicons-outline:cash",
+  //       url: "/my-pension",
+  //     },
+  //   ];
+  // }
+}
+
+// Monthly Summary: Payroll menu er vitore, sudhu admin
+if (Array.isArray(navigationConfig) && (role == 1 || role == 4)) {
+  navigationConfig = navigationConfig.map((menu) =>
+    menu.title?.toLowerCase() === "payroll" && menu.children
+      ? {
+          ...menu,
+          children: [
+            ...menu.children,
+            {
+              id: "monthly-summary",
+              title: "Monthly Summary",
+              type: "item",
+              url: "/payroll/monthly-summary",
+            },
+          ],
+        }
+      : menu
+  );
+}
+
 export default navigationConfig;
 

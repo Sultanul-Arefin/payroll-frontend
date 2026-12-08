@@ -7,10 +7,10 @@ import { apiErrorMessage, assetApi } from './assetApi';
 
 const cap = { textTransform: 'capitalize' };
 
-// Roomier than the default "small" table: bigger text, taller rows, clear header.
+// Regular size table: 14px text, normal row height, clear header.
 const tableSx = {
-  '& th': { fontSize: 14, fontWeight: 700, py: 1.75, bgcolor: 'action.hover' },
-  '& td': { fontSize: 15, py: 2 },
+  '& th': { fontSize: 13, fontWeight: 700, py: 1.25, bgcolor: 'action.hover' },
+  '& td': { fontSize: 14, py: 1.25 },
 };
 
 /** Employee page: the company assets currently assigned to me, and what I handed back before. */
@@ -31,10 +31,10 @@ export default function MyAssets() {
   const history = data?.history || [];
 
   return (
-    <Box className="p-24" sx={{ width: '100%', maxWidth: 1240, mx: 'auto' }}>
-      <Typography variant="h4" fontWeight={700} gutterBottom>My Assets</Typography>
+    <Box className="p-24" sx={{ width: '100%', maxWidth: 1100, mx: 'auto' }}>
+      <Typography variant="h5" fontWeight={700} gutterBottom>My Assets</Typography>
 
-      <Typography variant="h6" fontWeight={600} sx={{ mt: 3, mb: 1.5 }}>
+      <Typography variant="subtitle1" fontWeight={600} sx={{ mt: 2, mb: 1 }}>
         With me now <Chip size="small" label={current.length} sx={{ ml: 0.5 }} />
       </Typography>
       <TableContainer component={Paper} variant="outlined">
@@ -59,7 +59,7 @@ export default function MyAssets() {
             ))}
             {current.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} align="center" sx={{ py: 6, color: 'text.secondary' }}>
+                <TableCell colSpan={7} align="center" sx={{ py: 6, color: 'text.secondary' }}>
                   No company assets are assigned to you.
                 </TableCell>
               </TableRow>
@@ -70,7 +70,7 @@ export default function MyAssets() {
 
       {history.length > 0 && (
         <>
-          <Typography variant="h6" fontWeight={600} sx={{ mt: 5, mb: 1.5 }}>Returned</Typography>
+          <Typography variant="subtitle1" fontWeight={600} sx={{ mt: 4, mb: 1 }}>Returned</Typography>
           <TableContainer component={Paper} variant="outlined">
             <Table sx={tableSx}>
               <TableHead>

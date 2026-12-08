@@ -11,11 +11,11 @@ import AssetHistoryDialog from './AssetHistoryDialog';
 import AssetReturnDialog from './AssetReturnDialog';
 import { STATUS_META, apiErrorMessage, assetApi, isAssetAdmin } from './assetApi';
 
-// Roomier than the default "small" table: bigger text, taller rows, clear header.
+// Regular size table: 14px text, normal row height, clear header.
 const tableSx = {
-  '& th': { fontSize: 14, fontWeight: 700, py: 1.75, bgcolor: 'action.hover' },
-  '& td': { fontSize: 15, py: 1.75 },
-  '& .MuiButton-root': { fontSize: 14 },
+  '& th': { fontSize: 13, fontWeight: 700, py: 1.25, bgcolor: 'action.hover' },
+  '& td': { fontSize: 14, py: 1.25 },
+  '& .MuiButton-root': { fontSize: 13 },
 };
 
 export default function AdminAssets() {
@@ -107,12 +107,12 @@ export default function AdminAssets() {
   ] : [];
 
   return (
-    <Box className="p-24" sx={{ width: '100%', maxWidth: 1560, mx: 'auto' }}>
+    <Box className="p-24" sx={{ width: '100%', maxWidth: 1400, mx: 'auto' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1.5, mb: 2 }}>
-        <Typography variant="h4" fontWeight={700}>Asset Management</Typography>
+        <Typography variant="h5" fontWeight={700}>Asset Management</Typography>
         <Box sx={{ display: 'flex', gap: 1.5 }}>
-          <Button size="large" variant="outlined" onClick={() => setCatOpen(true)}>Categories</Button>
-          <Button size="large" variant="contained" onClick={() => setForm({ open: true, id: null })}>Add asset</Button>
+          <Button variant="outlined" onClick={() => setCatOpen(true)}>Categories</Button>
+          <Button variant="contained" onClick={() => setForm({ open: true, id: null })}>Add asset</Button>
         </Box>
       </Box>
 
@@ -121,23 +121,23 @@ export default function AdminAssets() {
           <Paper
             key={c.label} variant="outlined" onClick={c.onClick}
             sx={{
-              p: 2, cursor: 'pointer', borderColor: c.active ? 'primary.main' : 'divider',
+              p: 1.5, cursor: 'pointer', borderColor: c.active ? 'primary.main' : 'divider',
               bgcolor: c.active ? 'rgba(55, 48, 163, 0.06)' : 'background.paper',
             }}
           >
-            <Typography variant="h5" fontWeight={700}>{c.value}</Typography>
-            <Typography variant="body2" color="text.secondary">{c.label}</Typography>
+            <Typography variant="h6" fontWeight={700}>{c.value}</Typography>
+            <Typography variant="caption" color="text.secondary">{c.label}</Typography>
           </Paper>
         ))}
       </Box>
 
       <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', mb: 2 }}>
-        <TextField placeholder="Search name, tag, serial, brand" value={search} onChange={(e) => setSearch(e.target.value)} sx={{ minWidth: 360 }} />
-        <TextField select label="Category" value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setPage(1); }} sx={{ minWidth: 200 }}>
+        <TextField size="small" placeholder="Search name, tag, serial, brand" value={search} onChange={(e) => setSearch(e.target.value)} sx={{ minWidth: 300 }} />
+        <TextField select size="small" label="Category" value={categoryId} onChange={(e) => { setCategoryId(e.target.value); setPage(1); }} sx={{ minWidth: 170 }}>
           <MenuItem value="">All</MenuItem>
           {categories.map((c) => <MenuItem key={c.id} value={c.id}>{c.name}</MenuItem>)}
         </TextField>
-        <TextField select label="Status" value={status} onChange={(e) => pick(e.target.value)} sx={{ minWidth: 190 }}>
+        <TextField select size="small" label="Status" value={status} onChange={(e) => pick(e.target.value)} sx={{ minWidth: 160 }}>
           <MenuItem value="">All</MenuItem>
           {Object.keys(STATUS_META).map((s) => <MenuItem key={s} value={s}>{STATUS_META[s].label}</MenuItem>)}
         </TextField>

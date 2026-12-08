@@ -87,6 +87,9 @@ import AdminNotices from "../main/notice/AdminNotices";
 import NoticeBoard from "../main/notice/NoticeBoard";
 import AdminAssets from "../main/asset/AdminAssets";
 import MyAssets from "../main/asset/MyAssets";
+import AdminPension from "../main/pension/AdminPension";
+import MyPension from "../main/pension/MyPension";
+import MonthlySummary from "../main/payroll/MonthlySummary";
 
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
@@ -406,6 +409,14 @@ const routes = [
         <CountrywiseSalaryItem />
       </PrivateRoute>
     ),
+  },
+  {
+  path: "/payroll/monthly-summary",
+  element: (
+    <PrivateRoute>
+      <MonthlySummary />
+    </PrivateRoute>
+  ),
   },
   {
     path: "/projects",
@@ -789,6 +800,23 @@ const routes = [
       </PrivateRoute>
     ),
   },
+  {
+    path: "/admin/pension",
+    element: (
+      <PrivateRoute>
+        <AdminPension />
+      </PrivateRoute>
+    ),
+  },
+  // {
+  //   path: "/my-pension",
+  //   element: (
+  //     <PrivateRoute>
+  //       <MyPension />
+  //     </PrivateRoute>
+  //   ),
+  // },
+
 ];
 
 export default routes;
