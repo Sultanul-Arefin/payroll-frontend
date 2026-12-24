@@ -72,7 +72,7 @@ export default function PensionDetailsDialog({ open, employeeId, onClose }) {
               <TableHead>
                 <TableRow>
                   <TableCell>Month</TableCell>
-                  <TableCell align="right">Base (gross pay)</TableCell>
+                  <TableCell align="right">Base (wages)</TableCell>
                   <TableCell align="right">Employee rate</TableCell>
                   <TableCell align="right">Employee contribution</TableCell>
                   <TableCell align="right">Company rate</TableCell>

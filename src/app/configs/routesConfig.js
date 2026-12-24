@@ -90,6 +90,8 @@ import MyAssets from "../main/asset/MyAssets";
 import AdminPension from "../main/pension/AdminPension";
 import MyPension from "../main/pension/MyPension";
 import MonthlySummary from "../main/payroll/MonthlySummary";
+import MyExpenses from "../main/expense/MyExpenses";
+import AdminExpenses from "../main/expense/AdminExpenses";
 
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
@@ -808,14 +810,31 @@ const routes = [
       </PrivateRoute>
     ),
   },
-  // {
-  //   path: "/my-pension",
-  //   element: (
-  //     <PrivateRoute>
-  //       <MyPension />
-  //     </PrivateRoute>
-  //   ),
-  // },
+  {
+    path: "/my-pension",
+    element: (
+      <PrivateRoute>
+        <MyPension />
+      </PrivateRoute>
+    ),
+  },
+
+   {
+    path: "/my-expenses",
+    element: (
+      <PrivateRoute>
+        <MyExpenses />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/admin/expense",
+    element: (
+      <PrivateRoute>
+        <AdminExpenses />
+      </PrivateRoute>
+    ),
+  },
 
 ];
 

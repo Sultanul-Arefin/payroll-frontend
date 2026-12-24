@@ -38,6 +38,8 @@ export default function AdminAssets() {
   const [returnFrom, setReturnFrom] = useState(null);
   const [historyId, setHistoryId] = useState(null);
   const [catOpen, setCatOpen] = useState(false);
+  const [employees, setEmployees] = useState([]);
+  const [assignedTo, setAssignedTo] = useState('');
 
   const admin = isAssetAdmin();
 
@@ -51,6 +53,7 @@ export default function AdminAssets() {
         status: status || undefined,
         warranty: warranty || undefined,
         category_id: categoryId || undefined,
+        assigned_to: assignedTo || undefined,
         search: query || undefined,
       });
       setItems(res.data);
@@ -62,7 +65,7 @@ export default function AdminAssets() {
     } finally {
       setLoading(false);
     }
-  }, [admin, page, status, warranty, categoryId, query]);
+  }, [admin, page, status, warranty, categoryId,assignedTo, query]);
 
   const loadSummary = useCallback(() => {
     if (admin) assetApi.summary().then(setSummary).catch(() => {});
@@ -72,8 +75,21 @@ export default function AdminAssets() {
     if (admin) assetApi.categories().then(setCategories).catch(() => {});
   }, [admin]);
 
+   // Load employees
+  const loadEmployees = useCallback(async () => {
+  if (!admin) return;
+
+  try {
+    const res = await assetApi.users();
+    setEmployees(res || []);
+  } catch (e) {
+    toast.error(apiErrorMessage(e));
+  }
+}, [admin]);
+
   useEffect(() => { loadList(); }, [loadList]);
   useEffect(() => { loadSummary(); loadCategories(); }, [loadSummary, loadCategories]);
+  useEffect(() => {loadEmployees();}, [loadEmployees]);
 
   // Debounce the search box
   useEffect(() => {
@@ -137,6 +153,25 @@ export default function AdminAssets() {
           <MenuItem value="">All</MenuItem>
           {categories.map((c) => <MenuItem key={c.id} value={c.id}>{c.name}</MenuItem>)}
         </TextField>
+     <TextField
+      select
+      size="small"
+      label="Employee"
+      value={assignedTo}
+      onChange={(e) => {
+        setAssignedTo(e.target.value);
+        setPage(1);
+      }}
+      sx={{ minWidth: 200 }}
+    >
+      <MenuItem value="">All Employees</MenuItem>
+
+      {employees.map((employee) => (
+        <MenuItem key={employee.id} value={employee.id}>
+          {employee.name}
+        </MenuItem>
+      ))}
+    </TextField>
         <TextField select size="small" label="Status" value={status} onChange={(e) => pick(e.target.value)} sx={{ minWidth: 160 }}>
           <MenuItem value="">All</MenuItem>
           {Object.keys(STATUS_META).map((s) => <MenuItem key={s} value={s}>{STATUS_META[s].label}</MenuItem>)}
