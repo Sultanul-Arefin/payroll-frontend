@@ -252,39 +252,46 @@ export default function Payslip() {
   }, [departmentId]);
 
   // get payslips data
-  let url;
-  if (userInfo?.user_role === "EMPLOYEE") {
-    url = `${process.env.REACT_APP_API_ROOT}/payslips?employee_id=${userId}`;
-  } else {
-    url = `${process.env.REACT_APP_API_ROOT}/payslips?rows=${perPage}&cursor=${cursor}`;
-  }
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
-        const response = await fetch(url, {
-          headers: {
-            Authorization: `Bearer ${accessToken}`,
-          },
-        });
+        const params = new URLSearchParams({ rows: perPage });
+
+        if (userInfo?.user_role === "EMPLOYEE") {
+          params.append("employee_id", userId);
+        }
+        if (cursor) {
+          params.append("cursor", cursor);
+        }
+
+        const response = await fetch(
+          `${process.env.REACT_APP_API_ROOT}/payslips?${params.toString()}`,
+          {
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+            },
+          }
+        );
 
         if (response.status === 401) {
           // Handle 401 Unauthorized
           navigate("/sign-in");
-        } else {
-          const jsonData = await response.json();
-          setPayslips(jsonData.data);
-          setPaginationMeta(jsonData?.meta);
-          setPerPage(jsonData?.meta?.per_page);
-          setLoading(false);
+          return;
         }
+
+        const jsonData = await response.json();
+        setPayslips(jsonData.data || []);
+        setPaginationMeta(jsonData.meta || {});
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchData();
-  }, [userId, currentPage, perPage, cursor]);
+  }, [userId, perPage, cursor]);
 
   //handle Add New Payslip
   const handleAddNewPayslip = (e) => {
@@ -452,6 +459,13 @@ export default function Payslip() {
   const handleNextPage = (cursor) => {
     setCurrentPage((prevPage) => prevPage + 1);
     setCursor(cursor);
+  };
+
+  // Per page change: start again from the first page
+  const handlePerPageChange = (e) => {
+    setPerPage(e.target.value);
+    setCursor("");
+    setCurrentPage(1);
   };
 
   return (
@@ -1170,7 +1184,7 @@ export default function Payslip() {
             id="demo-simple-select"
             value={perPage}
             label={t("PerPage")}
-            onChange={(e) => setPerPage(e.target.value)}
+            onChange={handlePerPageChange}
           >
             <MenuItem value={5}>5</MenuItem>
             <MenuItem value={10}>10</MenuItem>
