@@ -83,6 +83,16 @@ import CreateFormHelpDocs from "../main/irsIntrigation/CreateFormHelpDocs";
 import ManageIrs941HelpDocs from "../main/irsIntrigation/ManageIrs941HelpDocs";
 import CreateForm940HelpDocs from "../main/irsIntrigation940/CreateForm940HelpDocs";
 import ManageIrs940HelpDocs from "../main/irsIntrigation940/ManageIrs940HelpDocs";
+import AdminNotices from "../main/notice/AdminNotices";
+import NoticeBoard from "../main/notice/NoticeBoard";
+import AdminAssets from "../main/asset/AdminAssets";
+import MyAssets from "../main/asset/MyAssets";
+import AdminPension from "../main/pension/AdminPension";
+import MyPension from "../main/pension/MyPension";
+import MonthlySummary from "../main/payroll/MonthlySummary";
+import MyExpenses from "../main/expense/MyExpenses";
+import AdminExpenses from "../main/expense/AdminExpenses";
+
 const routeConfigs = [ExampleConfig, SignOutConfig, SignInConfig, SignUpConfig];
 
 const routes = [
@@ -401,6 +411,14 @@ const routes = [
         <CountrywiseSalaryItem />
       </PrivateRoute>
     ),
+  },
+  {
+  path: "/payroll/monthly-summary",
+  element: (
+    <PrivateRoute>
+      <MonthlySummary />
+    </PrivateRoute>
+  ),
   },
   {
     path: "/projects",
@@ -750,6 +768,74 @@ const routes = [
       </PrivateRoute>
     ),
   },
+  {
+  path: "/notice-board",
+  element: (
+    <PrivateRoute>
+      <NoticeBoard />
+    </PrivateRoute>
+  ),
+  },
+
+  {
+  path: "/admin/notices",
+  element: (
+    <PrivateRoute>
+      <AdminNotices />
+    </PrivateRoute>
+  ),
+  },
+
+    {
+    path: "/admin/assets",
+    element: (
+      <PrivateRoute>
+        <AdminAssets />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/my-assets",
+    element: (
+      <PrivateRoute>
+        <MyAssets />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/admin/pension",
+    element: (
+      <PrivateRoute>
+        <AdminPension />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/my-pension",
+    element: (
+      <PrivateRoute>
+        <MyPension />
+      </PrivateRoute>
+    ),
+  },
+
+   {
+    path: "/my-expenses",
+    element: (
+      <PrivateRoute>
+        <MyExpenses />
+      </PrivateRoute>
+    ),
+  },
+  {
+    path: "/admin/expense",
+    element: (
+      <PrivateRoute>
+        <AdminExpenses />
+      </PrivateRoute>
+    ),
+  },
+
 ];
 
 export default routes;

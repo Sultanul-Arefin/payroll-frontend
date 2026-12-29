@@ -6,6 +6,7 @@ import FuseSvgIcon from "@fuse/core/FuseSvgIcon";
 import reducer from "./store";
 import { toggleNotificationPanel } from "./store/stateSlice";
 import { useQuery } from "@tanstack/react-query";
+import NoticePopup from '../../../main/notice/NoticePopup';
 
 function NotificationPanelToggleButton(props) {
   // const notifications = useSelector(selectNotifications);
@@ -36,7 +37,28 @@ function NotificationPanelToggleButton(props) {
   }
 
 
-  return (
+  // return (
+  //   <div className="relative">
+  //     <IconButton
+  //       className="w-40 h-40"
+  //       onClick={(ev) => dispatch(toggleNotificationPanel())}
+  //       size="large"
+  //     >
+  //       <Badge color="secondary">{props.children}</Badge>
+  //     </IconButton>
+  //     {data?.data?.notifications_count > 0 && (
+  //       <div className="absolute -top-4 -right-4 h-20 w-20 bg-navy text-white flex justify-center items-center rounded-full">
+  //         <p>
+  //           {data?.data?.notifications_count > 9
+  //             ? "9+"
+  //             : data?.data?.notifications_count}
+  //         </p>
+  //       </div>
+  //     )}
+  //   </div>
+  // );
+
+    return (
     <div className="relative">
       <IconButton
         className="w-40 h-40"
@@ -54,6 +76,7 @@ function NotificationPanelToggleButton(props) {
           </p>
         </div>
       )}
+      <NoticePopup />
     </div>
   );
 }

@@ -409,7 +409,7 @@ export default function AttendanceManagement() {
                           scope="row"
                           className="border-b-2"
                         >
-                          {row?.created_at}
+                          {row?.custom_given_time}
                         </TableCell>
                         <TableCell
                           component="th"

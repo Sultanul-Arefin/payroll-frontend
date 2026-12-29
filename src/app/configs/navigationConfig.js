@@ -49,5 +49,144 @@ else if (packageId == 14  && role == 1) {
   navigationConfig = FreePayroll;
 }
 
+// Notice Management Navigation
+if (Array.isArray(navigationConfig)) {
+  if (role == 1 || role == 4) {
+    // Admin
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "notice-management",
+        title: "Manage Notices",
+        type: "item",
+        icon: "heroicons-outline:clipboard-list",
+        url: "/admin/notices",
+      },
+      {
+        id: "notice-board",
+        title: "Notice Board",
+        type: "item",
+        icon: "heroicons-outline:speakerphone",
+        url: "/notice-board",
+      },
+    ];
+  } else if (role == 2 || role == 3) {
+    // Department Manager and Employee
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "notice-board",
+        title: "Notice Board",
+        type: "item",
+        icon: "heroicons-outline:speakerphone",
+        url: "/notice-board",
+      },
+    ];
+  }
+}
+
+// Asset Management Navigation
+if (Array.isArray(navigationConfig)) {
+  if (role == 1) {
+    // Admin
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "asset-management",
+        title: "Asset Management",
+        type: "item",
+        icon: "heroicons-outline:desktop-computer",
+        url: "/admin/assets",
+      },
+    ];
+  } else if (role == 2 || role == 3) {
+    // Department Manager and Employee
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "my-assets",
+        title: "My Assets",
+        type: "item",
+        icon: "heroicons-outline:desktop-computer",
+        url: "/my-assets",
+      },
+    ];
+  }
+}
+
+if (Array.isArray(navigationConfig)) {
+  if (role == 1) {
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "pension-scheme",
+        title: "Pension Scheme",
+        type: "item",
+        icon: "heroicons-outline:cash",
+        url: "/admin/pension",
+      },
+    ];
+  } 
+  else if (role == 2 || role == 3) {
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "my-pension",
+        title: "My Pension",
+        type: "item",
+        icon: "heroicons-outline:cash",
+        url: "/my-pension",
+      },
+    ];
+  }
+}
+
+// Monthly Summary: Payroll menu er vitore, sudhu admin
+if (Array.isArray(navigationConfig) && (role == 1 || role == 4)) {
+  navigationConfig = navigationConfig.map((menu) =>
+    menu.title?.toLowerCase() === "payroll" && menu.children
+      ? {
+          ...menu,
+          children: [
+            ...menu.children,
+            {
+              id: "monthly-summary",
+              title: "Monthly Summary",
+              type: "item",
+              url: "/payroll/monthly-summary",
+            },
+          ],
+        }
+      : menu
+  );
+}
+
+if (Array.isArray(navigationConfig)) {
+  if (role == 1) {
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "expense-managemen",
+        title: "Expense Management",
+        type: "item",
+        icon: "heroicons-outline:currency-dollar",
+        url: "/admin/expense",
+      },
+    ];
+  } 
+  else if (role == 2 || role == 3) {
+    navigationConfig = [
+      ...navigationConfig,
+      {
+        id: "my-expenses",
+        title: "My Expenses",
+        type: "item",
+        icon: "heroicons-outline:currency-dollar",
+        url: "/my-expenses",
+      },
+    ];
+  }
+}
+
 export default navigationConfig;
 
